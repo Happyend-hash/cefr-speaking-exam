@@ -710,6 +710,7 @@
           <button class="btn btn-ghost btn-sm" data-access="${s.blocked ? 'unblock' : 'block'}"
                   data-id="${esc(s.id)}">${s.blocked ? 'Unblock' : 'Block'}</button>
           <button class="btn btn-ghost btn-sm" data-msg-write="${esc(s.id)}" data-name="${esc(s.name)}" data-email="${esc(s.email)}" title="Write to this student, or send a gift">✉ Message</button>
+          <button class="btn btn-ghost btn-sm" data-temp-pw="${esc(s.id)}" title="For a student who cannot open their email">🔑 Temporary password</button>
           ${s.waitingForEmail
             ? `<button class="btn btn-ghost btn-sm" data-access="confirm-email" data-id="${esc(s.id)}"
                        title="Let this student in without the emailed code">Confirm email</button>`
@@ -732,6 +733,7 @@
         <button class="btn btn-ghost btn-sm" data-access="premium" data-id="${esc(s.id)}" title="30 more days of Premium, without adding mocks">+30 days</button>
         ${s.premiumUntil ? `<button class="btn btn-ghost btn-sm" data-access="premium-off" data-id="${esc(s.id)}">End</button>` : ''}
       </div>
+      ${state.tempPw?.id === s.id ? tempPwBox(s) : ''}
       ${state.giftOpen?.[s.id] || state.attemptsOf[s.id] ? giftBox({ key: s.id, name: s.name || s.email, id: s.id }) : ''}
       ${state.attemptsOf[s.id] ? attemptsPanel(state.attemptsOf[s.id]) : ''}
     </div>`;
@@ -2501,6 +2503,7 @@
     // ---- students ----
     root.querySelectorAll('[data-access]').forEach(el =>
       el.addEventListener('click', () => changeAccess(el.dataset.id, el.dataset.access)));
+    wireTempPw();
     root.querySelectorAll('[data-attempts-of]').forEach(el =>
       el.addEventListener('click', () => toggleAttempts(el.dataset.attemptsOf)));
 
@@ -5117,6 +5120,45 @@
     } catch (error) {
       setState({ loading: false, error: error.message });
     }
+  }
+
+  /** "Temporary password": ask first, then show the new password once. */
+  function tempPwBox(s) {
+    const t = state.tempPw;
+    if (t.password) {
+      return `<div class="card" style="margin-top:10px;background:var(--surface-2,#f6f7fb)" role="status">
+        <strong>New password for ${esc(t.email)}</strong>
+        <div class="row" style="gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">
+          <code style="font-size:20px;letter-spacing:1px;padding:6px 10px;border-radius:8px;background:var(--surface,#fff);border:1px solid var(--line,#e5e7eb)">${esc(t.password)}</code>
+          <button class="btn btn-ghost btn-sm" data-temp-pw-copy>${t.copied ? 'Copied' : 'Copy'}</button>
+          <button class="btn btn-ghost btn-sm" data-temp-pw-close>Done</button>
+        </div>
+        <p class="muted" style="margin-top:8px;font-size:13px">Shown only now. Give it to the student in person: they sign in with <b>${esc(t.email)}</b> and this password. When they have their Gmail again, they can choose their own with "Parolni unutdingizmi?".</p>
+      </div>`;
+    }
+    return `<div class="card" style="margin-top:10px" role="alertdialog" aria-label="Temporary password">
+      <p>Make a new password for <b>${esc(s.email)}</b>? Their old password stops working. Their email is also marked as confirmed.</p>
+      <div class="row" style="gap:8px;margin-top:8px">
+        <button class="btn btn-sm" data-temp-pw-yes="${esc(s.id)}" ${t.busy ? 'disabled' : ''}>${t.busy ? 'Making…' : 'Yes, make a password'}</button>
+        <button class="btn btn-ghost btn-sm" data-temp-pw-close>Cancel</button>
+      </div>
+    </div>`;
+  }
+
+  function wireTempPw() {
+    root.querySelectorAll('[data-temp-pw]').forEach(el => el.addEventListener('click', () => setState({ tempPw: { id: el.dataset.tempPw } })));
+    root.querySelectorAll('[data-temp-pw-close]').forEach(el => el.addEventListener('click', () => setState({ tempPw: null })));
+    root.querySelectorAll('[data-temp-pw-yes]').forEach(el => el.addEventListener('click', async () => {
+      const id = el.dataset.tempPwYes;
+      setState({ tempPw: { id, busy: true }, error: '' });
+      try {
+        const data = await api(`/admin/students/${encodeURIComponent(id)}/temp-password`, { method: 'POST' });
+        setState({ tempPw: { id, email: data.email, password: data.password } });
+      } catch (error) { setState({ tempPw: { id }, error: error.message }); }
+    }));
+    root.querySelectorAll('[data-temp-pw-copy]').forEach(el => el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(state.tempPw?.password || ''); setState({ tempPw: { ...state.tempPw, copied: true } }); } catch { /* select it by hand */ }
+    }));
   }
 
   async function changeAccess(id, action) {

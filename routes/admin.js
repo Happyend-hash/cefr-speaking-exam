@@ -1669,6 +1669,37 @@ router.get('/students/:id/attempts', async (req, res, next) => {
  * outside the app needs a confirmation inside it — otherwise the student has
  * paid and has no way to see that it landed until they try to start a test.
  */
+/**
+ * @route   POST /api/admin/students/:id/temp-password
+ * @desc    "Temporary password" (Jamshid, 2026-11-30): for a student who cannot
+ *          open their email. The server makes a new random password, shows it
+ *          to the teacher once, and confirms the email so the student can sign
+ *          in straight away. The old password stops working. Students only;
+ *          the password itself is never logged or stored in readable form.
+ */
+const TEMP_PW_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789';
+export function makeTempPassword(bytes = crypto.randomBytes(10)) {
+  return Array.from(bytes, b => TEMP_PW_CHARS[b % TEMP_PW_CHARS.length]).join('');
+}
+router.post('/students/:id/temp-password', async (req, res, next) => {
+  try {
+    if (!isValidId(req.params.id)) throw new APIError('Invalid student id', 400);
+    const user = await User.findById(req.params.id).select('+password email role status isEmailVerified');
+    if (!user) throw new APIError('Student not found', 404);
+    if (user.role !== 'student') throw new APIError('Only student accounts can get a temporary password here', 400);
+    const password = makeTempPassword();
+    user.password = password;
+    user.isEmailVerified = true;
+    user.emailVerificationToken = undefined;
+    user.emailVerificationExpires = undefined;
+    user.emailVerificationAttempts = 0;
+    if (user.status === 'pending_email_verification') user.status = 'active';
+    await user.save();
+    console.log(`Admin ${req.user.email || req.user.id} made a temporary password for ${user.email}`);
+    res.json({ success: true, data: { email: user.email, password } });
+  } catch (error) { next(error); }
+});
+
 router.post('/students/:id/access', async (req, res, next) => {
   try {
     if (!isValidId(req.params.id)) throw new APIError('Invalid student id', 400);

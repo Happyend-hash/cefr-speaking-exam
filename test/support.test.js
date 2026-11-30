@@ -35,3 +35,10 @@ test('the student never sees which admin answered', () => {
   assert.equal(view(m).sentBy, undefined);
   assert.equal(view(m, { admin: true }).sentBy, 'teacher@x.com');
 });
+
+test('temporary passwords: 10 easy-to-read characters, different every time', async () => {
+  const { makeTempPassword } = await import('../routes/admin.js');
+  const a = makeTempPassword(), b = makeTempPassword();
+  assert.match(a, /^[a-hj-km-np-z2-9]{10}$/);
+  assert.notEqual(a, b);
+});
