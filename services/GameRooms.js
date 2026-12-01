@@ -2,7 +2,7 @@ import { ErrorHunt } from './ErrorHunt.js';
 import { DuelHub } from './DuelHub.js';
 import { TabooGame } from './TabooGame.js';
 import { VocabRaceHub } from './VocabRaceHub.js';
-import { saveHomeworkResult, raiseHomeworkForLearntWord } from './CourseHomework.js';
+import { saveHomeworkResult } from './CourseHomework.js';
 import { recordAnswer } from './VocabMistakes.js';
 import { voiceHub } from './VoiceRooms.js';
 import { award } from './Games.js';
@@ -42,11 +42,9 @@ export const vocabRace = new VocabRaceHub({
   // "Uyga vazifani topshirish": the result goes straight into the course
   // student's vocabulary units (see services/CourseHomework.js).
   onHomework: ({ homework }) => saveHomeworkResult(homework),
-  // "Xatolarim": every wrong answer is kept for the student to revise
-  // — and a word learnt there raises the homework results it was missed in.
-  onAnswer: answer => recordAnswer(answer).then(r => (r?.learnt
-    ? raiseHomeworkForLearntWord(answer.userId, answer).catch(error => console.error('Homework result not raised:', error.message))
-    : null)),
+  // "Xatolarim": every wrong answer is kept for the student to revise.
+  // Learning a word there no longer raises homework results (2026-12-01).
+  onAnswer: answer => recordAnswer(answer),
   onFinish({ code, results }) {
     for (const r of results) {
       if (r.points > 0) {

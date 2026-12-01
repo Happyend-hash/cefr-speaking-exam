@@ -6965,10 +6965,13 @@
     vrHwOptionDesc: book => (book ? `${book} — natija ustozingizga avtomatik yuboriladi` : 'Natija ustozingizga avtomatik yuboriladi'),
     vrHwBookDone: (d, n) => `${n} ta unitdan ${d} tasi`,
     vrHwTitle: 'Uyga vazifa',
-    vrHwHint: "Unitni tanlang. Test tugashi bilan natijangiz ustozingizdagi uyga vazifa natijalariga yoziladi.",
+    vrHwHint: "Har bir unit bir marta topshiriladi — natija darhol ustozingizga yoziladi, qayta topshirib bo'lmaydi. Kitobdagi barcha unitlarni topshirgach, umumiy test ochiladi: u haftada bir marta, va faqat natijalarni oshiradi.",
     vrHwNoBook: "Ustozingiz hali darajangiz uchun kitob tanlamagan. Ustozingizga ayting.",
     vrHwGeneral: 'Umumiy test',
-    vrHwGeneralDesc: n => `Barcha unitlardan ${n} ta so'z — har bir unit natijasi yangilanadi`,
+    vrHwGeneralDesc: n => `Barcha unitlardan ${n} ta so'z — yaxshiroq natija unitlarga yoziladi`,
+    vrHwGeneralLocked: n => `${n} ta unit topshirilgach ochiladi`,
+    vrHwGeneralWait: day => `Keyingisi ${day.split('-').reverse().join('.')} dan`,
+    vrHwSubmitted: 'topshirildi',
     vrHwStart: 'Topshirish',
     vrHwNotYet: 'topshirilmagan',
     vrHwDone: p => `Natijangiz: ${p}%`,
@@ -7016,21 +7019,21 @@
     mistOption: 'Xatolarim',
     mistOptionDesc: n => (n ? `${n} ta so‘zni o‘rganish kerak — takrorlang` : 'Testlarda xato qilgan so‘zlaringiz shu yerga yig‘iladi'),
     mistTitle: 'Xatolarim',
-    mistIntro: 'Vocabulary testlarida xato qilgan so‘zlaringiz — kitob bo‘yicha. Takrorlash testida ketma-ket 2 marta to‘g‘ri topilgan so‘z o‘rganilganga o‘tadi va uy vazifasi natijangiz (masalan 78%) shu so‘z hisobiga oshadi — 100% gacha.',
+    mistIntro: 'Vocabulary testlarida xato qilgan so‘zlaringiz — kitob bo‘yicha. Takrorlash testida ketma-ket 2 marta to‘g‘ri topilgan so‘z o‘rganilganga o‘tadi. Uy vazifasi natijasi bu yerda o‘zgarmaydi — uni kitob oxiridagi umumiy test orqali oshirasiz.',
     mistEmpty: 'Hozircha xato yo‘q. Vocabulary test ishlang — xato qilgan so‘zlaringiz shu yerga avtomatik tushadi.',
     mistBookMeta: (open, learnt) => `${open} ta qoldi · ${learnt} ta o‘rganildi`,
     mistLeft: n => `${n} ta so‘z`,
     mistLeftSub: 'o‘rganish kerak',
     mistAllDone: 'Barakalla! Bu kitobdagi hamma xato so‘zlarni o‘rgandingiz 🎉',
     mistReview: n => `Takrorlash testi · ${n} ta so‘z`,
-    mistReviewHint: (size, streak) => `Test eng ko‘p xato qilingan ${size} ta so‘zdan tuziladi. Ketma-ket ${streak} marta to‘g‘ri topilgan so‘z o‘rganiladi — va uy vazifasidagi natijangiz oshadi.`,
+    mistReviewHint: (size, streak) => `Test eng ko‘p xato qilingan ${size} ta so‘zdan tuziladi. Ketma-ket ${streak} marta to‘g‘ri topilgan so‘z o‘rganilganga o‘tadi.`,
     mistMisses: n => `${n} marta xato`,
     mistLearntList: n => `O‘rganilgan so‘zlar (${n})`,
     mistBack: 'Barcha kitoblar',
     mistAddedNote: n => `Bu ${n} ta so‘z «Xatolarim»ga qo‘shildi — keyin takrorlab oling.`,
     mistOpen: 'Xatolarimni ochish',
     mistReviewDone: 'Takrorlash tugadi',
-    mistReviewResult: (learnt, left) => (learnt ? `${learnt} ta so‘z o‘rganildi — uy vazifasi natijangiz oshdi! ${left} ta qoldi.` : `${left} ta so‘z qoldi — yana bir bor takrorlang.`),
+    mistReviewResult: (learnt, left) => (learnt ? `${learnt} ta so‘z o‘rganildi! ${left} ta qoldi.` : `${left} ta so‘z qoldi — yana bir bor takrorlang.`),
     mistBackToList: 'Xatolarimga qaytish',
     vrPlayAgain: 'Yana xona ochish',
     vrRoomGone: 'Bu xona endi mavjud emas',
@@ -7880,12 +7883,23 @@
     const section = b => {
       const open = !several || vr.hwOpenBook === b.key;
       const done = b.units.filter(u => u.percent !== null).length;
-      const rows = b.units.map(u => `
-        <button class="vr-unit-row vr-hw-unit" data-gm-hw="${u.n}" data-gm-book="${esc(b.key)}" ${vr.busy ? 'disabled' : ''}>
+      // One submission (2026-12-01): a unit with a result is shown, not offered.
+      const rows = b.units.map(u => (u.percent !== null
+        ? `<div class="vr-unit-row vr-hw-unit is-done" aria-label="${esc(`${u.n}. ${u.title}: ${u.percent}%`)}">
+          <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
+          <span class="vr-unit-count">✓ ${esc(GM_UZ.vrHwSubmitted)}</span>
+          <span class="vr-hw-pct ${band(u.percent)}">${u.percent}%</span>
+        </div>`
+        : `<button class="vr-unit-row vr-hw-unit" data-gm-hw="${u.n}" data-gm-book="${esc(b.key)}" ${vr.busy ? 'disabled' : ''}>
           <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
           <span class="vr-unit-count">${u.words} ${GM_UZ.vrWordsSuffix}</span>
-          <span class="vr-hw-pct ${band(u.percent)}">${u.percent === null ? esc(GM_UZ.vrHwNotYet) : `${u.percent}%`}</span>
-        </button>`).join('');
+          <span class="vr-hw-pct">${esc(GM_UZ.vrHwNotYet)}</span>
+        </button>`)).join('');
+      // Older servers do not send generalOpen: then the test stays open, as before.
+      const genOpen = b.generalOpen !== false;
+      const genNote = b.generalMissing > 0 ? GM_UZ.vrHwGeneralLocked(b.generalMissing)
+        : b.generalNextDay ? GM_UZ.vrHwGeneralWait(b.generalNextDay)
+          : GM_UZ.vrHwGeneralDesc(b.generalWords || 0);
       return `<div class="vr-hw-book ${open ? 'is-open' : ''}">
         ${several ? `<button class="vr-hw-book-head" data-gm-hwbook="${esc(b.key)}" aria-expanded="${open}">
           <span class="vr-hw-book-title">📘 ${esc(b.title)}</span>
@@ -7893,9 +7907,9 @@
           <span class="vr-hw-book-chev">${icon('chevron')}</span>
         </button>` : ''}
         ${open ? `<div class="vr-units vr-hw-units">${rows}
-          <button class="vr-unit-row vr-hw-unit vr-hw-general" data-gm-hw="general" data-gm-book="${esc(b.key)}" ${vr.busy ? 'disabled' : ''}>
-            <span class="vr-unit-title">🏁 ${esc(GM_UZ.vrHwGeneral)}</span>
-            <span class="vr-unit-count">${esc(GM_UZ.vrHwGeneralDesc(b.generalWords || 0))}</span>
+          <button class="vr-unit-row vr-hw-unit vr-hw-general ${genOpen ? '' : 'is-locked'}" data-gm-hw="general" data-gm-book="${esc(b.key)}" ${vr.busy || !genOpen ? 'disabled' : ''}>
+            <span class="vr-unit-title">${genOpen ? '🏁' : '🔒'} ${esc(GM_UZ.vrHwGeneral)}</span>
+            <span class="vr-unit-count">${esc(genNote)}</span>
             <span class="vr-hw-pct ${band(b.general?.percent)}">${b.general ? `${b.general.percent}%` : esc(GM_UZ.vrHwNotYet)}</span>
           </button>
         </div>` : ''}

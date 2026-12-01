@@ -1,7 +1,7 @@
 import CourseStudent from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { booksPerLevel, vocabSummary, dayOf } from './ParentPortal.js';
-import { recordUnitResult, recordGeneralTest, raiseForLearntWord } from './CourseVocab.js';
+import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent } from './CourseVocab.js';
 
 /**
  * "Uyga vazifani topshirish" (Jamshid, 2026-10-23): a website account the
@@ -14,6 +14,34 @@ import { recordUnitResult, recordGeneralTest, raiseForLearntWord } from './Cours
 
 /** Words per unit in the online general test (all units at once would be too long for big books). */
 export const GENERAL_WORDS_PER_UNIT = 10;
+
+/**
+ * One submission (Jamshid, 2026-12-01): students were retaking units by trial
+ * and error to push their results up. Now:
+ *  - a unit is submitted once; a unit that already has a result is closed
+ *    (the teacher can delete a result in the panel to let them retake it);
+ *  - the whole-book test opens only when every unit of the book has a result,
+ *    can be taken once every GENERAL_EVERY_DAYS days, and only raises units.
+ */
+export const GENERAL_EVERY_DAYS = 7;
+
+const addDaysTo = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+
+/** Where a book stands: units without a result, and when the whole-book test is next open. */
+export function bookStatus(student, book, firstBook, today = dayOf()) {
+  const missing = book.units.filter(u => currentUnitPercent(student, { unit: u.n, book: book.key, firstBook }) === null).map(u => u.n);
+  const lastOnline = (student.vocabTests || [])
+    .filter(t => t.level === student.level && t.via === 'online' && (t.book || firstBook || null) === book.key)
+    .map(t => t.date).sort().pop() || null;
+  const nextDay = lastOnline ? addDaysTo(lastOnline, GENERAL_EVERY_DAYS) : null;
+  return {
+    missing,
+    generalOpen: missing.length === 0 && (!nextDay || today >= nextDay),
+    generalNextDay: nextDay && today < nextDay ? nextDay : null
+  };
+}
+
+const uzDate = day => day.split('-').reverse().join('.');
 
 /** The course student linked to a website account, or null. */
 export async function linkedCourseStudent(userId) {
@@ -35,9 +63,13 @@ export async function homeworkView(student) {
   const summary = vocabSummary(student, 0, student.level, list);
   const books = list.map((book, i) => {
     const t = summary.tracks[i];
+    const st = bookStatus(student, book, list[0].key);
     return {
       key: book.key,
       title: book.title,
+      generalOpen: st.generalOpen,
+      generalMissing: st.missing.length,
+      generalNextDay: st.generalNextDay,
       units: book.units.map(u => {
         const cur = t.list[u.n - 1] || {};
         return { n: u.n, title: u.title, words: u.words, percent: cur.percent ?? null, date: cur.date || null, source: cur.source || null };
@@ -63,6 +95,9 @@ export async function homeworkPlan(student, unit, bookKey = null) {
   if (!book) throw new Error('Bu kitob sizning darajangizda yo‘q');
   const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: list[0].key, bookTitle: book.title };
   if (unit === 'general') {
+    const st = bookStatus(student, book, list[0].key);
+    if (st.missing.length) throw new Error(`Umumiy test barcha unitlar topshirilgandan keyin ochiladi — yana ${st.missing.length} ta unit qoldi`);
+    if (!st.generalOpen) throw new Error(`Umumiy testni haftada bir marta topshirish mumkin — keyingisi ${uzDate(st.generalNextDay)} dan`);
     return {
       packKey: book.key, unitIds: book.units.map(u => u.id), perUnit: GENERAL_WORDS_PER_UNIT,
       homework: { ...base, kind: 'general', label: `${book.title} — umumiy test`, unitNumbers: Object.fromEntries(book.units.map(u => [u.id, u.n])) }
@@ -70,6 +105,8 @@ export async function homeworkPlan(student, unit, bookKey = null) {
   }
   const u = book.units.find(x => x.n === Number(unit));
   if (!u) throw new Error('Bu unit topilmadi');
+  const done = currentUnitPercent(student, { unit: u.n, book: book.key, firstBook: list[0].key });
+  if (done !== null) throw new Error(`Bu unit topshirilgan (${done}%). Har bir unit bir marta topshiriladi — natijani umumiy test orqali oshirishingiz mumkin.`);
   return {
     packKey: book.key, unitIds: [u.id], perUnit: 0,
     homework: { ...base, kind: 'unit', unit: u.n, label: `${book.title} — ${u.title}`, unitNumbers: { [u.id]: u.n } }
@@ -86,6 +123,8 @@ export async function saveHomeworkResult(homework) {
   const where = { book: homework.bookKey || null, firstBook: homework.firstBook || homework.bookKey || null };
   const words = homework.wordsByUnit || {};
   if (homework.kind === 'unit') {
+    // Two tabs, or a test started before the rule: the first result stands.
+    if (currentUnitPercent(student, { unit: homework.unit, ...where }) !== null) throw new Error('Bu unit allaqachon topshirilgan');
     const only = Object.values(words)[0] || null;
     recordUnitResult(student, { unit: homework.unit, percent: homework.percent, date, via: 'online', ...where, words: only });
   } else {
@@ -95,15 +134,15 @@ export async function saveHomeworkResult(homework) {
       const n = homework.unitNumbers?.[unitId];
       if (n) { perUnit[n] = p; if (words[unitId]) wordsByUnit[n] = words[unitId]; }
     }
-    recordGeneralTest(student, { date, perUnit, percent: homework.percent, via: 'online', ...where, wordsByUnit });
+    recordGeneralTest(student, { date, perUnit, percent: homework.percent, via: 'online', ...where, wordsByUnit, onlyRaise: true });
   }
   await student.save();
   return true;
 }
 
 /**
- * A word learnt in "Xatolarim" (right twice in a row in the revision test):
- * the homework results it was missed in go up (see raiseForLearntWord).
+ * NO LONGER CALLED (Jamshid, 2026-12-01): learning a word in Xatolarim does
+ * not raise homework results any more. Kept for reference and its tests.
  */
 export async function raiseHomeworkForLearntWord(userId, { packKey, word }) {
   const student = await linkedCourseStudent(userId);
@@ -117,4 +156,4 @@ export async function raiseHomeworkForLearntWord(userId, { packKey, word }) {
   return raised;
 }
 
-export default { linkedCourseStudent, homeworkView, homeworkPlan, saveHomeworkResult, raiseHomeworkForLearntWord };
+export default { linkedCourseStudent, homeworkView, homeworkPlan, saveHomeworkResult, raiseHomeworkForLearntWord, bookStatus, GENERAL_EVERY_DAYS };
