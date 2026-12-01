@@ -4,6 +4,7 @@ import VocabMistake from '../models/VocabMistake.js';
 import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, READING_PASS } from '../content/studyPlan.js';
 import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
+import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 
@@ -148,7 +149,7 @@ export function vocabGate(student, books, bookKey, unitN, mistakes = new Map()) 
 
 // ------------------------------------------------------------ reading
 
-const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2 };
+const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1 };
 /** The level's reading stories (empty when they are not written yet). */
 export const storiesOf = level => STORY_BOOKS[planOf(level)?.reading?.stories] || [];
 

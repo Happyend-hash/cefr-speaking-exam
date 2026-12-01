@@ -55,7 +55,7 @@ export const STUDY_PLAN = {
     vocab: ['master-vocabulary-3', 'master-vocabulary-4', 'master-vocabulary-5'],
     grammar: { coming: 'Translate & Write B1, B2' },
     listening: { marks: 'Listen and Write B1, B2', coming: 'Short video' },
-    reading: { coming: 'Stories B1' },
+    reading: { stories: 'B1' },          // content/stories/storiesB1.js — 36 stories, 3 a week
     writing: { marks: 'Letter writing 1.1, 1.2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.2 — 25 ta, Part 2 — 10 ta savol' }
   },

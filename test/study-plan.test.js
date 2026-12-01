@@ -108,13 +108,15 @@ test('reading (A1): 36 stories, 3 a week; 80% to pass, retakes allowed; gaps for
   assert.equal(items[2].state, 'locked');
 });
 
-test('reading (A2): 36 stories, 3 a week, the same 10-question tests', async () => {
+test('reading (A2 and B1): 36 stories each, 3 a week, the same 10-question tests', async () => {
   const { storiesOf, markStory } = await import('../services/StudyPlan.js');
-  const S = storiesOf('A2');
-  assert.equal(S.length, 36);
-  for (const st of S) {
-    assert.equal(st.questions.length, 10, `story ${st.n}`);
-    assert.equal(markStory(st, st.questions.map(q => (q.type === 'mc' ? q.answer : q.answer))).percent, 100, `story ${st.n}`);
+  for (const level of ['A2', 'B1']) {
+    const S = storiesOf(level);
+    assert.equal(S.length, 36, level);
+    for (const st of S) {
+      assert.equal(st.questions.length, 10, `${level} story ${st.n}`);
+      assert.equal(markStory(st, st.questions.map(q => q.answer)).percent, 100, `${level} story ${st.n}`);
+    }
   }
-  assert.equal(storiesOf('B1').length, 0, 'B1 stories are still to come');
+  assert.equal(storiesOf('B2').length, 0, 'B2 reading is a class mock (teacher %)');
 });
