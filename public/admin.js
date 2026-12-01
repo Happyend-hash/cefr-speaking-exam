@@ -1596,6 +1596,8 @@
       <h4 style="margin-top:14px">Vocabulary units</h4>
       <p class="muted" style="font-size:12.5px">Green = passed (85%+ or by you) · amber = Xatolarim / retake · red = two attempts, still under 85% · "pass" marks a unit passed and opens the next.</p>
       ${units}
+      ${p.reading?.stories?.length ? `<h4 style="margin-top:14px">Reading stories</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${p.reading.stories.map(st => `<span class="spl-unit is-${st.passed ? 'passed' : st.attempts.length ? 'retake' : st.state}" title="${esc(st.title)}${st.attempts.length ? ` — attempts: ${st.attempts.join('%, ')}%` : ''}">S${st.n} ${st.best === null ? '' : `${st.best}%`}${st.passed ? '' : ` <button class="link-btn" data-spl-pass-story="${st.n}">pass</button>`}</span>`).join('')}</div>` : ''}
       ${marks ? `<h4 style="margin-top:14px">Marks</h4>${marks}` : ''}
     </div>`;
   }
@@ -1632,6 +1634,10 @@
       const [book, unit] = el.dataset.splPass.split('|');
       const id = state.splDetail?.id;
       try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { book, unit: Number(unit) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-pass-story]').forEach(el => el.addEventListener('click', async () => {
+      const id = state.splDetail?.id;
+      try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section: 'reading', unit: Number(el.dataset.splPassStory) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
     }));
     root.querySelectorAll('[data-spl-unmark]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;

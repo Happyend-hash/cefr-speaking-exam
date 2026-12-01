@@ -155,6 +155,17 @@ const planMarkSchema = new mongoose.Schema({
   by: { type: String, default: '' }
 }, { timestamps: true });
 
+/** One attempt at a study-plan test the site marks itself (a reading story; later grammar and videos). */
+const planTestSchema = new mongoose.Schema({
+  level: { type: String, enum: LEVELS, required: true },
+  section: { type: String, enum: ['grammar', 'listening', 'reading'], required: true },
+  item: { type: Number, required: true, min: 1 },   // the story / unit / video number
+  percent: { type: Number, required: true, min: 0, max: 100 },
+  right: { type: Number, default: 0 },
+  total: { type: Number, default: 0 },
+  date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ }
+}, { timestamps: true });
+
 /** A unit the teacher marked as passed ("O'tdi deb belgilash"). */
 const planPassedSchema = new mongoose.Schema({
   level: { type: String, enum: LEVELS, required: true },
@@ -217,6 +228,7 @@ const courseStudentSchema = new mongoose.Schema({
   planStart: { type: String, default: null, match: /^\d{4}-\d{2}-\d{2}$/ },
   planMarks: [planMarkSchema],
   planPassed: [planPassedSchema],
+  planTests: [planTestSchema],
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 }, { timestamps: true });
 

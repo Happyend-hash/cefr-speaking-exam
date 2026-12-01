@@ -37,7 +37,7 @@ export const STUDY_PLAN = {
     vocab: ['grammarway-1', 'grammarway-2', 'essential-1'],
     grammar: { coming: 'Grammarway 1 — video darslar va testlar' },
     listening: { marks: 'Listen and Write A1', coming: 'Short video' },
-    reading: { coming: 'Stories A1' },
+    reading: { stories: 'A1' },          // content/stories/storiesA1.js — 36 stories, 3 a week
     writing: { marks: 'Translate & Write A1' },
     speaking: { marks: 'Translate & Write A1 (gapirish)' }
   },

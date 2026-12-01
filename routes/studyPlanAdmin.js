@@ -5,7 +5,7 @@ import User from '../models/User.js';
 import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
-import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles } from '../services/StudyPlan.js';
+import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
 
 /**
@@ -129,8 +129,16 @@ router.delete('/:id/marks/:mid', async (req, res, next) => {
 router.post('/:id/passed', async (req, res, next) => {
   try {
     const s = await load(req.params.id);
-    const book = String(req.body?.book || '');
     const unit = Number(req.body?.unit);
+    if (req.body?.section === 'reading') {
+      const story = storiesOf(s.level).find(x => x.n === unit);
+      if (!story) throw new APIError('Choose a story of this level', 400);
+      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'reading' && p.unit === unit));
+      s.planPassed.push({ level: s.level, section: 'reading', unit, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
+      await s.save();
+      return res.json({ success: true, data: { ok: true } });
+    }
+    const book = String(req.body?.book || '');
     const b = planBooks(s.level).find(x => x.key === book);
     if (!b || !Number.isInteger(unit) || unit < 1 || unit > b.units.length) throw new APIError('Choose a unit of this level’s books', 400);
     s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'vocab' && p.book === book && p.unit === unit));

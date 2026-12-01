@@ -1,7 +1,8 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
-import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS } from '../content/studyPlan.js';
+import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, READING_PASS } from '../content/studyPlan.js';
+import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 
@@ -144,6 +145,47 @@ export function vocabGate(student, books, bookKey, unitN, mistakes = new Map()) 
   return why[u.state] ? { ok: false, reason: why[u.state], unit: u } : { ok: true, unit: u };
 }
 
+// ------------------------------------------------------------ reading
+
+const STORY_BOOKS = { A1: STORIES_A1 };
+/** The level's reading stories (empty when they are not written yet). */
+export const storiesOf = level => STORY_BOOKS[planOf(level)?.reading?.stories] || [];
+
+/** Is story `story` due by day `day` (0 = the first day)? Three a week: days 0, 2 and 4 of its week. */
+export function storyDue(story, stories, day) {
+  const sameWeek = stories.filter(x => x.week === story.week).map(x => x.n);
+  const k = Math.max(0, sameWeek.indexOf(story.n));
+  return day >= (story.week - 1) * 7 + 2 * k;
+}
+
+/** Each story with its attempts and state: passed / open (take or retake it) / locked. */
+export function readingItems(student, stories) {
+  let prevPassed = true;
+  return stories.map(st => {
+    const attempts = (student.planTests || [])
+      .filter(t => t.level === student.level && t.section === 'reading' && t.item === st.n)
+      .map(t => t.percent);
+    const best = attempts.length ? Math.max(...attempts) : null;
+    const teacher = (student.planPassed || []).some(p => p.level === student.level && p.section === 'reading' && p.unit === st.n);
+    const passed = teacher || (best !== null && best >= READING_PASS);
+    const state = passed ? 'passed' : prevPassed ? 'open' : 'locked';
+    prevPassed = passed;
+    return { n: st.n, title: st.title, week: st.week, attempts, best, teacher, passed, state };
+  });
+}
+
+/** Typed gap answers: no case, spaces or final punctuation; curly quotes count as straight ones. */
+export const normAnswer = v => String(v ?? '').toLowerCase().replace(/[‘’`ʻʼ]/g, "'").replace(/\s+/g, ' ').trim().replace(/^["'“”]+|["'“”.,!?;:]+$/g, '').trim();
+
+/** Mark a story test. `answers[i]`: the option's original index (multiple choice) or the typed text (gap). */
+export function markStory(story, answers = []) {
+  const correct = story.questions.map((q, i) => (q.type === 'mc'
+    ? Number(answers[i]) === q.answer
+    : normAnswer(answers[i]) !== '' && normAnswer(answers[i]) === normAnswer(q.answer)));
+  const right = correct.filter(Boolean).length;
+  return { right, total: story.questions.length, percent: Math.round((right / story.questions.length) * 100), correct };
+}
+
 // ------------------------------------------------------------ the dashboard
 
 const marksOf = (student, section) => (student.planMarks || [])
@@ -189,11 +231,27 @@ export async function progress(student, { userId = null, now = Date.now() } = {}
     };
   };
 
-  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: markSection('listening'), reading: markSection('reading'), writing: markSection('writing'), speaking: markSection('speaking') };
+  // Reading stories (A1 for now): every story due so far, its best attempt, not done = 0.
+  const stories = storiesOf(level);
+  const reading = readingItems(student, stories);
+  let readingSection = markSection('reading');
+  if (stories.length) {
+    const dueStories = reading.filter(r => storyDue(stories.find(x => x.n === r.n), stories, day));
+    const behindStories = dueStories.filter(r => !r.passed).length;
+    readingSection = {
+      key: 'reading', active: true,
+      pct: dueStories.length ? avg(dueStories.map(r => (r.teacher ? Math.max(r.best ?? 0, READING_PASS) : r.best ?? 0))) : null,
+      behind: behindStories > 1 ? `${behindStories} hikoya orqada` : '',
+      now: `Stories ${level} · ${reading.filter(r => r.passed).length} / ${reading.length} hikoya`,
+      coming: []
+    };
+  }
+
+  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: markSection('listening'), reading: readingSection, writing: markSection('writing'), speaking: markSection('speaking') };
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
-    const paced = s.key === 'vocab';
+    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0);
     return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
   });
   const counted = sections.filter(s => s.pct !== null);
@@ -210,12 +268,19 @@ export async function progress(student, { userId = null, now = Date.now() } = {}
     if (next.state === 'learn') tasks.push({ section: 'xatolarim', title: `Unit ${next.n} dagi ${next.openMistakes} ta so‘zni o‘rganish`, sub: 'Keyin unitni bir marta qayta topshirasiz', action: { type: 'xatolarim', book: next.book }, cta: 'Takrorlash' });
     if (next.state === 'stuck') tasks.push({ section: 'vocab', title: `${label}: ${next.current ?? 0}%`, sub: 'Ikki urinish tugadi — ustozingizga ayting', action: null, cta: '' });
   }
+  const nextStory = reading.find(r => !r.passed);
+  if (nextStory && nextStory.state === 'open' && storyDue(stories.find(x => x.n === nextStory.n), stories, day + 1)) {
+    tasks.push({ section: 'reading', title: `Hikoya ${nextStory.n}: “${nextStory.title}”`, sub: `10 ta savol · o‘tish uchun ${READING_PASS}%${nextStory.attempts.length ? ` · eng yaxshi natija ${nextStory.best}%` : ''}`, action: { type: 'story', n: nextStory.n }, cta: nextStory.attempts.length ? 'Qayta' : 'O‘qish' });
+  }
+  for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'reading' && t.date === today && t.percent >= READING_PASS)) {
+    tasks.push({ section: 'reading', title: `Hikoya ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
+  }
   for (const r of (student.vocab || []).filter(r => r.level === level && r.via === 'online' && r.source === 'unit' && r.date === today)) {
     const b = vocab.find(x => x.key === r.book);
     tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
   }
 
-  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS } };
+  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS }, reading: { stories: reading, pass: READING_PASS } };
 }
 
 /** What the student did in the last `days` days: vocabulary attempts and marked homework, newest first. */
@@ -227,6 +292,11 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
   for (const r of student.vocab || []) {
     if (r.level !== student.level || r.date < from) continue;
     out.push({ date: r.date, section: 'vocab', title: `${name.vocab} · ${titles.get(r.book) || ''} Unit ${r.unit}`.replace(' ·  ', ' · '), percent: r.percent, passed: r.percent >= VOCAB_PASS, by: r.via === 'teacher' ? 'teacher' : 'online' });
+  }
+  for (const t of student.planTests || []) {
+    if (t.level !== student.level || t.date < from) continue;
+    const story = t.section === 'reading' ? storiesOf(student.level).find(x => x.n === t.item) : null;
+    out.push({ date: t.date, section: t.section, title: `${name[t.section]} · ${story ? `Hikoya ${t.item}: ${story.title}` : `${t.item}`}`, percent: t.percent, passed: t.percent >= READING_PASS, by: 'online' });
   }
   for (const m of student.planMarks || []) {
     if (m.level !== student.level || m.date < from) continue;
@@ -243,4 +313,4 @@ export function summaryRow(p) {
   };
 }
 
-export default { recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
+export default { storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };

@@ -8616,6 +8616,7 @@
         return openVoice(p.tab);
       case 'duel': return openDuel();
       case 'plan': return openPlan(p.sec || 'vocab');
+      case 'story': return p.n ? openStory(p.n) : openPlan('reading');
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8687,7 +8688,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8863,7 +8864,8 @@
       news: newsScreen,
       materials: materialsScreen,
       'delete-account': deleteAccountScreen,
-      plan: planScreen
+      plan: planScreen,
+      story: storyScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -10702,6 +10704,7 @@
       <div class="pl-tabs" role="tablist">${(p.sections || []).map(s => `<button role="tab" aria-selected="${s.key === sec.key}" class="${s.key === sec.key ? 'is-on' : ''}" data-plan-sec="${esc(s.key)}" style="--sec:${plColor(s.key)}">${esc(s.name)}</button>`).join('')}</div>`;
     const coming = (sec.coming || []).map(c => `<div class="pl-soon">${icon('lock')}<span><b>${esc(c)}</b><small>${PL_UZ.soon}</small></span></div>`).join('');
     if (sec.key === 'vocab') return head + planVocab(p) + coming;
+    if (sec.key === 'reading' && p.reading?.stories?.length) return head + planReading(p) + coming;
     const marks = sec.marks || [];
     return `${head}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
@@ -10740,6 +10743,96 @@
     return `<section class="pl-rule">${esc(PL_UZ.vocabRule(v.pass || 85))}</section>${books}`;
   }
 
+  // ------------------------------------------------ reading stories (2026-12-02)
+
+  function planReading(p) {
+    const r = p.reading;
+    const rows = r.stories.map(st => {
+      const can = st.state !== 'locked';
+      const right = st.passed ? `${st.teacher && (st.best ?? 0) < r.pass ? '✓' : `${st.best}%`}` : st.best !== null ? `${st.best}%` : st.state === 'locked' ? icon('lock') : '';
+      const note = st.passed ? (st.teacher ? PL_UZ.teacherPassed : 'o‘tdi') : st.attempts.length ? `${st.attempts.length} ta urinish · ${r.pass}% kerak` : st.state === 'open' ? 'o‘qish' : '';
+      return `<${can ? 'button' : 'div'} class="pl-unit is-${st.passed ? 'passed' : st.attempts.length ? 'retake' : st.state}" ${can ? `data-plan-story="${st.n}"` : ''}>
+        <span class="pl-unit-n">${st.n}</span>
+        <span class="pl-unit-t"><b>${esc(st.title)}</b><small>${st.week}-hafta${note ? ` · ${esc(note)}` : ''}</small></span>
+        <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
+    });
+    const firstLocked = r.stories.findIndex(st => st.state === 'locked');
+    const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
+    return `<section class="pl-rule">Hikoyani o‘qing, keyin 10 ta savolga javob bering. ${r.pass}% (10 tadan 8 ta) to‘g‘ri bo‘lsa, keyingi hikoya ochiladi. Qayta urinish mumkin.</section>
+      <div class="pl-units">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta hikoya qulflangan</p>` : ''}</div>`;
+  }
+
+  async function openStory(n) {
+    go('story', { story: null, storyResult: null, storyAnswers: {} });
+    try { setState({ story: await api(`/plan/story/${n}`) }); }
+    catch (error) { setState({ error: error.message, screen: 'plan', planSec: 'reading' }); }
+  }
+
+  function storyScreen() {
+    const st = state.story;
+    if (!st) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const res = state.storyResult;
+    const ans = state.storyAnswers || {};
+    const mark = i => (res ? (res.correct[i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '');
+    const qs = st.questions.map(q => {
+      const right = res?.answers ? `<small class="st-right">To‘g‘ri javob: <b>${esc(res.answers[q.i])}</b></small>` : '';
+      if (q.type === 'mc') {
+        return `<fieldset class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><legend>${q.i + 1}. ${esc(q.q)} ${mark(q.i)}</legend>
+          <div class="st-opts">${q.options.map(o => `<label class="st-opt"><input type="radio" name="sq${q.i}" value="${o.id}" ${String(ans[q.i]) === String(o.id) ? 'checked' : ''} ${res ? 'disabled' : ''}><span>${esc(o.text)}</span></label>`).join('')}</div>${right}</fieldset>`;
+      }
+      return `<div class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><label for="sq${q.i}">${q.i + 1}. ${esc(q.q)} ${mark(q.i)}</label>
+        <input id="sq${q.i}" name="sq${q.i}" class="st-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[q.i] ?? '')}" ${res ? 'disabled' : ''} placeholder="so‘zni yozing">${right}</div>`;
+    }).join('');
+    const next = (state.plan?.reading?.stories || []).find(x => x.n === st.n + 1);
+    const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
+        <b>${res.right} / ${res.total} · ${res.percent}%</b>
+        <span>${res.passed ? 'Barakalla! Hikoya o‘tildi.' : `O‘tish uchun ${res.pass}% kerak. Hikoyani yana bir bor o‘qing va qayta urinib ko‘ring.`}</span>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${res.passed && next ? `<button class="btn" data-plan-story="${next.n}">Keyingi hikoya</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" data-story-retry="${st.n}">Qayta urinish</button>`}
+          <button class="btn btn-ghost" data-plan-sec="reading">Hikoyalar</button>
+        </div></section>` : '';
+    return `<button class="crumb" data-plan-sec="reading">${icon('left')} Hikoyalar</button>
+      ${result}
+      <article class="st">
+        <p class="pl-kicker" style="color:#7c3aed">Reading · Hikoya ${st.n} · ${st.week}-hafta${st.best !== null && st.best !== undefined ? ` · eng yaxshi natija ${st.best}%` : ''}</p>
+        <h1>${esc(st.title)}</h1>
+        <div class="st-text">${st.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+        <details class="st-words"><summary>So‘zlar (${st.words.length})</summary><table>${st.words.map(w => `<tr><td>${esc(w.en)}</td><td>${esc(w.uz)}</td></tr>`).join('')}</table></details>
+      </article>
+      <form id="story-form" class="st-test">
+        <h2>Test · 10 ta savol</h2>
+        ${qs}
+        ${res ? '' : `<button class="btn btn-block" type="submit" ${state.storyBusy ? 'disabled' : ''}>${state.storyBusy ? 'Tekshirilmoqda…' : 'Tekshirish'}</button>`}
+      </form>`;
+  }
+
+  root.addEventListener('submit', async event => {
+    if (event.target.id !== 'story-form') return;
+    event.preventDefault();
+    const st = state.story;
+    if (!st || state.storyBusy) return;
+    const form = event.target;
+    const answers = st.questions.map(q => (q.type === 'mc' ? (form.querySelector(`input[name="sq${q.i}"]:checked`)?.value ?? null) : (form.querySelector(`#sq${q.i}`)?.value || '')));
+    const missing = answers.filter(a => a === null || a === '').length;
+    state.storyAnswers = Object.fromEntries(answers.map((a, i) => [i, a]));
+    if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });
+    setState({ storyBusy: true, error: '' });
+    try {
+      const res = await api(`/plan/story/${st.n}`, { method: 'POST', body: { answers: answers.map((a, i) => (st.questions[i].type === 'mc' ? Number(a) : a)) } });
+      setState({ storyBusy: false, storyResult: res, story: { ...st, best: res.best } });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
+    } catch (error) { setState({ storyBusy: false, error: error.message }); }
+  });
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-plan-story], [data-story-retry]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    openStory(Number(el.dataset.planStory || el.dataset.storyRetry));
+  });
+
   root.addEventListener('click', event => {
     const el = event.target.closest('[data-plan-sec], [data-plan-task], [data-plan-unit], [data-plan-mist]');
     if (!el || !root.contains(el)) return;
@@ -10758,6 +10851,7 @@
     if (!t?.action) return;
     if (t.action.type === 'vocab-unit') return startUnit(t.action.book, t.action.unit);
     if (t.action.type === 'xatolarim') { openVocabRace(); return openMistakeBook(t.action.book); }
+    if (t.action.type === 'story') return openStory(t.action.n);
   });
 
   // ------------------------------------------------------ delete account

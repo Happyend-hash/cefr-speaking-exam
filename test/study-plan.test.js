@@ -80,3 +80,28 @@ test('recent activity lists attempts and marks of the last week', () => {
   assert.equal(r[0].percent, 90);
   assert.equal(r[1].missed, true);
 });
+
+test('reading (A1): 36 stories, 3 a week; 80% to pass, retakes allowed; gaps forgive case and punctuation', async () => {
+  const { storiesOf, storyDue, readingItems, markStory, normAnswer } = await import('../services/StudyPlan.js');
+  const S = storiesOf('A1');
+  assert.equal(S.length, 36);
+  assert.deepEqual(S.filter(st => storyDue(st, S, 6)).map(st => st.n), [1, 2, 3]);
+  assert.deepEqual(S.filter(st => storyDue(st, S, 7)).map(st => st.n), [1, 2, 3, 4]);
+  assert.equal(normAnswer('  Peaches. '), 'peaches');
+  assert.equal(normAnswer('Looking  After!'), 'looking after');
+  const s1 = S[0];
+  const all = s1.questions.map(q => (q.type === 'mc' ? q.answer : q.answer.toUpperCase() + '.'));
+  assert.equal(markStory(s1, all).percent, 100);
+  const two = [...all]; two[0] = (two[0] + 1) % 4; two[9] = 'wrong';
+  assert.equal(markStory(s1, two).percent, 80);
+  const st = { level: 'A1', planTests: [], planPassed: [] };
+  let items = readingItems(st, S);
+  assert.equal(items[0].state, 'open');
+  assert.equal(items[1].state, 'locked');
+  st.planTests.push({ level: 'A1', section: 'reading', item: 1, percent: 70 }, { level: 'A1', section: 'reading', item: 1, percent: 90 });
+  items = readingItems(st, S);
+  assert.equal(items[0].best, 90);
+  assert.equal(items[0].passed, true);
+  assert.equal(items[1].state, 'open');
+  assert.equal(items[2].state, 'locked');
+});
