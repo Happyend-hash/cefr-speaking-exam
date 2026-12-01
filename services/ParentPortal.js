@@ -253,7 +253,7 @@ let unitsCachedAt = 0;
 export function bookView(packKey, packs = VOCAB_PACKS) {
   const pack = packs.find(p => p.key === packKey);
   if (!pack) return null;
-  return { key: pack.key, title: pack.title, units: pack.units.map((u, i) => ({ n: i + 1, id: String(u.id), title: u.title, words: u.words.length })) };
+  return { key: pack.key, title: pack.title, ...(pack.generalPerUnit ? { generalPerUnit: pack.generalPerUnit } : {}), units: pack.units.map((u, i) => ({ n: i + 1, id: String(u.id), title: u.title, words: u.words.length })) };
 }
 
 async function loadCourseSettings(fresh) {

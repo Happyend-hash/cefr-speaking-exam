@@ -6976,6 +6976,7 @@
     vrHwBeforeTitle: 'Diqqat: bu test bir marta topshiriladi',
     vrHwBeforeBody: "Testni boshlaganingizdan keyin natija ustozingizga yoziladi va uni qayta topshirib bo'lmaydi. Agar test o'rtasida internet uzilsa yoki boshqa muammo bo'lsa, ustozingizga ayting — u natijani o'chirsa, unit qayta ochiladi.",
     vrHwBeforeTip: "Boshlashdan oldin internet yaxshi ishlayotganini va 10–15 daqiqa bo'sh vaqtingiz borligini tekshiring.",
+    vrHwBeforeTipGeneral: n => `Bu test uzun: ${n} ta savol, taxminan ${Math.max(10, Math.round((n * 12) / 60))} daqiqa. Internet yaxshi ishlayotganini va vaqtingiz yetarli ekanini tekshiring.`,
     vrHwBeforeGo: 'Tushundim, boshlash',
     vrHwBeforeCancel: 'Orqaga',
     vrHwStart: 'Topshirish',
@@ -7930,7 +7931,7 @@
         <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(GM_UZ.vrHwBeforeTitle)}</h2></div>
         <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b></p>
         <p>${esc(GM_UZ.vrHwBeforeBody)}</p>
-        <p class="muted">${esc(GM_UZ.vrHwBeforeTip)}</p>
+        <p class="muted">${esc(c.unit === 'general' ? GM_UZ.vrHwBeforeTipGeneral(bk.generalWords || 0) : GM_UZ.vrHwBeforeTip)}</p>
         <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
           <button class="btn" data-gm-hw-go ${vr.busy ? 'disabled' : ''}>${esc(GM_UZ.vrHwBeforeGo)}</button>
           <button class="btn btn-ghost" data-gm-hw-cancel>${esc(GM_UZ.vrHwBeforeCancel)}</button>

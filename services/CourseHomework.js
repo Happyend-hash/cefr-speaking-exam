@@ -12,7 +12,7 @@ import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPer
  * that are not linked never see the option.
  */
 
-/** Words per unit in the online general test (all units at once would be too long for big books). */
+/** Words per unit in the online general test (all units at once would be too long for big books). A book can set its own (`generalPerUnit`). */
 export const GENERAL_WORDS_PER_UNIT = 10;
 
 /**
@@ -75,7 +75,7 @@ export async function homeworkView(student) {
         return { n: u.n, title: u.title, words: u.words, percent: cur.percent ?? null, date: cur.date || null, source: cur.source || null };
       }),
       general: t.latestTest,
-      generalWords: book.units.reduce((a, u) => a + Math.min(u.words, GENERAL_WORDS_PER_UNIT), 0),
+      generalWords: book.units.reduce((a, u) => a + Math.min(u.words, book.generalPerUnit || GENERAL_WORDS_PER_UNIT), 0),
       average: t.average
     };
   });
@@ -99,7 +99,7 @@ export async function homeworkPlan(student, unit, bookKey = null) {
     if (st.missing.length) throw new Error(`Umumiy test barcha unitlar topshirilgandan keyin ochiladi — yana ${st.missing.length} ta unit qoldi`);
     if (!st.generalOpen) throw new Error(`Umumiy testni haftada bir marta topshirish mumkin — keyingisi ${uzDate(st.generalNextDay)} dan`);
     return {
-      packKey: book.key, unitIds: book.units.map(u => u.id), perUnit: GENERAL_WORDS_PER_UNIT,
+      packKey: book.key, unitIds: book.units.map(u => u.id), perUnit: book.generalPerUnit || GENERAL_WORDS_PER_UNIT,
       homework: { ...base, kind: 'general', label: `${book.title} — umumiy test`, unitNumbers: Object.fromEntries(book.units.map(u => [u.id, u.n])) }
     };
   }

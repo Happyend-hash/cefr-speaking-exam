@@ -317,6 +317,9 @@ export class VocabRaceHub {
           if (distractors.length >= 3) break;
           const val = cand[type.field];
           if (!val || seen.has(val)) continue;
+          // Two words with the same meaning (e.g. "on cloud nine" / "on top of
+          // the world"): never offer the other one as a "wrong" answer.
+          if (cand[type.promptField] && String(cand[type.promptField]).trim().toLowerCase() === String(promptText).trim().toLowerCase()) continue;
           seen.add(val);
           distractors.push(val);
         }
