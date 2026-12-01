@@ -46,7 +46,7 @@ export const STUDY_PLAN = {
     vocab: ['essential-2', 'master-vocabulary-1', 'master-vocabulary-2'],
     grammar: { coming: 'Grammarway 2 — video darslar va testlar' },
     listening: { marks: 'Listen and Write A2', coming: 'Short video' },
-    reading: { coming: 'Stories A2' },
+    reading: { stories: 'A2' },          // content/stories/storiesA2.js — 36 stories, 3 a week
     writing: { marks: 'Translate & Write A2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.1 — 100 ta savol' }
   },

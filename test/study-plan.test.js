@@ -64,7 +64,9 @@ test('section % counts everything due (not done = 0); overall averages the secti
   assert.equal(vocab.behind, '2 unit orqada');
   assert.equal(p.sections.find(s => s.key === 'writing').pct, 70);
   assert.equal(p.sections.find(s => s.key === 'grammar').pct, null, 'no content yet: not counted');
-  assert.equal(p.overall, Math.round((vocab.pct + 70) / 2));
+  const reading = p.sections.find(s => s.key === 'reading');
+  assert.equal(reading.pct, 0, 'A2 stories 1–3 are due and not read');
+  assert.equal(p.overall, Math.round((vocab.pct + 70 + 0) / 3));
   assert.equal(p.onPlan, false);
   assert.equal(p.today[0].action.unit, 4);
   assert.equal(p.month, 1);
@@ -104,4 +106,15 @@ test('reading (A1): 36 stories, 3 a week; 80% to pass, retakes allowed; gaps for
   assert.equal(items[0].passed, true);
   assert.equal(items[1].state, 'open');
   assert.equal(items[2].state, 'locked');
+});
+
+test('reading (A2): 36 stories, 3 a week, the same 10-question tests', async () => {
+  const { storiesOf, markStory } = await import('../services/StudyPlan.js');
+  const S = storiesOf('A2');
+  assert.equal(S.length, 36);
+  for (const st of S) {
+    assert.equal(st.questions.length, 10, `story ${st.n}`);
+    assert.equal(markStory(st, st.questions.map(q => (q.type === 'mc' ? q.answer : q.answer))).percent, 100, `story ${st.n}`);
+  }
+  assert.equal(storiesOf('B1').length, 0, 'B1 stories are still to come');
 });
