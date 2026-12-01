@@ -6972,6 +6972,12 @@
     vrHwGeneralLocked: n => `${n} ta unit topshirilgach ochiladi`,
     vrHwGeneralWait: day => `Keyingisi ${day.split('-').reverse().join('.')} dan`,
     vrHwSubmitted: 'topshirildi',
+    // Before every homework test (Jamshid, 2026-12-01).
+    vrHwBeforeTitle: 'Diqqat: bu test bir marta topshiriladi',
+    vrHwBeforeBody: "Testni boshlaganingizdan keyin natija ustozingizga yoziladi va uni qayta topshirib bo'lmaydi. Agar test o'rtasida internet uzilsa yoki boshqa muammo bo'lsa, ustozingizga ayting — u natijani o'chirsa, unit qayta ochiladi.",
+    vrHwBeforeTip: "Boshlashdan oldin internet yaxshi ishlayotganini va 10–15 daqiqa bo'sh vaqtingiz borligini tekshiring.",
+    vrHwBeforeGo: 'Tushundim, boshlash',
+    vrHwBeforeCancel: 'Orqaga',
     vrHwStart: 'Topshirish',
     vrHwNotYet: 'topshirilmagan',
     vrHwDone: p => `Natijangiz: ${p}%`,
@@ -7498,6 +7504,7 @@
 
   function vrChooseHomework() {
     vr.phase = 'hw-units';
+    vr.hwConfirm = null;
     loadVocabHomework();
     render();
   }
@@ -7915,10 +7922,26 @@
         </div>` : ''}
       </div>`;
     };
+    if (vr.hwConfirm) {
+      const c = vr.hwConfirm;
+      const bk = books.find(x => x.key === c.book) || books[0];
+      const label = c.unit === 'general' ? GM_UZ.vrHwGeneral : `${c.unit}. ${bk.units.find(u => u.n === c.unit)?.title || ''}`;
+      return `<section class="card gm-card vr-hw-before" role="alertdialog" aria-labelledby="vr-hw-before-t">
+        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(GM_UZ.vrHwBeforeTitle)}</h2></div>
+        <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b></p>
+        <p>${esc(GM_UZ.vrHwBeforeBody)}</p>
+        <p class="muted">${esc(GM_UZ.vrHwBeforeTip)}</p>
+        <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" data-gm-hw-go ${vr.busy ? 'disabled' : ''}>${esc(GM_UZ.vrHwBeforeGo)}</button>
+          <button class="btn btn-ghost" data-gm-hw-cancel>${esc(GM_UZ.vrHwBeforeCancel)}</button>
+        </div>
+      </section>`;
+    }
     return `<section class="card gm-card">
       <div class="gm-card-head"><span class="gm-icon is-indigo">${icon('flag')}</span><h2>${esc(several ? GM_UZ.vrHwTitle : books[0].title)}</h2></div>
       <p class="muted">${esc(hw.name)} · ${esc(hw.level)}${hw.average !== null && hw.average !== undefined ? ` · ${esc(GM_UZ.vrHwAvg(hw.average))}` : ''}</p>
       <p class="muted">${esc(GM_UZ.vrHwHint)}</p>
+      <p class="vr-hw-note">⚠️ ${esc(GM_UZ.vrHwBeforeBody)}</p>
       ${books.map(section).join('')}
     </section>`;
   }
@@ -8333,8 +8356,17 @@
     root.querySelectorAll('[data-gm-review]').forEach(el => el.addEventListener('click', () => vrStartReview(el.dataset.gmReview)));
     root.querySelectorAll('[data-gm-hw]').forEach(el => el.addEventListener('click', () => {
       const raw = el.dataset.gmHw;
-      vrStartHomework(raw === 'general' ? 'general' : Number(raw), el.dataset.gmBook || null);
+      // The reminder first; the test starts from "Tushundim, boshlash".
+      vr.hwConfirm = { unit: raw === 'general' ? 'general' : Number(raw), book: el.dataset.gmBook || null };
+      render();
+      window.scrollTo({ top: 0 });
     }));
+    root.querySelector('[data-gm-hw-go]')?.addEventListener('click', () => {
+      const c = vr.hwConfirm;
+      vr.hwConfirm = null;
+      if (c) vrStartHomework(c.unit, c.book);
+    });
+    root.querySelector('[data-gm-hw-cancel]')?.addEventListener('click', () => { vr.hwConfirm = null; render(); });
     root.querySelectorAll('[data-gm-hwbook]').forEach(el => el.addEventListener('click', () => {
       vr.hwOpenBook = vr.hwOpenBook === el.dataset.gmHwbook ? null : el.dataset.gmHwbook;
       render();

@@ -2697,3 +2697,7 @@ main.has-tabs .sp-chat { height: calc(100dvh - 250px); }
 .vr-hw-unit.is-done { cursor: default; opacity: 1; }
 .vr-hw-unit.is-done .vr-unit-count { color: #15803d; font-weight: 600; }
 .vr-hw-general.is-locked:disabled { cursor: not-allowed; opacity: .55; }
+.vr-hw-note { margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: #fff7ed; color: #9a3412; font-size: 13.5px; line-height: 1.5; }
+:root[data-theme="night"] .vr-hw-note { background: rgba(251, 146, 60, .12); color: #fdba74; }
+.vr-hw-before p { line-height: 1.55; }
+.vr-hw-before-what { margin: 6px 0 10px; }
