@@ -1,0 +1,82 @@
+/**
+ * The A1→B2 study plan (2026-12-01): units due by the day, the 85% gate with
+ * the Xatolarim retake, section and overall %, and today's tasks.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { recordUnitResult } from '../services/CourseVocab.js';
+import { planBooks, unitsDue, vocabUnits, vocabGate, progress, levelStart, recentActivity } from '../services/StudyPlan.js';
+import { STUDY_PLAN } from '../content/studyPlan.js';
+
+const A2 = planBooks('A2');
+const at = day => Date.parse(`${day}T09:00:00Z`);
+const student = (extra = {}) => ({ name: 'Test', level: 'A2', vocab: [], vocabTests: [], planMarks: [], planPassed: [], periods: [{ from: '2026-11', to: null, level: 'A2' }], ...extra });
+const online = (st, book, unit, percent, date = '2026-11-03') => recordUnitResult(st, { unit, percent, date, via: 'online', book, firstBook: A2[0].key });
+
+test('every level of the plan has its vocabulary books on the site (B2 "Reading analyses" still to come)', () => {
+  for (const [level, plan] of Object.entries(STUDY_PLAN)) {
+    assert.equal(planBooks(level).length, plan.vocab.length, level);
+  }
+  assert.deepEqual(A2.map(b => b.key), ['essential-2', 'master-vocabulary-1', 'master-vocabulary-2']);
+});
+
+test('the level starts with its period; one book a month, units spread over the month', () => {
+  const st = student();
+  assert.equal(levelStart(st), '2026-11-01');
+  assert.equal(levelStart({ ...st, planStart: '2026-11-10' }), '2026-11-10');
+  assert.deepEqual(unitsDue(A2, '2026-11-01', '2026-11-01'), [1, 0, 0]);
+  assert.deepEqual(unitsDue(A2, '2026-11-01', '2026-11-15'), [15, 0, 0]);
+  assert.deepEqual(unitsDue(A2, '2026-11-01', '2026-12-01'), [30, 1, 0]);
+  assert.deepEqual(unitsDue(A2, '2026-11-01', '2027-03-01'), [30, 20, 20]);
+});
+
+test('85% to pass; under it: learn the missed words, then one retake; then only the teacher', () => {
+  const st = student();
+  const book = A2[0].key;
+  const unitId = A2[0].units[1].id;
+  online(st, book, 1, 90);
+  online(st, book, 2, 70);
+  let units = vocabUnits(st, A2, new Map([[`${book}|${unitId}`, 4]]))[0].units;
+  assert.equal(units[0].state, 'passed');
+  assert.equal(units[1].state, 'learn');
+  assert.equal(units[2].state, 'locked');
+  assert.match(vocabGate(st, A2, book, 2, new Map([[`${book}|${unitId}`, 4]])).reason, /4 ta so‘zni/);
+  assert.equal(vocabGate(st, A2, book, 2).ok, true, 'words learnt: the retake is open');
+  online(st, book, 2, 80, '2026-11-04');
+  units = vocabUnits(st, A2)[0].units;
+  assert.equal(units[1].state, 'stuck');
+  assert.equal(vocabGate(st, A2, book, 3).ok, false);
+  st.planPassed.push({ level: 'A2', section: 'vocab', book, unit: 2 });
+  units = vocabUnits(st, A2)[0].units;
+  assert.equal(units[1].state, 'passed');
+  assert.equal(units[2].state, 'open', 'the teacher passing it opens the next unit');
+});
+
+test('section % counts everything due (not done = 0); overall averages the sections with something to count', async () => {
+  const st = student();
+  const book = A2[0].key;
+  online(st, book, 1, 90); online(st, book, 2, 86); online(st, book, 3, 100);
+  st.planMarks.push({ level: 'A2', section: 'writing', date: '2026-11-04', percent: 80 }, { level: 'A2', section: 'writing', date: '2026-11-05', percent: 60 });
+  const p = await progress(st, { now: at('2026-11-05') });   // 5 units due
+  const vocab = p.sections.find(s => s.key === 'vocab');
+  assert.equal(vocab.pct, Math.round((90 + 86 + 100 + 0 + 0) / 5));
+  assert.equal(vocab.state, 'behind');
+  assert.equal(vocab.behind, '2 unit orqada');
+  assert.equal(p.sections.find(s => s.key === 'writing').pct, 70);
+  assert.equal(p.sections.find(s => s.key === 'grammar').pct, null, 'no content yet: not counted');
+  assert.equal(p.overall, Math.round((vocab.pct + 70) / 2));
+  assert.equal(p.onPlan, false);
+  assert.equal(p.today[0].action.unit, 4);
+  assert.equal(p.month, 1);
+});
+
+test('recent activity lists attempts and marks of the last week', () => {
+  const st = student();
+  online(st, A2[0].key, 1, 90, '2026-11-20');
+  online(st, A2[0].key, 2, 60, '2026-11-02');
+  st.planMarks.push({ level: 'A2', section: 'listening', label: 'Listen and Write A2', date: '2026-11-19', percent: 0 });
+  const r = recentActivity(st, { now: at('2026-11-21') });
+  assert.equal(r.length, 2);
+  assert.equal(r[0].percent, 90);
+  assert.equal(r[1].missed, true);
+});

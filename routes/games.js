@@ -150,7 +150,7 @@ router.post('/vocabrace/solo', handle(async (req, res) => {
  */
 router.get('/vocabrace/homework', handle(async (req, res) => {
   const student = await linkedCourseStudent(req.user.id);
-  res.json({ success: true, data: student ? { linked: true, ...(await homeworkView(student)) } : { linked: false } });
+  res.json({ success: true, data: student ? { linked: true, ...(await homeworkView(student, req.user.id)) } : { linked: false } });
 }));
 router.post('/vocabrace/homework/start', handle(async (req, res) => {
   await player(req.user.id);
@@ -158,7 +158,7 @@ router.post('/vocabrace/homework/start', handle(async (req, res) => {
   if (!student) throw new APIError('Bu bo‘lim faqat ustoz ro‘yxatiga qo‘shgan o‘quvchilar uchun', 403);
   const unit = req.body?.unit === 'general' ? 'general' : Number(req.body?.unit);
   let plan;
-  try { plan = await homeworkPlan(student, unit, req.body?.book ? String(req.body.book) : null); } catch (error) { throw new APIError(error.message, 400); }
+  try { plan = await homeworkPlan(student, unit, req.body?.book ? String(req.body.book) : null, req.user.id); } catch (error) { throw new APIError(error.message, 400); }
   const out = vocabRace.solo(req.user.id, plan.packKey, plan.unitIds, req.body?.style, { homework: plan.homework, perUnit: plan.perUnit });
   reply(res, out.ok ? { ...out, homework: { kind: plan.homework.kind, label: plan.homework.label } } : out);
 }));

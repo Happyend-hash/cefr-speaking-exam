@@ -79,7 +79,7 @@ const vocabResultSchema = new mongoose.Schema({
   // books (2026-10-24). Absent on results saved before: they belong to the
   // level's first book.
   book: { type: String, default: undefined },
-  unit: { type: Number, required: true, min: 1, max: 60 },
+  unit: { type: Number, required: true, min: 1, max: 200 },   // up to 200: English Vocabulary in Use has 101 units
   percent: { type: Number, required: true, min: 0, max: 100 },
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
   source: { type: String, enum: ['unit', 'general'], default: 'unit' },
@@ -144,6 +144,28 @@ const speakingSchema = new mongoose.Schema({
   deletedAt: { type: Date, default: null }
 }, { _id: false });
 
+/** A homework the teacher marked by hand in the study plan: a section, a %, a day. */
+const planMarkSchema = new mongoose.Schema({
+  level: { type: String, enum: LEVELS, required: true },
+  section: { type: String, enum: ['vocab', 'grammar', 'listening', 'reading', 'writing', 'speaking'], required: true },
+  label: { type: String, trim: true, maxlength: 80, default: '' },
+  date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
+  percent: { type: Number, required: true, min: 0, max: 100 },
+  note: { type: String, trim: true, maxlength: 200, default: '' },
+  by: { type: String, default: '' }
+}, { timestamps: true });
+
+/** A unit the teacher marked as passed ("O'tdi deb belgilash"). */
+const planPassedSchema = new mongoose.Schema({
+  level: { type: String, enum: LEVELS, required: true },
+  section: { type: String, required: true },
+  book: { type: String, default: '' },
+  unit: { type: Number, required: true },
+  note: { type: String, trim: true, maxlength: 200, default: '' },
+  by: { type: String, default: '' },
+  at: { type: Date, default: Date.now }
+});
+
 const courseStudentSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 80 },
   level: { type: String, enum: LEVELS, default: 'A1' },
@@ -183,6 +205,18 @@ const courseStudentSchema = new mongoose.Schema({
   leftReason: { type: String, trim: true, maxlength: 120, default: '' },
   /** Membership periods, oldest first (see periodSchema). */
   periods: [periodSchema],
+  /**
+   * The A1→B2 study plan (2026-12-01; content/studyPlan.js, services/StudyPlan.js).
+   * `studyPlan`: this student uses the new dashboard (pilot; the teacher's test
+   * profile always does). `planStart`: the day their level's plan started,
+   * when the teacher changed it (else the start of their current level).
+   * `planMarks`: one % per homework the teacher marks by hand.
+   * `planPassed`: units the teacher marked "o'tdi".
+   */
+  studyPlan: { type: Boolean, default: false },
+  planStart: { type: String, default: null, match: /^\d{4}-\d{2}-\d{2}$/ },
+  planMarks: [planMarkSchema],
+  planPassed: [planPassedSchema],
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 }, { timestamps: true });
 

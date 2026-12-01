@@ -76,6 +76,8 @@ import CourseStudent from './models/CourseStudent.js';
 import { startPaymentReports } from './services/PaymentReport.js';
 import { startMoveSync } from './services/CourseMoveSync.js';
 import courseStudentRoutes from './routes/courseStudents.js';
+import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
+import studyPlanRoutes from './routes/studyPlan.js';
 import expertPackRoutes, { filesRouter as expertFilesRoutes } from './routes/expertPack.js';
 import messageRoutes from './routes/messages.js';
 import adminMessageRoutes from './routes/adminMessages.js';
@@ -366,6 +368,7 @@ app.use('/api/leaderboard', authenticate, requireVerifiedEmail, leaderboardRoute
 app.use('/api/voice', authenticate, requireVerifiedEmail, voiceRoutes);
 app.use('/api/chat', authenticate, requireVerifiedEmail, chatRoutes);
 app.use('/api/games', authenticate, requireVerifiedEmail, gameRoutes);
+app.use('/api/plan', authenticate, requireVerifiedEmail, studyPlanRoutes);
 app.use('/api/assistant', authenticate, requireVerifiedEmail, assistantRoutes);
 app.use('/api/messages', authenticate, messageRoutes);
 app.use('/api/support', authenticate, supportRoutes);
@@ -379,6 +382,7 @@ app.use('/api/materials', authenticate, requireVerifiedEmail, materialRoutes);
 // Admin routes
 app.use('/api/admin/sponsors', authenticate, sponsorAdminRoutes);
 app.use('/api/admin/course-students', authenticate, courseStudentRoutes);
+app.use('/api/admin/study-plan', authenticate, studyPlanAdminRoutes);
 app.use('/api/admin/expert-pack', authenticate, expertPackRoutes);
 // The Google script's private link to the calibration pack (no sign-in, token in the address).
 app.use('/api/expert-files', rateLimit({ windowMs: 60 * 1000, max: 400, standardHeaders: true, legacyHeaders: false }), expertFilesRoutes);

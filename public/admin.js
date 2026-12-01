@@ -314,6 +314,9 @@
     { key: 'course', icon: 'school', tone: 'green', title: 'Course students', desc: 'Your groups: homework, vocabulary, attendance, payments and parent codes.',
       body: () => courseCard(), open: ['cs-open'],
       meta: () => (state.cs ? `${plural((state.cs.students || []).length, 'student')} · ${(state.cs.leaderboards || []).length} groups` : 'Groups, homework and payments') },
+    { key: 'plan', icon: 'chart', tone: 'indigo', title: 'Study plan (pilot)', desc: 'The A1→B2 plan dashboard: each student\'s sections, today\'s marks and units passed by hand.',
+      body: () => studyPlanCard(),
+      meta: () => (state.spl ? `${plural(state.spl.students.filter(x => x.pilot).length, 'student')} in the pilot · ${state.spl.level}` : 'Pilot: your test profile first') },
     { key: 'support', icon: 'chat', tone: 'sky', title: 'Support chat', desc: "Students' questions, problems, ideas and what they liked about the site.",
       body: () => supportCard(), open: ['sp-open'],
       badge: () => state.spUnread || 0, meta: () => (state.spUnread ? `${plural(state.spUnread, 'new message')} waiting` : 'No new messages') },
@@ -1507,6 +1510,136 @@
    * sitting at C1, and a teacher can only collect what they can see is missing.
    */
   /**
+   * Study plan (2026-12-01, STUDY-PLAN.md): the teacher's side of the new
+   * dashboard. Pilot first — only students switched on here (and the test
+   * profile) see the plan. One table per level; mark a homework for the whole
+   * group in one go; open a student to set their start date or pass a unit.
+   */
+  const SPL_TONE = v => (v === null || v === undefined ? '' : v >= 80 ? 'is-good' : v >= 60 ? 'is-mid' : 'is-low');
+
+  async function splLoad(level, patch = {}) {
+    if (state.splLoading) return;
+    state.splLoading = true;
+    try {
+      const d = await api(`/admin/study-plan?level=${encodeURIComponent(level || state.spl?.level || 'A2')}`);
+      setState({ spl: d, splLoading: false, ...patch });
+    } catch (error) { setState({ splLoading: false, error: error.message }); }
+  }
+
+  function studyPlanCard() {
+    const d = state.spl;
+    if (!d) {
+      if (!state.splTried) { state.splTried = true; setTimeout(() => splLoad(), 0); }
+      return `<div class="card">${state.splLoading || !state.error ? '<span class="spinner"></span>' : '<button class="btn btn-sm" data-spl-level="A2">Try again</button>'}</div>`;
+    }
+    const pilots = d.students.filter(x => x.pilot);
+    const others = d.students.filter(x => !x.pilot);
+    const secKeys = d.sections.map(x => x.key);
+    const cell = v => `<td><span class="spl-pct ${SPL_TONE(v)}">${v === null || v === undefined ? '—' : `${v}%`}</span></td>`;
+    const rows = pilots.map(x => `<tr>
+        <td><button class="link-btn" data-spl-open="${esc(x.id)}"><b>${esc(x.name)}</b></button>${x.auto ? ' <span class="tag">test profile</span>' : ''}</td>
+        ${secKeys.map(k => cell((x.sections || []).find(sec => sec.key === k)?.pct)).join('')}
+        <td><b>${x.overall === null || x.overall === undefined ? '—' : `${x.overall}%`}</b></td>
+        <td class="${x.onPlan === false ? 'spl-behind' : 'spl-on'}">${x.onPlan === null || x.onPlan === undefined ? '—' : x.onPlan ? 'On plan' : (x.sections || []).filter(sec => sec.state === 'behind').map(sec => `${sec.name}: ${sec.behind}`).join(', ') || 'Behind'}</td>
+        <td>${x.auto ? '' : `<button class="btn btn-ghost btn-sm" data-spl-pilot="${esc(x.id)}" data-on="">Remove</button>`}</td>
+      </tr>`).join('');
+    const markKeys = Object.keys(d.marks || {});
+    const sec = markKeys.includes(state.splSec) ? state.splSec : markKeys[0];
+    const markBox = markKeys.length && pilots.length ? `<div class="card" style="margin-top:16px">
+        <h3 style="font-size:16px">Mark a homework</h3>
+        <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${markKeys.map(k => `<button class="btn btn-sm ${k === sec ? '' : 'btn-ghost'}" data-spl-sec="${k}">${esc(d.sections.find(x => x.key === k)?.name || k)}</button>`).join('')}</div>
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          <label class="muted" for="spl-label" style="font-size:13px">Homework</label>
+          <input id="spl-label" value="${esc(d.marks[sec] || '')}" style="min-width:220px">
+          <label class="muted" for="spl-date" style="font-size:13px">Date</label>
+          <input id="spl-date" type="date" value="${new Date().toISOString().slice(0, 10)}">
+        </div>
+        <div style="margin-top:10px;display:grid;gap:6px;max-width:460px">
+          ${pilots.map(x => `<div class="row" style="gap:10px;align-items:center"><label for="spl-m-${esc(x.id)}" style="flex:1;font-weight:600">${esc(x.name)}</label>
+            <input id="spl-m-${esc(x.id)}" data-spl-mark="${esc(x.id)}" inputmode="numeric" placeholder="%" style="width:80px;text-align:right"><span class="muted">%</span></div>`).join('')}
+        </div>
+        <div class="row" style="gap:8px;margin-top:12px">
+          <button class="btn btn-sm" data-spl-save>Save marks</button>
+          <button class="btn btn-ghost btn-sm" data-spl-zero title="Empty boxes become 0% (homework not done)">Empty = not done (0%)</button>
+        </div>
+        <p class="muted" style="font-size:12.5px;margin-top:8px">One % per homework. The section shows the average; students and parents see each mark. Empty boxes are skipped.</p>
+      </div>` : '';
+    const detail = state.splDetail ? splDetail(state.splDetail) : '';
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <h2 style="font-size:18px">Study plan · ${esc(d.level)}</h2>
+        <div class="row" style="gap:6px">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${l}</button>`).join('')}</div>
+      </div>
+      <p class="muted" style="margin-top:6px">Pilot: only the students below see "Mening rejam". Your test profile is always in it (link it to a course student by its Gmail). Vocabulary books: ${d.books.map(b => esc(b.title)).join(' → ')}.</p>
+      ${pilots.length ? `<div style="overflow-x:auto;margin-top:12px"><table class="spl-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th style="color:${x.color}">${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Plan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : `<p style="margin-top:12px">No ${esc(d.level)} student is in the pilot yet.</p>`}
+      ${others.length ? `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><label for="spl-add" class="muted" style="font-size:13px">Add to the pilot</label>
+        <select id="spl-add">${others.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.account ? '' : ' (no Gmail linked)'}</option>`).join('')}</select>
+        <button class="btn btn-ghost btn-sm" data-spl-add>Add</button></div>` : ''}
+    </div>${markBox}${detail}`;
+  }
+
+  function splDetail(p) {
+    const v = p.vocab || { books: [] };
+    const units = v.books.map((b, i) => `<details ${i === v.current ? 'open' : ''} style="margin-top:8px"><summary><b>${esc(b.title)}</b> · ${b.units.filter(u => u.passed).length} / ${b.units.length} passed</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${b.units.map(u => `<span class="spl-unit is-${u.state}" title="${esc(u.attempts.join('%, '))}${u.attempts.length ? '%' : ''}">U${u.n} ${u.current === null ? '' : `${u.current}%`}${u.passed ? '' : ` <button class="link-btn" data-spl-pass="${esc(b.key)}|${u.n}">pass</button>`}</span>`).join('')}</div></details>`).join('');
+    const marks = (p.sections || []).filter(sec => (sec.marks || []).length).map(sec => `<div style="margin-top:10px"><b style="color:${sec.color}">${esc(sec.name)}</b>
+      ${sec.marks.map(m => `<div class="row" style="gap:8px;align-items:center;font-size:13.5px"><span>${esc(m.date)} · ${esc(m.label)}</span><b>${m.percent}%</b><button class="link-btn" data-spl-unmark="${esc(m.id)}">delete</button></div>`).join('')}</div>`).join('');
+    return `<div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between"><h3 style="font-size:16px">${esc(p.name)} · ${esc(p.level)} · month ${p.month} of ${p.months}</h3><button class="btn btn-ghost btn-sm" data-spl-close>Close</button></div>
+      <div class="row" style="gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">
+        <label for="spl-start" class="muted" style="font-size:13px">Level plan started</label>
+        <input id="spl-start" type="date" value="${esc(p.start)}">
+        <button class="btn btn-ghost btn-sm" data-spl-start>Save date</button>
+        <span class="muted" style="font-size:12.5px">(empty = the start of their current level)</span>
+      </div>
+      <h4 style="margin-top:14px">Vocabulary units</h4>
+      <p class="muted" style="font-size:12.5px">Green = passed (85%+ or by you) · amber = Xatolarim / retake · red = two attempts, still under 85% · "pass" marks a unit passed and opens the next.</p>
+      ${units}
+      ${marks ? `<h4 style="margin-top:14px">Marks</h4>${marks}` : ''}
+    </div>`;
+  }
+
+  function wireStudyPlan() {
+    const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
+    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null })));
+    root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
+    root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));
+    root.querySelector('[data-spl-close]')?.addEventListener('click', () => setState({ splDetail: null }));
+    root.querySelectorAll('[data-spl-pilot]').forEach(el => el.addEventListener('click', async () => {
+      try { setState({ spl: await api(`/admin/study-plan/${el.dataset.splPilot}/pilot`, { method: 'POST', body: { on: Boolean(el.dataset.on) } }) }); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelector('[data-spl-add]')?.addEventListener('click', async () => {
+      const id = root.querySelector('#spl-add')?.value;
+      if (!id) return;
+      try { setState({ spl: await api(`/admin/study-plan/${id}/pilot`, { method: 'POST', body: { on: true } }), notice: 'Added to the pilot.' }); } catch (error) { setState({ error: error.message }); }
+    });
+    root.querySelector('[data-spl-zero]')?.addEventListener('click', () => root.querySelectorAll('[data-spl-mark]').forEach(i => { if (!i.value.trim()) i.value = '0'; }));
+    root.querySelector('[data-spl-save]')?.addEventListener('click', async () => {
+      const d = state.spl;
+      const sec = Object.keys(d.marks || {}).includes(state.splSec) ? state.splSec : Object.keys(d.marks || {})[0];
+      const marks = [...root.querySelectorAll('[data-spl-mark]')].map(i => ({ id: i.dataset.splMark, percent: i.value.trim() }));
+      try {
+        const out = await api('/admin/study-plan/marks', { method: 'POST', body: { section: sec, label: root.querySelector('#spl-label')?.value || '', date: root.querySelector('#spl-date')?.value, marks } });
+        setState({ spl: out.students ? out : d, notice: `${out.saved} mark(s) saved.` });
+      } catch (error) { setState({ error: error.message }); }
+    });
+    root.querySelector('[data-spl-start]')?.addEventListener('click', async () => {
+      const id = state.splDetail?.id;
+      try { setState({ spl: await api(`/admin/study-plan/${id}/start`, { method: 'POST', body: { date: root.querySelector('#spl-start')?.value || null } }) }); reloadDetail(id); } catch (error) { setState({ error: error.message }); }
+    });
+    root.querySelectorAll('[data-spl-pass]').forEach(el => el.addEventListener('click', async () => {
+      const [book, unit] = el.dataset.splPass.split('|');
+      const id = state.splDetail?.id;
+      try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { book, unit: Number(unit) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-unmark]').forEach(el => el.addEventListener('click', async () => {
+      const id = state.splDetail?.id;
+      try { await api(`/admin/study-plan/${id}/marks/${el.dataset.splUnmark}`, { method: 'DELETE' }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+  }
+
+  /**
    * Transcription check (2026-11-22): the Part 2 and Part 3 answers of a few
    * recent mocks, transcribed again with another model, beside what the marker
    * read — with the recording, so the teacher can hear which text is right.
@@ -2414,6 +2547,7 @@
     if (state.folder === 'marking') { wireExpertPack(); wireTranscriptionCheck(); }
     if (state.folder === 'news') { wireNewsAdmin(); paintWallImages(); }
     if (state.folder === 'materials') wireMaterialsAdmin();
+    if (state.folder === 'plan') wireStudyPlan();
     if (state.folder === 'wall') wireWallAdmin();
     if (state.folder === 'friends') { wireSocialAdmin(); paintWallImages(); }
     root.querySelectorAll('[data-unmarked-retry]').forEach(el =>

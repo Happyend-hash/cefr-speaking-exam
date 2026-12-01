@@ -343,7 +343,9 @@
         // Sayt yangiliklari: shown only when the server says this account may see them.
         api('/news').then(d => { state.news = d; }).catch(() => {}),
         // Prices for the "Narxlar va Premium" card.
-        api('/payment/packages').then(d => { state.prices = d; }).catch(() => {})
+        api('/payment/packages').then(d => { state.prices = d; }).catch(() => {}),
+        // The study plan ("Mening rejam", 2026-12-01): pilot students only.
+        api('/plan/me').then(d => { state.plan = d; }).catch(() => {})
       ]);
       // Premium and the picture come with the profile: the avatar in the
       // top bar and the Profil tab both use them.
@@ -6975,6 +6977,7 @@
     // Before every homework test (Jamshid, 2026-12-01).
     vrHwBeforeTitle: 'Diqqat: bu test bir marta topshiriladi',
     vrHwBeforeBody: "Testni boshlaganingizdan keyin natija ustozingizga yoziladi va uni qayta topshirib bo'lmaydi. Agar test o'rtasida internet uzilsa yoki boshqa muammo bo'lsa, ustozingizga ayting — u natijani o'chirsa, unit qayta ochiladi.",
+    vrHwBeforeBodyPlan: "Natija darhol ustozingizga yoziladi. 85% dan past bo'lsa, xato so'zlarni Xatolarimda o'rganasiz va faqat bir marta qayta topshira olasiz. Test o'rtasida internet uzilsa — ustozingizga ayting.",
     vrHwBeforeTip: "Boshlashdan oldin internet yaxshi ishlayotganini va 10–15 daqiqa bo'sh vaqtingiz borligini tekshiring.",
     vrHwBeforeTipGeneral: n => `Bu test uzun: ${n} ta savol, taxminan ${Math.max(10, Math.round((n * 12) / 60))} daqiqa. Internet yaxshi ishlayotganini va vaqtingiz yetarli ekanini tekshiring.`,
     vrHwBeforeGo: 'Tushundim, boshlash',
@@ -7891,8 +7894,29 @@
     const section = b => {
       const open = !several || vr.hwOpenBook === b.key;
       const done = b.units.filter(u => u.percent !== null).length;
+      // Study plan pilot (2026-12-01): 85% to pass, Xatolarim, one retake.
+      const planRow = u => {
+        const last = u.attempts?.length ? `${u.attempts[u.attempts.length - 1]}%` : '';
+        if (u.state === 'open' || u.state === 'retake') {
+          return `<button class="vr-unit-row vr-hw-unit" data-gm-hw="${u.n}" data-gm-book="${esc(b.key)}" ${vr.busy ? 'disabled' : ''}>
+            <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
+            <span class="vr-unit-count">${u.state === 'retake' ? 'Qayta topshirish (oxirgi)' : `${u.words} ${GM_UZ.vrWordsSuffix}`}</span>
+            <span class="vr-hw-pct ${u.state === 'retake' ? 'is-low' : ''}">${u.state === 'retake' ? last : esc(GM_UZ.vrHwNotYet)}</span></button>`;
+        }
+        if (u.state === 'learn') {
+          return `<button class="vr-unit-row vr-hw-unit" data-plan-mist="${esc(b.key)}">
+            <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
+            <span class="vr-unit-count">Avval Xatolarim: ${u.openMistakes} ta so‘z</span>
+            <span class="vr-hw-pct is-low">${last}</span></button>`;
+        }
+        const label = u.state === 'passed' ? `✓ ${u.teacher ? 'ustoz belgiladi' : 'o‘tdi'}` : u.state === 'stuck' ? 'Ustozingizga ayting' : '🔒';
+        return `<div class="vr-unit-row vr-hw-unit is-done ${u.state === 'locked' ? 'is-locked' : ''}">
+          <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
+          <span class="vr-unit-count">${label}</span>
+          <span class="vr-hw-pct ${band(u.percent)}">${u.percent === null ? '' : `${u.percent}%`}</span></div>`;
+      };
       // One submission (2026-12-01): a unit with a result is shown, not offered.
-      const rows = b.units.map(u => (u.percent !== null
+      const rows = hw.pilot ? b.units.map(planRow).join('') : b.units.map(u => (u.percent !== null
         ? `<div class="vr-unit-row vr-hw-unit is-done" aria-label="${esc(`${u.n}. ${u.title}: ${u.percent}%`)}">
           <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
           <span class="vr-unit-count">✓ ${esc(GM_UZ.vrHwSubmitted)}</span>
@@ -7928,9 +7952,9 @@
       const bk = books.find(x => x.key === c.book) || books[0];
       const label = c.unit === 'general' ? GM_UZ.vrHwGeneral : `${c.unit}. ${bk.units.find(u => u.n === c.unit)?.title || ''}`;
       return `<section class="card gm-card vr-hw-before" role="alertdialog" aria-labelledby="vr-hw-before-t">
-        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(GM_UZ.vrHwBeforeTitle)}</h2></div>
+        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(hw.pilot ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle)}</h2></div>
         <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b></p>
-        <p>${esc(GM_UZ.vrHwBeforeBody)}</p>
+        <p>${esc(hw.pilot ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
         <p class="muted">${esc(c.unit === 'general' ? GM_UZ.vrHwBeforeTipGeneral(bk.generalWords || 0) : GM_UZ.vrHwBeforeTip)}</p>
         <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
           <button class="btn" data-gm-hw-go ${vr.busy ? 'disabled' : ''}>${esc(GM_UZ.vrHwBeforeGo)}</button>
@@ -7941,8 +7965,8 @@
     return `<section class="card gm-card">
       <div class="gm-card-head"><span class="gm-icon is-indigo">${icon('flag')}</span><h2>${esc(several ? GM_UZ.vrHwTitle : books[0].title)}</h2></div>
       <p class="muted">${esc(hw.name)} · ${esc(hw.level)}${hw.average !== null && hw.average !== undefined ? ` · ${esc(GM_UZ.vrHwAvg(hw.average))}` : ''}</p>
-      <p class="muted">${esc(GM_UZ.vrHwHint)}</p>
-      <p class="vr-hw-note">⚠️ ${esc(GM_UZ.vrHwBeforeBody)}</p>
+      <p class="muted">${esc(hw.pilot ? PL_UZ.vocabRule(85) : GM_UZ.vrHwHint)}</p>
+      <p class="vr-hw-note">⚠️ ${esc(hw.pilot ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
       ${books.map(section).join('')}
     </section>`;
   }
@@ -8591,6 +8615,7 @@
         if (p.room) { openVoice('chat'); return openChatRoom(p.room); }
         return openVoice(p.tab);
       case 'duel': return openDuel();
+      case 'plan': return openPlan(p.sec || 'vocab');
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8662,7 +8687,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8837,7 +8862,8 @@
       'my-results': myResultsScreen,
       news: newsScreen,
       materials: materialsScreen,
-      'delete-account': deleteAccountScreen
+      'delete-account': deleteAccountScreen,
+      plan: planScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -9793,6 +9819,7 @@
               <h1>${esc(HOME_UZ.hello(name))} <span aria-hidden="true">👋</span></h1>
               <p>${HOME_UZ.sub}</p>
             </section>
+            ${planHome()}
             ${newsCard()}
             ${streak}
             ${level}
@@ -10575,6 +10602,163 @@
       <button class="btn btn-ghost btn-block prof-signout" data-action="signout">${icon('logout')} ${PROF_UZ.signout}</button>
       ${state.user?.role === 'student' ? `<button class="prof-delete-link" data-go="delete-account">${DEL_UZ.link}</button>` : ''}`;
   }
+
+  // ------------------------------------------------------------ study plan
+  //
+  // "Mening rejam" (2026-12-01, STUDY-PLAN.md): for students in the pilot, Home
+  // opens with their level's plan — the overall %, today's tasks and the six
+  // sections; a section opens its own page. Everyone else never sees it.
+
+  const PL_UZ = {
+    title: 'Mening rejam',
+    overall: 'Umumiy o‘zlashtirish',
+    overallSub: 'Bo‘limlar o‘rtachasi. Bugungacha bajarilishi kerak bo‘lgan, ammo qilinmagan vazifa 0% hisoblanadi.',
+    onPlan: 'Reja bo‘yicha',
+    behind: 'Orqada',
+    month: (m, n) => `${m}-oy · ${n} oydan`,
+    today: 'Bugungi vazifalar',
+    todayDone: (d, n) => `${d} / ${n} bajarildi`,
+    todayEmpty: 'Bugungi vazifalar bajarildi — barakalla!',
+    sections: 'Bo‘limlar',
+    soon: 'Tez orada',
+    noMarks: 'Hali baho yo‘q',
+    back: 'Rejam',
+    marked: 'Ustoz baholagan vazifalar',
+    teacherMarks: 'Bu bo‘limni ustozingiz har bir uyga vazifadan keyin foizda baholaydi.',
+    vocabRule: pass => `Har bir unitdan keyin natija chiqadi. Keyingi unit ${pass}% dan keyin ochiladi. ${pass}% dan past bo‘lsa — avval xato so‘zlarni Xatolarimda o‘rganasiz, keyin bir marta qayta topshirasiz.`,
+    state: { passed: 'o‘tdi', learn: 'Xatolarim', retake: 'qayta topshirish', stuck: 'ustozga ayting', open: 'topshirish', locked: '' },
+    teacherPassed: 'ustoz belgiladi'
+  };
+  const plColor = key => ({ vocab: '#4f46e5', grammar: '#0f766e', listening: '#c2410c', reading: '#7c3aed', writing: '#0369a1', speaking: '#8a5a00', xatolarim: '#b91c1c' }[key] || '#4f46e5');
+  const plSecName = key => ({ vocab: 'Lug‘at', grammar: 'Grammar', listening: 'Listening', reading: 'Reading', writing: 'Writing', speaking: 'Speaking', xatolarim: 'Xatolarim' }[key] || key);
+
+  function plRing(pct) {
+    const r = 44, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct || 0));
+    return `<div class="pl-ring" role="img" aria-label="${PL_UZ.overall}: ${pct ?? 0}%">
+      <svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="${r}" class="pl-ring-bg"/><circle cx="52" cy="52" r="${r}" class="pl-ring-fg" stroke-dasharray="${((c * v) / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 52 52)"/></svg>
+      <b>${pct === null || pct === undefined ? '—' : `${pct}%`}</b></div>`;
+  }
+  const plState = s => (s.state === 'behind' ? `<span class="pl-state is-behind">${esc(s.behind || PL_UZ.behind)}</span>`
+    : s.state === 'on' ? `<span class="pl-state is-on">${PL_UZ.onPlan}</span>` : '');
+
+  function plSectionCard(s) {
+    const pct = s.pct === null || s.pct === undefined ? null : s.pct;
+    return `<button class="pl-sec" data-plan-sec="${esc(s.key)}" style="--sec:${plColor(s.key)}">
+      <span class="pl-sec-top"><span class="pl-sec-name">${esc(s.name)}</span><b>${pct === null ? '—' : `${pct}%`}</b></span>
+      <span class="pl-bar"><span style="width:${pct || 0}%"></span></span>
+      <span class="pl-sec-now">${esc(s.now || (s.coming || []).join(', '))}</span>
+      ${plState(s) || (pct === null ? `<span class="pl-state">${s.active ? PL_UZ.noMarks : PL_UZ.soon}</span>` : '')}
+    </button>`;
+  }
+
+  function plTasks(p) {
+    const list = p.today || [];
+    const done = list.filter(t => t.done).length;
+    const rows = list.map((t, i) => `<div class="pl-task ${t.done ? 'is-done' : ''}" style="--sec:${plColor(t.section)}">
+        <span class="pl-dot" aria-hidden="true">${t.done ? icon('check') : ''}</span>
+        <span class="pl-task-t"><small>${esc(plSecName(t.section))}</small><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></span>
+        ${t.action && t.cta ? `<button class="btn btn-sm" data-plan-task="${i}">${esc(t.cta)}</button>` : ''}
+      </div>`).join('');
+    return `<section class="pl-block">
+      <div class="pl-h"><h2>${PL_UZ.today}</h2>${list.length ? `<span>${PL_UZ.todayDone(done, list.length)}</span>` : ''}</div>
+      ${list.length ? `<div class="pl-tasks">${rows}</div>` : `<p class="muted">${PL_UZ.todayEmpty}</p>`}
+    </section>`;
+  }
+
+  function planHome() {
+    const p = state.plan;
+    if (!p?.pilot) return '';
+    return `<section class="card pl-card">
+      <div class="pl-head">
+        <div><p class="pl-kicker">${esc(p.level)} · ${esc(PL_UZ.month(p.month, p.months))}</p><h2>${PL_UZ.title}</h2></div>
+        ${p.onPlan === null || p.onPlan === undefined ? '' : `<span class="pl-state ${p.onPlan ? 'is-on' : 'is-behind'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>`}
+      </div>
+      <div class="pl-overall">${plRing(p.overall)}<p><b>${PL_UZ.overall}</b><span>${PL_UZ.overallSub}</span></p></div>
+      ${plTasks(p)}
+      <section class="pl-block">
+        <div class="pl-h"><h2>${PL_UZ.sections}</h2></div>
+        <div class="pl-grid">${(p.sections || []).map(plSectionCard).join('')}</div>
+      </section>
+    </section>`;
+  }
+
+  async function openPlan(sec = 'vocab') {
+    go('plan', { planSec: sec });
+    try { state.plan = await api('/plan/me'); } catch (error) { state.error = error.message; }
+    if (state.screen === 'plan') render();
+  }
+
+  function planScreen() {
+    const p = state.plan;
+    if (!p) return `<div class="center-note"><span class="spinner"></span></div>`;
+    if (!p.pilot) return `<p class="muted">${PL_UZ.soon}</p>`;
+    const sec = (p.sections || []).find(s => s.key === state.planSec) || p.sections?.[0];
+    if (!sec) return '';
+    const head = `<button class="crumb" data-go="dashboard">${icon('left')} ${PL_UZ.back}</button>
+      <section class="pl-page-head" style="--sec:${plColor(sec.key)}">
+        <div><p class="pl-kicker">${esc(sec.name)} · ${esc(p.level)}</p><h1>${esc(sec.now || sec.name)}</h1></div>
+        <div class="pl-page-pct"><b>${sec.pct === null || sec.pct === undefined ? '—' : `${sec.pct}%`}</b>${plState(sec)}</div>
+      </section>
+      <div class="pl-tabs" role="tablist">${(p.sections || []).map(s => `<button role="tab" aria-selected="${s.key === sec.key}" class="${s.key === sec.key ? 'is-on' : ''}" data-plan-sec="${esc(s.key)}" style="--sec:${plColor(s.key)}">${esc(s.name)}</button>`).join('')}</div>`;
+    const coming = (sec.coming || []).map(c => `<div class="pl-soon">${icon('lock')}<span><b>${esc(c)}</b><small>${PL_UZ.soon}</small></span></div>`).join('');
+    if (sec.key === 'vocab') return head + planVocab(p) + coming;
+    const marks = sec.marks || [];
+    return `${head}
+      ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
+        <p class="muted" style="margin-bottom:10px">${PL_UZ.teacherMarks}</p>
+        ${marks.length ? `<div class="pl-marks">${marks.map(m => `<div class="pl-mark"><span><b>${esc(m.label || sec.name)}</b><small>${esc(m.date.split('-').reverse().join('.'))}${m.note ? ` · ${esc(m.note)}` : ''}</small></span><b class="${m.percent >= 80 ? 'is-good' : m.percent >= 60 ? 'is-mid' : 'is-low'}">${m.percent === 0 ? 'qilinmadi' : `${m.percent}%`}</b></div>`).join('')}</div>` : `<p class="muted">${PL_UZ.noMarks}</p>`}
+      </section>` : ''}
+      ${coming}`;
+  }
+
+  function planVocab(p) {
+    const v = p.vocab || { books: [] };
+    const books = v.books.map((b, i) => {
+      const status = i < v.current ? 'is-past' : i === v.current ? 'is-now' : 'is-next';
+      const passed = b.units.filter(u => u.passed).length;
+      // Only the first few locked units are listed; the rest are counted.
+      const firstLocked = b.units.findIndex(u => u.state === 'locked');
+      const shown = firstLocked < 0 ? b.units : b.units.slice(0, firstLocked + 3);
+      const hidden = b.units.length - shown.length;
+      const units = shown.map(u => {
+        const right = u.state === 'passed' ? `${u.current ?? v.pass}%` : u.state === 'locked' ? icon('lock')
+          : u.attempts?.length ? `${u.attempts[u.attempts.length - 1]}%` : '';
+        const note = u.state === 'learn' ? `Xatolarim: ${u.openMistakes} ta so‘z` : u.teacher ? PL_UZ.teacherPassed : PL_UZ.state[u.state] || '';
+        const can = u.state === 'open' || u.state === 'retake';
+        const learn = u.state === 'learn';
+        return `<${can || learn ? 'button' : 'div'} class="pl-unit is-${u.state}" ${can ? `data-plan-unit="${esc(b.key)}|${u.n}"` : learn ? `data-plan-mist="${esc(b.key)}"` : ''}>
+          <span class="pl-unit-n">${u.n}</span>
+          <span class="pl-unit-t"><b>Unit ${u.n}</b><small>${esc(note)}${note ? ' · ' : ''}${u.words} ta so‘z</small></span>
+          <span class="pl-unit-r">${right}</span>
+        </${can || learn ? 'button' : 'div'}>`;
+      }).join('');
+      return `<details class="pl-book ${status}" ${i === v.current ? 'open' : ''}>
+        <summary><span><small>${i + 1}-oy</small><b>${esc(b.title)}</b></span><span>${passed} / ${b.units.length}</span></summary>
+        <div class="pl-units">${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
+      </details>`;
+    }).join('');
+    return `<section class="pl-rule">${esc(PL_UZ.vocabRule(v.pass || 85))}</section>${books}`;
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-plan-sec], [data-plan-task], [data-plan-unit], [data-plan-mist]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.dataset.planSec) {
+      if (state.screen === 'plan') { state.planSec = el.dataset.planSec; return render(); }
+      return openPlan(el.dataset.planSec);
+    }
+    const startUnit = (book, unit) => { openVocabRace(); vrChooseHomework(); vr.hwConfirm = { unit, book }; vr.hwOpenBook = book; render(); };
+    if (el.dataset.planUnit) {
+      const [book, n] = el.dataset.planUnit.split('|');
+      return startUnit(book, Number(n));
+    }
+    if (el.dataset.planMist) { openVocabRace(); return openMistakeBook(el.dataset.planMist); }
+    const t = state.plan?.today?.[Number(el.dataset.planTask)];
+    if (!t?.action) return;
+    if (t.action.type === 'vocab-unit') return startUnit(t.action.book, t.action.unit);
+    if (t.action.type === 'xatolarim') { openVocabRace(); return openMistakeBook(t.action.book); }
+  });
 
   // ------------------------------------------------------ delete account
   //

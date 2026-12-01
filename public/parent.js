@@ -545,6 +545,7 @@
           </div>
         </section>
 
+        ${planCard(d.plan)}
         ${attendanceCard(d.attendance, d.attendanceHistory)}
 
         ${d.results.length ? `
@@ -561,6 +562,32 @@
 
         <p class="pp-foot">${T.footer}</p>
       </main>`;
+  }
+
+  // ------------------------------------------------------------- study plan
+  // "O'quv reja" (2026-12-01): the six sections of the child's level plan, on
+  // plan or behind, and what was done or missed this week. Pilot students only.
+  const PL_SECS = { vocab: '#4f46e5', grammar: '#0f766e', listening: '#c2410c', reading: '#7c3aed', writing: '#0369a1', speaking: '#8a5a00' };
+  function planCard(p) {
+    if (!p) return '';
+    const pct = v => (v === null || v === undefined ? '—' : `${v}%`);
+    const state = sec => (sec.state === 'behind' ? `<span class="pp-pl-state is-behind">${esc(sec.behind || 'Orqada')}</span>`
+      : sec.state === 'on' ? '<span class="pp-pl-state is-on">Reja bo‘yicha</span>'
+        : `<span class="pp-pl-state">${sec.active ? 'Hali baho yo‘q' : 'Tez orada'}</span>`);
+    const rows = (p.sections || []).map(sec => `<div class="pp-pl-row" style="--sec:${PL_SECS[sec.key] || '#4f46e5'}">
+        <div class="pp-pl-top"><span><b>${esc(sec.name)}</b><small>${esc(sec.now || (sec.coming || []).join(', '))}</small></span><span class="pp-pl-right"><strong>${pct(sec.pct)}</strong>${state(sec)}</span></div>
+        <div class="pp-pl-bar"><span style="width:${sec.pct || 0}%"></span></div>
+      </div>`).join('');
+    const recent = (p.recent || []).map(r => `<li class="${r.missed ? 'is-missed' : (r.passed === false ? 'is-low' : 'is-done')}">
+        <span class="pp-pl-ic" aria-hidden="true">${r.missed ? '✕' : '✓'}</span>
+        <span><b>${esc(r.title)}</b><small>${esc(fmtDate(r.date))}${r.note ? ` · ${esc(r.note)}` : ''}</small></span>
+        <strong>${r.missed ? 'qilinmadi' : `${r.percent}%`}</strong></li>`).join('');
+    return `<section class="pp-card pp-plan">
+      <div class="pp-card-head"><h2>O‘quv reja · ${p.month}-oy / ${p.months}</h2><p>Bajarilmagan vazifa 0% hisoblanadi</p></div>
+      <div class="pp-pl-overall"><strong>${pct(p.overall)}</strong><span>Umumiy o‘zlashtirish${p.onPlan === null || p.onPlan === undefined ? '' : p.onPlan ? ' · <b class="pp-pl-on">reja bo‘yicha</b>' : ' · <b class="pp-pl-behind">orqada</b>'}</span></div>
+      <div class="pp-pl-rows">${rows}</div>
+      ${recent ? `<h3 class="pp-pl-h">Shu hafta</h3><ul class="pp-pl-recent">${recent}</ul>` : '<p class="pp-muted">Shu hafta hali vazifa topshirilmagan.</p>'}
+    </section>`;
   }
 
   // ----------------------------------------------------------------- render

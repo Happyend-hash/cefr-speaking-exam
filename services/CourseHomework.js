@@ -2,6 +2,7 @@ import CourseStudent from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { booksPerLevel, vocabSummary, dayOf } from './ParentPortal.js';
 import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent } from './CourseVocab.js';
+import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit } from './StudyPlan.js';
 
 /**
  * "Uyga vazifani topshirish" (Jamshid, 2026-10-23): a website account the
@@ -43,6 +44,16 @@ export function bookStatus(student, book, firstBook, today = dayOf()) {
 
 const uzDate = day => day.split('-').reverse().join('.');
 
+/**
+ * The books a student does homework from: the study plan's books for a pilot
+ * student (2026-12-01), the level's books from the teacher's settings for
+ * everyone else.
+ */
+async function booksFor(student) {
+  if (await isPilot(student)) return { pilot: true, list: planBooks(student.level) };
+  return { pilot: false, list: (await booksPerLevel())[student.level] || [] };
+}
+
 /** The course student linked to a website account, or null. */
 export async function linkedCourseStudent(userId) {
   const user = await User.findById(userId).select('email').lean();
@@ -56,9 +67,11 @@ export async function linkedCourseStudent(userId) {
  * (several since 2026-10-24), each with its units and current results and
  * its own general test.
  */
-export async function homeworkView(student) {
-  const list = (await booksPerLevel())[student.level] || [];
-  const base = { name: student.name, level: student.level };
+export async function homeworkView(student, userId = null) {
+  const { pilot, list } = await booksFor(student);
+  const base = { name: student.name, level: student.level, pilot };
+  // Pilot (study plan): each unit's state — 85% to pass, Xatolarim, one retake.
+  const states = pilot ? vocabUnits(student, list, await openMistakesByUnit(userId)) : null;
   if (!list.length) return { ...base, books: [], book: null, units: [], general: null, average: null };
   const summary = vocabSummary(student, 0, student.level, list);
   const books = list.map((book, i) => {
@@ -72,7 +85,11 @@ export async function homeworkView(student) {
       generalNextDay: st.generalNextDay,
       units: book.units.map(u => {
         const cur = t.list[u.n - 1] || {};
-        return { n: u.n, title: u.title, words: u.words, percent: cur.percent ?? null, date: cur.date || null, source: cur.source || null };
+        const st = states?.[i]?.units[u.n - 1];
+        return {
+          n: u.n, title: u.title, words: u.words, percent: cur.percent ?? null, date: cur.date || null, source: cur.source || null,
+          ...(st ? { state: st.state, attempts: st.attempts, openMistakes: st.openMistakes, teacher: st.teacher } : {})
+        };
       }),
       general: t.latestTest,
       generalWords: book.units.reduce((a, u) => a + Math.min(u.words, book.generalPerUnit || GENERAL_WORDS_PER_UNIT), 0),
@@ -88,12 +105,12 @@ export async function homeworkView(student) {
  * homework tag the quiz engine carries to the end. `unit`: a unit number or
  * 'general'; `bookKey`: which of the level's books (the first when not given).
  */
-export async function homeworkPlan(student, unit, bookKey = null) {
-  const list = (await booksPerLevel())[student.level] || [];
+export async function homeworkPlan(student, unit, bookKey = null, userId = null) {
+  const { pilot, list } = await booksFor(student);
   if (!list.length) throw new Error('Ustozingiz hali bu daraja uchun kitob tanlamagan');
   const book = bookKey ? list.find(b => b.key === bookKey) : list[0];
   if (!book) throw new Error('Bu kitob sizning darajangizda yo‘q');
-  const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: list[0].key, bookTitle: book.title };
+  const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: list[0].key, bookTitle: book.title, pilot };
   if (unit === 'general') {
     const st = bookStatus(student, book, list[0].key);
     if (st.missing.length) throw new Error(`Umumiy test barcha unitlar topshirilgandan keyin ochiladi — yana ${st.missing.length} ta unit qoldi`);
@@ -105,8 +122,13 @@ export async function homeworkPlan(student, unit, bookKey = null) {
   }
   const u = book.units.find(x => x.n === Number(unit));
   if (!u) throw new Error('Bu unit topilmadi');
-  const done = currentUnitPercent(student, { unit: u.n, book: book.key, firstBook: list[0].key });
-  if (done !== null) throw new Error(`Bu unit topshirilgan (${done}%). Har bir unit bir marta topshiriladi — natijani umumiy test orqali oshirishingiz mumkin.`);
+  if (pilot) {
+    const gate = vocabGate(student, list, book.key, u.n, await openMistakesByUnit(userId));
+    if (!gate.ok) throw new Error(gate.reason);
+  } else {
+    const done = currentUnitPercent(student, { unit: u.n, book: book.key, firstBook: list[0].key });
+    if (done !== null) throw new Error(`Bu unit topshirilgan (${done}%). Har bir unit bir marta topshiriladi — natijani umumiy test orqali oshirishingiz mumkin.`);
+  }
   return {
     packKey: book.key, unitIds: [u.id], perUnit: 0,
     homework: { ...base, kind: 'unit', unit: u.n, label: `${book.title} — ${u.title}`, unitNumbers: { [u.id]: u.n } }
@@ -123,8 +145,14 @@ export async function saveHomeworkResult(homework) {
   const where = { book: homework.bookKey || null, firstBook: homework.firstBook || homework.bookKey || null };
   const words = homework.wordsByUnit || {};
   if (homework.kind === 'unit') {
-    // Two tabs, or a test started before the rule: the first result stands.
-    if (currentUnitPercent(student, { unit: homework.unit, ...where }) !== null) throw new Error('Bu unit allaqachon topshirilgan');
+    if (homework.pilot) {
+      // Study plan: at most two attempts, and none once the unit is passed.
+      const u = vocabUnits(student, [{ key: homework.bookKey, units: [{ n: homework.unit, id: '', title: '', words: 0 }] }])[0].units[0];
+      if (u.passed || u.attempts.length >= 2) throw new Error('Bu unit allaqachon topshirilgan');
+    } else if (currentUnitPercent(student, { unit: homework.unit, ...where }) !== null) {
+      // Two tabs, or a test started before the rule: the first result stands.
+      throw new Error('Bu unit allaqachon topshirilgan');
+    }
     const only = Object.values(words)[0] || null;
     recordUnitResult(student, { unit: homework.unit, percent: homework.percent, date, via: 'online', ...where, words: only });
   } else {

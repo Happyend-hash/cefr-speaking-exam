@@ -1,0 +1,246 @@
+import mongoose from 'mongoose';
+import User from '../models/User.js';
+import VocabMistake from '../models/VocabMistake.js';
+import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS } from '../content/studyPlan.js';
+import { bookView, dayOf } from './ParentPortal.js';
+import { currentUnitPercent } from './CourseVocab.js';
+
+/**
+ * The A1→B2 study plan dashboard (Jamshid, 2026-12-01; STUDY-PLAN.md).
+ *
+ * Works out, for one course student, where they are in their level's plan:
+ * each section's % ("score on what's due so far": everything due by today,
+ * not done = 0), on plan or behind, the overall % (the plain average of the
+ * sections that have something to count) and today's tasks.
+ *
+ * Pilot first: only students with `studyPlan` on, and the teacher's test
+ * profile, use it (STUDY_PLAN_ALL=1 turns it on for everyone).
+ */
+
+const DAY = 86400000;
+const toDay = ms => new Date(ms).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY);
+const avg = list => (list.length ? Math.round(list.reduce((a, b) => a + b, 0) / list.length) : null);
+
+// ------------------------------------------------------------ who uses it
+
+let testEmails = { at: 0, set: new Set() };
+/** The emails of the accounts teachers use as their test profile (cached a minute). */
+async function testProfileEmails() {
+  if (Date.now() - testEmails.at < 60_000) return testEmails.set;
+  const admins = await User.find({ 'testAccount.user': { $exists: true } }).select('testAccount').lean();
+  const ids = admins.map(a => a.testAccount?.user).filter(Boolean);
+  const users = ids.length ? await User.find({ _id: { $in: ids } }).select('email').lean() : [];
+  testEmails = { at: Date.now(), set: new Set(users.map(u => String(u.email || '').toLowerCase())) };
+  return testEmails.set;
+}
+export const forgetTestProfiles = () => { testEmails = { at: 0, set: new Set() }; };
+
+export async function isPilot(student) {
+  if (!student) return false;
+  if (process.env.STUDY_PLAN_ALL === '1' || student.studyPlan) return true;
+  return Boolean(student.accountEmail) && (await testProfileEmails()).has(student.accountEmail);
+}
+
+// ------------------------------------------------------------ the plan
+
+export const planOf = level => STUDY_PLAN[level] || null;
+
+/** The level's vocabulary books, in order (one a month). */
+export function planBooks(level) {
+  return (planOf(level)?.vocab || []).map(k => bookView(k)).filter(Boolean);
+}
+
+/** The first day of the student's current level: the teacher's date, or the start of the run of periods at this level. */
+export function levelStart(student) {
+  if (student.planStart) return student.planStart;
+  const periods = [...(student.periods || [])].sort((a, b) => a.from.localeCompare(b.from));
+  let from = null;
+  for (const p of periods) {
+    if (p.level === student.level) { if (!from) from = p.from; } else from = null;
+  }
+  return from ? `${from}-01` : dayOf(student.createdAt || Date.now());
+}
+
+/** How many units of each book are due by `today` (one book per PLAN_MONTH_DAYS days). */
+export function unitsDue(books, start, today) {
+  const day = Math.max(0, daysBetween(start, today));
+  return books.map((b, i) => {
+    const into = day - i * PLAN_MONTH_DAYS;
+    if (into < 0) return 0;
+    if (into >= PLAN_MONTH_DAYS) return b.units.length;
+    return Math.min(b.units.length, Math.ceil((b.units.length * (into + 1)) / PLAN_MONTH_DAYS));
+  });
+}
+
+// ------------------------------------------------------------ vocabulary
+
+/** Online attempts at one unit of one book (the student's own submissions), oldest first. */
+function attemptsOf(student, book, unit) {
+  return (student.vocab || [])
+    .filter(r => r.level === student.level && r.book === book && r.unit === unit && r.source === 'unit' && r.via === 'online')
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : new Date(a.createdAt || 0) - new Date(b.createdAt || 0)))
+    .map(r => r.percent);
+}
+
+const passedByTeacher = (student, book, unit) => (student.planPassed || [])
+  .find(p => p.level === student.level && p.section === 'vocab' && p.book === book && p.unit === unit) || null;
+
+/** Open Xatolarim words per "packKey|unitId" for one account. */
+export async function openMistakesByUnit(userId) {
+  if (!userId) return new Map();
+  const rows = await VocabMistake.aggregate([
+    { $match: { user: new mongoose.Types.ObjectId(String(userId)), learntAt: null } },
+    { $group: { _id: { p: '$packKey', u: '$unitId' }, n: { $sum: 1 } } }
+  ]);
+  return new Map(rows.map(r => [`${r._id.p}|${r._id.u}`, r.n]));
+}
+
+/**
+ * Every unit of the level's books with its state, in plan order:
+ *  passed   — 85%+ (or the teacher marked it)
+ *  learn    — under 85%: learn its missed words in Xatolarim first
+ *  retake   — under 85%, words learnt: one more attempt is open
+ *  stuck    — two attempts, still under 85%: only the teacher can pass it
+ *  open     — not taken, the one before it passed: take it
+ *  locked   — waiting for the unit before it
+ */
+export function vocabUnits(student, books, mistakes = new Map()) {
+  const out = [];
+  let prevPassed = true;
+  for (const b of books) {
+    const units = [];
+    for (const u of b.units) {
+      const attempts = attemptsOf(student, b.key, u.n);
+      const current = currentUnitPercent(student, { unit: u.n, book: b.key, firstBook: books[0]?.key });
+      const teacher = passedByTeacher(student, b.key, u.n);
+      const passed = Boolean(teacher) || (current !== null && current >= VOCAB_PASS);
+      const open = mistakes.get(`${b.key}|${u.id}`) || 0;
+      let state;
+      if (passed) state = 'passed';
+      else if (attempts.length >= 2) state = 'stuck';
+      else if (attempts.length === 1) state = open > 0 ? 'learn' : 'retake';
+      else if (current !== null) state = 'stuck';       // a teacher-typed result under 85%
+      else state = prevPassed ? 'open' : 'locked';
+      units.push({ n: u.n, id: u.id, title: u.title, words: u.words, attempts, current, passed, teacher: Boolean(teacher), state, openMistakes: open });
+      prevPassed = passed;
+    }
+    out.push({ key: b.key, title: b.title, units });
+  }
+  return out;
+}
+
+/** Can this student start this unit now? { ok, reason } (the online homework calls it). */
+export function vocabGate(student, books, bookKey, unitN, mistakes = new Map()) {
+  const all = vocabUnits(student, books, mistakes);
+  const u = all.find(b => b.key === bookKey)?.units.find(x => x.n === unitN);
+  if (!u) return { ok: false, reason: 'Bu unit rejangizda yo‘q' };
+  const why = {
+    passed: `Bu unit o‘tilgan (${u.current ?? VOCAB_PASS}%)`,
+    stuck: 'Bu unitga ikki marta urinib ko‘rdingiz — ustozingizga ayting',
+    learn: `Avval Xatolarimdagi ${u.openMistakes} ta so‘zni o‘rganing, keyin qayta topshirasiz`,
+    locked: `Avval oldingi unitni ${VOCAB_PASS}% bilan topshiring`
+  };
+  return why[u.state] ? { ok: false, reason: why[u.state], unit: u } : { ok: true, unit: u };
+}
+
+// ------------------------------------------------------------ the dashboard
+
+const marksOf = (student, section) => (student.planMarks || [])
+  .filter(m => m.level === student.level && m.section === section)
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : new Date(b.createdAt || 0) - new Date(a.createdAt || 0)));
+
+export async function progress(student, { userId = null, now = Date.now() } = {}) {
+  const level = student.level;
+  const plan = planOf(level);
+  const today = dayOf(now);
+  const start = levelStart(student);
+  const day = Math.max(0, daysBetween(start, today));
+  const months = plan?.months || 3;
+  const base = { pilot: true, name: student.name, level, start, day: day + 1, month: Math.min(months, Math.floor(day / PLAN_MONTH_DAYS) + 1), months };
+  if (!plan) return { ...base, sections: [], overall: null, onPlan: null, today: [], vocab: { books: [] } };
+
+  const books = planBooks(level);
+  const mistakes = await openMistakesByUnit(userId);
+  const vocab = vocabUnits(student, books, mistakes);
+  const due = unitsDue(books, start, today);
+
+  // Vocabulary: every unit due so far, not done = 0.
+  const dueUnits = vocab.flatMap((b, i) => b.units.slice(0, due[i]));
+  const vocabPct = dueUnits.length ? avg(dueUnits.map(u => (u.teacher ? Math.max(u.current ?? 0, VOCAB_PASS) : u.current ?? 0))) : null;
+  const behindUnits = dueUnits.filter(u => !u.passed).length;
+  const curIdx = Math.min(books.length - 1, Math.floor(day / PLAN_MONTH_DAYS));
+  const curBook = vocab[curIdx];
+  const vocabSection = {
+    key: 'vocab', active: books.length > 0, pct: vocabPct,
+    behind: behindUnits > 1 ? `${behindUnits} unit orqada` : '',
+    now: curBook ? `${curBook.title} · ${curBook.units.filter(u => u.passed).length} / ${curBook.units.length} unit` : '',
+    coming: plan.vocabComing ? [plan.vocabComing] : []
+  };
+
+  const markSection = key => {
+    const cfg = plan[key] || {};
+    const list = cfg.marks ? marksOf(student, key) : [];
+    return {
+      key, active: Boolean(cfg.marks), pct: list.length ? avg(list.map(m => m.percent)) : null, behind: '',
+      now: cfg.marks ? `${cfg.marks} · ${list.length} ta vazifa` : '',
+      coming: cfg.coming ? [cfg.coming] : [],
+      marks: list.slice(0, 30).map(m => ({ id: String(m._id), date: m.date, percent: m.percent, label: m.label, note: m.note }))
+    };
+  };
+
+  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: markSection('listening'), reading: markSection('reading'), writing: markSection('writing'), speaking: markSection('speaking') };
+  const sections = SECTIONS.map(s => {
+    const x = byKey[s.key];
+    // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
+    const paced = s.key === 'vocab';
+    return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
+  });
+  const counted = sections.filter(s => s.pct !== null);
+  const overall = avg(counted.map(s => s.pct));
+  const onPlan = counted.length ? !sections.some(s => s.state === 'behind') : null;
+
+  // Today's tasks: the next vocabulary step, and what was already done today.
+  const tasks = [];
+  const next = vocab.flatMap(b => b.units.map(u => ({ ...u, book: b.key, bookTitle: b.title }))).find(u => !u.passed);
+  if (next) {
+    const label = `${next.bookTitle} — Unit ${next.n}`;
+    if (next.state === 'open') tasks.push({ section: 'vocab', title: label, sub: `${next.words} ta so‘z · o‘tish uchun ${VOCAB_PASS}%`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
+    if (next.state === 'retake') tasks.push({ section: 'vocab', title: `${label} (qayta)`, sub: `Oxirgi imkoniyat · o‘tish uchun ${VOCAB_PASS}%`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
+    if (next.state === 'learn') tasks.push({ section: 'xatolarim', title: `Unit ${next.n} dagi ${next.openMistakes} ta so‘zni o‘rganish`, sub: 'Keyin unitni bir marta qayta topshirasiz', action: { type: 'xatolarim', book: next.book }, cta: 'Takrorlash' });
+    if (next.state === 'stuck') tasks.push({ section: 'vocab', title: `${label}: ${next.current ?? 0}%`, sub: 'Ikki urinish tugadi — ustozingizga ayting', action: null, cta: '' });
+  }
+  for (const r of (student.vocab || []).filter(r => r.level === level && r.via === 'online' && r.source === 'unit' && r.date === today)) {
+    const b = vocab.find(x => x.key === r.book);
+    tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
+  }
+
+  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS } };
+}
+
+/** What the student did in the last `days` days: vocabulary attempts and marked homework, newest first. */
+export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
+  const from = dayOf(now - (days - 1) * DAY);
+  const titles = new Map(planBooks(student.level).map(b => [b.key, b.title]));
+  const name = Object.fromEntries(SECTIONS.map(x => [x.key, x.name]));
+  const out = [];
+  for (const r of student.vocab || []) {
+    if (r.level !== student.level || r.date < from) continue;
+    out.push({ date: r.date, section: 'vocab', title: `${name.vocab} · ${titles.get(r.book) || ''} Unit ${r.unit}`.replace(' ·  ', ' · '), percent: r.percent, passed: r.percent >= VOCAB_PASS, by: r.via === 'teacher' ? 'teacher' : 'online' });
+  }
+  for (const m of student.planMarks || []) {
+    if (m.level !== student.level || m.date < from) continue;
+    out.push({ date: m.date, section: m.section, title: `${name[m.section]} · ${m.label || 'uyga vazifa'}`, percent: m.percent, missed: m.percent === 0, by: 'teacher', note: m.note || '' });
+  }
+  return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)).slice(0, 30);
+}
+
+/** The short form the teacher's table and the parents' page use. */
+export function summaryRow(p) {
+  return {
+    overall: p.overall, onPlan: p.onPlan, month: p.month, months: p.months, start: p.start,
+    sections: p.sections.map(s => ({ key: s.key, name: s.name, color: s.color, active: s.active, pct: s.pct, state: s.state, behind: s.behind, now: s.now, coming: s.coming }))
+  };
+}
+
+export default { recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };

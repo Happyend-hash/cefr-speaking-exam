@@ -25,7 +25,9 @@ const sameBook = (r, book, firstBook) => (r.book || firstBook || null) === (book
 /** One unit's result. `via`: 'teacher' | 'online'. */
 export function recordUnitResult(student, { unit, percent, date, via = 'teacher', book = null, firstBook = null, words = null }) {
   const level = student.level;
-  student.vocab = (student.vocab || []).filter(r => !(r.level === level && r.unit === unit && r.date === date && r.source === 'unit' && sameBook(r, book, firstBook)));
+  // The teacher typing the same unit again on the same day replaces that entry; the
+  // student's own attempts are all kept (a study-plan retake is a second attempt).
+  if (via === 'teacher') student.vocab = (student.vocab || []).filter(r => !(r.level === level && r.unit === unit && r.date === date && r.source === 'unit' && (r.via || 'teacher') === 'teacher' && sameBook(r, book, firstBook)));
   student.vocab.push({ level, ...(book ? { book } : {}), unit, percent, date, source: 'unit', via, ...wordsOf(words) });
   return student;
 }

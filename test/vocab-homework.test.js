@@ -130,12 +130,15 @@ test('ordinary practice (no homework) never calls onHomework', async () => {
   assert.equal(s.last('finished-you').homework, null);
 });
 
-test('CourseVocab: the same unit on the same day replaces; another day is kept as history', () => {
+test('CourseVocab: the teacher typing the same unit on the same day replaces; the student\'s own attempts are all kept', () => {
   const st = { level: 'A2', vocab: [], vocabTests: [] };
-  recordUnitResult(st, { unit: 3, percent: 40, date: '2026-10-22', via: 'online' });
-  recordUnitResult(st, { unit: 3, percent: 60, date: '2026-10-23', via: 'online' });
-  recordUnitResult(st, { unit: 3, percent: 90, date: '2026-10-23', via: 'online' });
-  assert.deepEqual(st.vocab.map(r => [r.date, r.percent, r.via]), [['2026-10-22', 40, 'online'], ['2026-10-23', 90, 'online']]);
+  recordUnitResult(st, { unit: 3, percent: 40, date: '2026-10-22', via: 'teacher' });
+  recordUnitResult(st, { unit: 3, percent: 60, date: '2026-10-23', via: 'teacher' });
+  recordUnitResult(st, { unit: 3, percent: 90, date: '2026-10-23', via: 'teacher' });
+  assert.deepEqual(st.vocab.map(r => [r.date, r.percent, r.via]), [['2026-10-22', 40, 'teacher'], ['2026-10-23', 90, 'teacher']]);
+  recordUnitResult(st, { unit: 4, percent: 70, date: '2026-10-23', via: 'online' });
+  recordUnitResult(st, { unit: 4, percent: 88, date: '2026-10-23', via: 'online' });
+  assert.equal(st.vocab.filter(r => r.unit === 4).length, 2, 'a retake the same day is a second attempt');
 });
 
 test('CourseVocab: an online general test writes each unit it covered; a second one that day replaces it', () => {

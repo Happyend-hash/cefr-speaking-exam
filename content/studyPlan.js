@@ -1,0 +1,74 @@
+/**
+ * The A1→B2 study plan (Jamshid's "Dars_plan", 2026-12-01; see the project
+ * doc STUDY-PLAN.md). Each level lasts about three months.
+ *
+ * Sections (each weighs the same in the overall %):
+ *  - vocab:     one book a month, unit by unit; a unit passes at 85%.
+ *  - grammar:   video + test per unit, 70% to pass   (content: coming).
+ *  - listening: "Listen and Write" homework the teacher marks (%), and short
+ *               videos with 5 questions, 4/5 to pass      (videos: coming).
+ *  - reading:   stories with 5–10 questions, 80% to pass  (stories: coming).
+ *  - writing:   homework the teacher marks (%).
+ *  - speaking:  homework the teacher marks (%), and from A2 ready-made CEFR
+ *               questions answered on the site and scored by it (bank: coming).
+ *
+ * `marks`: what the teacher marks by hand for that section at that level,
+ * one % per homework. `coming`: parts of a section whose content is not on
+ * the site yet — shown as "Tez orada", never counted.
+ */
+
+export const PLAN_MONTH_DAYS = 30;
+export const VOCAB_PASS = 85;
+export const GRAMMAR_PASS = 70;
+export const READING_PASS = 80;
+
+export const SECTIONS = [
+  { key: 'vocab', name: 'Lug‘at', color: '#4f46e5' },
+  { key: 'grammar', name: 'Grammar', color: '#0f766e' },
+  { key: 'listening', name: 'Listening', color: '#c2410c' },
+  { key: 'reading', name: 'Reading', color: '#7c3aed' },
+  { key: 'writing', name: 'Writing', color: '#0369a1' },
+  { key: 'speaking', name: 'Speaking', color: '#8a5a00' }
+];
+
+export const STUDY_PLAN = {
+  A1: {
+    months: 3,
+    vocab: ['grammarway-1', 'grammarway-2', 'essential-1'],
+    grammar: { coming: 'Grammarway 1 — video darslar va testlar' },
+    listening: { marks: 'Listen and Write A1', coming: 'Short video' },
+    reading: { coming: 'Stories A1' },
+    writing: { marks: 'Translate & Write A1' },
+    speaking: { marks: 'Translate & Write A1 (gapirish)' }
+  },
+  A2: {
+    months: 3,
+    vocab: ['essential-2', 'master-vocabulary-1', 'master-vocabulary-2'],
+    grammar: { coming: 'Grammarway 2 — video darslar va testlar' },
+    listening: { marks: 'Listen and Write A2', coming: 'Short video' },
+    reading: { coming: 'Stories A2' },
+    writing: { marks: 'Translate & Write A2' },
+    speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.1 — 100 ta savol' }
+  },
+  B1: {
+    months: 3,
+    vocab: ['master-vocabulary-3', 'master-vocabulary-4', 'master-vocabulary-5'],
+    grammar: { coming: 'Translate & Write B1, B2' },
+    listening: { marks: 'Listen and Write B1, B2', coming: 'Short video' },
+    reading: { coming: 'Stories B1' },
+    writing: { marks: 'Letter writing 1.1, 1.2' },
+    speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.2 — 25 ta, Part 2 — 10 ta savol' }
+  },
+  B2: {
+    months: 2,
+    vocab: ['essential-b2-words'],
+    vocabComing: 'Reading analyses',
+    grammar: { coming: 'Translate & Write C1' },
+    listening: { marks: 'CEFR mock — Listening' },
+    reading: { marks: 'CEFR mock — Reading' },
+    writing: { marks: 'CEFR mock — Writing 1.1, 1.2, 2' },
+    speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 2 — 15 ta, Part 3 — 10 ta savol' }
+  }
+};
+
+export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, GRAMMAR_PASS, READING_PASS };
