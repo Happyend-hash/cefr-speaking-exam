@@ -10881,7 +10881,7 @@
     state: { passed: 'o‘tdi', open: 'javob berish', locked: '', later: 'keyingi kunlarda' },
     forLbl: 'FOR', againstLbl: 'AGAINST', teacher: 'ustoz belgiladi'
   };
-  const spk = { part: null, data: null, key: null, phase: 'idle', result: null, error: '', rec: null, stream: null, chunks: [], timer: null, left: 0, started: 0 };
+  const spk = { zoom: null, part: null, data: null, key: null, phase: 'idle', result: null, error: '', rec: null, stream: null, chunks: [], timer: null, left: 0, started: 0 };
 
   function planSpeaking(p) {
     const cards = p.speaking.tracks.map(t => `<button class="pl-unit spk-track" data-spk-open="${esc(t.part)}">
@@ -10910,7 +10910,7 @@
   const spkItem = () => spkTrack()?.items.find(it => it.key === spk.key) || null;
 
   function spkQuestion(it, track) {
-    const pics = (it.images || []).length ? `<div class="spk-pics">${it.images.map(u => `<img data-authsrc="${esc(u)}" alt="Rasm">`).join('')}</div>` : '';
+    const pics = (it.images || []).length ? `<div class="spk-pics">${it.images.map((u, i) => `<button type="button" class="spk-pic" data-spk-zoom="${esc(u)}" aria-label="${i + 1}-rasmni kattalashtirish"><img data-authsrc="${esc(u)}" alt="${i + 1}-rasm"></button>`).join('')}</div><p class="spk-pics-hint">Kattalashtirish uchun rasmni bosing</p>` : '';
     const debate = track.part === '3' && ((it.pros || []).length || (it.cons || []).length)
       ? `<div class="spk-debate"><div><b>${SPK_UZ.forLbl}</b><ul>${(it.pros || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b>${SPK_UZ.againstLbl}</b><ul>${(it.cons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : '';
     return `${it.topic && track.part !== '1.2' ? `<p class="spk-topic">${esc(it.topic)}</p>` : ''}
@@ -10972,7 +10972,8 @@
         <span class="pl-unit-t"><b>${x.text ? esc(x.text) : `${x.seq}-savol`}</b><small>${x.lesson}-kun · ${esc(x.mockTitle)}${note ? ` · ${esc(note)}` : ''}</small></span>
         <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
     }).join('');
-    return `${back}${tabs}${main}
+    const zoom = spk.zoom ? `<div class="spk-zoom" data-spk-unzoom role="dialog" aria-label="Rasm"><img data-authsrc="${esc(spk.zoom)}" alt=""><span>Yopish uchun bosing</span></div>` : '';
+    return `${back}${tabs}${main}${zoom}
       <section class="pl-block"><div class="pl-h"><h2>${SPK_UZ.list}</h2><span>${track.items.filter(x => x.state === 'passed').length} / ${track.items.length}</span></div>
         <div class="pl-units spk-list" style="padding:0">${rows}${track.items.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${track.items.length - shown.length} ta savol keyinroq ochiladi</p>` : ''}</div></section>`;
   }
@@ -11054,9 +11055,15 @@
   }
 
   root.addEventListener('click', event => {
-    const el = event.target.closest('[data-spk-open], [data-spk-item], [data-spk-start], [data-spk-stop], [data-spk-retry]');
+    const el = event.target.closest('[data-spk-open], [data-spk-item], [data-spk-start], [data-spk-stop], [data-spk-retry], [data-spk-zoom], [data-spk-unzoom]');
     if (!el || !root.contains(el)) return;
     event.preventDefault();
+    // Zooming must not re-render while recording (the clock and the recorder keep running).
+    const setZoom = v => { spk.zoom = v; if (spk.phase === 'idle' || spk.phase === 'busy') return render();
+      document.querySelector('.spk-zoom')?.remove();
+      if (v) { root.querySelector('main')?.insertAdjacentHTML('beforeend', `<div class="spk-zoom" data-spk-unzoom role="dialog" aria-label="Rasm"><img src="${esc(mediaCache.get(v) || '')}" alt=""><span>Yopish uchun bosing</span></div>`); } };
+    if (el.dataset.spkZoom) return setZoom(el.dataset.spkZoom);
+    if (el.hasAttribute('data-spk-unzoom')) return setZoom(null);
     if (el.dataset.spkOpen) {
       if (state.screen !== 'plan-speak') return openSpeak(el.dataset.spkOpen);
       if (spk.phase !== 'idle') return;
