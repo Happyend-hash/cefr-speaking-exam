@@ -5,6 +5,7 @@ import User from '../models/User.js';
 import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
+import { bankFor } from '../services/SpeakingBank.js';
 import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
 
@@ -63,7 +64,10 @@ router.get('/:id', async (req, res, next) => {
   try {
     const s = await load(req.params.id);
     const ids = await accountIds([s]);
-    res.json({ success: true, data: { id: String(s._id), pilot: await isPilot(s), ...(await progress(s, { userId: ids.get(s.accountEmail) || null })), passed: s.planPassed || [] } });
+    const speakingTries = (s.planTests || []).filter(t => t.level === s.level && t.section === 'speaking')
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 40)
+      .map(t => ({ key: t.key, part: t.part, item: t.item, band: t.band, max: t.max, date: t.date, transcript: t.transcript, feedback: t.feedback, audioKey: t.audioKey || null }));
+    res.json({ success: true, data: { id: String(s._id), pilot: await isPilot(s), ...(await progress(s, { userId: ids.get(s.accountEmail) || null })), passed: s.planPassed || [], speakingTries } });
   } catch (error) { next(error); }
 });
 
@@ -130,6 +134,15 @@ router.post('/:id/passed', async (req, res, next) => {
   try {
     const s = await load(req.params.id);
     const unit = Number(req.body?.unit);
+    if (req.body?.section === 'speaking') {
+      const key = String(req.body?.key || '');
+      const item = (await bankFor(s.level)).flatMap(t => t.items).find(it => it.key === key);
+      if (!item) throw new APIError('Choose a speaking question of this level', 400);
+      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'speaking' && p.book === key));
+      s.planPassed.push({ level: s.level, section: 'speaking', book: key, unit: item.seq, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
+      await s.save();
+      return res.json({ success: true, data: { ok: true } });
+    }
     if (req.body?.section === 'reading') {
       const story = storiesOf(s.level).find(x => x.n === unit);
       if (!story) throw new APIError('Choose a story of this level', 400);

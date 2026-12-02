@@ -10,7 +10,9 @@
  *  - reading:   stories with 5–10 questions, 80% to pass  (stories: coming).
  *  - writing:   homework the teacher marks (%).
  *  - speaking:  homework the teacher marks (%), and from A2 ready-made CEFR
- *               questions answered on the site and scored by it (bank: coming).
+ *               questions answered on the site and scored by it at once
+ *               (services/SpeakingBank.js — taken from the site's speaking
+ *               mocks; `coming` shows only while no mock has that part).
  *
  * `marks`: what the teacher marks by hand for that section at that level,
  * one % per homework. `coming`: parts of a section whose content is not on

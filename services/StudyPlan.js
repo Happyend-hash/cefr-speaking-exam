@@ -7,6 +7,7 @@ import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
+import { bankFor, bankStates, SPEAKING_PASS } from './SpeakingBank.js';
 
 /**
  * The A1→B2 study plan dashboard (Jamshid, 2026-12-01; STUDY-PLAN.md).
@@ -194,7 +195,19 @@ const marksOf = (student, section) => (student.planMarks || [])
   .filter(m => m.level === student.level && m.section === section)
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : new Date(b.createdAt || 0) - new Date(a.createdAt || 0)));
 
-export async function progress(student, { userId = null, now = Date.now() } = {}) {
+/** A speaking question's % (best band of max); a question the teacher passed counts at least as a pass. */
+const speakingPct = it => {
+  const pct = it.best === null ? 0 : Math.round((it.best / it.max) * 100);
+  return it.teacher ? Math.max(pct, Math.round((SPEAKING_PASS / it.max) * 100)) : pct;
+};
+
+/** The speaking bank's tracks for the level, or none when the mocks cannot be read. */
+async function speakingTracks(level, bank) {
+  if (bank) return bank;
+  try { return await bankFor(level); } catch (error) { console.warn('Speaking bank unavailable:', error.message); return []; }
+}
+
+export async function progress(student, { userId = null, now = Date.now(), bank = null } = {}) {
   const level = student.level;
   const plan = planOf(level);
   const today = dayOf(now);
@@ -249,11 +262,28 @@ export async function progress(student, { userId = null, now = Date.now() } = {}
     };
   }
 
-  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: markSection('listening'), reading: readingSection, writing: markSection('writing'), speaking: markSection('speaking') };
+  // Speaking (2026-12-02): the question bank from the site's mocks, one mock's questions a day,
+  // each scored at once; due so far, best band, not done = 0 — averaged with the teacher's marks, if any.
+  const speaking = bankStates(student, await speakingTracks(level, bank), day);
+  let speakingSection = markSection('speaking');
+  if (speaking.length) {
+    const dueItems = speaking.flatMap(t => t.items).filter(it => it.lesson - 1 <= day);
+    const bankPct = dueItems.length ? avg(dueItems.map(speakingPct)) : null;
+    const behindItems = dueItems.filter(it => !it.passed).length;
+    const both = [bankPct, speakingSection.pct].filter(v => v !== null);
+    speakingSection = {
+      ...speakingSection, active: true, pct: both.length ? avg(both) : null,
+      behind: behindItems > 3 ? `${behindItems} savol orqada` : '',
+      now: speaking.map(t => `${t.name} · ${t.items.filter(it => it.passed).length} / ${t.items.length} savol`).join(' · '),
+      coming: []
+    };
+  }
+
+  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: markSection('listening'), reading: readingSection, writing: markSection('writing'), speaking: speakingSection };
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
-    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0);
+    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && speaking.length > 0);
     return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
   });
   const counted = sections.filter(s => s.pct !== null);
@@ -277,12 +307,21 @@ export async function progress(student, { userId = null, now = Date.now() } = {}
   for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'reading' && t.date === today && t.percent >= READING_PASS)) {
     tasks.push({ section: 'reading', title: `Hikoya ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
   }
+  for (const t of speaking) {
+    const nextQ = t.items.find(it => !it.passed);
+    if (nextQ?.state === 'open') {
+      tasks.push({ section: 'speaking', title: `${t.name} — ${nextQ.seq}-savol`, sub: `${nextQ.mockTitle} · o‘tish uchun ${SPEAKING_PASS}/${nextQ.max}${nextQ.attempts ? ` · eng yaxshi ${nextQ.best}/${nextQ.max}` : ''}`, action: { type: 'speaking', part: t.part }, cta: nextQ.attempts ? 'Qayta' : 'Javob berish' });
+    }
+    const passedToday = t.items.filter(it => it.passedOn === today).length;
+    if (passedToday) tasks.push({ section: 'speaking', title: `${t.name}: ${passedToday} ta savol`, sub: 'Bugun o‘tildi', action: null, cta: '', done: true });
+  }
   for (const r of (student.vocab || []).filter(r => r.level === level && r.via === 'online' && r.source === 'unit' && r.date === today)) {
     const b = vocab.find(x => x.key === r.book);
     tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
   }
 
-  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS }, reading: { stories: reading, pass: READING_PASS } };
+  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS }, reading: { stories: reading, pass: READING_PASS },
+    speaking: { pass: SPEAKING_PASS, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
 }
 
 /** What the student did in the last `days` days: vocabulary attempts and marked homework, newest first. */
@@ -297,6 +336,10 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
   }
   for (const t of student.planTests || []) {
     if (t.level !== student.level || t.date < from) continue;
+    if (t.section === 'speaking') {
+      out.push({ date: t.date, section: 'speaking', title: `${name.speaking} · Part ${t.part} — ${t.item}-savol · ${t.band}/${t.max}`, percent: t.percent, passed: t.band >= SPEAKING_PASS, by: 'online' });
+      continue;
+    }
     const story = t.section === 'reading' ? storiesOf(student.level).find(x => x.n === t.item) : null;
     out.push({ date: t.date, section: t.section, title: `${name[t.section]} · ${story ? `Hikoya ${t.item}: ${story.title}` : `${t.item}`}`, percent: t.percent, passed: t.percent >= READING_PASS, by: 'online' });
   }

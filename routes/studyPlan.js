@@ -1,6 +1,11 @@
 import express from 'express';
+import multer from 'multer';
+import CourseStudent from '../models/CourseStudent.js';
+import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageService.js';
+import TranscriptionService from '../services/TranscriptionService.js';
+import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, progress, storiesOf, readingItems, markStory } from '../services/StudyPlan.js';
+import { isPilot, progress, storiesOf, readingItems, markStory, levelStart } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
 import { READING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -70,6 +75,109 @@ router.post('/story/:n', async (req, res, next) => {
         ...mark, passed: item.passed, best: item.best, pass: READING_PASS,
         answers: item.passed ? story.questions.map(q => (q.type === 'mc' ? q.options[q.answer] : q.answer)) : null
       }
+    });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ speaking bank
+
+const audioUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_AUDIO_BYTES, files: 1 } });
+const DAY_MS = 86400000;
+
+/** The pilot student, their level's speaking tracks with states, and the plan day (0 = first). */
+async function speakingFor(req) {
+  const student = await linkedCourseStudent(req.user.id);
+  if (!student || !(await isPilot(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
+  const today = dayOf();
+  const day = Math.max(0, Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${levelStart(student)}T00:00:00Z`)) / DAY_MS));
+  const tracks = bankStates(student, await bankFor(student.level), day);
+  const usedToday = (student.planTests || []).filter(t => t.section === 'speaking' && t.date === today).length;
+  return { student, tracks, day, today, usedToday };
+}
+
+const lastTry = (student, key) => (student.planTests || [])
+  .filter(t => t.level === student.level && t.section === 'speaking' && t.key === key)
+  .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))[0] || null;
+
+/**
+ * Speaking practice (2026-12-02): the level's tracks and their questions. A
+ * question's text is sent only once it is open or passed, so the next days'
+ * questions stay unseen until their day.
+ */
+router.get('/speaking', async (req, res, next) => {
+  try {
+    const { student, tracks, day, usedToday } = await speakingFor(req);
+    res.json({
+      success: true,
+      data: {
+        level: student.level, day: day + 1, pass: SPEAKING_PASS, usedToday, limit: DAILY_ANSWER_LIMIT,
+        tracks: tracks.map(t => ({
+          part: t.part, name: t.name, max: t.max,
+          items: t.items.map(it => {
+            const seen = it.state === 'open' || it.state === 'passed';
+            const last = seen ? lastTry(student, it.key) : null;
+            return {
+              key: it.key, seq: it.seq, lesson: it.lesson, mockTitle: it.mockTitle, state: it.state,
+              best: it.best, attempts: it.attempts, teacher: it.teacher,
+              ...(seen ? {
+                text: it.text, topic: it.topic, pros: it.pros, cons: it.cons, prepTime: it.prepTime, answerTime: it.answerTime,
+                images: it.images.map(k => `/api/exam/images/${k}`),
+                last: last ? { band: last.band, max: last.max, feedback: last.feedback, tip: last.tip, transcript: last.transcript, date: last.date } : null
+              } : {})
+            };
+          })
+        }))
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+/** One recorded answer (field "audio", plus "seconds") → stored, transcribed, scored at once. */
+router.post('/speaking/:key', audioUpload.single('audio'), async (req, res, next) => {
+  try {
+    const { student, tracks, today, usedToday } = await speakingFor(req);
+    const item = tracks.flatMap(t => t.items).find(it => it.key === String(req.params.key));
+    if (!item) throw new APIError('Savol topilmadi', 404);
+    if (item.state === 'passed') throw new APIError('Bu savol allaqachon o‘tilgan', 400);
+    if (item.state === 'locked') throw new APIError(`Avval oldingi savolni ${SPEAKING_PASS} ball bilan o‘ting`, 400);
+    if (item.state === 'later') throw new APIError('Bu savol keyingi kunlarda ochiladi', 400);
+    if (usedToday >= DAILY_ANSWER_LIMIT) throw new APIError(`Bugungi limit tugadi (${DAILY_ANSWER_LIMIT} ta javob). Ertaga davom eting.`, 429);
+    if (!req.file?.buffer?.length) throw new APIError('Ovoz yozilmadi — mikrofonni tekshirib, qayta urinib ko‘ring', 400);
+
+    const contentType = (req.file.mimetype || 'audio/webm').split(';')[0].trim();
+    const ext = contentType.includes('mp4') ? 'mp4' : contentType.includes('ogg') ? 'ogg' : 'webm';
+    let audioKey = null;
+    try {
+      ({ audioKey } = await AudioStorageService.store(req.file.buffer, {
+        filename: `plan-speaking-${student._id}-${item.key.replace(':', '-')}.${ext}`,
+        contentType, studentId: req.user.id, resultId: `plan-${student._id}`, taskNumber: item.seq
+      }));
+    } catch (error) { console.warn('Plan speaking audio not stored:', error.message); }
+
+    const { text } = await TranscriptionService.transcribe(req.file.buffer, { filename: `answer.${ext}`, contentType });
+    const seconds = Number(req.body?.seconds) > 0 ? Math.min(600, Number(req.body.seconds)) : null;
+    const mark = await scoreAnswer(item, { transcript: text, seconds });
+
+    // Only the newest recording of a question is kept.
+    const previous = lastTry(student, item.key);
+    await CourseStudent.updateOne({ _id: student._id }, {
+      $push: {
+        planTests: {
+          level: student.level, section: 'speaking', item: item.seq, key: item.key, part: item.part,
+          band: mark.band, max: item.max, percent: Math.round((mark.band / item.max) * 100), right: mark.band, total: item.max,
+          transcript: String(text || '').slice(0, 4000), feedback: mark.feedback, tip: mark.tip, audioKey, seconds, date: today
+        }
+      }
+    });
+    if (previous?.audioKey && audioKey) {
+      AudioStorageService.delete(previous.audioKey).catch(() => {});
+      CourseStudent.updateOne({ _id: student._id, 'planTests._id': previous._id }, { $set: { 'planTests.$.audioKey': null } }).catch(() => {});
+    }
+
+    const best = Math.max(mark.band, item.best ?? 0);
+    res.json({
+      success: true,
+      data: { band: mark.band, max: item.max, percent: Math.round((mark.band / item.max) * 100), passed: best >= SPEAKING_PASS, best, feedback: mark.feedback, tip: mark.tip, transcript: text || '', pass: SPEAKING_PASS }
     });
   } catch (error) { next(error); }
 });

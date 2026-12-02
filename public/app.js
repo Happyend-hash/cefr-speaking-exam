@@ -8543,6 +8543,9 @@
     else if (s === 'materials') { p.folder = mt.folder || null; p.section = mt.section || ''; }
     else if (s === 'dm') p.id = so.withId;
     else if (s === 'person') p.id = so.personId;
+    else if (s === 'plan') p.sec = state.planSec || 'vocab';
+    else if (s === 'story') p.n = state.story?.n || null;
+    else if (s === 'plan-speak') p.part = spk.part || null;
     p.key = JSON.stringify(p);
     return p;
   }
@@ -8617,6 +8620,7 @@
       case 'duel': return openDuel();
       case 'plan': return openPlan(p.sec || 'vocab');
       case 'story': return p.n ? openStory(p.n) : openPlan('reading');
+      case 'plan-speak': return openSpeak(p.part);
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8688,7 +8692,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8865,7 +8869,8 @@
       materials: materialsScreen,
       'delete-account': deleteAccountScreen,
       plan: planScreen,
-      story: storyScreen
+      story: storyScreen,
+      'plan-speak': speakScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -10707,6 +10712,7 @@
     if (sec.key === 'reading' && p.reading?.stories?.length) return head + planReading(p) + coming;
     const marks = sec.marks || [];
     return `${head}
+      ${sec.key === 'speaking' && p.speaking?.tracks?.length ? planSpeaking(p) : ''}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
         <p class="muted" style="margin-bottom:10px">${PL_UZ.teacherMarks}</p>
         ${marks.length ? `<div class="pl-marks">${marks.map(m => `<div class="pl-mark"><span><b>${esc(m.label || sec.name)}</b><small>${esc(m.date.split('-').reverse().join('.'))}${m.note ? ` · ${esc(m.note)}` : ''}</small></span><b class="${m.percent >= 80 ? 'is-good' : m.percent >= 60 ? 'is-mid' : 'is-low'}">${m.percent === 0 ? 'qilinmadi' : `${m.percent}%`}</b></div>`).join('')}</div>` : `<p class="muted">${PL_UZ.noMarks}</p>`}
@@ -10852,6 +10858,220 @@
     if (t.action.type === 'vocab-unit') return startUnit(t.action.book, t.action.unit);
     if (t.action.type === 'xatolarim') { openVocabRace(); return openMistakeBook(t.action.book); }
     if (t.action.type === 'story') return openStory(t.action.n);
+    if (t.action.type === 'speaking') return openSpeak(t.action.part);
+  });
+
+  // ------------------------------------------------ speaking practice (2026-12-02)
+  //
+  // Questions from the site's own speaking mocks, one mock's questions a day.
+  // The student reads the question, gets the usual preparation time, then
+  // records; the answer is transcribed and scored at once. 4 (of 5; of 6 in
+  // Part 3) passes and opens the next question.
+
+  const SPK_UZ = {
+    rule: pass => `Har kuni bitta mockning savollari ochiladi. Savolni o‘qing, tayyorlaning va javobni yozib yuboring — natija darhol chiqadi. ${pass} ball va undan yuqori bo‘lsa, keyingi savol ochiladi. Qayta urinish mumkin.`,
+    start: 'Boshlash', prep: 'Tayyorlaning', speak: 'Gapiring', stop: 'Tugatish', scoring: 'Baholanmoqda…',
+    retry: 'Qayta urinish', next: 'Keyingi savol', list: 'Savollar', back: 'Speaking',
+    later: 'Bugungi savollar tugadi — keyingilari ertaga ochiladi. Barakalla!',
+    allDone: 'Bu bo‘limdagi barcha savollar o‘tildi!',
+    noMic: 'Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida mikrofonni yoqing.',
+    noRecorder: 'Bu brauzer ovoz yozishni qo‘llamaydi. Chrome orqali kiring.',
+    passed: 'O‘tdi! Keyingi savol ochildi.', notYet: pass => `O‘tish uchun ${pass} ball kerak. Maslahatni o‘qib, yana urinib ko‘ring.`,
+    transcript: 'Siz aytgan gaplar (avtomatik yozuv)',
+    state: { passed: 'o‘tdi', open: 'javob berish', locked: '', later: 'keyingi kunlarda' },
+    forLbl: 'FOR', againstLbl: 'AGAINST', teacher: 'ustoz belgiladi'
+  };
+  const spk = { part: null, data: null, key: null, phase: 'idle', result: null, error: '', rec: null, stream: null, chunks: [], timer: null, left: 0, started: 0 };
+
+  function planSpeaking(p) {
+    const cards = p.speaking.tracks.map(t => `<button class="pl-unit spk-track" data-spk-open="${esc(t.part)}">
+        <span class="pl-unit-n">${esc(t.part)}</span>
+        <span class="pl-unit-t"><b>${esc(t.name)} · ${t.total} ta savol</b><small>${t.passed} ta o‘tildi · bugungacha ${t.due} ta ochilgan</small></span>
+        <span class="pl-unit-r">${t.passed} / ${t.total}</span></button>`).join('');
+    return `<section class="pl-rule">${esc(SPK_UZ.rule(p.speaking.pass))}</section><div class="pl-units" style="padding:0;margin-bottom:12px">${cards}</div>`;
+  }
+
+  async function openSpeak(part = null) {
+    spkStop(false);
+    Object.assign(spk, { part, data: null, key: null, phase: 'idle', result: null, error: '' });
+    go('plan-speak');
+    try {
+      const data = await api('/plan/speaking');
+      spk.data = data;
+      const track = data.tracks.find(t => t.part === part) || data.tracks[0];
+      spk.part = track?.part || null;
+      spk.key = spkCurrent(track)?.key || null;
+    } catch (error) { spk.error = error.message; }
+    if (state.screen === 'plan-speak') render();
+  }
+
+  const spkTrack = () => spk.data?.tracks.find(t => t.part === spk.part) || null;
+  const spkCurrent = track => (track?.items || []).find(it => it.state === 'open') || null;
+  const spkItem = () => spkTrack()?.items.find(it => it.key === spk.key) || null;
+
+  function spkQuestion(it, track) {
+    const pics = (it.images || []).length ? `<div class="spk-pics">${it.images.map(u => `<img data-authsrc="${esc(u)}" alt="Rasm">`).join('')}</div>` : '';
+    const debate = track.part === '3' && ((it.pros || []).length || (it.cons || []).length)
+      ? `<div class="spk-debate"><div><b>${SPK_UZ.forLbl}</b><ul>${(it.pros || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b>${SPK_UZ.againstLbl}</b><ul>${(it.cons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : '';
+    return `${it.topic && track.part !== '1.2' ? `<p class="spk-topic">${esc(it.topic)}</p>` : ''}
+      <h1 class="spk-q">${esc(it.text)}</h1>${pics}${debate}`;
+  }
+
+  function spkResult(it, track) {
+    const r = spk.result || (it.last && spk.phase === 'idle' && it.attempts ? { ...it.last, passed: it.state === 'passed', fromLast: true } : null);
+    if (!r) return '';
+    const pass = spk.data.pass;
+    const next = spk.result?.passed ? track.items.find(x => x.seq === it.seq + 1) : null;
+    return `<section class="card spk-result ${r.passed ? 'is-pass' : 'is-fail'}" role="status">
+        <div class="spk-band"><b>${r.band}<small>/${r.max}</small></b><span>${spk.result ? (r.passed ? SPK_UZ.passed : SPK_UZ.notYet(pass)) : `Oxirgi urinish · ${esc((r.date || '').split('-').reverse().join('.'))}`}</span></div>
+        ${r.feedback ? `<p>${esc(r.feedback)}</p>` : ''}
+        ${r.tip ? `<p class="spk-tip">💡 ${esc(r.tip)}</p>` : ''}
+        ${r.transcript ? `<details class="spk-tr"><summary>${SPK_UZ.transcript}</summary><p>${esc(r.transcript)}</p></details>` : ''}
+        ${spk.result ? `<div class="row" style="gap:8px;flex-wrap:wrap">
+          ${r.passed ? '' : `<button class="btn" data-spk-retry>${SPK_UZ.retry}</button>`}
+          ${next && next.state === 'open' ? `<button class="btn" data-spk-item="${esc(next.key)}">${SPK_UZ.next}</button>` : ''}
+        </div>${r.passed && (!next || next.state !== 'open') ? `<p class="muted">${next ? SPK_UZ.later : SPK_UZ.allDone}</p>` : ''}` : ''}
+      </section>`;
+  }
+
+  function speakScreen() {
+    const back = `<button class="crumb" data-plan-sec="speaking">${icon('left')} ${SPK_UZ.back}</button>`;
+    if (spk.error && !spk.data) return `${back}<p class="error">${esc(spk.error)}</p>`;
+    if (!spk.data) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const track = spkTrack();
+    if (!track) return `${back}<p class="muted">${PL_UZ.soon}</p>`;
+    const tabs = spk.data.tracks.length > 1 ? `<div class="pl-tabs" role="tablist" style="--sec:#8a5a00">${spk.data.tracks.map(t => `<button role="tab" aria-selected="${t.part === track.part}" class="${t.part === track.part ? 'is-on' : ''}" data-spk-open="${esc(t.part)}">${esc(t.name)}</button>`).join('')}</div>` : '';
+    const it = spkItem();
+    let main = '';
+    if (it) {
+      const busy = spk.phase !== 'idle';
+      const control = spk.phase === 'prep' ? `<div class="spk-clock is-prep"><small>${SPK_UZ.prep}</small><b id="spk-clock">${spk.left}</b></div>`
+        : spk.phase === 'rec' ? `<div class="spk-clock is-rec"><small><span class="spk-dot"></span>${SPK_UZ.speak}</small><b id="spk-clock">${mmss(spk.left)}</b></div><button class="btn btn-block" data-spk-stop>${SPK_UZ.stop}</button>`
+          : spk.phase === 'busy' ? `<div class="spk-clock"><span class="spinner"></span><small>${SPK_UZ.scoring}</small></div>`
+            : it.state === 'open' && !spk.result ? `<button class="btn btn-block spk-go" data-spk-start>${icon('mic')} ${SPK_UZ.start}</button>
+              <p class="muted spk-times">Tayyorlanish ${it.prepTime} soniya · javob ${it.answerTime >= 60 ? mmss(it.answerTime) : `${it.answerTime} soniya`}</p>` : '';
+      main = `<section class="card spk-card">
+          <p class="pl-kicker" style="color:#8a5a00">${esc(track.name)} · ${it.seq}-savol · ${it.lesson}-kun · ${esc(it.mockTitle)}${it.best !== null && it.best !== undefined ? ` · eng yaxshi ${it.best}/${track.max}` : ''}</p>
+          ${spkQuestion(it, track)}
+          ${spk.error ? `<p class="error">${esc(spk.error)}</p>` : ''}
+          ${control}
+        </section>
+        ${busy ? '' : spkResult(it, track)}`;
+    } else {
+      const later = track.items.find(x => x.state === 'later');
+      main = `<section class="card spk-card"><p>${later ? SPK_UZ.later : track.items.every(x => x.state === 'passed') ? SPK_UZ.allDone : ''}</p></section>`;
+    }
+    const firstLocked = track.items.findIndex(x => x.state === 'locked' || x.state === 'later');
+    const shown = firstLocked < 0 ? track.items : track.items.slice(0, firstLocked + 2);
+    const rows = shown.map(x => {
+      const can = (x.state === 'open' || x.state === 'passed') && spk.phase === 'idle';
+      const right = x.best !== null && x.best !== undefined ? `${x.best}/${track.max}` : x.state === 'locked' || x.state === 'later' ? icon('lock') : '';
+      const note = x.teacher ? SPK_UZ.teacher : SPK_UZ.state[x.state] || '';
+      return `<${can ? 'button' : 'div'} class="pl-unit is-${x.state === 'open' && x.attempts ? 'retake' : x.state} ${x.key === spk.key ? 'is-current' : ''}" ${can ? `data-spk-item="${esc(x.key)}"` : ''}>
+        <span class="pl-unit-n">${x.seq}</span>
+        <span class="pl-unit-t"><b>${x.text ? esc(x.text) : `${x.seq}-savol`}</b><small>${x.lesson}-kun · ${esc(x.mockTitle)}${note ? ` · ${esc(note)}` : ''}</small></span>
+        <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
+    }).join('');
+    return `${back}${tabs}${main}
+      <section class="pl-block"><div class="pl-h"><h2>${SPK_UZ.list}</h2><span>${track.items.filter(x => x.state === 'passed').length} / ${track.items.length}</span></div>
+        <div class="pl-units spk-list" style="padding:0">${rows}${track.items.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${track.items.length - shown.length} ta savol keyinroq ochiladi</p>` : ''}</div></section>`;
+  }
+
+  /** Stop the clock, the recorder and the microphone; `keep` keeps what was recorded. */
+  function spkStop(keep) {
+    clearInterval(spk.timer);
+    spk.timer = null;
+    const rec = spk.rec;
+    spk.rec = null;
+    if (rec && rec.state !== 'inactive' && !keep) { rec.ondataavailable = null; rec.onstop = null; try { rec.stop(); } catch { /* stopped */ } }
+    if (!keep) { spk.stream?.getTracks().forEach(t => t.stop()); spk.stream = null; }
+    if (!keep && spk.phase !== 'busy') spk.phase = 'idle';
+    return rec;
+  }
+
+  function spkTick(onZero) {
+    clearInterval(spk.timer);
+    spk.timer = setInterval(() => {
+      if (state.screen !== 'plan-speak') { spkStop(false); return; }
+      spk.left = Math.max(0, spk.left - 1);
+      const el = document.getElementById('spk-clock');
+      if (el) el.textContent = spk.phase === 'rec' ? mmss(spk.left) : String(spk.left);
+      if (spk.left <= 0) onZero();
+    }, 1000);
+  }
+
+  async function spkStart() {
+    const it = spkItem();
+    if (!it || spk.phase !== 'idle') return;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { spk.error = SPK_UZ.noRecorder; return render(); }
+    stopVoicePlayback();
+    try { spk.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch { spk.error = SPK_UZ.noMic; return render(); }
+    Object.assign(spk, { error: '', result: null, phase: 'prep', left: it.prepTime || 5 });
+    render();
+    spkTick(spkRecord);
+  }
+
+  function spkRecord() {
+    const it = spkItem();
+    if (!it || !spk.stream) return spkStop(false);
+    const type = recorderType();
+    let rec;
+    try { rec = new MediaRecorder(spk.stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 32000 }); }
+    catch { spkStop(false); spk.error = SPK_UZ.noRecorder; return render(); }
+    Object.assign(spk, { rec, chunks: [], phase: 'rec', left: it.answerTime || 30, started: Date.now() });
+    rec.ondataavailable = e => { if (e.data?.size) spk.chunks.push(e.data); };
+    rec.start(250);
+    render();
+    spkTick(spkFinish);
+  }
+
+  async function spkFinish() {
+    const it = spkItem();
+    const rec = spkStop(true);
+    if (!rec || !it) return;
+    const seconds = Math.round((Date.now() - spk.started) / 1000);
+    spk.phase = 'busy';
+    render();
+    const blob = await new Promise(resolve => {
+      rec.onstop = () => resolve(new Blob(spk.chunks, { type: rec.mimeType || 'audio/webm' }));
+      try { rec.stop(); } catch { resolve(new Blob(spk.chunks, { type: rec.mimeType || 'audio/webm' })); }
+    });
+    spk.stream?.getTracks().forEach(t => t.stop());
+    spk.stream = null;
+    const form = new FormData();
+    const ext = (blob.type || '').includes('mp4') ? 'mp4' : (blob.type || '').includes('ogg') ? 'ogg' : 'webm';
+    form.append('audio', blob, `answer.${ext}`);
+    form.append('seconds', String(seconds));
+    try {
+      const res = await api(`/plan/speaking/${encodeURIComponent(it.key)}`, { method: 'POST', form });
+      spk.result = res;
+      spk.data = await api('/plan/speaking').catch(() => spk.data);
+      api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
+    } catch (error) { spk.error = error.message; }
+    spk.phase = 'idle';
+    if (state.screen === 'plan-speak') render();
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-spk-open], [data-spk-item], [data-spk-start], [data-spk-stop], [data-spk-retry]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.dataset.spkOpen) {
+      if (state.screen !== 'plan-speak') return openSpeak(el.dataset.spkOpen);
+      if (spk.phase !== 'idle') return;
+      spk.part = el.dataset.spkOpen; spk.key = spkCurrent(spkTrack())?.key || null; spk.result = null; spk.error = '';
+      return render();
+    }
+    if (el.dataset.spkItem) {
+      if (spk.phase !== 'idle') return;
+      spk.key = el.dataset.spkItem; spk.result = null; spk.error = '';
+      render();
+      return window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    if (el.hasAttribute('data-spk-start')) return spkStart();
+    if (el.hasAttribute('data-spk-stop')) return spkFinish();
+    if (el.hasAttribute('data-spk-retry')) { spk.result = null; spk.error = ''; return spkStart(); }
   });
 
   // ------------------------------------------------------ delete account

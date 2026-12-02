@@ -788,3 +788,42 @@ button.pl-unit:hover { border-color: var(--indigo-500); }
 .st-result b { font-family: var(--font-display); font-size: 26px; }
 .st-result.is-pass { border-color: #86efac; }
 .st-result.is-fail { border-color: #fca5a5; }
+
+/* Speaking practice in the study plan (2026-12-02) */
+.spk-card { display: flex; flex-direction: column; gap: 12px; border-color: #e8d5a8; }
+.spk-q { font-family: var(--font-display); font-size: 22px; line-height: 1.35; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.spk-topic { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.spk-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.spk-pics img { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--ground-2); }
+.spk-debate { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.spk-debate > div { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); }
+.spk-debate b { font-size: 12px; letter-spacing: .08em; }
+.spk-debate > div:first-child b { color: #15803d; } .spk-debate > div:last-child b { color: #b91c1c; }
+.spk-debate ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.spk-go { min-height: 52px; font-size: 16px; background: #8a5a00; border-color: #8a5a00; }
+.spk-go svg { width: 18px; height: 18px; }
+.spk-times { margin: 0; font-size: 13px; text-align: center; }
+.spk-clock { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; border-radius: 18px; background: var(--ground-2); }
+.spk-clock small { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+.spk-clock b { font-family: var(--font-display); font-size: 44px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.spk-clock.is-prep { background: var(--gold-tint); }
+.spk-clock.is-rec { background: rgba(185, 28, 28, .08); }
+.spk-clock.is-rec small { color: #b91c1c; }
+.spk-dot { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; animation: spk-pulse 1s ease-in-out infinite; }
+@keyframes spk-pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .spk-dot { animation: none; } }
+.spk-result { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.spk-result.is-pass { border-color: #86efac; }
+.spk-result.is-fail { border-color: #fca5a5; }
+.spk-result p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.spk-band { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.spk-band b { font-family: var(--font-display); font-size: 34px; letter-spacing: -0.03em; }
+.spk-band b small { font-size: 18px; color: var(--ink-soft); }
+.spk-band span { font-size: 14px; font-weight: 700; }
+.spk-result.is-pass .spk-band span { color: #15803d; } .spk-result.is-fail .spk-band span { color: #b91c1c; }
+.spk-tip { padding: 10px 12px; border-radius: 12px; background: var(--gold-tint); }
+.spk-tr summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.spk-tr p { margin-top: 6px; font-style: italic; color: var(--ink-soft); }
+.pl-unit.is-current { border-color: #8a5a00; box-shadow: 0 0 0 1px #8a5a00 inset; }
+.pl-unit.is-later { opacity: .6; }
+.spk-list .pl-unit-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

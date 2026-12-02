@@ -1598,6 +1598,14 @@
       ${units}
       ${p.reading?.stories?.length ? `<h4 style="margin-top:14px">Reading stories</h4>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${p.reading.stories.map(st => `<span class="spl-unit is-${st.passed ? 'passed' : st.attempts.length ? 'retake' : st.state}" title="${esc(st.title)}${st.attempts.length ? ` — attempts: ${st.attempts.join('%, ')}%` : ''}">S${st.n} ${st.best === null ? '' : `${st.best}%`}${st.passed ? '' : ` <button class="link-btn" data-spl-pass-story="${st.n}">pass</button>`}</span>`).join('')}</div>` : ''}
+      ${(p.speaking?.tracks || []).length ? `<h4 style="margin-top:14px">Speaking practice</h4>
+        <p class="muted" style="font-size:12.5px">${p.speaking.tracks.map(t => `${esc(t.name)}: ${t.passed} / ${t.total} passed (${t.due} open by today)`).join(' · ')} · a question passes at ${p.speaking.pass}.</p>
+        ${(p.speakingTries || []).length ? `<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${p.speakingTries.map((t, k) => `<div style="padding:8px 10px;border:1px solid var(--line, #e5e7eb);border-radius:10px;font-size:13.5px">
+          <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><b>Part ${esc(t.part)} · Q${t.item}</b><span class="muted">${esc(t.date)}</span><b style="color:${t.band >= p.speaking.pass ? '#15803d' : '#b91c1c'}">${t.band}/${t.max}</b>
+            ${t.band >= p.speaking.pass ? '' : `<button class="link-btn" data-spl-pass-speak="${esc(t.key)}">pass</button>`}
+            ${t.audioKey ? (state.splAudio?.[t.audioKey] ? `<audio controls src="${state.splAudio[t.audioKey]}" style="height:32px"></audio>` : `<button class="btn btn-ghost btn-sm" data-spl-listen="${esc(t.audioKey)}">▶ Listen</button>`) : ''}</div>
+          ${t.transcript ? `<div style="margin-top:4px;font-style:italic">“${esc(t.transcript)}”</div>` : ''}
+          ${t.feedback ? `<div class="muted" style="margin-top:2px">${esc(t.feedback)}</div>` : ''}</div>`).join('')}</div>` : '<p class="muted" style="font-size:13px">No answers yet.</p>'}` : ''}
       ${marks ? `<h4 style="margin-top:14px">Marks</h4>${marks}` : ''}
     </div>`;
   }
@@ -1638,6 +1646,18 @@
     root.querySelectorAll('[data-spl-pass-story]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;
       try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section: 'reading', unit: Number(el.dataset.splPassStory) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-pass-speak]').forEach(el => el.addEventListener('click', async () => {
+      const id = state.splDetail?.id;
+      try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section: 'speaking', key: el.dataset.splPassSpeak } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-listen]').forEach(el => el.addEventListener('click', async () => {
+      const key = el.dataset.splListen;
+      try {
+        const res = await fetch(`${API}/exam/audio/${key}`, { headers: { Authorization: `Bearer ${state.token}` } });
+        if (!res.ok) throw new Error(`Recording could not be loaded (${res.status})`);
+        setState({ splAudio: { ...(state.splAudio || {}), [key]: URL.createObjectURL(await res.blob()) } });
+      } catch (error) { setState({ error: error.message }); }
     }));
     root.querySelectorAll('[data-spl-unmark]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;

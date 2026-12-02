@@ -158,11 +158,21 @@ const planMarkSchema = new mongoose.Schema({
 /** One attempt at a study-plan test the site marks itself (a reading story; later grammar and videos). */
 const planTestSchema = new mongoose.Schema({
   level: { type: String, enum: LEVELS, required: true },
-  section: { type: String, enum: ['grammar', 'listening', 'reading'], required: true },
-  item: { type: Number, required: true, min: 1 },   // the story / unit / video number
+  section: { type: String, enum: ['grammar', 'listening', 'reading', 'speaking'], required: true },
+  item: { type: Number, required: true, min: 1 },   // the story / unit / video number; speaking: the question's place in its track
   percent: { type: Number, required: true, min: 0, max: 100 },
   right: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
+  // Speaking bank (2026-12-02): which question ("<examId>:<taskNumber>"), its band and the feedback.
+  key: { type: String, default: '' },
+  part: { type: String, default: '' },
+  band: { type: Number, default: null },
+  max: { type: Number, default: null },
+  transcript: { type: String, default: '', maxlength: 4000 },
+  feedback: { type: String, default: '', maxlength: 600 },
+  tip: { type: String, default: '', maxlength: 400 },
+  audioKey: { type: String, default: null },
+  seconds: { type: Number, default: null },
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ }
 }, { timestamps: true });
 
