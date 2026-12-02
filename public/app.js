@@ -8870,7 +8870,7 @@
       'delete-account': deleteAccountScreen,
       plan: planScreen,
       story: storyScreen,
-      'plan-speak': speakScreen
+      'plan-speak': planSpeakScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -10934,7 +10934,7 @@
       </section>`;
   }
 
-  function speakScreen() {
+  function planSpeakScreen() {
     const back = `<button class="crumb" data-plan-sec="speaking">${icon('left')} ${SPK_UZ.back}</button>`;
     if (spk.error && !spk.data) return `${back}<p class="error">${esc(spk.error)}</p>`;
     if (!spk.data) return `<div class="center-note"><span class="spinner"></span></div>`;
