@@ -539,7 +539,7 @@ export const VOCAB_RACE_UNITS_DESTINATION_B2 = [
     { word: 'effect', synonym: 'result', uz: 'ta\'sir, natija' },
     { word: 'result', synonym: 'effect', uz: 'natija' },
     { word: 'healthy', synonym: 'fit', uz: 'sog\'lom' },
-    { word: 'fit', synonym: 'healthy', uz: 'jismonan bақувват' },
+    { word: 'fit', synonym: 'healthy', uz: 'jismonan baquvvat' },
     { word: 'examine', synonym: 'check', uz: 'tekshirmoq' },
     { word: 'investigate', synonym: 'examine', uz: 'tergov qilmoq' },
     { word: 'infection', uz: 'infeksiya' },

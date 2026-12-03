@@ -1,3 +1,4 @@
+import { toLatinUz } from '../utils/uzLatin.js';
 import crypto from 'crypto';
 import { VOCAB_PACKS } from '../content/vocabPacks.js';
 
@@ -135,7 +136,7 @@ export class VocabRaceHub {
     for (const u of pack.units) {
       if (!wanted.has(String(u.id))) continue;
       const words = perUnit ? shuffle(u.words, this.random).slice(0, perUnit) : u.words;
-      for (const w of words) out.push({ unitId: String(u.id), word: w.word, pos: w.pos, synonym: w.synonym, uz: w.uz });
+      for (const w of words) out.push({ unitId: String(u.id), word: w.word, pos: w.pos, synonym: w.synonym, uz: toLatinUz(w.uz) });
     }
     return out;
   }

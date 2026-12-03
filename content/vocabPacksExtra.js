@@ -2132,7 +2132,7 @@ export const VOCAB_PACKS_EXTRA = [
           },
           {
             "word": "recognize",
-            "uz": "tanimоq; anglamoq"
+            "uz": "tanimoq; anglamoq"
           },
           {
             "word": "regular",
@@ -2218,7 +2218,7 @@ export const VOCAB_PACKS_EXTRA = [
           },
           {
             "word": "prove",
-            "uz": "isbоtlamoq"
+            "uz": "isbotlamoq"
           },
           {
             "word": "react",
@@ -5826,7 +5826,7 @@ export const VOCAB_PACKS_EXTRA = [
           },
           {
             "word": "fabric",
-            "uz": "matо"
+            "uz": "mato"
           },
           {
             "word": "highlands",
@@ -7194,7 +7194,7 @@ export const VOCAB_PACKS_EXTRA = [
           },
           {
             "word": "herd",
-            "uz": "podа"
+            "uz": "poda"
           },
           {
             "word": "initiate",
@@ -8126,7 +8126,7 @@ export const VOCAB_PACKS_EXTRA = [
           },
           {
             "word": "cyberspace",
-            "uz": "kiberfazо"
+            "uz": "kiberfazo"
           },
           {
             "word": "edit",

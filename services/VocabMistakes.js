@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import VocabMistake from '../models/VocabMistake.js';
+import { toLatinUz } from '../utils/uzLatin.js';
 
 /**
  * "Xatolarim" — every word a student got wrong in a vocabulary test, kept per
@@ -29,7 +30,7 @@ export function applyAnswer(entry, { correct, review, packTitle = '', unitId = '
       ...base,
       packTitle: packTitle || base.packTitle || '',
       unitId: unitId || base.unitId || '',
-      uz: uz || base.uz || '',
+      uz: toLatinUz(uz || base.uz || ''),
       misses: (base.misses || 0) + 1,
       lastMissedAt: now,
       reviewStreak: 0,
@@ -68,7 +69,7 @@ export async function recordAnswer(answer, now = new Date()) {
 }
 
 const view = d => ({
-  id: String(d._id), word: d.word, uz: d.uz, unitId: d.unitId, misses: d.misses,
+  id: String(d._id), word: d.word, uz: toLatinUz(d.uz), unitId: d.unitId, misses: d.misses,
   streak: d.reviewStreak || 0, lastMissedAt: d.lastMissedAt, learntAt: d.learntAt || null, learntBy: d.learntBy || ''
 });
 
@@ -132,7 +133,7 @@ export async function mistakesForUsers(userIds) {
   }
   for (const m of out.values()) {
     m.books = Object.values(m.books).sort((a, b) => b.open - a.open);
-    m.hardest = m.hardest.sort((a, b) => b.misses - a.misses).slice(0, 8).map(d => ({ word: d.word, uz: d.uz, misses: d.misses, book: d.packTitle }));
+    m.hardest = m.hardest.sort((a, b) => b.misses - a.misses).slice(0, 8).map(d => ({ word: d.word, uz: toLatinUz(d.uz), misses: d.misses, book: d.packTitle }));
   }
   return out;
 }
