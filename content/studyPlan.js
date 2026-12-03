@@ -21,6 +21,10 @@
 
 export const PLAN_MONTH_DAYS = 30;
 export const VOCAB_PASS = 85;
+// Jamshid, 2026-12-03: "for now open all vocabulary without locking, let students
+// submit even 30%". false = every unit open, any result counts as submitted
+// (once per unit, as for everyone); true = the 85% gate with Xatolarim and one retake.
+export const VOCAB_GATE = false;
 export const GRAMMAR_PASS = 70;
 export const READING_PASS = 80;
 export const LISTENING_PASS = 80;   // short videos: 4 of 5
@@ -74,4 +78,4 @@ export const STUDY_PLAN = {
   }
 };
 
-export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };
+export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };

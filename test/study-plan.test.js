@@ -30,26 +30,38 @@ test('the level starts with its period; one book a month, units spread over the 
   assert.deepEqual(unitsDue(A2, '2026-11-01', '2027-03-01'), [30, 20, 20]);
 });
 
-test('85% to pass; under it: learn the missed words, then one retake; then only the teacher', () => {
+test('with the gate on: 85% to pass; under it: learn the missed words, then one retake; then only the teacher', () => {
   const st = student();
   const book = A2[0].key;
   const unitId = A2[0].units[1].id;
   online(st, book, 1, 90);
   online(st, book, 2, 70);
-  let units = vocabUnits(st, A2, new Map([[`${book}|${unitId}`, 4]]))[0].units;
+  let units = vocabUnits(st, A2, new Map([[`${book}|${unitId}`, 4]]), true)[0].units;
   assert.equal(units[0].state, 'passed');
   assert.equal(units[1].state, 'learn');
   assert.equal(units[2].state, 'locked');
-  assert.match(vocabGate(st, A2, book, 2, new Map([[`${book}|${unitId}`, 4]])).reason, /4 ta so‘zni/);
-  assert.equal(vocabGate(st, A2, book, 2).ok, true, 'words learnt: the retake is open');
+  assert.match(vocabGate(st, A2, book, 2, new Map([[`${book}|${unitId}`, 4]]), true).reason, /4 ta so‘zni/);
+  assert.equal(vocabGate(st, A2, book, 2, new Map(), true).ok, true, 'words learnt: the retake is open');
   online(st, book, 2, 80, '2026-11-04');
-  units = vocabUnits(st, A2)[0].units;
+  units = vocabUnits(st, A2, new Map(), true)[0].units;
   assert.equal(units[1].state, 'stuck');
-  assert.equal(vocabGate(st, A2, book, 3).ok, false);
+  assert.equal(vocabGate(st, A2, book, 3, new Map(), true).ok, false);
   st.planPassed.push({ level: 'A2', section: 'vocab', book, unit: 2 });
-  units = vocabUnits(st, A2)[0].units;
+  units = vocabUnits(st, A2, new Map(), true)[0].units;
   assert.equal(units[1].state, 'passed');
   assert.equal(units[2].state, 'open', 'the teacher passing it opens the next unit');
+});
+
+test('for now (VOCAB_GATE off, 2026-12-03): every unit open, any result is submitted once', () => {
+  const st = student();
+  const book = A2[0].key;
+  online(st, book, 1, 30);
+  const units = vocabUnits(st, A2)[0].units;
+  assert.deepEqual(units.slice(0, 3).map(u => u.state), ['done', 'open', 'open']);
+  assert.equal(units[0].passed, true, '30% counts as submitted');
+  assert.equal(vocabUnits(st, A2)[2].units[5].state, 'open', 'even the last book is open');
+  assert.equal(vocabGate(st, A2, book, 5).ok, true);
+  assert.match(vocabGate(st, A2, book, 1).reason, /topshirilgan \(30%\)/);
 });
 
 test('section % counts everything due (not done = 0); overall averages the sections with something to count', async () => {

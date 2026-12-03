@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import { booksPerLevel, vocabSummary, dayOf } from './ParentPortal.js';
 import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent } from './CourseVocab.js';
 import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit } from './StudyPlan.js';
+import { VOCAB_GATE } from '../content/studyPlan.js';
 
 /**
  * "Uyga vazifani topshirish" (Jamshid, 2026-10-23): a website account the
@@ -71,7 +72,7 @@ export async function linkedCourseStudent(userId) {
  */
 export async function homeworkView(student, userId = null) {
   const { pilot, list } = await booksFor(student);
-  const base = { name: student.name, level: student.level, pilot };
+  const base = { name: student.name, level: student.level, pilot, gate: pilot && VOCAB_GATE };
   // Pilot (study plan): each unit's state — 85% to pass, Xatolarim, one retake.
   const states = pilot ? vocabUnits(student, list, await openMistakesByUnit(userId)) : null;
   if (!list.length) return { ...base, books: [], book: null, units: [], general: null, average: null };

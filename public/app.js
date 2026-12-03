@@ -7911,7 +7911,7 @@
             <span class="vr-unit-count">Avval Xatolarim: ${u.openMistakes} ta so‘z</span>
             <span class="vr-hw-pct is-low">${last}</span></button>`;
         }
-        const label = u.state === 'passed' ? `✓ ${u.teacher ? 'ustoz belgiladi' : 'o‘tdi'}` : u.state === 'stuck' ? 'Ustozingizga ayting' : '🔒';
+        const label = u.state === 'passed' ? `✓ ${u.teacher ? 'ustoz belgiladi' : 'o‘tdi'}` : u.state === 'done' ? `✓ ${GM_UZ.vrHwSubmitted}` : u.state === 'stuck' ? 'Ustozingizga ayting' : '🔒';
         return `<div class="vr-unit-row vr-hw-unit is-done ${u.state === 'locked' ? 'is-locked' : ''}">
           <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
           <span class="vr-unit-count">${label}</span>
@@ -7953,9 +7953,9 @@
       const bk = books.find(x => x.key === c.book) || books[0];
       const label = c.unit === 'general' ? GM_UZ.vrHwGeneral : `${c.unit}. ${bk.units.find(u => u.n === c.unit)?.title || ''}`;
       return `<section class="card gm-card vr-hw-before" role="alertdialog" aria-labelledby="vr-hw-before-t">
-        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeTitle : hw.pilot ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle)}</h2></div>
+        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeTitle : hw.gate ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle)}</h2></div>
         <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b></p>
-        <p>${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeBody : hw.pilot ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
+        <p>${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeBody : hw.gate ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
         <p class="muted">${esc(c.unit === 'general' ? GM_UZ.vrHwBeforeTipGeneral(bk.generalWords || 0) : GM_UZ.vrHwBeforeTip)}</p>
         <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
           <button class="btn" data-gm-hw-go ${vr.busy ? 'disabled' : ''}>${esc(GM_UZ.vrHwBeforeGo)}</button>
@@ -7966,8 +7966,8 @@
     return `<section class="card gm-card">
       <div class="gm-card-head"><span class="gm-icon is-indigo">${icon('flag')}</span><h2>${esc(several ? GM_UZ.vrHwTitle : books[0].title)}</h2></div>
       <p class="muted">${esc(hw.name)} · ${esc(hw.level)}${hw.average !== null && hw.average !== undefined ? ` · ${esc(GM_UZ.vrHwAvg(hw.average))}` : ''}</p>
-      <p class="muted">${esc(hw.pilot ? PL_UZ.vocabRule(85) : GM_UZ.vrHwHint)}</p>
-      <p class="vr-hw-note">⚠️ ${esc(hw.pilot ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
+      <p class="muted">${esc(hw.gate ? PL_UZ.vocabRule(85) : GM_UZ.vrHwHint)}</p>
+      <p class="vr-hw-note">⚠️ ${esc(hw.gate ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
       ${books.map(section).join('')}
     </section>`;
   }
@@ -10637,7 +10637,8 @@
     marked: 'Ustoz baholagan vazifalar',
     teacherMarks: 'Bu bo‘limni ustozingiz har bir uyga vazifadan keyin foizda baholaydi.',
     vocabRule: pass => `Har bir unitdan keyin natija chiqadi. Keyingi unit ${pass}% dan keyin ochiladi. ${pass}% dan past bo‘lsa — avval xato so‘zlarni Xatolarimda o‘rganasiz, keyin bir marta qayta topshirasiz.`,
-    state: { passed: 'o‘tdi', learn: 'Xatolarim', retake: 'qayta topshirish', stuck: 'ustozga ayting', open: 'topshirish', locked: '' },
+    state: { passed: 'o‘tdi', done: 'topshirildi', learn: 'Xatolarim', retake: 'qayta topshirish', stuck: 'ustozga ayting', open: 'topshirish', locked: '' },
+    vocabRuleOpen: 'Barcha unitlar ochiq. Har bir unit bir marta topshiriladi — natija qanday bo‘lishidan qat’i nazar ustozingizga yoziladi. Natijani umumiy test bilan oshirishingiz mumkin.',
     teacherPassed: 'ustoz belgiladi'
   };
   const plColor = key => ({ vocab: '#4f46e5', grammar: '#0f766e', listening: '#c2410c', reading: '#7c3aed', writing: '#0369a1', speaking: '#8a5a00', xatolarim: '#b91c1c' }[key] || '#4f46e5');
@@ -10735,7 +10736,7 @@
       const shown = firstLocked < 0 ? b.units : b.units.slice(0, firstLocked + 3);
       const hidden = b.units.length - shown.length;
       const units = shown.map(u => {
-        const right = u.state === 'passed' ? `${u.current ?? v.pass}%` : u.state === 'locked' ? icon('lock')
+        const right = u.state === 'passed' || u.state === 'done' ? `${u.current ?? v.pass}%` : u.state === 'locked' ? icon('lock')
           : u.attempts?.length ? `${u.attempts[u.attempts.length - 1]}%` : '';
         const note = u.state === 'learn' ? `Xatolarim: ${u.openMistakes} ta so‘z` : u.teacher ? PL_UZ.teacherPassed : PL_UZ.state[u.state] || '';
         const can = u.state === 'open' || u.state === 'retake';
@@ -10751,7 +10752,7 @@
         <div class="pl-units">${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
       </details>`;
     }).join('');
-    return `<section class="pl-rule">${esc(PL_UZ.vocabRule(v.pass || 85))}</section>${books}`;
+    return `<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 85))}</section>${books}`;
   }
 
   // ------------------------------------------------ reading stories (2026-12-02)

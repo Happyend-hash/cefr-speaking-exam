@@ -740,6 +740,7 @@ button.pl-unit:hover { border-color: var(--indigo-500); }
 .pl-unit-r { font-weight: 800; font-size: 14px; display: flex; align-items: center; }
 .pl-unit-r svg { width: 16px; height: 16px; color: var(--ink-faint); }
 .pl-unit.is-passed .pl-unit-n { background: #dcfce7; color: #166534; }
+.pl-unit.is-done .pl-unit-n { background: var(--ground-2); color: var(--ink); }
 .pl-unit.is-passed .pl-unit-r { color: #15803d; }
 .pl-unit.is-learn, .pl-unit.is-retake { border-color: #f6dc95; background: var(--gold-tint); }
 .pl-unit.is-learn .pl-unit-r, .pl-unit.is-retake .pl-unit-r, .pl-unit.is-stuck .pl-unit-r { color: #b91c1c; }

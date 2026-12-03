@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
-import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
+import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
@@ -110,7 +110,8 @@ export async function openMistakesByUnit(userId) {
  *  open     — not taken, the one before it passed: take it
  *  locked   — waiting for the unit before it
  */
-export function vocabUnits(student, books, mistakes = new Map()) {
+export function vocabUnits(student, books, mistakes = new Map(), gate = VOCAB_GATE) {
+  if (!gate) return openUnits(student, books);
   const out = [];
   let prevPassed = true;
   for (const b of books) {
@@ -135,13 +136,32 @@ export function vocabUnits(student, books, mistakes = new Map()) {
   return out;
 }
 
+/**
+ * Without the gate (VOCAB_GATE false): every unit is open; a unit with any
+ * result is submitted ("done", or "passed" at 85%+), and counts as done for
+ * the plan's pace. One submission per unit, as for every student.
+ */
+function openUnits(student, books) {
+  return books.map(b => ({
+    key: b.key, title: b.title,
+    units: b.units.map(u => {
+      const attempts = attemptsOf(student, b.key, u.n);
+      const current = currentUnitPercent(student, { unit: u.n, book: b.key, firstBook: books[0]?.key });
+      const teacher = Boolean(passedByTeacher(student, b.key, u.n));
+      const state = teacher || (current !== null && current >= VOCAB_PASS) ? 'passed' : current !== null ? 'done' : 'open';
+      return { n: u.n, id: u.id, title: u.title, words: u.words, attempts, current, passed: state !== 'open', teacher, state, openMistakes: 0 };
+    })
+  }));
+}
+
 /** Can this student start this unit now? { ok, reason } (the online homework calls it). */
-export function vocabGate(student, books, bookKey, unitN, mistakes = new Map()) {
-  const all = vocabUnits(student, books, mistakes);
+export function vocabGate(student, books, bookKey, unitN, mistakes = new Map(), gate = VOCAB_GATE) {
+  const all = vocabUnits(student, books, mistakes, gate);
   const u = all.find(b => b.key === bookKey)?.units.find(x => x.n === unitN);
   if (!u) return { ok: false, reason: 'Bu unit rejangizda yo‘q' };
   const why = {
     passed: `Bu unit o‘tilgan (${u.current ?? VOCAB_PASS}%)`,
+    done: `Bu unit topshirilgan (${u.current}%). Har bir unit bir marta topshiriladi — natijani umumiy test orqali oshirishingiz mumkin.`,
     stuck: 'Bu unitga ikki marta urinib ko‘rdingiz — ustozingizga ayting',
     learn: `Avval Xatolarimdagi ${u.openMistakes} ta so‘zni o‘rganing, keyin qayta topshirasiz`,
     locked: `Avval oldingi unitni ${VOCAB_PASS}% bilan topshiring`
@@ -342,7 +362,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   const next = vocab.flatMap(b => b.units.map(u => ({ ...u, book: b.key, bookTitle: b.title }))).find(u => !u.passed);
   if (next) {
     const label = `${next.bookTitle} — Unit ${next.n}`;
-    if (next.state === 'open') tasks.push({ section: 'vocab', title: label, sub: `${next.words} ta so‘z · o‘tish uchun ${VOCAB_PASS}%`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
+    if (next.state === 'open') tasks.push({ section: 'vocab', title: label, sub: VOCAB_GATE ? `${next.words} ta so‘z · o‘tish uchun ${VOCAB_PASS}%` : `${next.words} ta so‘z`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
     if (next.state === 'retake') tasks.push({ section: 'vocab', title: `${label} (qayta)`, sub: `Oxirgi imkoniyat · o‘tish uchun ${VOCAB_PASS}%`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
     if (next.state === 'learn') tasks.push({ section: 'xatolarim', title: `Unit ${next.n} dagi ${next.openMistakes} ta so‘zni o‘rganish`, sub: 'Keyin unitni bir marta qayta topshirasiz', action: { type: 'xatolarim', book: next.book }, cta: 'Takrorlash' });
     if (next.state === 'stuck') tasks.push({ section: 'vocab', title: `${label}: ${next.current ?? 0}%`, sub: 'Ikki urinish tugadi — ustozingizga ayting', action: null, cta: '' });
@@ -374,7 +394,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
   }
 
-  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS }, reading: { stories: reading, pass: READING_PASS },
+  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS },
     speaking: { pass: SPEAKING_PASS, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
 }
