@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
 import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
+import { VIDEOS_B2 } from '../content/videos/videosB2.js';
 import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
@@ -212,7 +213,7 @@ export function markStory(story, answers = []) {
 
 // ------------------------------------------------------------ listening: short videos
 
-const VIDEO_BOOKS = { B1: VIDEOS_B1 };
+const VIDEO_BOOKS = { B1: VIDEOS_B1, B2: VIDEOS_B2 };
 /** The level's short videos (empty when they are not chosen yet). */
 export const videosOf = level => VIDEO_BOOKS[planOf(level)?.listening?.videos] || [];
 

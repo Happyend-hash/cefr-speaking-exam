@@ -71,7 +71,7 @@ export const STUDY_PLAN = {
     vocab: ['essential-b2-words'],
     vocabComing: 'Reading analyses',
     grammar: { coming: 'Translate & Write C1' },
-    listening: { marks: 'CEFR mock — Listening' },
+    listening: { marks: 'CEFR mock — Listening', videos: 'B2' },   // content/videos/videosB2.js — 6 Minute English, 3 a week
     reading: { marks: 'CEFR mock — Reading' },
     writing: { marks: 'CEFR mock — Writing 1.1, 1.2, 2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 2 — 15 ta, Part 3 — 10 ta savol' }

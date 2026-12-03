@@ -5,12 +5,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
+import { VIDEOS_B2 } from '../content/videos/videosB2.js';
 import { videosOf, videoItems, markVideo, progress, recentActivity } from '../services/StudyPlan.js';
 
-test('every B1 video has a YouTube id, a week and 5 questions with a valid answer', () => {
-  assert.equal(VIDEOS_B1.length, 36);
+for (const [level, VIDEOS] of [['B1', VIDEOS_B1], ['B2', VIDEOS_B2]]) test(`every ${level} video has a YouTube id, a week and 5 questions with a valid answer`, () => {
+  assert.equal(VIDEOS.length, 36);
   const ids = new Set();
-  VIDEOS_B1.forEach((v, i) => {
+  VIDEOS.forEach((v, i) => {
     assert.equal(v.n, i + 1);
     assert.match(v.youtube, /^[\w-]{11}$/);
     assert.equal(v.week, Math.ceil(v.n / 3));
@@ -18,9 +19,15 @@ test('every B1 video has a YouTube id, a week and 5 questions with a valid answe
     for (const q of v.questions) assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, q.q);
     ids.add(v.youtube);
   });
-  assert.equal(ids.size, VIDEOS_B1.length, 'no video twice');
-  assert.deepEqual(videosOf('B1'), VIDEOS_B1);
+  assert.equal(ids.size, VIDEOS.length, 'no video twice');
+  assert.deepEqual(videosOf(level), VIDEOS);
+});
+
+test('B1 and B2 share no video; A1 and A2 have none yet', () => {
+  const b1 = new Set(VIDEOS_B1.map(v => v.youtube));
+  assert.ok(VIDEOS_B2.every(v => !b1.has(v.youtube)));
   assert.deepEqual(videosOf('A1'), []);
+  assert.deepEqual(videosOf('A2'), []);
 });
 
 test('4 of 5 passes and opens the next video; the teacher can pass one', () => {
