@@ -8,7 +8,7 @@ import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { videosOf, videoItems, markVideo, progress, recentActivity } from '../services/StudyPlan.js';
 
 test('every B1 video has a YouTube id, a week and 5 questions with a valid answer', () => {
-  assert.ok(VIDEOS_B1.length >= 10);
+  assert.equal(VIDEOS_B1.length, 36);
   const ids = new Set();
   VIDEOS_B1.forEach((v, i) => {
     assert.equal(v.n, i + 1);
@@ -51,7 +51,7 @@ test('the listening section counts the videos due (3 a week) with the teacher’
   assert.equal(l.pct, Math.round((50 + 70) / 2));
   assert.equal(l.state, 'on');
   assert.deepEqual(l.coming, []);
-  assert.match(l.now, /1 \/ 10 video/);
+  assert.match(l.now, new RegExp(`1 / ${VIDEOS_B1.length} video`));
   const task = p.today.find(t => t.section === 'listening' && !t.done);
   assert.deepEqual(task.action, { type: 'video', n: 2 });
   assert.equal(p.listening.videos.length, VIDEOS_B1.length);
