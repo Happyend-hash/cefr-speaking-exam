@@ -37,7 +37,9 @@ export function bookStatus(student, book, firstBook, today = dayOf()) {
   const nextDay = lastOnline ? addDaysTo(lastOnline, GENERAL_EVERY_DAYS) : null;
   return {
     missing,
-    generalOpen: missing.length === 0 && (!nextDay || today >= nextDay),
+    // 2026-12-03 (Jamshid): open before all units are done too — it fills the units
+    // without a result and only raises the others. Still once a week.
+    generalOpen: !nextDay || today >= nextDay,
     generalNextDay: nextDay && today < nextDay ? nextDay : null
   };
 }
@@ -113,7 +115,6 @@ export async function homeworkPlan(student, unit, bookKey = null, userId = null)
   const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: list[0].key, bookTitle: book.title, pilot };
   if (unit === 'general') {
     const st = bookStatus(student, book, list[0].key);
-    if (st.missing.length) throw new Error(`Umumiy test barcha unitlar topshirilgandan keyin ochiladi — yana ${st.missing.length} ta unit qoldi`);
     if (!st.generalOpen) throw new Error(`Umumiy testni haftada bir marta topshirish mumkin — keyingisi ${uzDate(st.generalNextDay)} dan`);
     return {
       packKey: book.key, unitIds: book.units.map(u => u.id), perUnit: book.generalPerUnit || GENERAL_WORDS_PER_UNIT,

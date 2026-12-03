@@ -6967,10 +6967,12 @@
     vrHwOptionDesc: book => (book ? `${book} — natija ustozingizga avtomatik yuboriladi` : 'Natija ustozingizga avtomatik yuboriladi'),
     vrHwBookDone: (d, n) => `${n} ta unitdan ${d} tasi`,
     vrHwTitle: 'Uyga vazifa',
-    vrHwHint: "Har bir unit bir marta topshiriladi — natija darhol ustozingizga yoziladi, qayta topshirib bo'lmaydi. Kitobdagi barcha unitlarni topshirgach, umumiy test ochiladi: u haftada bir marta, va faqat natijalarni oshiradi.",
+    vrHwHint: "Har bir unit bir marta topshiriladi — natija darhol ustozingizga yoziladi, qayta topshirib bo'lmaydi. Yoki barcha unitlarni bir yo'la «Umumiy test» bilan topshiring: u haftada bir marta, topshirilmagan unitlarni to'ldiradi va topshirilganlarini faqat oshiradi.",
     vrHwNoBook: "Ustozingiz hali darajangiz uchun kitob tanlamagan. Ustozingizga ayting.",
     vrHwGeneral: 'Umumiy test',
-    vrHwGeneralDesc: n => `Barcha unitlardan ${n} ta so'z — yaxshiroq natija unitlarga yoziladi`,
+    vrHwGeneralDesc: n => `Barcha unitlar bir yo'la: ${n} ta so'z — bo'sh unitlar to'ladi, yaxshiroq natija yoziladi`,
+    vrHwGeneralBeforeTitle: 'Umumiy test: barcha unitlar bir yo‘la',
+    vrHwGeneralBeforeBody: "Natija ustozingizga yoziladi: hali topshirilmagan unitlar shu testdagi natija bilan to'ldiriladi, topshirilgan unitlar esa faqat yaxshiroq bo'lsa oshadi. Umumiy testni haftada bir marta topshirish mumkin. Test o'rtasida internet uzilsa — ustozingizga ayting.",
     vrHwGeneralLocked: n => `${n} ta unit topshirilgach ochiladi`,
     vrHwGeneralWait: day => `Keyingisi ${day.split('-').reverse().join('.')} dan`,
     vrHwSubmitted: 'topshirildi',
@@ -7929,8 +7931,7 @@
         </button>`)).join('');
       // Older servers do not send generalOpen: then the test stays open, as before.
       const genOpen = b.generalOpen !== false;
-      const genNote = b.generalMissing > 0 ? GM_UZ.vrHwGeneralLocked(b.generalMissing)
-        : b.generalNextDay ? GM_UZ.vrHwGeneralWait(b.generalNextDay)
+      const genNote = b.generalNextDay ? GM_UZ.vrHwGeneralWait(b.generalNextDay)
           : GM_UZ.vrHwGeneralDesc(b.generalWords || 0);
       return `<div class="vr-hw-book ${open ? 'is-open' : ''}">
         ${several ? `<button class="vr-hw-book-head" data-gm-hwbook="${esc(b.key)}" aria-expanded="${open}">
@@ -7952,9 +7953,9 @@
       const bk = books.find(x => x.key === c.book) || books[0];
       const label = c.unit === 'general' ? GM_UZ.vrHwGeneral : `${c.unit}. ${bk.units.find(u => u.n === c.unit)?.title || ''}`;
       return `<section class="card gm-card vr-hw-before" role="alertdialog" aria-labelledby="vr-hw-before-t">
-        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(hw.pilot ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle)}</h2></div>
+        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeTitle : hw.pilot ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle)}</h2></div>
         <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b></p>
-        <p>${esc(hw.pilot ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
+        <p>${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeBody : hw.pilot ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
         <p class="muted">${esc(c.unit === 'general' ? GM_UZ.vrHwBeforeTipGeneral(bk.generalWords || 0) : GM_UZ.vrHwBeforeTip)}</p>
         <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
           <button class="btn" data-gm-hw-go ${vr.busy ? 'disabled' : ''}>${esc(GM_UZ.vrHwBeforeGo)}</button>

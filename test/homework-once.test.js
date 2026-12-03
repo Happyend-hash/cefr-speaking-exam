@@ -1,6 +1,6 @@
 /**
  * Uyga vazifa, one submission (2026-12-01): a unit is submitted once; the
- * whole-book test opens after every unit, once a week, and only raises units;
+ * whole-book test (open any time since 2026-12-03) is once a week, fills empty units and only raises done ones;
  * Xatolarim no longer raises homework results.
  */
 import test from 'node:test';
@@ -12,16 +12,19 @@ import { bookStatus, GENERAL_EVERY_DAYS } from '../services/CourseHomework.js';
 const BOOK = { key: 'bk', title: 'Book', units: [{ n: 1 }, { n: 2 }, { n: 3 }] };
 const student = () => ({ level: 'B1', vocab: [], vocabTests: [] });
 
-test('the whole-book test opens only when every unit has a result', () => {
+test('the whole-book test is open before all units are done, and fills the empty ones (2026-12-03)', () => {
   const st = student();
   recordUnitResult(st, { unit: 1, percent: 80, date: '2026-12-01', via: 'online', book: 'bk', firstBook: 'bk' });
-  recordUnitResult(st, { unit: 2, percent: 60, date: '2026-12-01', via: 'online', book: 'bk', firstBook: 'bk' });
   let s = bookStatus(st, BOOK, 'bk', '2026-12-01');
-  assert.deepEqual(s.missing, [3]);
-  assert.equal(s.generalOpen, false);
-  recordUnitResult(st, { unit: 3, percent: 40, date: '2026-12-02', via: 'online', book: 'bk', firstBook: 'bk' });
-  s = bookStatus(st, BOOK, 'bk', '2026-12-02');
+  assert.deepEqual(s.missing, [2, 3]);
   assert.equal(s.generalOpen, true);
+  recordGeneralTest(st, { date: '2026-12-02', perUnit: { 1: 70, 2: 90, 3: 55 }, via: 'online', book: 'bk', firstBook: 'bk', onlyRaise: true });
+  assert.equal(currentUnitPercent(st, { unit: 1, book: 'bk', firstBook: 'bk' }), 80, 'a done unit only rises');
+  assert.equal(currentUnitPercent(st, { unit: 2, book: 'bk', firstBook: 'bk' }), 90, 'an empty unit is filled');
+  assert.equal(currentUnitPercent(st, { unit: 3, book: 'bk', firstBook: 'bk' }), 55);
+  s = bookStatus(st, BOOK, 'bk', '2026-12-03');
+  assert.deepEqual(s.missing, []);
+  assert.equal(s.generalOpen, false, 'still once a week');
 });
 
 test('the whole-book test only raises units, and opens again after a week', () => {
