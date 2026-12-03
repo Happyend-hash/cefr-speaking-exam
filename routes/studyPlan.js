@@ -5,9 +5,9 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, progress, storiesOf, readingItems, markStory, levelStart } from '../services/StudyPlan.js';
+import { isPilot, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
-import { READING_PASS } from '../content/studyPlan.js';
+import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
 
 /**
@@ -75,6 +75,52 @@ router.post('/story/:n', async (req, res, next) => {
         ...mark, passed: item.passed, best: item.best, pass: READING_PASS,
         answers: item.passed ? story.questions.map(q => (q.type === 'mc' ? q.options[q.answer] : q.answer)) : null
       }
+    });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ listening: short videos
+
+/** The pilot student and one of their level's videos, if it is theirs to watch now. */
+async function videoFor(req) {
+  const student = await linkedCourseStudent(req.user.id);
+  if (!student || !(await isPilot(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
+  const videos = videosOf(student.level);
+  const n = Number(req.params.n);
+  const video = videos.find(x => x.n === n);
+  if (!video) throw new APIError('Video topilmadi', 404);
+  const item = videoItems(student, videos).find(x => x.n === n);
+  if (item.state === 'locked') throw new APIError('Avval oldingi videoning testini 4 / 5 bilan topshiring', 400);
+  return { student, video, item };
+}
+
+/** Listening (2026-12-03): a YouTube video and its 5 questions; the answers stay on the server. */
+router.get('/video/:n', async (req, res, next) => {
+  try {
+    const { video, item } = await videoFor(req);
+    res.json({
+      success: true,
+      data: {
+        n: video.n, title: video.title, week: video.week, youtube: video.youtube,
+        best: item.best, attempts: item.attempts.length, passed: item.passed, pass: LISTENING_PASS,
+        questions: video.questions.map((q, i) => ({ i, q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) }))
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+/** { answers: [...] } → the mark. The right answers are shown only once the video is passed. */
+router.post('/video/:n', async (req, res, next) => {
+  try {
+    const { student, video } = await videoFor(req);
+    const answers = Array.isArray(req.body?.answers) ? req.body.answers.slice(0, video.questions.length) : [];
+    const mark = markVideo(video, answers);
+    student.planTests.push({ level: student.level, section: 'listening', item: video.n, percent: mark.percent, right: mark.right, total: mark.total, date: dayOf() });
+    await student.save();
+    const item = videoItems(student, videosOf(student.level)).find(x => x.n === video.n);
+    res.json({
+      success: true,
+      data: { ...mark, passed: item.passed, best: item.best, pass: LISTENING_PASS, answers: item.passed ? video.questions.map(q => q.options[q.answer]) : null }
     });
   } catch (error) { next(error); }
 });

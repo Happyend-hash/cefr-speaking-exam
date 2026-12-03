@@ -8546,6 +8546,7 @@
     else if (s === 'plan') p.sec = state.planSec || 'vocab';
     else if (s === 'story') p.n = state.story?.n || null;
     else if (s === 'plan-speak') p.part = spk.part || null;
+    else if (s === 'video') p.n = state.video?.n || null;
     p.key = JSON.stringify(p);
     return p;
   }
@@ -8621,6 +8622,7 @@
       case 'plan': return openPlan(p.sec || 'vocab');
       case 'story': return p.n ? openStory(p.n) : openPlan('reading');
       case 'plan-speak': return openSpeak(p.part);
+      case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8692,7 +8694,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8870,7 +8872,8 @@
       'delete-account': deleteAccountScreen,
       plan: planScreen,
       story: storyScreen,
-      'plan-speak': planSpeakScreen
+      'plan-speak': planSpeakScreen,
+      video: videoScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -10713,6 +10716,7 @@
     const marks = sec.marks || [];
     return `${head}
       ${sec.key === 'speaking' && p.speaking?.tracks?.length ? planSpeaking(p) : ''}
+      ${sec.key === 'listening' && p.listening?.videos?.length ? planListening(p) : ''}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
         <p class="muted" style="margin-bottom:10px">${PL_UZ.teacherMarks}</p>
         ${marks.length ? `<div class="pl-marks">${marks.map(m => `<div class="pl-mark"><span><b>${esc(m.label || sec.name)}</b><small>${esc(m.date.split('-').reverse().join('.'))}${m.note ? ` · ${esc(m.note)}` : ''}</small></span><b class="${m.percent >= 80 ? 'is-good' : m.percent >= 60 ? 'is-mid' : 'is-low'}">${m.percent === 0 ? 'qilinmadi' : `${m.percent}%`}</b></div>`).join('')}</div>` : `<p class="muted">${PL_UZ.noMarks}</p>`}
@@ -10859,6 +10863,102 @@
     if (t.action.type === 'xatolarim') { openVocabRace(); return openMistakeBook(t.action.book); }
     if (t.action.type === 'story') return openStory(t.action.n);
     if (t.action.type === 'speaking') return openSpeak(t.action.part);
+    if (t.action.type === 'video') return openVideo(t.action.n);
+  });
+
+  // ------------------------------------------------ listening: short videos (2026-12-03)
+  //
+  // Watch a short YouTube video (BBC Learning English for B1), then answer 5
+  // questions; 4 of 5 opens the next video. Retakes allowed, like the stories.
+
+  function planListening(p) {
+    const l = p.listening;
+    const rows = l.videos.map(v => {
+      const can = v.state !== 'locked';
+      const right = v.passed ? (v.teacher && (v.best ?? 0) < l.pass ? '✓' : `${v.best}%`) : v.best !== null ? `${v.best}%` : v.state === 'locked' ? icon('lock') : '';
+      const note = v.passed ? (v.teacher ? PL_UZ.teacherPassed : 'o‘tdi') : v.attempts.length ? `${v.attempts.length} ta urinish · 4 / 5 kerak` : v.state === 'open' ? 'ko‘rish' : '';
+      return `<${can ? 'button' : 'div'} class="pl-unit is-${v.passed ? 'passed' : v.attempts.length ? 'retake' : v.state}" ${can ? `data-plan-video="${v.n}"` : ''}>
+        <span class="pl-unit-n">${v.n}</span>
+        <span class="pl-unit-t"><b>${esc(v.title)}</b><small>${v.week}-hafta${note ? ` · ${esc(note)}` : ''}</small></span>
+        <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
+    });
+    const firstLocked = l.videos.findIndex(v => v.state === 'locked');
+    const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
+    return `<section class="pl-rule">Qisqa videoni ko‘ring, keyin 5 ta savolga javob bering. 5 tadan 4 tasi to‘g‘ri bo‘lsa, keyingi video ochiladi. Videoni qayta ko‘rish va qayta urinish mumkin. Inglizcha subtitrlarni videoning “CC” tugmasi bilan yoqishingiz mumkin.</section>
+      <div class="pl-units" style="padding:0;margin-bottom:12px">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta video qulflangan</p>` : ''}</div>`;
+  }
+
+  async function openVideo(n) {
+    go('video', { video: null, videoResult: null, videoAnswers: {} });
+    try { setState({ video: await api(`/plan/video/${n}`) }); }
+    catch (error) { setState({ error: error.message, screen: 'plan', planSec: 'listening' }); }
+  }
+
+  function videoScreen() {
+    const v = state.video;
+    if (!v) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const res = state.videoResult;
+    const ans = state.videoAnswers || {};
+    const qs = v.questions.map(q => {
+      const mark = res ? (res.correct[q.i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '';
+      const right = res?.answers ? `<small class="st-right">To‘g‘ri javob: <b>${esc(res.answers[q.i])}</b></small>` : '';
+      return `<fieldset class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><legend>${q.i + 1}. ${esc(q.q)} ${mark}</legend>
+        <div class="st-opts">${q.options.map(o => `<label class="st-opt"><input type="radio" name="vq${q.i}" value="${o.id}" ${String(ans[q.i]) === String(o.id) ? 'checked' : ''} ${res ? 'disabled' : ''}><span>${esc(o.text)}</span></label>`).join('')}</div>${right}</fieldset>`;
+    }).join('');
+    const next = (state.plan?.listening?.videos || []).find(x => x.n === v.n + 1);
+    const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
+        <b>${res.right} / ${res.total}</b>
+        <span>${res.passed ? 'Barakalla! Video o‘tildi.' : 'O‘tish uchun 5 tadan 4 ta to‘g‘ri javob kerak. Videoni yana bir bor ko‘ring va qayta urinib ko‘ring.'}</span>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${res.passed && next ? `<button class="btn" data-plan-video="${next.n}">Keyingi video</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" data-video-retry="${v.n}">Qayta urinish</button>`}
+          <button class="btn btn-ghost" data-plan-sec="listening">Videolar</button>
+        </div></section>` : '';
+    return `<button class="crumb" data-plan-sec="listening">${icon('left')} Videolar</button>
+      ${result}
+      <article class="st vd">
+        <p class="pl-kicker" style="color:#c2410c">Listening · Video ${v.n} · ${v.week}-hafta${v.best !== null && v.best !== undefined ? ` · eng yaxshi natija ${v.best}%` : ''}</p>
+        <h1>${esc(v.title)}</h1>
+        <div class="vd-frame" id="vd-frame" data-persist="${esc(v.youtube)}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&modestbranding=1&cc_load_policy=0" title="${esc(v.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="muted vd-src">Video: BBC Learning English · 6 Minute English</p>
+      </article>
+      <form id="video-form" class="st-test">
+        <h2>Test · 5 ta savol</h2>
+        ${qs}
+        ${res ? '' : `<button class="btn btn-block" type="submit" ${state.videoBusy ? 'disabled' : ''}>${state.videoBusy ? 'Tekshirilmoqda…' : 'Tekshirish'}</button>`}
+      </form>`;
+  }
+
+  // A redraw (a new message, the error line) must not lose the chosen answers; the player itself survives via data-persist.
+  root.addEventListener('change', event => {
+    const m = event.target.name?.match(/^vq(\d+)$/);
+    if (m && state.screen === 'video') state.videoAnswers = { ...(state.videoAnswers || {}), [m[1]]: event.target.value };
+  });
+
+  root.addEventListener('submit', async event => {
+    if (event.target.id !== 'video-form') return;
+    event.preventDefault();
+    const v = state.video;
+    if (!v || state.videoBusy) return;
+    const form = event.target;
+    const answers = v.questions.map(q => form.querySelector(`input[name="vq${q.i}"]:checked`)?.value ?? null);
+    state.videoAnswers = Object.fromEntries(answers.map((a, i) => [i, a]));
+    const missing = answers.filter(a => a === null).length;
+    if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });
+    setState({ videoBusy: true, error: '' });
+    try {
+      const res = await api(`/plan/video/${v.n}`, { method: 'POST', body: { answers: answers.map(Number) } });
+      setState({ videoBusy: false, videoResult: res, video: { ...v, best: res.best } });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
+    } catch (error) { setState({ videoBusy: false, error: error.message }); }
+  });
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-plan-video], [data-video-retry]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    openVideo(Number(el.dataset.planVideo || el.dataset.videoRetry));
   });
 
   // ------------------------------------------------ speaking practice (2026-12-02)

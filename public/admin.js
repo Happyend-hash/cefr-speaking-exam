@@ -1606,6 +1606,8 @@
             ${t.audioKey ? (state.splAudio?.[t.audioKey] ? `<audio controls src="${state.splAudio[t.audioKey]}" style="height:32px"></audio>` : `<button class="btn btn-ghost btn-sm" data-spl-listen="${esc(t.audioKey)}">▶ Listen</button>`) : ''}</div>
           ${t.transcript ? `<div style="margin-top:4px;font-style:italic">“${esc(t.transcript)}”</div>` : ''}
           ${t.feedback ? `<div class="muted" style="margin-top:2px">${esc(t.feedback)}</div>` : ''}</div>`).join('')}</div>` : '<p class="muted" style="font-size:13px">No answers yet.</p>'}` : ''}
+      ${p.listening?.videos?.length ? `<h4 style="margin-top:14px">Listening videos</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${p.listening.videos.map(v => `<span class="spl-unit is-${v.passed ? 'passed' : v.attempts.length ? 'retake' : v.state}" title="${esc(v.title)}${v.attempts.length ? ` — attempts: ${v.attempts.join('%, ')}%` : ''}">V${v.n} ${v.best === null ? '' : `${v.best}%`}${v.passed ? '' : ` <button class="link-btn" data-spl-pass-video="${v.n}">pass</button>`}</span>`).join('')}</div>` : ''}
       ${marks ? `<h4 style="margin-top:14px">Marks</h4>${marks}` : ''}
     </div>`;
   }
@@ -1646,6 +1648,10 @@
     root.querySelectorAll('[data-spl-pass-story]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;
       try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section: 'reading', unit: Number(el.dataset.splPassStory) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-pass-video]').forEach(el => el.addEventListener('click', async () => {
+      const id = state.splDetail?.id;
+      try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section: 'listening', unit: Number(el.dataset.splPassVideo) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
     }));
     root.querySelectorAll('[data-spl-pass-speak]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;

@@ -138,7 +138,8 @@ app.use(
         // Sign in with Google: Google's button script, its frame and its styles.
         'connect-src': ["'self'", 'wss://generativelanguage.googleapis.com', 'https://accounts.google.com/gsi/'],
         'script-src': ["'self'", 'https://accounts.google.com/gsi/client'],
-        'frame-src': ["'self'", 'https://accounts.google.com/gsi/'],
+        // Study plan short videos (2026-12-03): YouTube's privacy-enhanced player.
+        'frame-src': ["'self'", 'https://accounts.google.com/gsi/', 'https://www.youtube-nocookie.com'],
         'style-src': ["'self'", 'https:', "'unsafe-inline'"]
       }
     },

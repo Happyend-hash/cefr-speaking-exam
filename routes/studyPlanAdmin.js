@@ -6,7 +6,7 @@ import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
 import { bankFor } from '../services/SpeakingBank.js';
-import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf } from '../services/StudyPlan.js';
+import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
 
 /**
@@ -140,6 +140,13 @@ router.post('/:id/passed', async (req, res, next) => {
       if (!item) throw new APIError('Choose a speaking question of this level', 400);
       s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'speaking' && p.book === key));
       s.planPassed.push({ level: s.level, section: 'speaking', book: key, unit: item.seq, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
+      await s.save();
+      return res.json({ success: true, data: { ok: true } });
+    }
+    if (req.body?.section === 'listening') {
+      if (!videosOf(s.level).some(x => x.n === unit)) throw new APIError('Choose a video of this level', 400);
+      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'listening' && p.unit === unit));
+      s.planPassed.push({ level: s.level, section: 'listening', unit, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
       await s.save();
       return res.json({ success: true, data: { ok: true } });
     }

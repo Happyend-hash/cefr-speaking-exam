@@ -23,6 +23,7 @@ export const PLAN_MONTH_DAYS = 30;
 export const VOCAB_PASS = 85;
 export const GRAMMAR_PASS = 70;
 export const READING_PASS = 80;
+export const LISTENING_PASS = 80;   // short videos: 4 of 5
 
 export const SECTIONS = [
   { key: 'vocab', name: 'Lug‘at', color: '#4f46e5' },
@@ -56,7 +57,7 @@ export const STUDY_PLAN = {
     months: 3,
     vocab: ['master-vocabulary-3', 'master-vocabulary-4', 'master-vocabulary-5'],
     grammar: { coming: 'Translate & Write B1, B2' },
-    listening: { marks: 'Listen and Write B1, B2', coming: 'Short video' },
+    listening: { marks: 'Listen and Write B1, B2', videos: 'B1' },   // content/videos/videosB1.js — 6 Minute English, 3 a week
     reading: { stories: 'B1' },          // content/stories/storiesB1.js — 36 stories, 3 a week
     writing: { marks: 'Letter writing 1.1, 1.2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.2 — 25 ta, Part 2 — 10 ta savol' }
@@ -73,4 +74,4 @@ export const STUDY_PLAN = {
   }
 };
 
-export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, GRAMMAR_PASS, READING_PASS };
+export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };

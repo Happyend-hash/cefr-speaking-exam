@@ -1,7 +1,8 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
-import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, READING_PASS } from '../content/studyPlan.js';
+import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
+import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
@@ -189,6 +190,35 @@ export function markStory(story, answers = []) {
   return { right, total: story.questions.length, percent: Math.round((right / story.questions.length) * 100), correct };
 }
 
+// ------------------------------------------------------------ listening: short videos
+
+const VIDEO_BOOKS = { B1: VIDEOS_B1 };
+/** The level's short videos (empty when they are not chosen yet). */
+export const videosOf = level => VIDEO_BOOKS[planOf(level)?.listening?.videos] || [];
+
+/** Each video with its attempts and state: passed / open / locked — like the stories. */
+export function videoItems(student, videos) {
+  let prevPassed = true;
+  return videos.map(v => {
+    const attempts = (student.planTests || [])
+      .filter(t => t.level === student.level && t.section === 'listening' && t.item === v.n)
+      .map(t => t.percent);
+    const best = attempts.length ? Math.max(...attempts) : null;
+    const teacher = (student.planPassed || []).some(p => p.level === student.level && p.section === 'listening' && p.unit === v.n);
+    const passed = teacher || (best !== null && best >= LISTENING_PASS);
+    const state = passed ? 'passed' : prevPassed ? 'open' : 'locked';
+    prevPassed = passed;
+    return { n: v.n, title: v.title, week: v.week, attempts, best, teacher, passed, state };
+  });
+}
+
+/** Mark a video test: `answers[i]` is the chosen option's original index. */
+export function markVideo(video, answers = []) {
+  const correct = video.questions.map((q, i) => Number(answers[i]) === q.answer);
+  const right = correct.filter(Boolean).length;
+  return { right, total: video.questions.length, percent: Math.round((right / video.questions.length) * 100), correct };
+}
+
 // ------------------------------------------------------------ the dashboard
 
 const marksOf = (student, section) => (student.planMarks || [])
@@ -262,6 +292,23 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     };
   }
 
+  // Listening (2026-12-03): short videos due so far (best attempt, not done = 0), averaged with the teacher's Listen & Write marks.
+  const videos = videosOf(level);
+  const listening = videoItems(student, videos);
+  let listeningSection = markSection('listening');
+  if (videos.length) {
+    const dueVideos = listening.filter(v => storyDue(videos.find(x => x.n === v.n), videos, day));
+    const behindVideos = dueVideos.filter(v => !v.passed).length;
+    const videoPct = dueVideos.length ? avg(dueVideos.map(v => (v.teacher ? Math.max(v.best ?? 0, LISTENING_PASS) : v.best ?? 0))) : null;
+    const both = [videoPct, listeningSection.pct].filter(v => v !== null);
+    listeningSection = {
+      ...listeningSection, active: true, pct: both.length ? avg(both) : null,
+      behind: behindVideos > 1 ? `${behindVideos} video orqada` : '',
+      now: `Short video · ${listening.filter(v => v.passed).length} / ${listening.length} video`,
+      coming: []
+    };
+  }
+
   // Speaking (2026-12-02): the question bank from the site's mocks, one mock's questions a day,
   // each scored at once; due so far, best band, not done = 0 — averaged with the teacher's marks, if any.
   const speaking = bankStates(student, await speakingTracks(level, bank), day);
@@ -279,11 +326,11 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     };
   }
 
-  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: markSection('listening'), reading: readingSection, writing: markSection('writing'), speaking: speakingSection };
+  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: listeningSection, reading: readingSection, writing: markSection('writing'), speaking: speakingSection };
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
-    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && speaking.length > 0);
+    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && speaking.length > 0) || (s.key === 'listening' && videos.length > 0);
     return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
   });
   const counted = sections.filter(s => s.pct !== null);
@@ -307,6 +354,13 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'reading' && t.date === today && t.percent >= READING_PASS)) {
     tasks.push({ section: 'reading', title: `Hikoya ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
   }
+  const nextVideo = listening.find(v => !v.passed);
+  if (nextVideo && nextVideo.state === 'open' && storyDue(videos.find(x => x.n === nextVideo.n), videos, day + 1)) {
+    tasks.push({ section: 'listening', title: `Video ${nextVideo.n}: “${nextVideo.title}”`, sub: `5 ta savol · o‘tish uchun 4 / 5${nextVideo.attempts.length ? ` · eng yaxshi natija ${nextVideo.best}%` : ''}`, action: { type: 'video', n: nextVideo.n }, cta: nextVideo.attempts.length ? 'Qayta' : 'Ko‘rish' });
+  }
+  for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'listening' && t.date === today && t.percent >= LISTENING_PASS)) {
+    tasks.push({ section: 'listening', title: `Video ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
+  }
   for (const t of speaking) {
     const nextQ = t.items.find(it => !it.passed);
     if (nextQ?.state === 'open') {
@@ -321,6 +375,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   }
 
   return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS }, reading: { stories: reading, pass: READING_PASS },
+    listening: { videos: listening, pass: LISTENING_PASS },
     speaking: { pass: SPEAKING_PASS, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
 }
 
@@ -338,6 +393,11 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
     if (t.level !== student.level || t.date < from) continue;
     if (t.section === 'speaking') {
       out.push({ date: t.date, section: 'speaking', title: `${name.speaking} · Part ${t.part} — ${t.item}-savol · ${t.band}/${t.max}`, percent: t.percent, passed: t.band >= SPEAKING_PASS, by: 'online' });
+      continue;
+    }
+    if (t.section === 'listening') {
+      const video = videosOf(student.level).find(x => x.n === t.item);
+      out.push({ date: t.date, section: 'listening', title: `${name.listening} · Video ${t.item}${video ? `: ${video.title}` : ''}`, percent: t.percent, passed: t.percent >= LISTENING_PASS, by: 'online' });
       continue;
     }
     const story = t.section === 'reading' ? storiesOf(student.level).find(x => x.n === t.item) : null;
@@ -358,4 +418,4 @@ export function summaryRow(p) {
   };
 }
 
-export default { storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
+export default { videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
