@@ -7,9 +7,10 @@ import assert from 'node:assert/strict';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { VIDEOS_B2 } from '../content/videos/videosB2.js';
 import { VIDEOS_A2 } from '../content/videos/videosA2.js';
+import { VIDEOS_A1 } from '../content/videos/videosA1.js';
 import { videosOf, videoItems, markVideo, progress, recentActivity } from '../services/StudyPlan.js';
 
-for (const [level, VIDEOS] of [['A2', VIDEOS_A2], ['B1', VIDEOS_B1], ['B2', VIDEOS_B2]]) test(`every ${level} video has a YouTube id, a week and 5 questions with a valid answer`, () => {
+for (const [level, VIDEOS] of [['A1', VIDEOS_A1], ['A2', VIDEOS_A2], ['B1', VIDEOS_B1], ['B2', VIDEOS_B2]]) test(`every ${level} video has a YouTube id, a week and 5 questions with a valid answer`, () => {
   assert.equal(VIDEOS.length, 36);
   const ids = new Set();
   VIDEOS.forEach((v, i) => {
@@ -24,10 +25,9 @@ for (const [level, VIDEOS] of [['A2', VIDEOS_A2], ['B1', VIDEOS_B1], ['B2', VIDE
   assert.deepEqual(videosOf(level), VIDEOS);
 });
 
-test('no video is used at two levels; A1 has none yet', () => {
-  const all = [...VIDEOS_A2, ...VIDEOS_B1, ...VIDEOS_B2].map(v => v.youtube);
+test('no video is used at two levels', () => {
+  const all = [...VIDEOS_A1, ...VIDEOS_A2, ...VIDEOS_B1, ...VIDEOS_B2].map(v => v.youtube);
   assert.equal(new Set(all).size, all.length);
-  assert.deepEqual(videosOf('A1'), []);
 });
 
 test('4 of 5 passes and opens the next video; the teacher can pass one', () => {

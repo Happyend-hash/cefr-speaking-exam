@@ -5,6 +5,7 @@ import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { VIDEOS_B2 } from '../content/videos/videosB2.js';
 import { VIDEOS_A2 } from '../content/videos/videosA2.js';
+import { VIDEOS_A1 } from '../content/videos/videosA1.js';
 import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
@@ -220,10 +221,11 @@ export function markStory(story, answers = []) {
 
 // ------------------------------------------------------------ listening: short videos
 
-const VIDEO_BOOKS = { A2: VIDEOS_A2, B1: VIDEOS_B1, B2: VIDEOS_B2 };
+const VIDEO_BOOKS = { A1: VIDEOS_A1, A2: VIDEOS_A2, B1: VIDEOS_B1, B2: VIDEOS_B2 };
 /** The level's short videos (empty when there are none), with the teacher's changes from the Admin panel. */
 export const videosOf = level => (videoBookOf(level) ? mergeContent('listening', videoBookOf(level), baseVideos(videoBookOf(level))) : []);
 const VIDEO_SOURCES = {
+  A1: { source: 'English for Beginner' },
   A2: { source: 'Teen Drama English', note: 'Savollar videodagi birinchi hikoya haqida — undan keyingi hikoyalar bonus.' },
   B1: { source: 'BBC Learning English · 6 Minute English' },
   B2: { source: 'BBC Learning English · 6 Minute English' }

@@ -17,7 +17,6 @@ test('with no changes the written lists are used as they are', () => {
   setPlanContent([]);
   assert.equal(videosOf('A2'), VIDEOS_A2);
   assert.equal(storiesOf('A2'), STORIES_A2);
-  assert.deepEqual(videosOf('A1'), []);
 });
 
 test('removing hides the item and the weeks close up; adding goes at the end with a new number', () => {
@@ -44,10 +43,11 @@ test('a removed added item still holds its number, so results never move to anot
   } finally { setPlanContent([]); }
 });
 
-test('a level with no written videos can get added ones (A1)', () => {
-  setPlanContent([{ section: 'listening', book: 'A1', n: 1, added: true, data: newVideo }]);
+test('a level with no written list can get added items (B2 stories)', () => {
+  const story = { title: 'S', text: ['x'], words: [], questions: [] };
+  setPlanContent([{ section: 'reading', book: 'B2', n: 1, added: true, data: story }]);
   try {
-    assert.deepEqual(videosOf('A1').map(x => [x.n, x.week, x.youtube]), [[1, 1, 'abcdefghijk']]);
+    assert.deepEqual(storiesOf('B2').map(x => [x.n, x.week, x.title]), [[1, 1, 'S']]);
   } finally { setPlanContent([]); }
 });
 
