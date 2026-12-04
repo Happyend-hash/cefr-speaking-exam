@@ -7,6 +7,7 @@ import {
 import { ensurePeriods, changeTerms, leave, restore, monthRegister, monthsOf, moveStudent, plannedMove, cancelPlannedMove, syncLevel } from '../services/CourseMonths.js';
 import { mistakesForUsers } from '../services/VocabMistakes.js';
 import { authorize } from '../middleware/auth.js';
+import { ensureLoginCodes, newLoginCode } from '../services/StudentLogin.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { sendPaymentReport } from '../services/PaymentReport.js';
 import { recordUnitResult, recordGeneralTest } from '../services/CourseVocab.js';
@@ -46,6 +47,7 @@ const row = (s, units = {}, books = {}, accounts = new Set(), mistakes = new Map
     teacherNoteAt: s.teacherNoteAt || null,
     family: familyOf(s),
     parentCode: s.parentCode,
+    loginCode: s.loginCode || '',
     active: s.active,
     hasPhoto: own || Boolean(fromAccount),
     photoVersion: own ? d.photoVersion : fromAccount ? `a${fromAccount}` : 0,
@@ -112,6 +114,7 @@ async function withPeriods(list) {
 }
 
 async function overview() {
+  await ensureLoginCodes().catch(error => console.error('Sign-in codes:', error.message));
   const list = await withPeriods(await CourseStudent.find({ removedAt: null }).select('-photo.data').sort({ name: 1 }));
   const month = monthOf();
   const units = await unitsPerLevel();
@@ -251,6 +254,7 @@ router.post('/', async (req, res, next) => {
     } else {
       Object.assign(doc, { familyId: _id, parentCode: await newParentCode() });
     }
+    doc.loginCode = newLoginCode([doc.parentCode]);
     if (req.body?.photo) {
       try { doc.photo = { ...readPhoto(req.body.photo), updatedAt: new Date() }; } catch (e) { throw new APIError(e.message, 400); }
     }
@@ -327,6 +331,16 @@ router.post('/:id/code', async (req, res, next) => {
       { _id: { $in: members.map(m => m._id) } },
       { $set: { parentCode: code, codeVersion: version, familyId: family } }
     );
+    res.json({ success: true, data: await overview() });
+  } catch (error) { next(error); }
+});
+
+/** A new sign-in code for this student (the old one stops working at once). */
+router.post('/:id/login-code', async (req, res, next) => {
+  try {
+    const s = await load(req.params.id);
+    s.loginCode = newLoginCode([s.loginCode, s.parentCode]);
+    await s.save();
     res.json({ success: true, data: await overview() });
   } catch (error) { next(error); }
 });

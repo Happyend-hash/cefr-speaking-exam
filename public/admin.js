@@ -3011,11 +3011,16 @@
    * A parent code, hidden as dots unless the teacher shows it: students often
    * see the teacher's screen. Tapping one shows just that code for 15 seconds.
    */
-  function csCode(s, big = false) {
-    const shown = state.csShowCodes || state.csReveal === s.id;
-    const text = shown ? `${s.parentCode.slice(0, 3)} ${s.parentCode.slice(3)}` : '••• •••';
-    return `<button type="button" class="cs-code-btn ${big ? 'is-big' : ''} ${shown ? 'is-shown' : ''}" data-cs-reveal="${esc(s.id)}"
-      title="${shown ? 'Hide the code' : 'Show this code'}" aria-label="${shown ? 'Hide parent code' : 'Show parent code'}">
+  function csCode(s, big = false, kind = 'parent') {
+    // kind 'login': the student's own sign-in code (2026-12-04), revealed on its own key
+    const key = kind === 'login' ? `L:${s.id}` : s.id;
+    const code = (kind === 'login' ? s.loginCode : s.parentCode) || '';
+    if (!code) return '<span class="muted">—</span>';
+    const shown = state.csShowCodes || state.csReveal === key;
+    const text = shown ? `${code.slice(0, 3)} ${code.slice(3)}` : '••• •••';
+    const what = kind === 'login' ? 'sign-in code' : 'parent code';
+    return `<button type="button" class="cs-code-btn ${big ? 'is-big' : ''} ${shown ? 'is-shown' : ''}" data-cs-reveal="${esc(key)}"
+      title="${shown ? 'Hide the code' : 'Show this code'}" aria-label="${shown ? `Hide ${what}` : `Show ${what}`}">
       <span class="cs-code-text">${esc(text)}</span><span class="cs-code-eye" aria-hidden="true">${shown ? '🙈' : '👁'}</span></button>`;
   }
 
@@ -3086,7 +3091,7 @@
         ${isOpen ? `<div id="cs-group-${level}" class="cs-group-body">
         ${state.csRoll === level ? rollCall(level, list) : ''}
         <div class="cs-table-wrap"><table class="cs-table">
-          <thead><tr><th></th><th>Name</th><th>${esc(csMonthName(data.month).split(' ')[0])} average</th><th>Homeworks</th><th>Speaking mocks</th><th>Attendance</th><th>Payment</th><th>Parent code</th></tr></thead>
+          <thead><tr><th></th><th>Name</th><th>${esc(csMonthName(data.month).split(' ')[0])} average</th><th>Homeworks</th><th>Speaking mocks</th><th>Attendance</th><th>Payment</th><th>Parent code</th><th title="The student signs in with their Gmail and this code">Sign-in code</th></tr></thead>
           <tbody>${list.map(s => {
             const open = state.csSel === s.id;
             return `<tr class="cs-tr ${open ? 'is-open' : ''} ${s.active ? '' : 'is-paused'}" data-cs-sel="${esc(s.id)}" tabindex="0">
@@ -3098,8 +3103,9 @@
                 <td class="cs-num">${s.attendance.lessons ? `${s.attendance.attended}/${s.attendance.lessons}${s.attendance.absent ? ` <span class="cs-miss">${s.attendance.absent} missed</span>` : ''}` : '<span class="muted">—</span>'}</td>
                 <td>${csPayBadge(s.payment)}</td>
                 <td class="cs-code-cell">${csCode(s)}</td>
+                <td class="cs-code-cell">${s.accountEmail ? csCode(s, false, 'login') : '<span class="muted" title="Link the student\'s Gmail first">no Gmail</span>'}</td>
               </tr>
-              ${open ? `<tr class="cs-panel-row"><td colspan="8">${studentPanel(s, { levelOptions, familyOptions, byId })}</td></tr>` : ''}`;
+              ${open ? `<tr class="cs-panel-row"><td colspan="9">${studentPanel(s, { levelOptions, familyOptions, byId })}</td></tr>` : ''}`;
           }).join('')}</tbody>
         </table></div>
         </div>` : ''}
@@ -3755,6 +3761,9 @@
         ${csGroupBox(s)}
         <label>Family <select data-cs-family="${esc(s.id)}">${familyOptions(s.id, '')}</select></label>
         <div class="cs-code-box"><span class="muted">Parent code</span>${csCode(s, true)}</div>
+        <div class="cs-code-box"><span class="muted">Student sign-in (Gmail + code)</span>${s.accountEmail
+          ? `<span style="font-weight:600">${esc(s.accountEmail)}</span> ${csCode(s, true, 'login')}`
+          : '<span class="muted">Link the student\'s Gmail below first.</span>'}</div>
         <form class="cs-account" data-cs-account="${esc(s.id)}">
           <label>Student's website account (Gmail)
             <input type="email" id="cs-account-input" maxlength="120" placeholder="student@gmail.com" value="${esc(state.csAccount ?? s.accountEmail ?? '')}" autocomplete="off"></label>
@@ -3766,7 +3775,9 @@
         </form>
         <div class="row" style="gap:6px;flex-wrap:wrap">
           <button class="btn btn-ghost btn-sm" data-cs-copy="${esc(s.parentCode)}" data-name="${esc(s.name)}">Copy message for parents</button>
-          <button class="btn btn-ghost btn-sm" data-cs-newcode="${esc(s.id)}" data-name="${esc(s.name)}">New code</button>
+          <button class="btn btn-ghost btn-sm" data-cs-newcode="${esc(s.id)}" data-name="${esc(s.name)}">New parent code</button>
+          ${s.accountEmail && s.loginCode ? `<button class="btn btn-ghost btn-sm" data-cs-copylogin="${esc(s.loginCode)}" data-email="${esc(s.accountEmail)}">Copy sign-in message for the student</button>
+          <button class="btn btn-ghost btn-sm" data-cs-newlogin="${esc(s.id)}" data-name="${esc(s.name)}">New sign-in code</button>` : ''}
           <button class="btn btn-ghost btn-sm" data-cs-active="${esc(s.id)}" data-active="${s.active ? '1' : ''}">${s.active ? 'Pause' : 'Turn back on'}</button>
           <button class="btn btn-ghost btn-sm cs-danger" data-cs-delete="${esc(s.id)}" data-name="${esc(s.name)}">Remove student</button>
         </div>
@@ -4137,6 +4148,15 @@
       const reason = prompt(`Remove ${el.dataset.name} from the group?\n\nThey move to the Archive with every month of payments and attendance kept, and leave the group lists. You can bring them back later.\n\nWhy are they leaving? (optional — e.g. moved, finished the course)`, '');
       if (reason === null) return;
       csCall(`/admin/course-students/${el.dataset.csDelete}`, { method: 'DELETE', body: { reason } }, `${el.dataset.name} moved to the Archive.`, { csSel: null, csArch: null });
+    }));
+    root.querySelectorAll('[data-cs-copylogin]').forEach(el => el.addEventListener('click', async () => {
+      const text = `Assalomu alaykum! Saytga kirish: ${location.origin}\nGmail: ${el.dataset.email}\nKod (parol o‘rniga): ${el.dataset.csCopylogin}\nKodni hech kimga bermang.`;
+      try { await navigator.clipboard.writeText(text); setState({ notice: 'Sign-in message copied — send it to the student.' }); }
+      catch { prompt('Copy this message for the student:', text); }
+    }));
+    root.querySelectorAll('[data-cs-newlogin]').forEach(el => el.addEventListener('click', () => {
+      if (!confirm(`Give ${el.dataset.name} a new sign-in code? The old code stops working at once (phones already signed in stay signed in).`)) return;
+      csCall(`/admin/course-students/${el.dataset.csNewlogin}/login-code`, { method: 'POST' }, 'New sign-in code made — send it to the student.');
     }));
     root.querySelectorAll('[data-cs-copy]').forEach(el => el.addEventListener('click', async () => {
       const text = `Assalomu alaykum! Farzandingizning ingliz tilidagi natijalarini shu yerda kuzatishingiz mumkin: ${location.origin}/ota-ona\nKod: ${el.dataset.csCopy}`;

@@ -217,6 +217,12 @@ const courseStudentSchema = new mongoose.Schema({
    * topshirish" in Vocabulary test and its results land here by themselves.
    */
   accountEmail: { type: String, trim: true, lowercase: true, default: '', index: true },
+  /**
+   * The student's own 6-digit sign-in code (2026-12-04, services/StudentLogin.js):
+   * with the Gmail above it signs in to the website. The teacher sees it in
+   * the Admin panel; the student cannot change it. Never shown to parents.
+   */
+  loginCode: { type: String, match: /^\d{6}$/ },
   // The teacher's own reminder about this student (2026-11-08). Only the teacher panel shows it — never the parents' page.
   teacherNote: { type: String, trim: true, maxlength: 1000, default: '' },
   teacherNoteAt: { type: Date, default: null },

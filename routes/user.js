@@ -10,6 +10,7 @@ import { voiceHub } from '../services/VoiceRooms.js';
 import { chatHub } from '../services/ChatRooms.js';
 import { invalidate as invalidateLeaderboard, fallbackName } from '../services/Leaderboard.js';
 import ExamResult, { CEFR_BANDS, MAX_SCORE, BELOW_B1 } from '../models/ExamResult.js';
+import { isCourseAccount } from '../services/StudentLogin.js';
 import AuthService from '../services/AuthService.js';
 import { APIError } from '../middleware/errorHandler.js';
 import DailyActivity from '../models/DailyActivity.js';
@@ -401,6 +402,9 @@ router.post('/change-password', async (req, res, next) => {
       throw new APIError('New password must be at least 8 characters', 400);
     }
 
+    if (await isCourseAccount(req.user.email)) {
+      throw new APIError('Course students sign in with the code from their teacher — the password cannot be changed.', 403, 'course_code');
+    }
     const result = await AuthService.changePassword(req.user.id, oldPassword, newPassword);
     res.json({ success: true, ...result });
   } catch (error) {

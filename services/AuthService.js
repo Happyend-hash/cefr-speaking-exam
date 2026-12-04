@@ -5,6 +5,7 @@ import { APIError } from '../middleware/errorHandler.js';
 import { sendMail, emailConfigured } from './EmailService.js';
 import { verifyGoogleIdToken } from './GoogleAuth.js';
 import { wasDeleted } from './AccountDeletion.js';
+import { CODE_RE, courseStudentFor, isCourseAccount, codesMatch, codeLocked, noteWrongCode, clearWrongCodes } from './StudentLogin.js';
 
 /** An email whose account was deleted before starts again without the free mocks. */
 async function noFreeMockAfterDeletion(user) {
@@ -323,9 +324,71 @@ class AuthService {
   }
 
   /**
-   * Login user and generate tokens
+   * Login user and generate tokens. A course student may sign in with their
+   * Gmail and the 6-digit code from the teacher instead of a password
+   * (services/StudentLogin.js); everyone else signs in exactly as before.
    */
   async login(email, password) {
+    const code = String(password ?? '').trim();
+    if (CODE_RE.test(code)) {
+      const student = await courseStudentFor(email);
+      if (student) {
+        if (codeLocked(email)) {
+          throw new APIError('Too many wrong codes — wait 15 minutes, or ask your teacher for your code.', 429, 'code_locked');
+        }
+        if (student.loginCode && codesMatch(student.loginCode, code)) {
+          clearWrongCodes(email);
+          return this.courseCodeSession(student);
+        }
+        // Not their code: it may still be an old 6-digit password.
+        try {
+          return await this.passwordLogin(email, password);
+        } catch (error) {
+          if (error.statusCode === 401) noteWrongCode(email);
+          throw error;
+        }
+      }
+    }
+    return this.passwordLogin(email, password);
+  }
+
+  /**
+   * Sign a course student in with the teacher's code: their account, made
+   * now if they have none yet (the teacher vouches for the Gmail, so it
+   * needs no emailed code).
+   */
+  async courseCodeSession(student) {
+    let user = await User.findOne({ email: student.accountEmail }).select('+password');
+    if (user) {
+      if (user.status === 'suspended') throw new APIError('This account has been suspended', 403);
+      if (!user.isEmailVerified) {
+        user.isEmailVerified = true;
+        user.emailVerificationToken = undefined;
+        user.emailVerificationExpires = undefined;
+        user.emailVerificationAttempts = 0;
+      }
+      if (user.status !== 'active') user.status = 'active';
+      return this.startSession(user);
+    }
+    const parts = String(student.name || '').split(/\s+/).filter(Boolean);
+    const firstName = (parts[0] || student.accountEmail.split('@')[0]).slice(0, 50);
+    const lastName = (parts.slice(1).join(' ') || firstName).slice(0, 50);
+    user = new User({
+      email: student.accountEmail,
+      firstName,
+      lastName,
+      password: crypto.randomBytes(24).toString('base64url'),
+      isEmailVerified: true,
+      emailVerificationRequired: true,
+      status: 'active'
+    });
+    await noFreeMockAfterDeletion(user);
+    await user.save();
+    return this.startSession(user);
+  }
+
+  /** Sign in with email and password (everyone, as before). */
+  async passwordLogin(email, password) {
     try {
       // Find user by email
       const user = await User.findOne({ email }).select('+password');
@@ -519,6 +582,8 @@ class AuthService {
 
     const user = await User.findOne({ email: address });
     if (!user || user.status === 'suspended') return generic;
+    // Course students keep the teacher's code and cannot reset the password (same answer, nothing sent).
+    if (await isCourseAccount(address)) return generic;
 
     if (user.passwordResetLastSentAt &&
         Date.now() - user.passwordResetLastSentAt.getTime() < RESEND_COOLDOWN_MS &&
@@ -571,6 +636,7 @@ class AuthService {
     const user = await User.findOne({ email: address }).select('+password');
     const invalid = new APIError('That code is not correct.', 400);
     if (!user || user.status === 'suspended' || !user.passwordResetToken) throw invalid;
+    if (await isCourseAccount(address)) throw invalid;
 
     if (!user.passwordResetExpires || user.passwordResetExpires < new Date()) {
       throw new APIError('This code has expired — request a new one.', 400);

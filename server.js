@@ -78,6 +78,7 @@ import { startMoveSync } from './services/CourseMoveSync.js';
 import courseStudentRoutes from './routes/courseStudents.js';
 import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
 import { startPlanContentSync } from './services/PlanContent.js';
+import { ensureLoginCodes } from './services/StudentLogin.js';
 import studyPlanRoutes from './routes/studyPlan.js';
 import expertPackRoutes, { filesRouter as expertFilesRoutes } from './routes/expertPack.js';
 import messageRoutes from './routes/messages.js';
@@ -297,6 +298,8 @@ mongoose.connect(MONGODB_URI)
     startStorySweep();
     // Study plan homework the teacher added or removed in the Admin panel.
     startPlanContentSync();
+    // Course students' own 6-digit sign-in codes (2026-12-04).
+    ensureLoginCodes().then(n => { if (n) console.log(`Sign-in codes made for ${n} course students`); }).catch(error => console.error('Sign-in codes failed:', error.message));
 
     resumeStuckMarking().catch(err => console.error('Startup marking-resume failed:', err.message));
     setInterval(() => {

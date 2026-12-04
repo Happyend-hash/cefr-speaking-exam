@@ -8965,9 +8965,10 @@
           </div>
           <div class="field">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" minlength="8"
+            <input id="password" name="password" type="password" ${isSignup ? 'minlength="8"' : ''}
                    autocomplete="${isSignup ? 'new-password' : 'current-password'}" required />
             ${isSignup ? '<span class="muted">At least 8 characters.</span>' : `
+            <span class="muted" style="display:block;margin-top:6px;font-size:13px">Kurs o‘quvchilari: Gmail va o‘qituvchingiz bergan 6 xonali kod bilan kiring.</span>
             <a href="#" data-action="forgot-password" style="display:inline-block;margin-top:6px;font-size:14px">
               Parolni unutdingizmi? / Forgot password?
             </a>`}
