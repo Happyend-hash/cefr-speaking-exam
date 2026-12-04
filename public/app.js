@@ -10873,7 +10873,7 @@
 
   // ------------------------------------------------ listening: short videos (2026-12-03)
   //
-  // Watch a short YouTube video (BBC Learning English for B1), then answer 5
+  // Watch a short YouTube video (Teen Drama English for A2, BBC Learning English for B1/B2), then answer 5
   // questions; 4 of 5 opens the next video. Retakes allowed, like the stories.
 
   function planListening(p) {
@@ -10925,7 +10925,8 @@
         <p class="pl-kicker" style="color:#c2410c">Listening · Video ${v.n} · ${v.week}-hafta${v.best !== null && v.best !== undefined ? ` · eng yaxshi natija ${v.best}%` : ''}</p>
         <h1>${esc(v.title)}</h1>
         <div class="vd-frame" id="vd-frame" data-persist="${esc(v.youtube)}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?rel=0&modestbranding=1&cc_load_policy=0" title="${esc(v.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <p class="muted vd-src">Video: BBC Learning English · 6 Minute English</p>
+        ${v.source ? `<p class="muted vd-src">Video: ${esc(v.source)}</p>` : ''}
+        ${v.note ? `<p class="muted vd-src"><b>${esc(v.note)}</b></p>` : ''}
       </article>
       <form id="video-form" class="st-test">
         <h2>Test · 5 ta savol</h2>

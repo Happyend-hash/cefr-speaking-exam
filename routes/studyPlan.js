@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo } from '../services/StudyPlan.js';
+import { isPilot, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -97,11 +97,11 @@ async function videoFor(req) {
 /** Listening (2026-12-03): a YouTube video and its 5 questions; the answers stay on the server. */
 router.get('/video/:n', async (req, res, next) => {
   try {
-    const { video, item } = await videoFor(req);
+    const { student, video, item } = await videoFor(req);
     res.json({
       success: true,
       data: {
-        n: video.n, title: video.title, week: video.week, youtube: video.youtube,
+        n: video.n, title: video.title, week: video.week, youtube: video.youtube, ...videoSource(student.level),
         best: item.best, attempts: item.attempts.length, passed: item.passed, pass: LISTENING_PASS,
         questions: video.questions.map((q, i) => ({ i, q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) }))
       }

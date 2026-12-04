@@ -78,7 +78,8 @@ test('section % counts everything due (not done = 0); overall averages the secti
   assert.equal(p.sections.find(s => s.key === 'grammar').pct, null, 'no content yet: not counted');
   const reading = p.sections.find(s => s.key === 'reading');
   assert.equal(reading.pct, 0, 'A2 stories 1–3 are due and not read');
-  assert.equal(p.overall, Math.round((vocab.pct + 70 + 0) / 3));
+  assert.equal(p.sections.find(s => s.key === 'listening').pct, 0, 'A2 videos 1–3 are due and not watched');
+  assert.equal(p.overall, Math.round((vocab.pct + 70 + 0 + 0) / 4));
   assert.equal(p.onPlan, false);
   assert.equal(p.today[0].action.unit, 4);
   assert.equal(p.month, 1);
