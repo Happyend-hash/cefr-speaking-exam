@@ -11,6 +11,7 @@ import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 import { bankFor, bankStates, SPEAKING_PASS } from './SpeakingBank.js';
+import { mergeContent } from './PlanContent.js';
 
 /**
  * The A1→B2 study plan dashboard (Jamshid, 2026-12-01; STUDY-PLAN.md).
@@ -174,8 +175,13 @@ export function vocabGate(student, books, bookKey, unitN, mistakes = new Map(), 
 // ------------------------------------------------------------ reading
 
 const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1 };
-/** The level's reading stories (empty when they are not written yet). */
-export const storiesOf = level => STORY_BOOKS[planOf(level)?.reading?.stories] || [];
+/** Which book of stories / videos a level uses: the plan's, or the level itself (for items added in the Admin panel). */
+export const storyBookOf = level => (planOf(level) ? planOf(level).reading?.stories || level : null);
+export const videoBookOf = level => (planOf(level) ? planOf(level).listening?.videos || level : null);
+export const baseStories = book => STORY_BOOKS[book] || [];
+export const baseVideos = book => VIDEO_BOOKS[book] || [];
+/** The level's reading stories (empty when there are none), with the teacher's changes from the Admin panel. */
+export const storiesOf = level => (storyBookOf(level) ? mergeContent('reading', storyBookOf(level), baseStories(storyBookOf(level))) : []);
 
 /** Is story `story` due by day `day` (0 = the first day)? Three a week: days 0, 2 and 4 of its week. */
 export function storyDue(story, stories, day) {
@@ -215,8 +221,8 @@ export function markStory(story, answers = []) {
 // ------------------------------------------------------------ listening: short videos
 
 const VIDEO_BOOKS = { A2: VIDEOS_A2, B1: VIDEOS_B1, B2: VIDEOS_B2 };
-/** The level's short videos (empty when they are not chosen yet). */
-export const videosOf = level => VIDEO_BOOKS[planOf(level)?.listening?.videos] || [];
+/** The level's short videos (empty when there are none), with the teacher's changes from the Admin panel. */
+export const videosOf = level => (videoBookOf(level) ? mergeContent('listening', videoBookOf(level), baseVideos(videoBookOf(level))) : []);
 const VIDEO_SOURCES = {
   A2: { source: 'Teen Drama English', note: 'Savollar videodagi birinchi hikoya haqida — undan keyingi hikoyalar bonus.' },
   B1: { source: 'BBC Learning English · 6 Minute English' },

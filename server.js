@@ -77,6 +77,7 @@ import { startPaymentReports } from './services/PaymentReport.js';
 import { startMoveSync } from './services/CourseMoveSync.js';
 import courseStudentRoutes from './routes/courseStudents.js';
 import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
+import { startPlanContentSync } from './services/PlanContent.js';
 import studyPlanRoutes from './routes/studyPlan.js';
 import expertPackRoutes, { filesRouter as expertFilesRoutes } from './routes/expertPack.js';
 import messageRoutes from './routes/messages.js';
@@ -294,6 +295,8 @@ mongoose.connect(MONGODB_URI)
     // Course students moved to another group "from next month" switch on the 1st.
     startMoveSync();
     startStorySweep();
+    // Study plan homework the teacher added or removed in the Admin panel.
+    startPlanContentSync();
 
     resumeStuckMarking().catch(err => console.error('Startup marking-resume failed:', err.message));
     setInterval(() => {

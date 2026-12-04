@@ -1568,7 +1568,8 @@
     return `<div class="card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
         <h2 style="font-size:18px">Study plan · ${esc(d.level)}</h2>
-        <div class="row" style="gap:6px">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${l}</button>`).join('')}</div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${l}</button>`).join('')}
+          <button class="btn btn-sm ${state.splShowContent ? '' : 'btn-ghost'}" data-spl-content>${state.splShowContent ? 'Hide homework list' : 'Homework list'}</button></div>
       </div>
       <p class="muted" style="margin-top:6px">Pilot: only the students below see "Mening rejam". Your test profile is always in it (link it to a course student by its Gmail). Vocabulary books: ${d.books.map(b => esc(b.title)).join(' → ')}.</p>
       ${pilots.length ? `<div style="overflow-x:auto;margin-top:12px"><table class="spl-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th style="color:${x.color}">${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Plan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
@@ -1576,7 +1577,120 @@
       ${others.length ? `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><label for="spl-add" class="muted" style="font-size:13px">Add to the pilot</label>
         <select id="spl-add">${others.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.account ? '' : ' (no Gmail linked)'}</option>`).join('')}</select>
         <button class="btn btn-ghost btn-sm" data-spl-add>Add</button></div>` : ''}
-    </div>${markBox}${detail}`;
+    </div>${state.splShowContent ? splContentCard() : ''}${markBox}${detail}`;
+  }
+
+  /*
+   * The plan's homework list (2026-12-04): everything the level's plan gives,
+   * to check it all landed; stories and videos can be removed (hidden —
+   * results kept, Restore brings them back) and new ones added.
+   */
+  async function splContentLoad(level) {
+    try {
+      setState({ splContent: await api(`/admin/study-plan/content?level=${encodeURIComponent(level || state.spl?.level || 'A2')}`), splView: null });
+    } catch (error) { setState({ error: error.message }); }
+  }
+
+  const SPL_SEC_NAME = { reading: 'story', listening: 'video' };
+  const splBlankQ = section => ({ type: 'mc', q: '', options: section === 'listening' ? ['', '', ''] : ['', '', '', ''], answer: 0, gap: '' });
+  const splNewDraft = section => ({ section, title: '', youtube: '', grammar: '', text: '', words: '', questions: Array.from({ length: 5 }, () => splBlankQ(section)) });
+
+  function splDraftForm(dr) {
+    const isVideo = dr.section === 'listening';
+    const qs = dr.questions.map((q, i) => `<fieldset class="spl-q">
+        <legend><b>Question ${i + 1}</b>
+          ${isVideo ? '' : `<select data-dr-q="${i}" data-dr-f="type" aria-label="Question ${i + 1} type"><option value="mc" ${q.type === 'mc' ? 'selected' : ''}>Choose an option</option><option value="gap" ${q.type === 'gap' ? 'selected' : ''}>Type the word (gap)</option></select>`}
+          ${!isVideo && dr.questions.length > 5 ? `<button type="button" class="link-btn" data-dr-del="${i}">remove</button>` : ''}</legend>
+        <input data-dr-q="${i}" data-dr-f="q" value="${esc(q.q)}" placeholder="${q.type === 'gap' ? 'Sentence with ___ for the gap' : 'Question'}" aria-label="Question ${i + 1}">
+        ${q.type === 'gap' ? `<label class="muted" style="font-size:12.5px">Answer <input data-dr-q="${i}" data-dr-f="gap" value="${esc(q.gap)}" style="width:200px"></label>`
+          : `<div class="spl-opts">${q.options.map((o, j) => `<label class="spl-opt"><input type="radio" name="dr-a${i}" data-dr-q="${i}" data-dr-f="answer" value="${j}" ${q.answer === j ? 'checked' : ''} aria-label="Option ${j + 1} is right">
+            <input data-dr-q="${i}" data-dr-f="o${j}" value="${esc(o)}" placeholder="Option ${j + 1}${j >= 2 && !isVideo ? ' (optional)' : j >= 2 ? '' : ''}"></label>`).join('')}</div>`}
+      </fieldset>`).join('');
+    return `<div class="spl-draft" id="spl-draft">
+      <h4>New ${SPL_SEC_NAME[dr.section]} · added at the end of the ${esc(state.splContent.level)} list</h4>
+      <label class="spl-field">Title <input data-dr="title" value="${esc(dr.title)}" maxlength="120"></label>
+      ${isVideo ? `<label class="spl-field">YouTube link <input data-dr="youtube" value="${esc(dr.youtube)}" placeholder="https://www.youtube.com/watch?v=…"></label>`
+        : `<label class="spl-field">Grammar (optional) <input data-dr="grammar" value="${esc(dr.grammar)}" maxlength="120"></label>
+          <label class="spl-field">Story text <small class="muted">— an empty line between paragraphs</small><textarea data-dr="text" rows="8">${esc(dr.text)}</textarea></label>
+          <label class="spl-field">Words (optional) <small class="muted">— one per line: <code>remote - chekka, uzoq</code></small><textarea data-dr="words" rows="4">${esc(dr.words)}</textarea></label>`}
+      <p class="muted" style="font-size:12.5px">${isVideo ? '5 questions. Tick the right option; the site shuffles the options. 4 of 5 passes.' : '5–10 questions. Tick the right option, or choose “gap” and type the answer (case and final full stop do not matter). 80% passes.'}</p>
+      ${qs}
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+        ${!isVideo && dr.questions.length < 10 ? '<button type="button" class="btn btn-ghost btn-sm" data-dr-addq>+ Question</button>' : ''}
+        <button type="button" class="btn btn-sm" data-dr-save ${state.splSaving ? 'disabled' : ''}>${state.splSaving ? 'Saving…' : `Add ${SPL_SEC_NAME[dr.section]}`}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-dr-cancel>Cancel</button>
+      </div>
+    </div>`;
+  }
+
+  function splViewBox(v) {
+    const it = v.item;
+    const qs = (it.questions || []).map((q, i) => `<li>${esc(q.q)}${q.type === 'gap' ? ` — <b>${esc(q.answer)}</b>` : `<ul>${q.options.map((o, j) => `<li ${j === q.answer ? 'style="font-weight:700;color:#166534"' : ''}>${j === q.answer ? '✓ ' : ''}${esc(o)}</li>`).join('')}</ul>`}</li>`).join('');
+    return `<div class="spl-view" id="spl-view">
+      <div class="row" style="justify-content:space-between;gap:8px"><h4>${v.section === 'listening' ? 'Video' : 'Story'} ${it.n} · ${esc(it.title)}${it.removed ? ' <span class="tag">removed</span>' : ''}</h4><button class="btn btn-ghost btn-sm" data-spl-view-close>Close</button></div>
+      ${it.youtube ? `<p><a href="https://www.youtube.com/watch?v=${encodeURIComponent(it.youtube)}" target="_blank" rel="noopener">Open on YouTube ↗</a></p>` : ''}
+      ${it.grammar ? `<p class="muted">Grammar: ${esc(it.grammar)}</p>` : ''}
+      ${(it.text || []).length ? `<details><summary>Story text (${it.text.length} paragraphs)</summary>${it.text.map(p => `<p style="margin-top:6px">${esc(p)}</p>`).join('')}</details>` : ''}
+      ${(it.words || []).length ? `<p class="muted" style="margin-top:6px">Words: ${it.words.map(w => `${esc(w.en)} – ${esc(w.uz)}`).join(' · ')}</p>` : ''}
+      <ol style="margin-top:8px;display:grid;gap:6px">${qs}</ol>
+    </div>`;
+  }
+
+  function splContentCard() {
+    const c = state.splContent;
+    if (!c || c.level !== state.spl?.level) {
+      // one try per level; a failed load shows a button instead of retrying in a loop
+      if (state.splContentTried !== state.spl?.level) { state.splContentTried = state.spl?.level; setTimeout(() => splContentLoad(), 0); }
+      else return '<div class="card" style="margin-top:16px"><button class="btn btn-sm" data-spl-content-reload>Load the homework list</button></div>';
+      return '<div class="card" style="margin-top:16px"><span class="spinner"></span></div>';
+    }
+    const results = x => (x.tries ? `${plural(x.students, 'student')} · ${plural(x.tries, 'try', 'tries')}` : '<span class="muted">—</span>');
+    const list = (section, sec) => {
+      const isVideo = section === 'listening';
+      const rows = sec.items.map(x => `<tr>
+          <td class="cs-num">${x.week}</td><td class="cs-num">${x.n}</td>
+          <td>${esc(x.title)}${x.added ? ' <span class="tag">added</span>' : ''}${isVideo && x.youtube ? ` <a href="https://www.youtube.com/watch?v=${encodeURIComponent(x.youtube)}" target="_blank" rel="noopener" class="muted" style="font-size:12px">YouTube ↗</a>` : ''}</td>
+          <td class="cs-num ${x.questions === (isVideo ? 5 : x.questions) && x.questions >= 5 ? '' : 'spl-behind'}">${x.questions}</td>
+          <td style="font-size:12.5px">${results(x)}</td>
+          <td style="white-space:nowrap"><button class="link-btn" data-spl-view="${section}|${x.n}">View</button> · <button class="link-btn" data-spl-remove="${section}|${x.n}" data-title="${esc(x.title)}" data-tries="${x.tries}">Remove</button></td>
+        </tr>`).join('');
+      const removed = sec.removed.length ? `<details style="margin-top:8px"><summary>Removed (${sec.removed.length})</summary>
+          ${sec.removed.map(x => `<div class="row" style="gap:8px;align-items:center;font-size:13.5px;margin-top:4px"><span>#${x.n} · ${esc(x.title)}${x.tries ? ` <span class="muted">(${results(x)} kept)</span>` : ''}</span><button class="link-btn" data-spl-view="${section}|${x.n}">View</button><button class="link-btn" data-spl-restore="${section}|${x.n}">Restore</button></div>`).join('')}
+        </details>` : '';
+      const draft = state.splDraft?.section === section ? splDraftForm(state.splDraft) : '';
+      const view = state.splView?.section === section ? splViewBox(state.splView) : '';
+      return `<h3 class="spl-h">${isVideo ? 'Listening · short videos' : 'Reading · stories'} <span class="muted" style="font-weight:600;font-size:13px">${plural(sec.items.length, isVideo ? 'video' : 'story', isVideo ? 'videos' : 'stories')} · ${plural(Math.max(0, ...sec.items.map(x => x.week), 0), 'week')}${sec.added ? ` · ${sec.added} added` : ''}${sec.removed.length ? ` · ${sec.removed.length} removed` : ''}${isVideo && sec.source ? ` · ${esc(sec.source)}` : ''}</span></h3>
+        ${sec.marks ? `<p class="muted" style="font-size:12.5px">Also marked by hand: ${esc(sec.marks)}</p>` : ''}
+        ${sec.items.length ? `<div style="overflow-x:auto;max-height:460px;overflow-y:auto;margin-top:6px"><table class="spl-table spl-ctable"><thead><tr><th>Week</th><th>#</th><th>Title</th><th>Questions</th><th>Results</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+          : `<p class="muted" style="margin-top:6px">No ${isVideo ? 'videos' : 'stories'} at ${esc(c.level)} yet.</p>`}
+        ${removed}${view}
+        ${draft || `<button class="btn btn-ghost btn-sm" style="margin-top:8px" data-spl-new="${section}">+ Add ${isVideo ? 'video' : 'story'}</button>`}`;
+    };
+    const vocabUnits = c.vocab.reduce((a, b) => a + b.units, 0);
+    const chip = (ok, text, part = false) => `<span class="spl-chip ${ok ? 'is-ok' : part ? 'is-part' : 'is-none'}">${ok ? '✓' : part ? '◐' : '·'} ${text}</span>`;
+    return `<div class="card" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="font-size:18px">Homework list · ${esc(c.level)}</h2><button class="btn btn-ghost btn-sm" data-spl-content-reload>Refresh</button></div>
+      <p class="muted" style="margin-top:4px">What the ${esc(c.level)} plan gives, as the live server has it. Only pilot students see the plan. Removing hides an item (results are kept; Restore brings it back); weeks then follow the new order, 3 a week.</p>
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">
+        ${chip(vocabUnits, `Vocabulary: ${plural(c.vocab.length, 'book')} · ${vocabUnits} units`)}
+        ${chip(c.reading.items.length, `Reading: ${plural(c.reading.items.length, 'story', 'stories')}`)}
+        ${chip(c.listening.items.length, `Listening: ${plural(c.listening.items.length, 'video')}`)}
+        ${c.speaking.tracks.map(t => chip(t.ready >= t.planned, `Speaking Part ${esc(t.part)}: ${t.ready} / ${t.planned}`, t.ready > 0)).join('')}
+        ${chip(false, `Grammar: ${esc(c.grammar.coming || c.grammar.marks || 'none')}`)}
+      </div>
+      <h3 class="spl-h">Vocabulary books</h3>
+      ${c.vocab.length ? `<div style="overflow-x:auto"><table class="spl-table spl-ctable"><thead><tr><th>Month</th><th>Book</th><th>Units</th><th>Words</th></tr></thead><tbody>${c.vocab.map((b, i) => `<tr><td class="cs-num">${i + 1}</td><td>${esc(b.title)}</td><td class="cs-num">${b.units}</td><td class="cs-num">${b.words}</td></tr>`).join('')}</tbody></table></div>
+        <p class="muted" style="font-size:12.5px">The books are set in the plan; their units come from the vocabulary packs.</p>` : '<p class="muted">No books.</p>'}
+      ${list('reading', c.reading)}
+      ${list('listening', c.listening)}
+      <h3 class="spl-h">Speaking</h3>
+      ${c.speaking.tracks.length ? c.speaking.tracks.map(t => `<details style="margin-top:6px"><summary><b>${esc(t.name)}</b> · ${t.ready} of ${t.planned} questions ready${t.ready < t.planned ? ' <span class="spl-behind">(publish more speaking mocks with this part)</span>' : ''}</summary>
+          <ol style="margin-top:6px;font-size:13.5px;display:grid;gap:3px">${t.items.map(it => `<li>Day ${it.lesson} · ${esc(it.text)} <span class="muted">— ${esc(it.mock)}</span></li>`).join('')}</ol></details>`).join('')
+        : '<p class="muted">No speaking questions at this level.</p>'}
+      ${c.speaking.marks ? `<p class="muted" style="font-size:12.5px;margin-top:6px">Also marked by hand: ${esc(c.speaking.marks)}. The questions come from your published speaking mocks.</p>` : ''}
+      <h3 class="spl-h">Writing &amp; grammar</h3>
+      <p style="font-size:14px">Writing: ${esc(c.writing.marks || '—')} <span class="muted">(marked by hand)</span><br>Grammar: ${esc(c.grammar.marks || c.grammar.coming || '—')}${c.grammar.coming ? ' <span class="muted">(not on the site yet)</span>' : ''}</p>
+    </div>`;
   }
 
   function splDetail(p) {
@@ -1612,9 +1726,75 @@
     </div>`;
   }
 
+  function wireSplContent() {
+    const c = state.splContent;
+    const level = () => state.splContent?.level || state.spl?.level;
+    root.querySelector('[data-spl-content]')?.addEventListener('click', () => setState({ splShowContent: !state.splShowContent }));
+    root.querySelector('[data-spl-content-reload]')?.addEventListener('click', () => splContentLoad());
+    root.querySelectorAll('[data-spl-view]').forEach(el => el.addEventListener('click', async () => {
+      const [section, n] = el.dataset.splView.split('|');
+      try {
+        const item = await api(`/admin/study-plan/content/${section}/${n}?level=${encodeURIComponent(level())}`);
+        setState({ splView: { section, item } });
+        document.getElementById('spl-view')?.scrollIntoView({ block: 'nearest' });
+      } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelector('[data-spl-view-close]')?.addEventListener('click', () => setState({ splView: null }));
+    root.querySelectorAll('[data-spl-remove]').forEach(el => el.addEventListener('click', async () => {
+      const [section, n] = el.dataset.splRemove.split('|');
+      const tries = Number(el.dataset.tries || 0);
+      if (!confirm(`Remove “${el.dataset.title}” from the ${level()} plan?${tries ? `\n\nIt has ${tries} student attempt(s): they are kept and come back if you restore it.` : ''}\n\nThe ${SPL_SEC_NAME[section]}s after it move up (3 a week).`)) return;
+      try { setState({ splContent: await api(`/admin/study-plan/content/${section}/${n}?level=${encodeURIComponent(level())}`, { method: 'DELETE' }), splView: null, notice: 'Removed from the plan.' }); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-restore]').forEach(el => el.addEventListener('click', async () => {
+      const [section, n] = el.dataset.splRestore.split('|');
+      try { setState({ splContent: await api(`/admin/study-plan/content/${section}/${n}/restore`, { method: 'POST', body: { level: level() } }), splView: null, notice: 'Restored.' }); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-new]').forEach(el => el.addEventListener('click', () => setState({ splDraft: splNewDraft(el.dataset.splNew), splView: null })));
+    const dr = state.splDraft;
+    if (!c || !dr) return;
+    // Typing only updates the draft (no redraw, so the cursor stays); the redraws keep what was typed.
+    root.querySelectorAll('#spl-draft [data-dr]').forEach(el => el.addEventListener('input', () => { dr[el.dataset.dr] = el.value; }));
+    root.querySelectorAll('#spl-draft [data-dr-q]').forEach(el => {
+      const q = dr.questions[Number(el.dataset.drQ)];
+      const f = el.dataset.drF;
+      el.addEventListener(el.tagName === 'SELECT' || el.type === 'radio' ? 'change' : 'input', () => {
+        if (f === 'q') q.q = el.value;
+        else if (f === 'gap') q.gap = el.value;
+        else if (f === 'answer') q.answer = Number(el.value);
+        else if (f === 'type') { q.type = el.value; setState({}); }
+        else if (/^o\d$/.test(f)) q.options[Number(f.slice(1))] = el.value;
+      });
+    });
+    root.querySelector('[data-dr-addq]')?.addEventListener('click', () => { dr.questions.push(splBlankQ(dr.section)); setState({}); });
+    root.querySelectorAll('[data-dr-del]').forEach(el => el.addEventListener('click', () => { dr.questions.splice(Number(el.dataset.drDel), 1); setState({}); }));
+    root.querySelector('[data-dr-cancel]')?.addEventListener('click', () => {
+      if ((dr.title || dr.text || dr.questions.some(q => q.q)) && !confirm('Discard this draft?')) return;
+      setState({ splDraft: null });
+    });
+    root.querySelector('[data-dr-save]')?.addEventListener('click', async () => {
+      const item = {
+        title: dr.title, youtube: dr.youtube, grammar: dr.grammar, text: dr.text, words: dr.words,
+        questions: dr.questions.map(q => {
+          if (q.type === 'gap') return { type: 'gap', q: q.q, answer: q.gap };
+          // empty option boxes are dropped; the right answer moves with them
+          const kept = q.options.map((o, j) => ({ o: o.trim(), j })).filter(x => x.o);
+          return { type: 'mc', q: q.q, options: kept.map(x => x.o), answer: kept.findIndex(x => x.j === q.answer) };
+        })
+      };
+      setState({ splSaving: true });
+      try {
+        const content = await api(`/admin/study-plan/content/${dr.section}`, { method: 'POST', body: { level: level(), item } });
+        setState({ splContent: content, splDraft: null, splSaving: false, notice: `${dr.section === 'listening' ? 'Video' : 'Story'} added to the ${content.level} plan.` });
+        splLoad();
+      } catch (error) { setState({ splSaving: false, error: error.message }); }
+    });
+  }
+
   function wireStudyPlan() {
+    wireSplContent();
     const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
-    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null })));
+    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null })));
     root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
     root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));
     root.querySelector('[data-spl-close]')?.addEventListener('click', () => setState({ splDetail: null }));

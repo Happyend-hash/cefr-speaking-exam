@@ -10798,7 +10798,7 @@
       return `<div class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><label for="sq${q.i}">${q.i + 1}. ${esc(q.q)} ${mark(q.i)}</label>
         <input id="sq${q.i}" name="sq${q.i}" class="st-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[q.i] ?? '')}" ${res ? 'disabled' : ''} placeholder="so‘zni yozing">${right}</div>`;
     }).join('');
-    const next = (state.plan?.reading?.stories || []).find(x => x.n === st.n + 1);
+    const next = (list => { const i = list.findIndex(x => x.n === st.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.reading?.stories || []);   // the next in the list (numbers can skip after a removal)
     const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
         <b>${res.right} / ${res.total} · ${res.percent}%</b>
         <span>${res.passed ? 'Barakalla! Hikoya o‘tildi.' : `O‘tish uchun ${res.pass}% kerak. Hikoyani yana bir bor o‘qing va qayta urinib ko‘ring.`}</span>
@@ -10910,7 +10910,7 @@
       return `<fieldset class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><legend>${q.i + 1}. ${esc(q.q)} ${mark}</legend>
         <div class="st-opts">${q.options.map(o => `<label class="st-opt"><input type="radio" name="vq${q.i}" value="${o.id}" ${String(ans[q.i]) === String(o.id) ? 'checked' : ''} ${res ? 'disabled' : ''}><span>${esc(o.text)}</span></label>`).join('')}</div>${right}</fieldset>`;
     }).join('');
-    const next = (state.plan?.listening?.videos || []).find(x => x.n === v.n + 1);
+    const next = (list => { const i = list.findIndex(x => x.n === v.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.listening?.videos || []);
     const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
         <b>${res.right} / ${res.total}</b>
         <span>${res.passed ? 'Barakalla! Video o‘tildi.' : 'O‘tish uchun 5 tadan 4 ta to‘g‘ri javob kerak. Videoni yana bir bor ko‘ring va qayta urinib ko‘ring.'}</span>

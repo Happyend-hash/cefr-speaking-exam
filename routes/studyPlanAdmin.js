@@ -5,8 +5,10 @@ import User from '../models/User.js';
 import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
-import { bankFor } from '../services/SpeakingBank.js';
-import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf } from '../services/StudyPlan.js';
+import { bankFor, BANK } from '../services/SpeakingBank.js';
+import PlanContent from '../models/PlanContent.js';
+import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
+import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
 
 /**
@@ -56,6 +58,184 @@ router.get('/', async (req, res, next) => {
   try {
     const level = STUDY_PLAN[req.query.level] ? req.query.level : 'A2';
     res.json({ success: true, data: await table(level) });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ the plan's homework list (2026-12-04)
+//
+// Everything a level's plan gives, so the teacher can check it all landed;
+// stories and videos can be removed (hidden — results kept, Restore brings
+// them back) and new ones added. Only pilot students see the plan.
+
+const levelOf = v => (STUDY_PLAN[v] ? v : null);
+const SECTION_OF = { reading: { bookOf: storyBookOf, base: baseStories, list: storiesOf, name: 'story' }, listening: { bookOf: videoBookOf, base: baseVideos, list: videosOf, name: 'video' } };
+const sectionOf = v => {
+  if (!SECTION_OF[v]) throw new APIError('Choose reading or listening', 400);
+  return SECTION_OF[v];
+};
+const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+
+/** The YouTube id from a link or the id itself. */
+export function youtubeId(v) {
+  const s = String(v || '').trim();
+  return (s.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})(?![\w-])/) || s.match(/^([\w-]{11})$/))?.[1] || null;
+}
+
+/** Questions from the Admin form: multiple choice (2–4 options) or, for stories, a typed gap answer. */
+export function cleanQuestions(list, { min, max, gaps = false }) {
+  if (!Array.isArray(list)) throw new APIError('Add the questions', 400);
+  const out = list.map((q, i) => {
+    const text = str(q?.q, 300);
+    if (!text) throw new APIError(`Question ${i + 1}: write the question`, 400);
+    if (gaps && q?.type === 'gap') {
+      const answer = str(q.answer, 80);
+      if (!answer) throw new APIError(`Question ${i + 1}: write the answer for the gap`, 400);
+      return { type: 'gap', q: text, answer };
+    }
+    const options = (Array.isArray(q?.options) ? q.options : []).map(o => str(o, 160)).filter(Boolean);
+    if (options.length < 2 || options.length > 4) throw new APIError(`Question ${i + 1}: give 2–4 options`, 400);
+    if (new Set(options.map(o => o.toLowerCase())).size !== options.length) throw new APIError(`Question ${i + 1}: two options are the same`, 400);
+    const answer = Number(q?.answer);
+    if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) throw new APIError(`Question ${i + 1}: choose the right option`, 400);
+    return gaps ? { type: 'mc', q: text, options, answer } : { q: text, options, answer };
+  });
+  if (out.length < min || out.length > max) throw new APIError(min === max ? `A ${gaps ? 'story' : 'video'} needs exactly ${min} questions` : `Give ${min}–${max} questions`, 400);
+  return out;
+}
+
+/** A new video or story from the Admin form, checked. */
+export function cleanItem(section, body, existing = []) {
+  const title = str(body?.title, 120);
+  if (!title) throw new APIError('Write a title', 400);
+  if (section === 'listening') {
+    const youtube = youtubeId(body?.youtube);
+    if (!youtube) throw new APIError('Paste a YouTube link (or its 11-character id)', 400);
+    if (existing.some(x => x.youtube === youtube)) throw new APIError('This video is already in this level’s plan', 400);
+    return { title, youtube, questions: cleanQuestions(body?.questions, { min: 5, max: 5 }) };
+  }
+  const text = String(body?.text ?? '').split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (!text.length) throw new APIError('Write the story text', 400);
+  if (text.length > 30 || text.join(' ').length > 12000) throw new APIError('The story is too long (30 paragraphs, 12,000 characters at most)', 400);
+  const words = String(body?.words ?? '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 40).map(l => {
+    const [en, ...rest] = l.split(/\s+[-–—=:]\s+/);
+    return { en: str(en, 60), uz: str(rest.join(' - '), 120) };
+  }).filter(w => w.en && w.uz);
+  return { title, grammar: str(body?.grammar, 120), text, words, questions: cleanQuestions(body?.questions, { min: 5, max: 10, gaps: true }) };
+}
+
+/** How many online attempts each story / video of the level has (all students). */
+async function triesBy(level) {
+  const rows = await CourseStudent.aggregate([
+    { $match: { 'planTests.0': { $exists: true } } },
+    { $unwind: '$planTests' },
+    { $match: { 'planTests.level': level, 'planTests.section': { $in: ['reading', 'listening'] } } },
+    { $group: { _id: { s: '$planTests.section', n: '$planTests.item' }, tries: { $sum: 1 }, students: { $addToSet: '$_id' } } }
+  ]);
+  return new Map(rows.map(r => [`${r._id.s}:${r._id.n}`, { tries: r.tries, students: r.students.length }]));
+}
+
+async function contentOf(level) {
+  const plan = STUDY_PLAN[level];
+  const tries = await triesBy(level);
+  const items = section => {
+    const S = SECTION_OF[section];
+    const book = S.bookOf(level);
+    const base = S.base(book);
+    const records = contentRecords(section, book);
+    const shown = S.list(level).map(x => ({
+      n: x.n, week: x.week, title: x.title, youtube: x.youtube || null, questions: (x.questions || []).length,
+      added: Boolean(x.added), ...(tries.get(`${section}:${x.n}`) || { tries: 0, students: 0 })
+    }));
+    const removed = records.filter(r => r.removed).map(r => {
+      const item = r.added ? r.data : base.find(x => x.n === r.n);
+      return { n: r.n, title: item?.title || `#${r.n}`, youtube: item?.youtube || null, added: r.added, ...(tries.get(`${section}:${r.n}`) || { tries: 0, students: 0 }) };
+    });
+    return { book, written: base.length, added: records.filter(r => r.added && !r.removed).length, items: shown, removed };
+  };
+  const bank = await bankFor(level);
+  return {
+    level, levels: LEVELS.filter(l => STUDY_PLAN[l]),
+    vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0) })),
+    reading: { ...items('reading'), marks: plan.reading?.marks || '' },
+    listening: { ...items('listening'), marks: plan.listening?.marks || '', source: videoSource(level).source },
+    speaking: {
+      marks: plan.speaking?.marks || '',
+      tracks: (BANK[level] || []).map(cfg => {
+        const t = bank.find(x => x.part === cfg.part);
+        return { part: cfg.part, name: t?.name || `Part ${cfg.part}`, planned: cfg.count, ready: t ? t.items.length : 0, items: (t?.items || []).map(it => ({ seq: it.seq, lesson: it.lesson, mock: it.mockTitle, text: it.text })) };
+      })
+    },
+    grammar: { marks: plan.grammar?.marks || '', coming: plan.grammar?.coming || '' },
+    writing: { marks: plan.writing?.marks || '' }
+  };
+}
+
+router.get('/content', async (req, res, next) => {
+  try {
+    const level = levelOf(req.query.level) || 'A2';
+    res.json({ success: true, data: await contentOf(level) });
+  } catch (error) { next(error); }
+});
+
+/** One story or video with its questions and answers, to look through. */
+router.get('/content/:section/:n', async (req, res, next) => {
+  try {
+    const level = levelOf(req.query.level);
+    if (!level) throw new APIError('Choose a level', 400);
+    const S = sectionOf(req.params.section);
+    const n = Number(req.params.n);
+    const book = S.bookOf(level);
+    const rec = contentRecords(req.params.section, book).find(r => r.n === n);
+    const item = S.list(level).find(x => x.n === n) || (rec?.added ? { ...rec.data, n } : S.base(book).find(x => x.n === n));
+    if (!item) throw new APIError(`No such ${S.name}`, 404);
+    res.json({ success: true, data: { ...item, removed: Boolean(rec?.removed) } });
+  } catch (error) { next(error); }
+});
+
+/** Add a story or video at the end of the level's list. */
+router.post('/content/:section', async (req, res, next) => {
+  try {
+    const level = levelOf(req.body?.level);
+    if (!level) throw new APIError('Choose a level', 400);
+    const S = sectionOf(req.params.section);
+    const book = S.bookOf(level);
+    await loadPlanContent();
+    const all = [...S.base(book), ...contentRecords(req.params.section, book).filter(r => r.added).map(r => r.data || {})];
+    const data = cleanItem(req.params.section, req.body?.item, all);
+    const n = nextNumber(req.params.section, book, S.base(book));
+    await PlanContent.create({ section: req.params.section, book, n, added: true, data, by: req.user.email || '' });
+    await loadPlanContent();
+    res.json({ success: true, data: await contentOf(level) });
+  } catch (error) { next(error); }
+});
+
+/** Remove one from the plan: hidden, results kept. */
+router.delete('/content/:section/:n', async (req, res, next) => {
+  try {
+    const level = levelOf(req.query.level);
+    if (!level) throw new APIError('Choose a level', 400);
+    const S = sectionOf(req.params.section);
+    const n = Number(req.params.n);
+    if (!S.list(level).some(x => x.n === n)) throw new APIError(`This ${S.name} is not in the plan`, 404);
+    await PlanContent.updateOne({ section: req.params.section, book: S.bookOf(level), n }, { $set: { removed: true, by: req.user.email || '' } }, { upsert: true });
+    await loadPlanContent();
+    res.json({ success: true, data: await contentOf(level) });
+  } catch (error) { next(error); }
+});
+
+/** Put a removed one back (with its results). */
+router.post('/content/:section/:n/restore', async (req, res, next) => {
+  try {
+    const level = levelOf(req.body?.level);
+    if (!level) throw new APIError('Choose a level', 400);
+    const S = sectionOf(req.params.section);
+    const n = Number(req.params.n);
+    const where = { section: req.params.section, book: S.bookOf(level), n };
+    const rec = await PlanContent.findOne(where);
+    if (!rec || !rec.removed) throw new APIError(`This ${S.name} is not removed`, 404);
+    if (rec.added) { rec.removed = false; await rec.save(); } else await PlanContent.deleteOne(where);
+    await loadPlanContent();
+    res.json({ success: true, data: await contentOf(level) });
   } catch (error) { next(error); }
 });
 
