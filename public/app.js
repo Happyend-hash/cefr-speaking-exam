@@ -4307,7 +4307,7 @@
       return setState({ error: error.message });
     }
     applyMute();
-    startTicking();
+    startCallTicking();
     if (vc.room.sessionId) startRecording();
     for (const peerId of callPeers) callPeer(peerId, true);
     if (state.screen === 'speak') render();
@@ -4495,7 +4495,9 @@
     }
   }
 
-  function startTicking() {
+  // The call's clock (and the taboo game's). It used to be called startTicking
+  // too, which silently replaced the exam recorder's timer (2026-12-05 fix).
+  function startCallTicking() {
     clearInterval(vc.tick);
     vc.tick = setInterval(() => {
       const clockEl = document.getElementById('tb-clock');

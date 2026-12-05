@@ -7,8 +7,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// Known before this test existed; to be looked at separately.
-const KNOWN = new Set(['app.js:startTicking']);
+// Names allowed to repeat (none: app.js:startTicking was fixed 2026-12-05).
+const KNOWN = new Set();
 
 for (const file of ['app.js', 'admin.js', 'parent.js']) {
   test(`${file}: no two top-level functions share a name`, () => {
