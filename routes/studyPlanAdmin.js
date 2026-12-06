@@ -148,6 +148,7 @@ const grammarRow = tries => u => ({
 
 const kinoRow = tries => p => ({
   id: String(p._id), n: p.n, title: p.title, removed: p.removed, lines: p.lines.length, questions: p.questions.length,
+  youtube: p.youtube || '', start: p.start || 0, end: p.end || 0,
   video: p.video?.key ? { name: p.video.name, size: p.video.size, url: videoUrl(p.video.key) } : null,
   ...(tries.get(`kino:${p.n}`) || { tries: 0, students: 0 })
 });
@@ -349,7 +350,7 @@ const kinoPart = async id => {
 router.get('/kino/:id', async (req, res, next) => {
   try {
     const p = await kinoPart(req.params.id);
-    res.json({ success: true, data: { id: String(p._id), level: p.level, n: p.n, title: p.title, removed: p.removed, lines: p.lines, questions: p.questions, video: p.video?.key ? { name: p.video.name, size: p.video.size, url: videoUrl(p.video.key) } : null } });
+    res.json({ success: true, data: { id: String(p._id), level: p.level, n: p.n, title: p.title, removed: p.removed, youtube: p.youtube || '', start: p.start || 0, end: p.end || 0, lines: p.lines, questions: p.questions, video: p.video?.key ? { name: p.video.name, size: p.video.size, url: videoUrl(p.video.key) } : null } });
   } catch (error) { next(error); }
 });
 
@@ -360,7 +361,7 @@ router.post('/kino-script', async (req, res, next) => {
     if (!level) throw new APIError('Choose a level', 400);
     const parts = cleanScript(req.body);
     for (const p of parts) {
-      await KinoPart.updateOne({ level, n: p.n }, { $set: { title: p.title, lines: p.lines, questions: p.questions, by: req.user?.email || '' } }, { upsert: true });
+      await KinoPart.updateOne({ level, n: p.n }, { $set: { title: p.title, youtube: p.youtube, start: p.start, end: p.end, lines: p.lines, questions: p.questions, by: req.user?.email || '' } }, { upsert: true });
     }
     forgetKino();
     res.json({ success: true, data: await contentOf(level) });

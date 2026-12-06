@@ -11496,8 +11496,9 @@
       return `<fieldset class="kn-line ${r?.done ? 'is-ok' : shown[l.i] ? 'is-shown' : ''}">
         <legend>${l.i + 1}-satr · ${l.words} so‘z</legend>
         <div class="kn-line-top">
-          <button type="button" class="btn btn-sm" data-kino-play="${l.i}">${icon('play')} ${KN_UZ.listen}</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-kino-play="${l.i}" data-slow="1">${KN_UZ.slow}</button>
+          <button type="button" class="btn btn-sm" data-kino-play="${l.i}" data-rate="1">${icon('play')} ${KN_UZ.listen}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-kino-play="${l.i}" data-rate="0.75">0.75×</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-kino-play="${l.i}" data-rate="0.5">0.5×</button>
           <span class="kn-hint" aria-label="Birinchi harflar">${esc(l.hint)}</span>
         </div>
         ${answer ? `<p class="kn-answer">${esc(answer)}</p>` : `<div class="kn-line-in">
@@ -11518,7 +11519,7 @@
         <b>${res.percent}%</b>
         <span>${res.passed ? `Barakalla! ${v.n}-qism o‘tildi. So‘zlar: ${res.words.right} / ${res.words.total}.` : `O‘tish uchun ${res.pass}% kerak. So‘zlar: ${res.words.right} / ${res.words.total}. Satrlarni yana tinglab, qayta urinib ko‘ring.`}</span>
         ${res.teaser ? `<div class="kn-teaser"><small>${KN_UZ.teaser}</small><b>${res.teaser.n}-qism: ${esc(res.teaser.title)}</b>
-          <div class="vd-frame" id="kn-teaser" data-persist="kt-${res.teaser.n}"><video id="kino-teaser" src="${esc(res.teaser.video)}" playsinline preload="auto" muted></video></div></div>` : ''}
+          ${res.teaser.video ? `<div class="vd-frame" id="kn-teaser" data-persist="kt-${res.teaser.n}"><video id="kino-teaser" src="${esc(res.teaser.video)}" playsinline preload="auto" muted></video></div>` : `<button type="button" class="btn btn-ghost btn-sm" data-kino-teaser>${icon('play')} Bir lahza ko‘ring</button>`}</div>` : ''}
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
           ${res.teaser ? `<button class="btn" data-plan-kino="${res.teaser.n}">${KN_UZ.next} →</button>` : ''}
           ${res.passed ? '' : `<button class="btn" data-plan-kino="${v.n}">Qayta urinish</button>`}
@@ -11529,12 +11530,40 @@
       <article class="st vd">
         <p class="pl-kicker" style="color:#0369a1">Kino · ${v.n}-qism${v.best !== null && v.best !== undefined ? ` · eng yaxshi natija ${v.best}%` : ''}</p>
         <h1>${esc(v.title)}</h1>
-        <div class="vd-frame" id="kn-frame" data-persist="kv-${v.n}"><video id="kino-video" src="${esc(v.video)}" controls playsinline preload="metadata" title="${esc(v.title)}"></video></div>
+        ${v.youtube ? `<div class="vd-frame" id="kn-frame" data-persist="ky-${v.n}"><iframe id="kino-yt" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?enablejsapi=1&start=${Math.floor(v.start)}&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&origin=${encodeURIComponent(location.origin)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn btn-sm" data-kino-watch>${icon('play')} Qismni ko‘rish (${Math.round((v.end - v.start) / 60)} daq)</button><span class="muted" style="font-size:13px;align-self:center">Video qism oxirida o‘zi to‘xtaydi</span></div>`
+          : `<div class="vd-frame" id="kn-frame" data-persist="kv-${v.n}"><video id="kino-video" src="${esc(v.video)}" controls playsinline preload="metadata" title="${esc(v.title)}"></video></div>`}
         <p class="muted vd-src">${KN_UZ.rule}</p>
       </article>
       <section class="st-test kn-lines"><h2>Eshitganingizni yozing · ${v.lines.length} satr</h2>${lines}</section>
       ${v.questions.length ? `<section class="st-test"><h2>Voqealar · ${v.questions.length} ta savol</h2>${qs}</section>` : ''}
       ${res ? '' : `<button class="btn btn-block" data-kino-finish ${state.kinoBusy ? 'disabled' : ''}>${state.kinoBusy ? KN_UZ.checking : KN_UZ.finish}</button>`}`;
+  }
+
+  // A YouTube part (2026-12-06): the privacy-enhanced player, steered by messages (no YouTube script on our page).
+  // It reports its time about four times a second; the line or part stops when that passes the end.
+  const YT_ORIGIN = 'https://www.youtube-nocookie.com';
+  const yt = { time: 0, timer: null };
+  const ytCmd = (func, args = []) => document.getElementById('kino-yt')?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), YT_ORIGIN);
+  root.addEventListener('load', event => {
+    if (event.target.id === 'kino-yt') event.target.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'kino', channel: 'widget' }), YT_ORIGIN);
+  }, true);
+  window.addEventListener('message', event => {
+    if (event.origin !== YT_ORIGIN) return;
+    let d; try { d = JSON.parse(event.data); } catch { return; }
+    const t = d?.info?.currentTime;
+    if (typeof t !== 'number') return;
+    yt.time = t;
+    if (kn.stopAt !== null && t >= kn.stopAt) { ytCmd('pauseVideo'); kn.stopAt = null; }
+  });
+  function ytPlay(from, to, rate = 1) {
+    ytCmd('setPlaybackRate', [rate]);
+    ytCmd('seekTo', [Math.max(0, from), true]);
+    ytCmd('playVideo');
+    kn.stopAt = to;
+    // A second guard in case the player reports its time late: stop by the clock as well.
+    clearTimeout(yt.timer);
+    yt.timer = setTimeout(() => { if (kn.stopAt === to) { ytCmd('pauseVideo'); kn.stopAt = null; } }, ((to - from) / rate) * 1000 + 1500);
   }
 
   // Play one line of the part: from its start to its end, then pause (also slowly).
@@ -11558,17 +11587,24 @@
   });
 
   root.addEventListener('click', async event => {
-    const el = event.target.closest('[data-plan-kino], [data-kino-play], [data-kino-check], [data-kino-show], [data-kino-finish]');
+    const el = event.target.closest('[data-plan-kino], [data-kino-play], [data-kino-check], [data-kino-show], [data-kino-finish], [data-kino-watch], [data-kino-teaser]');
     if (!el || !root.contains(el)) return;
     event.preventDefault();
     if (el.dataset.planKino) return openKino(Number(el.dataset.planKino));
     const v = state.kino;
     if (!v) return;
+    if (el.dataset.kinoWatch !== undefined) return ytPlay(v.start, v.end, 1);
+    if (el.dataset.kinoTeaser !== undefined) { const t = state.kinoResult?.teaser; if (t) ytPlay(t.start, t.end, 1); return; }
+    if (el.dataset.kinoPlay !== undefined && v.youtube) {
+      const l = v.lines[Number(el.dataset.kinoPlay)];
+      if (l) ytPlay(l.start - 0.1, l.end + 0.15, Number(el.dataset.rate) || 1);
+      return;
+    }
     if (el.dataset.kinoPlay !== undefined) {
       const l = v.lines[Number(el.dataset.kinoPlay)];
       const video = document.getElementById('kino-video');
       if (!l || !video) return;
-      video.playbackRate = el.dataset.slow ? 0.7 : 1;
+      video.playbackRate = Number(el.dataset.rate) || 1;
       kn.stopAt = l.end + 0.15;
       video.currentTime = Math.max(0, l.start - 0.1);
       video.play().catch(() => {});
@@ -11607,6 +11643,7 @@
         setState({ kinoBusy: false, kinoResult: res, kino: { ...v, best: res.best } });
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setTimeout(() => { const t = document.getElementById('kino-teaser'); if (t) { t.muted = false; t.play().catch(() => { t.muted = true; t.play().catch(() => {}); }); } }, 600);
+        if (v.youtube && res.teaser) setTimeout(() => ytPlay(res.teaser.start, res.teaser.end, 1), 800);
         api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
       } catch (error) { setState({ kinoBusy: false, error: error.message }); }
     }

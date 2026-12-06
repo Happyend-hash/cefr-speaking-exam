@@ -31,6 +31,11 @@ const kinoPartSchema = new mongoose.Schema({
     size: { type: Number, default: 0 },
     duration: { type: Number, default: 0 }
   },
+  // A part can also be a stretch of a YouTube film instead of an uploaded video (2026-12-06):
+  // then `start`/`end` mark the part inside the film and the lines' times are times in the film.
+  youtube: { type: String, default: '' },
+  start: { type: Number, default: 0 },
+  end: { type: Number, default: 0 },
   lines: { type: [lineSchema], default: [] },
   questions: { type: [questionSchema], default: [] },
   removed: { type: Boolean, default: false },

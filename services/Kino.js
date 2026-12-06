@@ -57,9 +57,9 @@ async function allParts() {
   return list;
 }
 
-/** Parts students can take at a level: not removed, with a video and at least one line. */
+/** Parts students can take at a level: not removed, with a video (uploaded, or a stretch of a YouTube film) and at least one line. */
 export async function kinoPartsOf(level) {
-  return (await allParts()).filter(p => p.level === level && !p.removed && p.video?.key && p.lines.length);
+  return (await allParts()).filter(p => p.level === level && !p.removed && (p.video?.key || (p.youtube && p.end > p.start)) && p.lines.length);
 }
 
 /** Each part with the student's attempts and state: passed / open / locked, in order. */
@@ -107,7 +107,16 @@ export function cleanQuestions(questions) {
   });
 }
 
-/** A script file for a whole film: { parts: [{ n, title, lines, questions }] } → clean parts. */
+/** A YouTube link or id → the 11-character id; '' when there is none; an error when it is not one. */
+export function youtubeIdOf(v) {
+  const s = String(v || '').trim();
+  if (!s) return '';
+  const m = s.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/) || s.match(/^([A-Za-z0-9_-]{11})$/);
+  if (!m) throw fail('That is not a YouTube link');
+  return m[1];
+}
+
+/** A script file for a whole film: { youtube?, parts: [{ n, title, start?, end?, lines, questions }] } → clean parts. */
 export function cleanScript(body) {
   let parts = body?.parts;
   if (typeof parts === 'string') { try { parts = JSON.parse(parts); } catch { throw fail('The script file could not be read'); } }
@@ -120,7 +129,12 @@ export function cleanScript(body) {
     if (seen.has(n)) throw fail(`Part ${n} is in the script twice`);
     seen.add(n);
     try {
-      return { n, title: String(p?.title || '').replace(/\s+/g, ' ').trim().slice(0, 120), lines: cleanLines(p?.lines || []), questions: cleanQuestions(p?.questions || []) };
+      const youtube = youtubeIdOf(p?.youtube || body?.youtube);
+      const start = num(p?.start ?? 0), end = num(p?.end ?? 0);
+      if (youtube && !(start >= 0 && end > start)) throw fail('a YouTube part needs a start and an end time');
+      const lines = cleanLines(p?.lines || []);
+      if (youtube && lines.some(l => l.start < start - 1 || l.end > end + 1)) throw fail('every line must be inside the part (times are times in the film)');
+      return { n, title: String(p?.title || '').replace(/\s+/g, ' ').trim().slice(0, 120), youtube, start: youtube ? start : 0, end: youtube ? end : 0, lines, questions: cleanQuestions(p?.questions || []) };
     } catch (e) { throw fail(`Part ${n}: ${e.message}`); }
   });
 }
@@ -133,4 +147,4 @@ export function partNumberOf(name) {
   return n >= 1 && n <= 200 ? n : null;
 }
 
-export default { kinoWord, lineWords, lineHint, markLine, markPart, kinoPartsOf, kinoItems, cleanLines, cleanQuestions, cleanScript, partNumberOf, forgetKino, KINO_PASS };
+export default { youtubeIdOf, kinoWord, lineWords, lineHint, markLine, markPart, kinoPartsOf, kinoItems, cleanLines, cleanQuestions, cleanScript, partNumberOf, forgetKino, KINO_PASS };

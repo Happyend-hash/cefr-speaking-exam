@@ -32,3 +32,14 @@ test('script files are checked part by part; video names give the part number', 
   assert.equal(partNumberOf('part 36.mov'), 36);
   assert.equal(partNumberOf('film.mp4'), null);
 });
+
+test('a part can be a stretch of a YouTube film; its lines must lie inside it', async () => {
+  const { youtubeIdOf } = await import('../services/Kino.js');
+  assert.equal(youtubeIdOf('https://www.youtube.com/watch?v=8CDcFMyhDSo&t=5s'), '8CDcFMyhDSo');
+  assert.equal(youtubeIdOf('https://youtu.be/8CDcFMyhDSo'), '8CDcFMyhDSo');
+  assert.throws(() => youtubeIdOf('not a link'), /YouTube/);
+  const [p] = cleanScript({ youtube: '8CDcFMyhDSo', parts: [{ n: 1, start: 10, end: 60, lines: [{ start: 15, end: 18, text: 'Hello there.' }] }] });
+  assert.deepEqual([p.youtube, p.start, p.end], ['8CDcFMyhDSo', 10, 60]);
+  assert.throws(() => cleanScript({ youtube: '8CDcFMyhDSo', parts: [{ n: 1, start: 10, end: 60, lines: [{ start: 80, end: 82, text: 'Late.' }] }] }), /inside the part/);
+  assert.throws(() => cleanScript({ youtube: '8CDcFMyhDSo', parts: [{ n: 1, lines: [] }] }), /start and an end/);
+});

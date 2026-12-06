@@ -230,7 +230,8 @@ router.get('/kino/:n', async (req, res, next) => {
     res.json({
       success: true,
       data: {
-        n: part.n, title: part.title || `${part.n}-qism`, video: videoUrl(part.video.key),
+        n: part.n, title: part.title || `${part.n}-qism`,
+        ...(part.video?.key ? { video: videoUrl(part.video.key) } : { youtube: part.youtube, start: part.start, end: part.end }),
         best: item.best, attempts: item.attempts.length, passed: item.passed, pass: KINO_PASS,
         lines: part.lines.map((l, i) => ({ i, start: l.start, end: l.end, hint: lineHint(l.text), words: lineWords(l.text).length })),
         questions: part.questions.map((q, i) => ({ i, q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) })),
@@ -271,7 +272,7 @@ router.post('/kino/:n', async (req, res, next) => {
         ...mark, passed: item.passed, best: item.best, pass: KINO_PASS,
         lines: item.passed ? part.lines.map(l => l.text) : null,
         answers: item.passed ? part.questions.map(q => q.options[q.answer]) : null,
-        teaser: item.passed && nxt ? { n: nxt.n, title: nxt.title || `${nxt.n}-qism`, video: videoUrl(nxt.video.key) } : null
+        teaser: item.passed && nxt ? { n: nxt.n, title: nxt.title || `${nxt.n}-qism`, ...(nxt.video?.key ? { video: videoUrl(nxt.video.key) } : { youtube: nxt.youtube, start: nxt.start, end: Math.min(nxt.end, nxt.start + 6) }) } : null
       }
     });
   } catch (error) { next(error); }

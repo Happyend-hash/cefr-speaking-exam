@@ -1720,9 +1720,10 @@
     if (sec === 'kino') {
       const parts = (c.kino?.parts || []);
       const live = parts.filter(p => !p.removed), gone = parts.filter(p => p.removed);
-      const ready = live.filter(p => p.video && p.lines).length;
-      const tile = p => ({ key: `kino:${p.id}`, kind: 'kpart', tag: `Part ${p.n}`, title: p.title || `Part ${p.n}`, video: Boolean(p.video), removed: p.removed,
-        meta: `${p.video ? 'Video' : 'No video'} · ${plural(p.lines, 'line')} · ${plural(p.questions, 'question')}${p.tries ? ` · ${plural(p.students, 'student')}` : ''}`, item: p });
+      const ready = live.filter(p => (p.video || p.youtube) && p.lines).length;
+      const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+      const tile = p => ({ key: `kino:${p.id}`, kind: 'kpart', tag: `Part ${p.n}`, title: p.title || `Part ${p.n}`, video: Boolean(p.video || p.youtube), removed: p.removed,
+        meta: `${p.youtube ? `YouTube ${mmss(p.start)}–${mmss(p.end)}` : p.video ? 'Video' : 'No video'} · ${plural(p.lines, 'line')} · ${plural(p.questions, 'question')}${p.tries ? ` · ${plural(p.students, 'student')}` : ''}`, item: p });
       const groups = [];
       for (let m = 0; m < Math.ceil(live.length / 12); m += 1) groups.push({ label: `Month ${m + 1}`, sub: `Parts ${live[m * 12].n}–${live[Math.min(live.length, m * 12 + 12) - 1].n}`, tiles: live.slice(m * 12, m * 12 + 12).map(tile) });
       if (state.splHwRemoved && gone.length) groups.push({ label: 'Removed', sub: 'Hidden from students', tiles: gone.map(tile) });
@@ -1757,17 +1758,19 @@
         ${viewing ? splViewBox(state.splView) : ''}`;
     } else if (t.kind === 'kpart') {
       const p = t.item;
+      const fmtT = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
       const mb = p.video ? `${(p.video.size / 1048576).toFixed(p.video.size < 10485760 ? 1 : 0)} MB` : '';
       rows = (p.removed ? row('Status', '<span class="hw-red">Removed</span>') : '') + row('Part', p.n) + row('Lines to write', p.lines) + row('Plot questions', p.questions)
-        + row('Pass mark', '80%') + row('Video', p.video ? `${esc(p.video.name)} · ${mb}` : '<span class="hw-red">none</span>')
+        + row('Pass mark', '80%') + row('Video', p.youtube ? `YouTube · ${fmtT(p.start)}–${fmtT(p.end)}` : p.video ? `${esc(p.video.name)} · ${mb}` : '<span class="hw-red">none</span>')
         + row('Results', p.tries ? `${plural(p.students, 'student')} · ${plural(p.tries, 'try', 'tries')}` : '—');
       const det = state.kinoDetail?.id === p.id ? state.kinoDetail : null;
+      const ytLink = p.youtube ? `https://www.youtube.com/watch?v=${encodeURIComponent(p.youtube)}&t=${Math.floor(p.start)}s` : '';
       const fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
-      actions = `${state.gramPlay === p.id && p.video ? `<video class="hw-video" src="${esc(p.video.url)}" controls playsinline preload="metadata"></video>` : p.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(p.id)}">Play part</button>` : ''}
+      actions = `${ytLink ? `<a class="hw-btn is-main" href="${esc(ytLink)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}${state.gramPlay === p.id && p.video ? `<video class="hw-video" src="${esc(p.video.url)}" controls playsinline preload="metadata"></video>` : p.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(p.id)}">Play part</button>` : ''}
         ${det ? `<div class="hw-klines">${det.lines.map((l, i) => `<p><small>${i + 1} · ${fmt(l.start)}–${fmt(l.end)}</small> ${esc(l.text)}</p>`).join('') || '<p class="muted">No lines.</p>'}
           ${det.questions.map((q, i) => `<p><small>Q${i + 1}</small> ${esc(q.q)} — <b>${esc(q.options[q.answer])}</b></p>`).join('')}</div>`
           : `<button class="hw-btn" data-hw-kdetail="${esc(p.id)}">Show lines &amp; questions</button>`}
-        <label class="hw-btn" style="cursor:pointer">Replace video<input type="file" accept="video/mp4,.mp4,.mov" data-hw-kvideo="${p.n}" hidden></label>
+        ${p.youtube ? '' : `<label class="hw-btn" style="cursor:pointer">Replace video<input type="file" accept="video/mp4,.mp4,.mov" data-hw-kvideo="${p.n}" hidden></label>`}
         ${p.removed ? `<button class="hw-btn" data-hw-krestore="${esc(p.id)}">Restore</button>`
           : `<button class="hw-btn is-danger" data-hw-kremove="${esc(p.id)}" data-title="${esc(p.title || `Part ${p.n}`)}">Remove part</button>`}`;
     } else if (t.kind === 'gunit') {
