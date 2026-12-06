@@ -1,5 +1,9 @@
 import express from 'express';
+import os from 'os';
+import multer from 'multer';
 import mongoose from 'mongoose';
+import GrammarUnit from '../models/GrammarUnit.js';
+import { storeVideo, deleteVideo, isVideoFile, videoUrl, cleanGrammar, nextGrammarNumber, forgetGrammarUnits, MAX_GRAMMAR_VIDEO_BYTES } from '../services/GrammarUnits.js';
 import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { authorize } from '../middleware/auth.js';
@@ -128,11 +132,17 @@ async function triesBy(level) {
   const rows = await CourseStudent.aggregate([
     { $match: { 'planTests.0': { $exists: true } } },
     { $unwind: '$planTests' },
-    { $match: { 'planTests.level': level, 'planTests.section': { $in: ['reading', 'listening'] } } },
+    { $match: { 'planTests.level': level, 'planTests.section': { $in: ['reading', 'listening', 'grammar'] } } },
     { $group: { _id: { s: '$planTests.section', n: '$planTests.item' }, tries: { $sum: 1 }, students: { $addToSet: '$_id' } } }
   ]);
   return new Map(rows.map(r => [`${r._id.s}:${r._id.n}`, { tries: r.tries, students: r.students.length }]));
 }
+
+const grammarRow = tries => u => ({
+  id: String(u._id), n: u.n, title: u.title, removed: u.removed, questions: u.questions.length,
+  video: u.video?.key ? { name: u.video.name, size: u.video.size, url: videoUrl(u.video.key) } : null,
+  ...(tries.get(`grammar:${u.n}`) || { tries: 0, students: 0 })
+});
 
 async function contentOf(level) {
   const plan = STUDY_PLAN[level];
@@ -153,6 +163,7 @@ async function contentOf(level) {
     return { book, written: base.length, added: records.filter(r => r.added && !r.removed).length, items: shown, removed };
   };
   const bank = await bankFor(level);
+  const grammarUnits = await GrammarUnit.find({ level }).sort({ n: 1 }).lean();
   return {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]),
     vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0), list: b.units.map(u => ({ n: u.n, title: u.title, words: u.words || 0 })) })),
@@ -165,7 +176,7 @@ async function contentOf(level) {
         return { part: cfg.part, name: t?.name || `Part ${cfg.part}`, planned: cfg.count, ready: t ? t.items.length : 0, items: (t?.items || []).map(it => ({ seq: it.seq, lesson: it.lesson, mock: it.mockTitle, text: it.text })) };
       })
     },
-    grammar: { marks: plan.grammar?.marks || '', coming: plan.grammar?.coming || '' },
+    grammar: { marks: plan.grammar?.marks || '', coming: plan.grammar?.coming || '', units: grammarUnits.map(grammarRow(tries)) },
     writing: { marks: plan.writing?.marks || '' }
   };
 }
@@ -236,6 +247,82 @@ router.post('/content/:section/:n/restore', async (req, res, next) => {
     if (rec.added) { rec.removed = false; await rec.save(); } else await PlanContent.deleteOne(where);
     await loadPlanContent();
     res.json({ success: true, data: await contentOf(level) });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ grammar video units (2026-12-06)
+
+const grammarUpload = multer({
+  storage: multer.diskStorage({ destination: os.tmpdir(), filename: (req, file, cb) => cb(null, `grammar-up-${Date.now()}-${Math.random().toString(36).slice(2)}`) }),
+  limits: { fileSize: MAX_GRAMMAR_VIDEO_BYTES, files: 1 }
+});
+const withVideo = handler => (req, res, next) => grammarUpload.single('video')(req, res, async error => {
+  try {
+    if (error?.code === 'LIMIT_FILE_SIZE') throw new APIError(`The video is too big: at most ${Math.round(MAX_GRAMMAR_VIDEO_BYTES / 1048576)} MB`, 413);
+    if (error) throw new APIError(error.message, 400);
+    if (req.file && !(await isVideoFile(req.file.path))) throw new APIError('Choose an MP4 video', 400);
+    await handler(req, res);
+  } catch (e) {
+    if (req.file?.path) (await import('fs/promises')).unlink(req.file.path).catch(() => {});
+    next(e.statusCode && !(e instanceof APIError) ? new APIError(e.message, e.statusCode) : e);
+  }
+});
+const grammarUnit = async id => {
+  if (!isId(id)) throw new APIError('Invalid id', 400);
+  const u = await GrammarUnit.findById(id);
+  if (!u) throw new APIError('Grammar unit not found', 404);
+  return u;
+};
+const fileInfo = f => ({ name: String(f.originalname || 'video.mp4').slice(0, 120), size: f.size, type: 'video/mp4' });
+
+/** One unit with its questions and answers, for the panel and the edit form. */
+router.get('/grammar/:id', async (req, res, next) => {
+  try {
+    const u = await grammarUnit(req.params.id);
+    res.json({ success: true, data: { id: String(u._id), level: u.level, n: u.n, title: u.title, removed: u.removed, questions: u.questions, video: u.video?.key ? { name: u.video.name, size: u.video.size, url: videoUrl(u.video.key) } : null } });
+  } catch (error) { next(error); }
+});
+
+/** multipart: level, title, questions (JSON), video (MP4) → a new unit at the end of the level's list. */
+router.post('/grammar', withVideo(async (req, res) => {
+  const level = levelOf(req.body?.level);
+  if (!level) throw new APIError('Choose a level', 400);
+  const fields = cleanGrammar(req.body);
+  if (!req.file) throw new APIError('Choose the video file', 400);
+  const n = await nextGrammarNumber(level);
+  const key = await storeVideo(req.file.path);
+  try {
+    await GrammarUnit.create({ level, n, ...fields, video: { key, ...fileInfo(req.file) }, by: req.user?.email || '' });
+  } catch (e) { await deleteVideo(key); throw e; }
+  forgetGrammarUnits();
+  res.status(201).json({ success: true, data: await contentOf(level) });
+}));
+
+/** multipart: title, questions, and optionally a new video (the old file is deleted). */
+router.put('/grammar/:id', withVideo(async (req, res) => {
+  const u = await grammarUnit(req.params.id);
+  Object.assign(u, cleanGrammar(req.body));
+  let old = null;
+  if (req.file) { old = u.video?.key; u.video = { key: await storeVideo(req.file.path), ...fileInfo(req.file) }; }
+  await u.save();
+  if (old) await deleteVideo(old);
+  forgetGrammarUnits();
+  res.json({ success: true, data: await contentOf(u.level) });
+}));
+
+/** Hide a unit (results and video kept); restore brings it back. */
+router.delete('/grammar/:id', async (req, res, next) => {
+  try {
+    const u = await grammarUnit(req.params.id);
+    u.removed = true; await u.save(); forgetGrammarUnits();
+    res.json({ success: true, data: await contentOf(u.level) });
+  } catch (error) { next(error); }
+});
+router.post('/grammar/:id/restore', async (req, res, next) => {
+  try {
+    const u = await grammarUnit(req.params.id);
+    u.removed = false; await u.save(); forgetGrammarUnits();
+    res.json({ success: true, data: await contentOf(u.level) });
   } catch (error) { next(error); }
 });
 

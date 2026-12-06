@@ -1702,7 +1702,22 @@
         })), ...teacher(sp.marks)]
       };
     }
-    const g = sec === 'grammar' ? c.grammar : { marks: c.writing.marks };
+    if (sec === 'grammar') {
+      const units = c.grammar.units || [];
+      const live = units.filter(u => !u.removed), gone = units.filter(u => u.removed);
+      const tile = u => ({ key: `grammar:${u.id}`, kind: 'gunit', tag: `Unit ${u.n}`, title: u.title, video: Boolean(u.video), removed: u.removed,
+        meta: u.video ? `Video · ${plural(u.questions, 'question')}${u.tries ? ` · ${plural(u.students, 'student')}` : ''}` : 'No video yet', item: u });
+      const groups = [];
+      if (live.length) groups.push({ label: 'Video units', sub: `${plural(live.length, 'unit')} · in order`, tiles: live.map(tile) });
+      if (state.splHwRemoved && gone.length) groups.push({ label: 'Removed', sub: 'Hidden from students', tiles: gone.map(tile) });
+      groups.push(...teacher(c.grammar.marks, live.length ? '' : c.grammar.coming));
+      return {
+        count: live.length ? plural(live.length, 'video unit') : teacherCount(c.grammar.marks, c.grammar.coming),
+        meta: live.length ? 'Your video lessons · 5 questions each · 4 of 5 opens the next unit · students see them in the Kurs space (test profile for now)' : 'Add your first video unit',
+        groups, gramAdd: true, removed: gone.length
+      };
+    }
+    const g = { marks: c.writing.marks };
     return { count: teacherCount(g.marks, g.coming), meta: g.coming && !g.marks ? 'Not on the site yet' : 'Marked by the teacher', groups: teacher(g.marks, g.coming) };
   }
 
@@ -1725,6 +1740,17 @@
         ${x.removed ? `<button class="hw-btn" data-spl-restore="${t.kind}|${x.n}">Restore</button>`
           : `<button class="hw-btn is-danger" data-spl-remove="${t.kind}|${x.n}" data-title="${esc(x.title)}" data-tries="${x.tries || 0}">Remove from homework</button>`}
         ${viewing ? splViewBox(state.splView) : ''}`;
+    } else if (t.kind === 'gunit') {
+      const u = t.item;
+      const mb = u.video ? `${(u.video.size / 1048576).toFixed(u.video.size < 10485760 ? 1 : 0)} MB` : '';
+      rows = (u.removed ? row('Status', '<span class="hw-red">Removed</span>') : '') + row('Unit', u.n) + row('Questions', u.questions)
+        + row('Pass mark', '4 of 5') + row('Video', u.video ? `${esc(u.video.name)} · ${mb}` : '<span class="hw-red">none</span>')
+        + row('Results', u.tries ? `${plural(u.students, 'student')} · ${plural(u.tries, 'try', 'tries')}` : '—');
+      const playing = state.gramPlay === u.id && u.video;
+      actions = `${playing ? `<video class="hw-video" src="${esc(u.video.url)}" controls playsinline preload="metadata"></video>` : u.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(u.id)}">Play video</button>` : ''}
+        <button class="hw-btn" data-hw-gedit="${esc(u.id)}">Edit unit · questions · video</button>
+        ${u.removed ? `<button class="hw-btn" data-hw-grestore="${esc(u.id)}">Restore</button>`
+          : `<button class="hw-btn is-danger" data-hw-gremove="${esc(u.id)}" data-title="${esc(u.title)}" data-tries="${u.tries || 0}">Remove from homework</button>`}`;
     } else if (t.kind === 'speak') {
       kind = t.item.track; name = t.item.text;
       rows = row('Day', t.item.lesson) + row('From mock', esc(t.item.mock || '—')) + row('Level', esc(c.level));
@@ -1737,6 +1763,119 @@
       <dl class="hw-dl">${rows}</dl>
       ${actions ? `<div class="hw-actions">${actions}</div>` : ''}
     </aside>`;
+  }
+
+  // Grammar unit form: title, MP4 video, 5 questions. The chosen File is kept in the draft, since a redraw empties the file box.
+  const gramBlankQ = () => ({ q: '', options: ['', '', '', ''], answer: 0 });
+  const gramNewDraft = () => ({ id: null, title: '', file: null, video: null, questions: Array.from({ length: 5 }, gramBlankQ) });
+
+  function splGrammarForm(dr, c) {
+    const up = state.gramUpload;
+    const qs = dr.questions.map((q, i) => `<fieldset class="spl-q"><legend><b>Question ${i + 1}</b></legend>
+        <input data-gd-q="${i}" data-gd-f="q" value="${esc(q.q)}" placeholder="Question" aria-label="Question ${i + 1}">
+        <div class="spl-opts">${q.options.map((o, j) => `<label class="spl-opt"><input type="radio" name="gd-a${i}" data-gd-q="${i}" data-gd-f="answer" value="${j}" ${q.answer === j ? 'checked' : ''} aria-label="Option ${j + 1} is right">
+          <input data-gd-q="${i}" data-gd-f="o${j}" value="${esc(o)}" placeholder="Option ${j + 1}${j >= 2 ? ' (optional)' : ''}"></label>`).join('')}</div></fieldset>`).join('');
+    const chosen = dr.file ? `Chosen: ${esc(dr.file.name)} · ${(dr.file.size / 1048576).toFixed(1)} MB` : dr.video ? `Now: ${esc(dr.video.name)} — choose a file only to replace it` : 'No file chosen';
+    return `<div class="spl-draft" id="gram-draft">
+      <h4>${dr.id ? `Edit grammar unit ${dr.n}` : `New grammar unit · added at the end of the ${esc(c.level)} list`}</h4>
+      <label class="spl-field">Title <input data-gd="title" value="${esc(dr.title)}" maxlength="120" placeholder="e.g. Plurals"></label>
+      <label class="spl-field">Video (MP4, up to 600 MB) <input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" data-gd-file></label>
+      <p class="muted" style="font-size:12.5px;margin-top:4px">${chosen}</p>
+      <p class="muted" style="font-size:12.5px">5 questions. Tick the right option; empty options are dropped and the site shuffles the rest. 4 of 5 passes.</p>
+      ${qs}
+      ${up ? `<div class="hw-progress" role="progressbar" aria-valuenow="${up.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${up.pct}%"></span></div><p class="muted" style="font-size:12.5px">${up.pct < 100 ? `Uploading… ${up.pct}%` : 'Saving…'}</p>` : ''}
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" data-gd-save ${up ? 'disabled' : ''}>${dr.id ? 'Save changes' : 'Add grammar unit'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-gd-cancel ${up ? 'disabled' : ''}>Cancel</button>
+      </div>
+    </div>`;
+  }
+
+  function sendGrammar(dr, level) {
+    const form = new FormData();
+    form.append('level', level);
+    form.append('title', dr.title);
+    form.append('questions', JSON.stringify(dr.questions.map(q => {
+      const kept = q.options.map((o, j) => ({ o: o.trim(), j })).filter(x => x.o);
+      return { q: q.q, options: kept.map(x => x.o), answer: kept.findIndex(x => x.j === q.answer) };
+    })));
+    if (dr.file) form.append('video', dr.file);
+    // XHR, not fetch: a big video needs the upload progress.
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open(dr.id ? 'PUT' : 'POST', `${API}/admin/study-plan/grammar${dr.id ? `/${dr.id}` : ''}`);
+      if (state.token) xhr.setRequestHeader('Authorization', `Bearer ${state.token}`);
+      let last = -1;
+      xhr.upload.onprogress = e => {
+        if (!e.lengthComputable) return;
+        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        if (pct - last >= 2 || pct === 100) { last = pct; setState({ gramUpload: { pct } }); }
+      };
+      xhr.onload = () => {
+        let payload = {};
+        try { payload = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status === 401) { signOut(); return reject(new Error('Session expired — sign in again.')); }
+        if (xhr.status < 200 || xhr.status >= 300) return reject(new Error(payload.message || `Upload failed (${xhr.status})`));
+        resolve(payload.data);
+      };
+      xhr.onerror = () => reject(new Error('The upload stopped — check the internet and try again.'));
+      xhr.send(form);
+    });
+  }
+
+  function wireGrammarUnits() {
+    const level = () => state.splContent?.level || state.spl?.level;
+    root.querySelector('[data-hw-gnew]')?.addEventListener('click', () => setState({ gramDraft: gramNewDraft(), gramPlay: null }));
+    root.querySelectorAll('[data-hw-gplay]').forEach(el => el.addEventListener('click', () => setState({ gramPlay: el.dataset.hwGplay })));
+    root.querySelectorAll('[data-hw-gedit]').forEach(el => el.addEventListener('click', async () => {
+      try {
+        const u = await api(`/admin/study-plan/grammar/${el.dataset.hwGedit}`);
+        const questions = u.questions.map(q => ({ q: q.q, options: [...q.options, '', '', ''].slice(0, 4), answer: q.answer }));
+        setState({ gramDraft: { id: u.id, n: u.n, title: u.title, file: null, video: u.video, questions }, gramPlay: null });
+        document.getElementById('gram-draft')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-hw-gremove]').forEach(el => el.addEventListener('click', async () => {
+      const tries = Number(el.dataset.tries || 0);
+      if (!confirm(`Remove “${el.dataset.title}” from the ${level()} grammar units?${tries ? `\n\nIt has ${tries} student attempt(s): they are kept and come back if you restore it.` : ''}\n\nThe video is kept; Restore brings the unit back.`)) return;
+      try { setState({ splContent: await api(`/admin/study-plan/grammar/${el.dataset.hwGremove}`, { method: 'DELETE' }), notice: 'Removed from the grammar units.' }); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-hw-grestore]').forEach(el => el.addEventListener('click', async () => {
+      try { setState({ splContent: await api(`/admin/study-plan/grammar/${el.dataset.hwGrestore}/restore`, { method: 'POST' }), notice: 'Restored.' }); } catch (error) { setState({ error: error.message }); }
+    }));
+    const dr = state.gramDraft;
+    if (!dr) return;
+    root.querySelectorAll('#gram-draft [data-gd]').forEach(el => el.addEventListener('input', () => { dr[el.dataset.gd] = el.value; }));
+    root.querySelector('#gram-draft [data-gd-file]')?.addEventListener('change', e => {
+      const f = e.target.files?.[0] || null;
+      if (f && !/\.(mp4|mov)$/i.test(f.name) && !/^video\/(mp4|quicktime)$/.test(f.type)) { setState({ error: 'Choose an MP4 video.' }); return; }
+      if (f && f.size > 600 * 1048576) { setState({ error: 'The video is too big: at most 600 MB.' }); return; }
+      dr.file = f; setState({});
+    });
+    root.querySelectorAll('#gram-draft [data-gd-q]').forEach(el => {
+      const q = dr.questions[Number(el.dataset.gdQ)];
+      const f = el.dataset.gdF;
+      el.addEventListener(el.type === 'radio' ? 'change' : 'input', () => {
+        if (f === 'q') q.q = el.value;
+        else if (f === 'answer') q.answer = Number(el.value);
+        else if (/^o\d$/.test(f)) q.options[Number(f.slice(1))] = el.value;
+      });
+    });
+    root.querySelector('[data-gd-cancel]')?.addEventListener('click', () => {
+      if ((dr.title || dr.file || dr.questions.some(q => q.q)) && !confirm('Discard this unit?')) return;
+      setState({ gramDraft: null });
+    });
+    root.querySelector('[data-gd-save]')?.addEventListener('click', async () => {
+      if (!dr.title.trim()) return setState({ error: 'Write the unit title.' });
+      if (!dr.id && !dr.file) return setState({ error: 'Choose the video file.' });
+      const bad = dr.questions.findIndex(q => !q.q.trim() || q.options.filter(o => o.trim()).length < 2 || !q.options[q.answer]?.trim());
+      if (bad >= 0) return setState({ error: `Question ${bad + 1}: write it, give at least 2 options and tick the right one.` });
+      setState({ gramUpload: { pct: 0 }, error: '' });
+      try {
+        const content = await sendGrammar(dr, level());
+        setState({ splContent: content, gramDraft: null, gramUpload: null, notice: dr.id ? 'Grammar unit saved.' : `Grammar unit added to ${content.level}.` });
+      } catch (error) { setState({ gramUpload: null, error: error.message }); }
+    });
   }
 
   function splContentCard() {
@@ -1763,7 +1902,7 @@
         <div class="hw-glabel"><b>${esc(g.label)}</b><small>${esc(g.sub)}</small></div>
         <div class="hw-grid ${g.units ? 'is-units' : g.weeks ? 'is-weeks' : ''}">${g.tiles.map(tile).join('') || '<span class="muted">Nothing here.</span>'}</div></div>`).join('')
       : `<p class="muted" style="padding:18px 0">Nothing in ${esc(name)} at ${esc(c.level)} yet.</p>`;
-    const draft = m.add && state.splDraft?.section === sec ? splDraftForm(state.splDraft) : '';
+    const draft = m.add && state.splDraft?.section === sec ? splDraftForm(state.splDraft) : m.gramAdd && state.gramDraft ? splGrammarForm(state.gramDraft, c) : '';
     return `<div class="card hw" style="margin-top:16px">
       <div class="hw-head">
         <div><h2>Homework list</h2><p class="muted">What the ${esc(c.level)} plan gives, as the live server has it. Pick a level, then a section.</p></div>
@@ -1776,7 +1915,8 @@
           <div class="hw-tools">${months}
             ${m.removed ? `<button class="hw-chip" data-hw-removed>${state.splHwRemoved ? 'Hide removed' : `Removed · ${m.removed}`}</button>` : ''}
             <button class="hw-chip" data-spl-content-reload>Refresh</button>
-            ${m.add && !draft ? `<button class="hw-btn is-main" data-spl-new="${sec}">+ Add ${m.noun}</button>` : ''}</div>
+            ${m.add && !draft ? `<button class="hw-btn is-main" data-spl-new="${sec}">+ Add ${m.noun}</button>` : ''}
+            ${m.gramAdd && !draft ? '<button class="hw-btn is-main" data-hw-gnew>+ Add grammar unit</button>' : ''}</div>
         </div>
         ${draft ? `<div class="hw-draft">${draft}</div>` : ''}
         <div class="hw-body"><div class="hw-groups">${groups}</div>${splHwPanel(cur, c, sec)}</div>
@@ -1818,12 +1958,13 @@
   }
 
   function wireSplContent() {
+    wireGrammarUnits();
     const c = state.splContent;
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-spl-content]')?.addEventListener('click', () => setState({ splShowContent: !state.splShowContent }));
     root.querySelectorAll('[data-spl-content-reload]').forEach(el => el.addEventListener('click', () => splContentLoad()));
-    root.querySelectorAll('[data-hw-sec]').forEach(el => el.addEventListener('click', () => setState({ splHwSec: el.dataset.hwSec, splHwSel: null, splHwMonth: 0, splView: null })));
-    root.querySelectorAll('[data-hw-sel]').forEach(el => el.addEventListener('click', () => setState({ splHwSel: el.dataset.hwSel })));
+    root.querySelectorAll('[data-hw-sec]').forEach(el => el.addEventListener('click', () => setState({ splHwSec: el.dataset.hwSec, splHwSel: null, splHwMonth: 0, splView: null, gramPlay: null, gramDraft: state.gramUpload ? state.gramDraft : null })));
+    root.querySelectorAll('[data-hw-sel]').forEach(el => el.addEventListener('click', () => setState({ splHwSel: el.dataset.hwSel, gramPlay: null })));
     root.querySelectorAll('[data-hw-month]').forEach(el => el.addEventListener('click', () => setState({ splHwMonth: Number(el.dataset.hwMonth) || 0, splHwSel: null })));
     root.querySelector('[data-hw-removed]')?.addEventListener('click', () => setState({ splHwRemoved: !state.splHwRemoved }));
     root.querySelectorAll('[data-spl-view]').forEach(el => el.addEventListener('click', async () => {
@@ -1889,7 +2030,7 @@
   function wireStudyPlan() {
     wireSplContent();
     const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
-    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0 })));
+    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0, gramDraft: null, gramPlay: null })));
     root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
     root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));
     root.querySelector('[data-spl-close]')?.addEventListener('click', () => setState({ splDetail: null }));

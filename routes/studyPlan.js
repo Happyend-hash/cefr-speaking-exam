@@ -9,6 +9,8 @@ import { isPilot, courseSpaceOn, progress, storiesOf, readingItems, markStory, l
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
+import { grammarUnitsOf, grammarItems, markGrammar, videoUrl } from '../services/GrammarUnits.js';
+import { GRAMMAR_PASS } from '../content/studyPlan.js';
 
 /**
  * The student's study-plan dashboard ("Mening rejam", 2026-12-01).
@@ -149,6 +151,54 @@ router.post('/video/:n', async (req, res, next) => {
     res.json({
       success: true,
       data: { ...mark, passed: item.passed, best: item.best, pass: LISTENING_PASS, answers: item.passed ? video.questions.map(q => q.options[q.answer]) : null }
+    });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ grammar video units
+
+/**
+ * Grammar (2026-12-06): the teacher's uploaded video lessons, each with 5
+ * questions; 4 of 5 opens the next unit. Only where the Kurs space is on
+ * (the test profile for now).
+ */
+async function grammarFor(req) {
+  const student = await linkedCourseStudent(req.user.id);
+  if (!student || !(await courseSpaceOn(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
+  const n = Number(req.params.n);
+  const units = await grammarUnitsOf(student.level);
+  const unit = units.find(u => u.n === n);
+  if (!unit) throw new APIError('Bu dars topilmadi', 404);
+  const item = grammarItems(student, units).find(x => x.n === n);
+  if (item.state === 'locked') throw new APIError('Avval oldingi darsning testini 4 / 5 bilan topshiring', 400);
+  return { student, unit, item, units };
+}
+
+router.get('/grammar/:n', async (req, res, next) => {
+  try {
+    const { unit, item } = await grammarFor(req);
+    res.json({
+      success: true,
+      data: {
+        n: unit.n, title: unit.title, video: videoUrl(unit.video.key),
+        best: item.best, attempts: item.attempts.length, passed: item.passed, pass: GRAMMAR_PASS,
+        questions: unit.questions.map((q, i) => ({ i, q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) }))
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+router.post('/grammar/:n', async (req, res, next) => {
+  try {
+    const { student, unit, units } = await grammarFor(req);
+    const answers = Array.isArray(req.body?.answers) ? req.body.answers.slice(0, unit.questions.length) : [];
+    const mark = markGrammar(unit, answers);
+    student.planTests.push({ level: student.level, section: 'grammar', item: unit.n, percent: mark.percent, right: mark.right, total: mark.total, date: dayOf() });
+    await student.save();
+    const item = grammarItems(student, units).find(x => x.n === unit.n);
+    res.json({
+      success: true,
+      data: { ...mark, passed: item.passed, best: item.best, pass: GRAMMAR_PASS, answers: item.passed ? unit.questions.map(q => q.options[q.answer]) : null }
     });
   } catch (error) { next(error); }
 });

@@ -8560,6 +8560,7 @@
     else if (s === 'story') p.n = state.story?.n || null;
     else if (s === 'plan-speak') p.part = spk.part || null;
     else if (s === 'video') p.n = state.video?.n || null;
+    else if (s === 'grammar-unit') p.n = state.gram?.n || null;
     p.key = JSON.stringify(p);
     return p;
   }
@@ -8638,6 +8639,7 @@
       case 'story': return p.n ? openStory(p.n) : openPlan('reading');
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
+      case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8711,7 +8713,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8721,7 +8723,7 @@
   // The Kurs space (2026-12-06) has its own four places; Profil is shared.
   const KTABS = [
     { id: 'k-home', go: 'kurs', label: 'Asosiy', icon: 'home', screens: ['kurs'] },
-    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video'] },
+    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit'] },
     { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
   ];
@@ -8901,6 +8903,7 @@
       story: storyScreen,
       'plan-speak': planSpeakScreen,
       video: videoScreen,
+      'grammar-unit': grammarUnitScreen,
       kurs: kursScreen,
       'kurs-hw': kursHwScreen,
       'kurs-res': kursResScreen
@@ -11043,6 +11046,7 @@
     return `
       ${sec.key === 'speaking' && p.speaking?.tracks?.length ? planSpeaking(p) : ''}
       ${sec.key === 'listening' && p.listening?.videos?.length ? planListening(p) : ''}
+      ${sec.key === 'grammar' && p.grammar?.units?.length ? planGrammar(p) : ''}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
         <p class="muted" style="margin-bottom:10px">${PL_UZ.teacherMarks}</p>
         ${marks.length ? `<div class="pl-marks">${marks.map(m => `<div class="pl-mark"><span><b>${esc(m.label || sec.name)}</b><small>${esc(m.date.split('-').reverse().join('.'))}${m.note ? ` · ${esc(m.note)}` : ''}</small></span><b class="${m.percent >= 80 ? 'is-good' : m.percent >= 60 ? 'is-mid' : 'is-low'}">${m.percent === 0 ? 'qilinmadi' : `${m.percent}%`}</b></div>`).join('')}</div>` : `<p class="muted">${PL_UZ.noMarks}</p>`}
@@ -11190,6 +11194,7 @@
     if (t.action.type === 'story') return openStory(t.action.n);
     if (t.action.type === 'speaking') return openSpeak(t.action.part);
     if (t.action.type === 'video') return openVideo(t.action.n);
+    if (t.action.type === 'grammar') return openGrammar(t.action.n);
   });
 
   // ------------------------------------------------ listening: short videos (2026-12-03)
@@ -11286,6 +11291,97 @@
     if (!el || !root.contains(el)) return;
     event.preventDefault();
     openVideo(Number(el.dataset.planVideo || el.dataset.videoRetry));
+  });
+
+  // ------------------------------------------------ grammar video lessons (2026-12-06)
+  //
+  // The teacher's own grammar videos, uploaded in the Admin panel: watch, then 5 questions;
+  // 4 of 5 opens the next lesson. Only in the Kurs space (the test profile for now).
+
+  function planGrammar(p) {
+    const g = p.grammar;
+    const rows = g.units.map(u => {
+      const can = u.state !== 'locked';
+      const right = u.passed ? (u.teacher && (u.best ?? 0) < g.pass ? '✓' : `${u.best}%`) : u.best !== null ? `${u.best}%` : u.state === 'locked' ? icon('lock') : '';
+      const note = u.passed ? (u.teacher ? PL_UZ.teacherPassed : 'o‘tdi') : u.attempts.length ? `${u.attempts.length} ta urinish · 4 / 5 kerak` : u.state === 'open' ? 'ko‘rish' : '';
+      return `<${can ? 'button' : 'div'} class="pl-unit is-${u.passed ? 'passed' : u.attempts.length ? 'retake' : u.state}" ${can ? `data-plan-grammar="${u.n}"` : ''}>
+        <span class="pl-unit-n">${u.n}</span>
+        <span class="pl-unit-t"><b>${esc(u.title)}</b><small>${note ? esc(note) : 'Video dars'}</small></span>
+        <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
+    });
+    return `<section class="pl-rule">Video darsni ko‘ring, keyin 5 ta savolga javob bering. 5 tadan 4 tasi to‘g‘ri bo‘lsa, keyingi dars ochiladi. Videoni qayta ko‘rish va qayta urinish mumkin.</section>
+      <div class="pl-units" style="padding:0;margin-bottom:12px">${rows.join('')}</div>`;
+  }
+
+  async function openGrammar(n) {
+    go('grammar-unit', { gram: null, gramResult: null, gramAnswers: {} });
+    try { setState({ gram: await api(`/plan/grammar/${n}`) }); }
+    catch (error) { setState({ error: error.message, screen: 'plan', planSec: 'grammar' }); }
+  }
+
+  function grammarUnitScreen() {
+    const v = state.gram;
+    if (!v) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const res = state.gramResult;
+    const ans = state.gramAnswers || {};
+    const qs = v.questions.map(q => {
+      const mark = res ? (res.correct[q.i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '';
+      const right = res?.answers ? `<small class="st-right">To‘g‘ri javob: <b>${esc(res.answers[q.i])}</b></small>` : '';
+      return `<fieldset class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><legend>${q.i + 1}. ${esc(q.q)} ${mark}</legend>
+        <div class="st-opts">${q.options.map(o => `<label class="st-opt"><input type="radio" name="gq${q.i}" value="${o.id}" ${String(ans[q.i]) === String(o.id) ? 'checked' : ''} ${res ? 'disabled' : ''}><span>${esc(o.text)}</span></label>`).join('')}</div>${right}</fieldset>`;
+    }).join('');
+    const next = (list => { const i = list.findIndex(x => x.n === v.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.grammar?.units || []);
+    const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
+        <b>${res.right} / ${res.total}</b>
+        <span>${res.passed ? 'Barakalla! Dars o‘tildi.' : 'O‘tish uchun 5 tadan 4 ta to‘g‘ri javob kerak. Videoni yana bir bor ko‘ring va qayta urinib ko‘ring.'}</span>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${res.passed && next ? `<button class="btn" data-plan-grammar="${next.n}">Keyingi dars</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" data-grammar-retry="${v.n}">Qayta urinish</button>`}
+          <button class="btn btn-ghost" data-plan-sec="grammar">Grammar darslari</button>
+        </div></section>` : '';
+    return `<button class="crumb" data-plan-sec="grammar">${icon('left')} Grammar darslari</button>
+      ${result}
+      <article class="st vd">
+        <p class="pl-kicker" style="color:#0f766e">Grammar · ${v.n}-dars${v.best !== null && v.best !== undefined ? ` · eng yaxshi natija ${v.best}%` : ''}</p>
+        <h1>${esc(v.title)}</h1>
+        <div class="vd-frame" id="gv-frame" data-persist="gv-${v.n}"><video src="${esc(v.video)}" controls playsinline preload="metadata" title="${esc(v.title)}"></video></div>
+      </article>
+      <form id="grammar-form" class="st-test">
+        <h2>Test · 5 ta savol</h2>
+        ${qs}
+        ${res ? '' : `<button class="btn btn-block" type="submit" ${state.gramBusy ? 'disabled' : ''}>${state.gramBusy ? 'Tekshirilmoqda…' : 'Tekshirish'}</button>`}
+      </form>`;
+  }
+
+  root.addEventListener('change', event => {
+    const m = event.target.name?.match(/^gq(\d+)$/);
+    if (m && state.screen === 'grammar-unit') state.gramAnswers = { ...(state.gramAnswers || {}), [m[1]]: event.target.value };
+  });
+
+  root.addEventListener('submit', async event => {
+    if (event.target.id !== 'grammar-form') return;
+    event.preventDefault();
+    const v = state.gram;
+    if (!v || state.gramBusy) return;
+    const form = event.target;
+    const answers = v.questions.map(q => form.querySelector(`input[name="gq${q.i}"]:checked`)?.value ?? null);
+    state.gramAnswers = Object.fromEntries(answers.map((a, i) => [i, a]));
+    const missing = answers.filter(a => a === null).length;
+    if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });
+    setState({ gramBusy: true, error: '' });
+    try {
+      const res = await api(`/plan/grammar/${v.n}`, { method: 'POST', body: { answers: answers.map(Number) } });
+      setState({ gramBusy: false, gramResult: res, gram: { ...v, best: res.best } });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
+    } catch (error) { setState({ gramBusy: false, error: error.message }); }
+  });
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-plan-grammar], [data-grammar-retry]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    openGrammar(Number(el.dataset.planGrammar || el.dataset.grammarRetry));
   });
 
   // ------------------------------------------------ speaking practice (2026-12-02)

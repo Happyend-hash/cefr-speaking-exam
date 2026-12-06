@@ -1,7 +1,8 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
-import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
+import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
+import { grammarUnitsOf, grammarItems } from './GrammarUnits.js';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { VIDEOS_B2 } from '../content/videos/videosB2.js';
 import { VIDEOS_A2 } from '../content/videos/videosA2.js';
@@ -374,7 +375,19 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     };
   }
 
-  const byKey = { vocab: vocabSection, grammar: markSection('grammar'), listening: listeningSection, reading: readingSection, writing: markSection('writing'), speaking: speakingSection };
+  // Grammar (2026-12-06): the teacher's uploaded video units with their tests — only where the Kurs space is on (test profile).
+  // Not paced: units the student has tried count (best attempt), averaged with the teacher's marks.
+  const grammarUnits = await grammarUnitsOf(level);
+  const grammar = grammarUnits.length && (await courseSpaceOn(student)) ? grammarItems(student, grammarUnits) : [];
+  let grammarSection = markSection('grammar');
+  if (grammar.length) {
+    const tried = grammar.filter(g => g.attempts.length || g.teacher);
+    const unitPct = tried.length ? avg(tried.map(g => (g.teacher ? Math.max(g.best ?? 0, GRAMMAR_PASS) : g.best ?? 0))) : null;
+    const both = [unitPct, grammarSection.pct].filter(v => v !== null);
+    grammarSection = { ...grammarSection, active: true, pct: both.length ? avg(both) : null, now: `Video darslar · ${grammar.filter(g => g.passed).length} / ${grammar.length} dars`, coming: [] };
+  }
+
+  const byKey = { vocab: vocabSection, grammar: grammarSection, listening: listeningSection, reading: readingSection, writing: markSection('writing'), speaking: speakingSection };
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
@@ -409,6 +422,10 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'listening' && t.date === today && t.percent >= LISTENING_PASS)) {
     tasks.push({ section: 'listening', title: `Video ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
   }
+  const nextGrammar = grammar.find(g => !g.passed);
+  if (nextGrammar?.state === 'open') {
+    tasks.push({ section: 'grammar', title: `Grammar ${nextGrammar.n}: “${nextGrammar.title}”`, sub: `Video + 5 ta savol · o‘tish uchun 4 / 5${nextGrammar.attempts.length ? ` · eng yaxshi natija ${nextGrammar.best}%` : ''}`, action: { type: 'grammar', n: nextGrammar.n }, cta: nextGrammar.attempts.length ? 'Qayta' : 'Ko‘rish' });
+  }
   for (const t of speaking) {
     const nextQ = t.items.find(it => !it.passed);
     if (nextQ?.state === 'open') {
@@ -424,6 +441,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
 
   return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS },
+    grammar: { units: grammar, pass: GRAMMAR_PASS },
     speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
 }
 

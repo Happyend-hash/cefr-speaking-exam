@@ -77,6 +77,7 @@ import { startPaymentReports } from './services/PaymentReport.js';
 import { startMoveSync } from './services/CourseMoveSync.js';
 import courseStudentRoutes from './routes/courseStudents.js';
 import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
+import { sendVideo as sendGrammarVideo } from './services/GrammarUnits.js';
 import { startPlanContentSync } from './services/PlanContent.js';
 import { ensureLoginCodes } from './services/StudentLogin.js';
 import studyPlanRoutes from './routes/studyPlan.js';
@@ -384,6 +385,8 @@ app.use('/api/news', authenticate, newsRoutes);
 app.use('/api/push', authenticate, pushRoutes);
 // Materiallar: files by signed link first (no sign-in token), then the signed-in list.
 app.use('/api/materials/f', materialFileRoutes);
+// Grammar lesson videos: a signed link (a <video> tag cannot send the sign-in token).
+app.get('/api/grammar-video/:token', (req, res, next) => sendGrammarVideo(req, res).catch(next));
 app.use('/api/materials', authenticate, requireVerifiedEmail, materialRoutes);
 
 // Admin routes
