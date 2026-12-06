@@ -1636,6 +1636,109 @@
     </div>`;
   }
 
+  /*
+   * Homework list (redesign 2026-12-06): pick a level, then one section;
+   * only that section shows, as tiles grouped by week (videos, stories),
+   * by book (vocabulary units) or by part (speaking). A tile opens a side
+   * panel with its details and actions (questions, remove/restore).
+   */
+  const HW_SECS = [['vocab', 'Vocabulary'], ['grammar', 'Grammar'], ['listening', 'Listening'], ['reading', 'Reading'], ['speaking', 'Speaking'], ['writing', 'Writing']];
+
+  function splHwSection(c, sec) {
+    const teacher = (marks, coming) => {
+      const tiles = [
+        marks && { key: `${sec}:marks`, kind: 'marks', tag: 'Teacher marks', title: marks, meta: 'Marked in the journal' },
+        coming && { key: `${sec}:coming`, kind: 'coming', tag: 'Coming soon', title: coming, meta: 'Not on the site yet' }
+      ].filter(Boolean);
+      return tiles.length ? [{ label: 'Teacher', sub: 'Outside the app', tiles }] : [];
+    };
+    const teacherCount = (marks, coming) => [marks && 'Marked by teacher', coming && 'Coming soon'].filter(Boolean).join(' · ') || 'Nothing yet';
+    if (sec === 'vocab') {
+      const units = c.vocab.reduce((a, b) => a + b.units, 0);
+      return {
+        count: c.vocab.length ? `${plural(c.vocab.length, 'book')} · ${units} units` : 'No books',
+        meta: 'One book a month · students unlock the next unit at 80%',
+        groups: c.vocab.map((b, i) => ({
+          label: b.title, sub: `Month ${i + 1} · ${b.units} units · ${b.words} words`, units: true,
+          tiles: (b.list || []).map(u => ({ key: `vocab:${b.key}:${u.n}`, kind: 'unit', tag: 'Unit', title: String(u.title).replace(/^unit\s*/i, ''), meta: plural(u.words, 'word'), item: { book: b.title, unit: u.title, words: u.words, month: i + 1 } }))
+        }))
+      };
+    }
+    if (sec === 'listening' || sec === 'reading') {
+      const s = c[sec], isVideo = sec === 'listening', noun = isVideo ? 'video' : 'story', nouns = isVideo ? 'videos' : 'stories';
+      const weeks = new Map(), months = new Set();
+      for (const x of s.items) {
+        const month = Math.ceil(x.week / 4);
+        months.add(month);
+        if (state.splHwMonth && month !== state.splHwMonth) continue;
+        if (!weeks.has(x.week)) weeks.set(x.week, { label: `Week ${x.week}`, sub: `Month ${month}`, weeks: true, tiles: [] });
+        weeks.get(x.week).tiles.push({ key: `${sec}:${x.n}`, kind: sec, tag: `${isVideo ? 'Video' : 'Story'} ${x.n}`, title: x.title, video: isVideo,
+          meta: `${plural(x.questions, 'question')}${x.tries ? ` · ${plural(x.students, 'student')}` : ''}`, flag: x.added ? 'Added' : '', item: { ...x, month } });
+      }
+      const groups = [...weeks.values()];
+      if (state.splHwRemoved && s.removed.length) {
+        groups.push({ label: 'Removed', sub: 'Hidden from students', tiles: s.removed.map(x => ({ key: `${sec}:${x.n}`, kind: sec, tag: `#${x.n}`, title: x.title, removed: true,
+          meta: x.tries ? `${plural(x.tries, 'try', 'tries')} kept` : 'No tries', item: { ...x, removed: true } })) });
+      }
+      if (!s.items.length && !s.removed.length) {
+        return { count: teacherCount(s.marks), meta: s.marks ? 'Marked by the teacher' : `No ${nouns} at ${c.level} yet`, groups: teacher(s.marks), add: sec, noun };
+      }
+      groups.push(...teacher(s.marks));
+      return {
+        count: plural(s.items.length, noun, nouns),
+        meta: `${plural(s.items.length, noun, nouns)} · 3 a week · ${isVideo ? '5 questions each' : '5–10 questions each'}${s.added ? ` · ${s.added} added` : ''}${isVideo && s.source ? ` · ${s.source}` : ''}`,
+        groups, add: sec, noun, months: months.size > 1 ? [...months].sort((a, b) => a - b) : null, removed: s.removed.length
+      };
+    }
+    if (sec === 'speaking') {
+      const sp = c.speaking, ready = sp.tracks.reduce((a, t) => a + t.ready, 0), planned = sp.tracks.reduce((a, t) => a + t.planned, 0);
+      return {
+        count: sp.tracks.length ? `${ready} / ${planned} questions` : teacherCount(sp.marks),
+        meta: sp.tracks.length ? 'Questions come from your published speaking mocks' : 'Marked by the teacher',
+        groups: [...sp.tracks.map(t => ({
+          label: t.name, sub: `${t.ready} of ${t.planned} ready`,
+          tiles: [...t.items.map(it => ({ key: `speaking:${t.part}:${it.seq}`, kind: 'speak', tag: `Day ${it.lesson}`, title: it.text, meta: it.mock, item: { ...it, track: t.name } })),
+            ...(t.ready < t.planned ? [{ key: `speaking:${t.part}:more`, kind: 'coming', tag: 'Needed', title: `${t.planned - t.ready} more questions`, meta: `Publish speaking mocks with Part ${t.part}` }] : [])]
+        })), ...teacher(sp.marks)]
+      };
+    }
+    const g = sec === 'grammar' ? c.grammar : { marks: c.writing.marks };
+    return { count: teacherCount(g.marks, g.coming), meta: g.coming && !g.marks ? 'Not on the site yet' : 'Marked by the teacher', groups: teacher(g.marks, g.coming) };
+  }
+
+  function splHwPanel(t, c, sec) {
+    if (!t) return '';
+    const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
+    let kind = t.tag, name = t.title, rows = '', actions = '';
+    if (t.kind === 'unit') {
+      kind = t.item.book; name = t.item.unit;
+      rows = row('Words', t.item.words) + row('Month', t.item.month) + row('Pass mark', '80%') + row('Level', esc(c.level));
+    } else if (t.kind === 'listening' || t.kind === 'reading') {
+      const x = t.item, q = x.questions || 0;
+      rows = (x.removed ? row('Status', '<span class="hw-red">Removed</span>') : row('Week', x.week) + row('Month', x.month))
+        + row('Questions', q) + (q ? row('Pass mark', `${Math.ceil(q * 0.8)} of ${q}`) : '')
+        + row('Results', x.tries ? `${plural(x.students, 'student')} · ${plural(x.tries, 'try', 'tries')}` : '—')
+        + (x.added ? row('Source', 'Added by you') : '');
+      const viewing = state.splView?.section === t.kind && String(state.splView.item?.n) === String(x.n);
+      actions = `${x.youtube ? `<a class="hw-btn is-main" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.youtube)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}
+        ${viewing ? '' : `<button class="hw-btn ${x.youtube ? '' : 'is-main'}" data-spl-view="${t.kind}|${x.n}">View ${t.kind === 'reading' ? 'story & questions' : 'questions'}</button>`}
+        ${x.removed ? `<button class="hw-btn" data-spl-restore="${t.kind}|${x.n}">Restore</button>`
+          : `<button class="hw-btn is-danger" data-spl-remove="${t.kind}|${x.n}" data-title="${esc(x.title)}" data-tries="${x.tries || 0}">Remove from homework</button>`}
+        ${viewing ? splViewBox(state.splView) : ''}`;
+    } else if (t.kind === 'speak') {
+      kind = t.item.track; name = t.item.text;
+      rows = row('Day', t.item.lesson) + row('From mock', esc(t.item.mock || '—')) + row('Level', esc(c.level));
+    } else {
+      rows = row('Section', esc(HW_SECS.find(s => s[0] === sec)?.[1] || sec)) + row('Checked by', t.kind === 'coming' ? 'Not on the site yet' : 'Teacher') + row('Level', esc(c.level));
+    }
+    return `<aside class="hw-side" aria-label="Selected homework">
+      <span class="hw-badge">${esc(kind)}</span>
+      <h4>${esc(name)}</h4>
+      <dl class="hw-dl">${rows}</dl>
+      ${actions ? `<div class="hw-actions">${actions}</div>` : ''}
+    </aside>`;
+  }
+
   function splContentCard() {
     const c = state.splContent;
     if (!c || c.level !== state.spl?.level) {
@@ -1644,52 +1747,40 @@
       else return '<div class="card" style="margin-top:16px"><button class="btn btn-sm" data-spl-content-reload>Load the homework list</button></div>';
       return '<div class="card" style="margin-top:16px"><span class="spinner"></span></div>';
     }
-    const results = x => (x.tries ? `${plural(x.students, 'student')} · ${plural(x.tries, 'try', 'tries')}` : '<span class="muted">—</span>');
-    const list = (section, sec) => {
-      const isVideo = section === 'listening';
-      const rows = sec.items.map(x => `<tr>
-          <td class="cs-num">${x.week}</td><td class="cs-num">${x.n}</td>
-          <td>${esc(x.title)}${x.added ? ' <span class="tag">added</span>' : ''}${isVideo && x.youtube ? ` <a href="https://www.youtube.com/watch?v=${encodeURIComponent(x.youtube)}" target="_blank" rel="noopener" class="muted" style="font-size:12px">YouTube ↗</a>` : ''}</td>
-          <td class="cs-num ${x.questions === (isVideo ? 5 : x.questions) && x.questions >= 5 ? '' : 'spl-behind'}">${x.questions}</td>
-          <td style="font-size:12.5px">${results(x)}</td>
-          <td style="white-space:nowrap"><button class="link-btn" data-spl-view="${section}|${x.n}">View</button> · <button class="link-btn" data-spl-remove="${section}|${x.n}" data-title="${esc(x.title)}" data-tries="${x.tries}">Remove</button></td>
-        </tr>`).join('');
-      const removed = sec.removed.length ? `<details style="margin-top:8px"><summary>Removed (${sec.removed.length})</summary>
-          ${sec.removed.map(x => `<div class="row" style="gap:8px;align-items:center;font-size:13.5px;margin-top:4px"><span>#${x.n} · ${esc(x.title)}${x.tries ? ` <span class="muted">(${results(x)} kept)</span>` : ''}</span><button class="link-btn" data-spl-view="${section}|${x.n}">View</button><button class="link-btn" data-spl-restore="${section}|${x.n}">Restore</button></div>`).join('')}
-        </details>` : '';
-      const draft = state.splDraft?.section === section ? splDraftForm(state.splDraft) : '';
-      const view = state.splView?.section === section ? splViewBox(state.splView) : '';
-      return `<h3 class="spl-h">${isVideo ? 'Listening · short videos' : 'Reading · stories'} <span class="muted" style="font-weight:600;font-size:13px">${plural(sec.items.length, isVideo ? 'video' : 'story', isVideo ? 'videos' : 'stories')} · ${plural(Math.max(0, ...sec.items.map(x => x.week), 0), 'week')}${sec.added ? ` · ${sec.added} added` : ''}${sec.removed.length ? ` · ${sec.removed.length} removed` : ''}${isVideo && sec.source ? ` · ${esc(sec.source)}` : ''}</span></h3>
-        ${sec.marks ? `<p class="muted" style="font-size:12.5px">Also marked by hand: ${esc(sec.marks)}</p>` : ''}
-        ${sec.items.length ? `<div style="overflow-x:auto;max-height:460px;overflow-y:auto;margin-top:6px"><table class="spl-table spl-ctable"><thead><tr><th>Week</th><th>#</th><th>Title</th><th>Questions</th><th>Results</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
-          : `<p class="muted" style="margin-top:6px">No ${isVideo ? 'videos' : 'stories'} at ${esc(c.level)} yet.</p>`}
-        ${removed}${view}
-        ${draft || `<button class="btn btn-ghost btn-sm" style="margin-top:8px" data-spl-new="${section}">+ Add ${isVideo ? 'video' : 'story'}</button>`}`;
-    };
-    const vocabUnits = c.vocab.reduce((a, b) => a + b.units, 0);
-    const chip = (ok, text, part = false) => `<span class="spl-chip ${ok ? 'is-ok' : part ? 'is-part' : 'is-none'}">${ok ? '✓' : part ? '◐' : '·'} ${text}</span>`;
-    return `<div class="card" style="margin-top:16px">
-      <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="font-size:18px">Homework list · ${esc(c.level)}</h2><button class="btn btn-ghost btn-sm" data-spl-content-reload>Refresh</button></div>
-      <p class="muted" style="margin-top:4px">What the ${esc(c.level)} plan gives, as the live server has it. Only pilot students see the plan. Removing hides an item (results are kept; Restore brings it back); weeks then follow the new order, 3 a week.</p>
-      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px">
-        ${chip(vocabUnits, `Vocabulary: ${plural(c.vocab.length, 'book')} · ${vocabUnits} units`)}
-        ${chip(c.reading.items.length, `Reading: ${plural(c.reading.items.length, 'story', 'stories')}`)}
-        ${chip(c.listening.items.length, `Listening: ${plural(c.listening.items.length, 'video')}`)}
-        ${c.speaking.tracks.map(t => chip(t.ready >= t.planned, `Speaking Part ${esc(t.part)}: ${t.ready} / ${t.planned}`, t.ready > 0)).join('')}
-        ${chip(false, `Grammar: ${esc(c.grammar.coming || c.grammar.marks || 'none')}`)}
+    const sec = state.splHwSec || 'vocab';
+    const name = HW_SECS.find(s => s[0] === sec)[1];
+    const m = splHwSection(c, sec);
+    const flat = m.groups.flatMap(g => g.tiles);
+    const cur = flat.find(t => t.key === state.splHwSel) || flat[0];
+    const tabs = HW_SECS.map(([k, label]) => `<button class="hw-tab hw-c-${k} ${k === sec ? 'is-on' : ''}" role="tab" aria-selected="${k === sec}" data-hw-sec="${k}">
+        <span class="hw-tab-name"><i class="hw-dot" aria-hidden="true"></i>${label}</span><small>${esc(splHwSection(c, k).count)}</small></button>`).join('');
+    const months = m.months ? `<div class="hw-months" role="group" aria-label="Month">${[0, ...m.months].map(n => `<button class="hw-chip ${(state.splHwMonth || 0) === n ? 'is-on' : ''}" aria-pressed="${(state.splHwMonth || 0) === n}" data-hw-month="${n}">${n ? `Month ${n}` : 'All'}</button>`).join('')}</div>` : '';
+    const tile = t => `<button class="hw-tile ${t.kind === 'unit' ? 'is-unit' : ''} ${t.kind === 'coming' ? 'is-coming' : ''} ${t.removed ? 'is-removed' : ''} ${t === cur ? 'is-on' : ''}" aria-pressed="${t === cur}" data-hw-sel="${esc(t.key)}">
+        <span class="hw-tile-top"><span class="hw-badge">${esc(t.tag)}</span>${t.flag ? `<span class="hw-flag">${esc(t.flag)}</span>` : t.video ? '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' : ''}</span>
+        <span class="hw-tile-title">${esc(t.title)}</span>
+        <small>${esc(t.meta || '')}</small></button>`;
+    const groups = m.groups.length ? m.groups.map(g => `<div class="hw-group">
+        <div class="hw-glabel"><b>${esc(g.label)}</b><small>${esc(g.sub)}</small></div>
+        <div class="hw-grid ${g.units ? 'is-units' : g.weeks ? 'is-weeks' : ''}">${g.tiles.map(tile).join('') || '<span class="muted">Nothing here.</span>'}</div></div>`).join('')
+      : `<p class="muted" style="padding:18px 0">Nothing in ${esc(name)} at ${esc(c.level)} yet.</p>`;
+    const draft = m.add && state.splDraft?.section === sec ? splDraftForm(state.splDraft) : '';
+    return `<div class="card hw" style="margin-top:16px">
+      <div class="hw-head">
+        <div><h2>Homework list</h2><p class="muted">What the ${esc(c.level)} plan gives, as the live server has it. Pick a level, then a section.</p></div>
+        <div class="hw-levels" role="group" aria-label="Level">${(c.levels || []).map(l => `<button class="hw-level ${l === c.level ? 'is-on' : ''}" aria-pressed="${l === c.level}" data-spl-level="${l}">${l}</button>`).join('')}</div>
       </div>
-      <h3 class="spl-h">Vocabulary books</h3>
-      ${c.vocab.length ? `<div style="overflow-x:auto"><table class="spl-table spl-ctable"><thead><tr><th>Month</th><th>Book</th><th>Units</th><th>Words</th></tr></thead><tbody>${c.vocab.map((b, i) => `<tr><td class="cs-num">${i + 1}</td><td>${esc(b.title)}</td><td class="cs-num">${b.units}</td><td class="cs-num">${b.words}</td></tr>`).join('')}</tbody></table></div>
-        <p class="muted" style="font-size:12.5px">The books are set in the plan; their units come from the vocabulary packs.</p>` : '<p class="muted">No books.</p>'}
-      ${list('reading', c.reading)}
-      ${list('listening', c.listening)}
-      <h3 class="spl-h">Speaking</h3>
-      ${c.speaking.tracks.length ? c.speaking.tracks.map(t => `<details style="margin-top:6px"><summary><b>${esc(t.name)}</b> · ${t.ready} of ${t.planned} questions ready${t.ready < t.planned ? ' <span class="spl-behind">(publish more speaking mocks with this part)</span>' : ''}</summary>
-          <ol style="margin-top:6px;font-size:13.5px;display:grid;gap:3px">${t.items.map(it => `<li>Day ${it.lesson} · ${esc(it.text)} <span class="muted">— ${esc(it.mock)}</span></li>`).join('')}</ol></details>`).join('')
-        : '<p class="muted">No speaking questions at this level.</p>'}
-      ${c.speaking.marks ? `<p class="muted" style="font-size:12.5px;margin-top:6px">Also marked by hand: ${esc(c.speaking.marks)}. The questions come from your published speaking mocks.</p>` : ''}
-      <h3 class="spl-h">Writing &amp; grammar</h3>
-      <p style="font-size:14px">Writing: ${esc(c.writing.marks || '—')} <span class="muted">(marked by hand)</span><br>Grammar: ${esc(c.grammar.marks || c.grammar.coming || '—')}${c.grammar.coming ? ' <span class="muted">(not on the site yet)</span>' : ''}</p>
+      <div class="hw-tabs" role="tablist" aria-label="Section">${tabs}</div>
+      <section class="hw-box hw-c-${sec}">
+        <div class="hw-bar">
+          <div><h3>${esc(name)} · ${esc(c.level)}</h3><span class="muted">${esc(m.meta)}</span></div>
+          <div class="hw-tools">${months}
+            ${m.removed ? `<button class="hw-chip" data-hw-removed>${state.splHwRemoved ? 'Hide removed' : `Removed · ${m.removed}`}</button>` : ''}
+            <button class="hw-chip" data-spl-content-reload>Refresh</button>
+            ${m.add && !draft ? `<button class="hw-btn is-main" data-spl-new="${sec}">+ Add ${m.noun}</button>` : ''}</div>
+        </div>
+        ${draft ? `<div class="hw-draft">${draft}</div>` : ''}
+        <div class="hw-body"><div class="hw-groups">${groups}</div>${splHwPanel(cur, c, sec)}</div>
+      </section>
     </div>`;
   }
 
@@ -1730,7 +1821,11 @@
     const c = state.splContent;
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-spl-content]')?.addEventListener('click', () => setState({ splShowContent: !state.splShowContent }));
-    root.querySelector('[data-spl-content-reload]')?.addEventListener('click', () => splContentLoad());
+    root.querySelectorAll('[data-spl-content-reload]').forEach(el => el.addEventListener('click', () => splContentLoad()));
+    root.querySelectorAll('[data-hw-sec]').forEach(el => el.addEventListener('click', () => setState({ splHwSec: el.dataset.hwSec, splHwSel: null, splHwMonth: 0, splView: null })));
+    root.querySelectorAll('[data-hw-sel]').forEach(el => el.addEventListener('click', () => setState({ splHwSel: el.dataset.hwSel })));
+    root.querySelectorAll('[data-hw-month]').forEach(el => el.addEventListener('click', () => setState({ splHwMonth: Number(el.dataset.hwMonth) || 0, splHwSel: null })));
+    root.querySelector('[data-hw-removed]')?.addEventListener('click', () => setState({ splHwRemoved: !state.splHwRemoved }));
     root.querySelectorAll('[data-spl-view]').forEach(el => el.addEventListener('click', async () => {
       const [section, n] = el.dataset.splView.split('|');
       try {
@@ -1794,7 +1889,7 @@
   function wireStudyPlan() {
     wireSplContent();
     const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
-    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null })));
+    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0 })));
     root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
     root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));
     root.querySelector('[data-spl-close]')?.addEventListener('click', () => setState({ splDetail: null }));

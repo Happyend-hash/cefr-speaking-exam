@@ -155,7 +155,7 @@ async function contentOf(level) {
   const bank = await bankFor(level);
   return {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]),
-    vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0) })),
+    vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0), list: b.units.map(u => ({ n: u.n, title: u.title, words: u.words || 0 })) })),
     reading: { ...items('reading'), marks: plan.reading?.marks || '' },
     listening: { ...items('listening'), marks: plan.listening?.marks || '', source: videoSource(level).source },
     speaking: {
