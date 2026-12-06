@@ -99,3 +99,13 @@ test('scoring: too short is 0 without a model call; the band is clamped to the p
     AIEvaluationService.callClaudeAPI = original;
   }
 });
+
+test('speaking passes at 80% of the part\u2019s maximum, like every other homework (2026-12-06)', async () => {
+  const { speakingPass, SPEAKING_PASS_PCT } = await import('../services/SpeakingBank.js');
+  const { PASS, VOCAB_PASS, GRAMMAR_PASS, READING_PASS, LISTENING_PASS } = await import('../content/studyPlan.js');
+  assert.equal(PASS, 80);
+  assert.deepEqual([VOCAB_PASS, GRAMMAR_PASS, READING_PASS, LISTENING_PASS, SPEAKING_PASS_PCT], [80, 80, 80, 80, 80]);
+  assert.equal(speakingPass(5), 4);
+  assert.equal(speakingPass(6), 5, '4.8 of 6 rounds up to 5');
+  assert.equal(speakingPass(10), 8);
+});

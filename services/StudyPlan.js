@@ -11,7 +11,7 @@ import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
-import { bankFor, bankStates, SPEAKING_PASS } from './SpeakingBank.js';
+import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './SpeakingBank.js';
 import { mergeContent } from './PlanContent.js';
 
 /**
@@ -265,7 +265,7 @@ const marksOf = (student, section) => (student.planMarks || [])
 /** A speaking question's % (best band of max); a question the teacher passed counts at least as a pass. */
 const speakingPct = it => {
   const pct = it.best === null ? 0 : Math.round((it.best / it.max) * 100);
-  return it.teacher ? Math.max(pct, Math.round((SPEAKING_PASS / it.max) * 100)) : pct;
+  return it.teacher ? Math.max(pct, SPEAKING_PASS_PCT) : pct;
 };
 
 /** The speaking bank's tracks for the level, or none when the mocks cannot be read. */
@@ -401,7 +401,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   for (const t of speaking) {
     const nextQ = t.items.find(it => !it.passed);
     if (nextQ?.state === 'open') {
-      tasks.push({ section: 'speaking', title: `${t.name} — ${nextQ.seq}-savol`, sub: `${nextQ.mockTitle} · o‘tish uchun ${SPEAKING_PASS}/${nextQ.max}${nextQ.attempts ? ` · eng yaxshi ${nextQ.best}/${nextQ.max}` : ''}`, action: { type: 'speaking', part: t.part }, cta: nextQ.attempts ? 'Qayta' : 'Javob berish' });
+      tasks.push({ section: 'speaking', title: `${t.name} — ${nextQ.seq}-savol`, sub: `${nextQ.mockTitle} · o‘tish uchun ${speakingPass(nextQ.max)}/${nextQ.max}${nextQ.attempts ? ` · eng yaxshi ${nextQ.best}/${nextQ.max}` : ''}`, action: { type: 'speaking', part: t.part }, cta: nextQ.attempts ? 'Qayta' : 'Javob berish' });
     }
     const passedToday = t.items.filter(it => it.passedOn === today).length;
     if (passedToday) tasks.push({ section: 'speaking', title: `${t.name}: ${passedToday} ta savol`, sub: 'Bugun o‘tildi', action: null, cta: '', done: true });
@@ -413,7 +413,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
 
   return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS },
-    speaking: { pass: SPEAKING_PASS, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
+    speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
 }
 
 /** What the student did in the last `days` days: vocabulary attempts and marked homework, newest first. */
@@ -429,7 +429,7 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
   for (const t of student.planTests || []) {
     if (t.level !== student.level || t.date < from) continue;
     if (t.section === 'speaking') {
-      out.push({ date: t.date, section: 'speaking', title: `${name.speaking} · Part ${t.part} — ${t.item}-savol · ${t.band}/${t.max}`, percent: t.percent, passed: t.band >= SPEAKING_PASS, by: 'online' });
+      out.push({ date: t.date, section: 'speaking', title: `${name.speaking} · Part ${t.part} — ${t.item}-savol · ${t.band}/${t.max}`, percent: t.percent, passed: t.band >= speakingPass(t.max), by: 'online' });
       continue;
     }
     if (t.section === 'listening') {

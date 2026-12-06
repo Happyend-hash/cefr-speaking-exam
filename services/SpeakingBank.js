@@ -2,6 +2,7 @@ import Exam from '../models/Exam.js';
 import AIEvaluationService, { firstJsonObject, DEFAULT_ANSWER_MODEL } from './AIEvaluationService.js';
 import { speakingPart, SECTION_PART_TO_KEY } from '../content/speakingRubric.js';
 import { pictureForMarker, imageKey } from './ExamPictures.js';
+import { PASS } from '../content/studyPlan.js';
 
 /**
  * Speaking practice in the study plan (Jamshid, 2026-12-02): questions taken
@@ -20,7 +21,11 @@ export const BANK = {
   B1: [{ part: '1.2', count: 25 }, { part: '2', count: 10 }],
   B2: [{ part: '2', count: 15 }, { part: '3', count: 10 }]
 };
-export const SPEAKING_PASS = 4;
+// The same 80% as every other homework (2026-12-06): the points a part needs,
+// e.g. 4 of 5, 5 of 6. Was a flat 4 points.
+export const SPEAKING_PASS_PCT = PASS;
+export const speakingPass = (max = 5) => Math.ceil((max * SPEAKING_PASS_PCT) / 100 - 1e-9);
+export const SPEAKING_PASS = speakingPass(5);
 export const BANK_MODEL = () => process.env.SPEAKING_BANK_MODEL || DEFAULT_ANSWER_MODEL;
 export const DAILY_ANSWER_LIMIT = 60;
 
@@ -97,8 +102,9 @@ export function bankStates(student, tracks, day = null) {
       const tries = (student.planTests || []).filter(x => x.level === student.level && x.section === 'speaking' && x.key === it.key);
       const best = tries.length ? Math.max(...tries.map(x => x.band ?? 0)) : null;
       const teacher = (student.planPassed || []).some(p => p.level === student.level && p.section === 'speaking' && p.book === it.key);
-      const passed = teacher || (best !== null && best >= SPEAKING_PASS);
-      const passedOn = tries.filter(x => (x.band ?? 0) >= SPEAKING_PASS).map(x => x.date).sort()[0] || null;
+      const need = speakingPass(it.max ?? t.max);
+      const passed = teacher || (best !== null && best >= need);
+      const passedOn = tries.filter(x => (x.band ?? 0) >= need).map(x => x.date).sort()[0] || null;
       const state = passed ? 'passed' : !prevPassed ? 'locked' : day !== null && it.lesson - 1 > day ? 'later' : 'open';
       prevPassed = passed;
       return { ...it, attempts: tries.length, best, teacher, passed, passedOn, state };
@@ -156,4 +162,4 @@ export async function scoreAnswer(item, { transcript, seconds = null }) {
   };
 }
 
-export default { BANK, SPEAKING_PASS, bankFor, bankStates, scoreAnswer, forgetMocks, DAILY_ANSWER_LIMIT };
+export default { BANK, SPEAKING_PASS, SPEAKING_PASS_PCT, speakingPass, bankFor, bankStates, scoreAnswer, forgetMocks, DAILY_ANSWER_LIMIT };

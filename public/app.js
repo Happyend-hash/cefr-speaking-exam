@@ -6983,7 +6983,7 @@
     // Before every homework test (Jamshid, 2026-12-01).
     vrHwBeforeTitle: 'Diqqat: bu test bir marta topshiriladi',
     vrHwBeforeBody: "Testni boshlaganingizdan keyin natija ustozingizga yoziladi va uni qayta topshirib bo'lmaydi. Agar test o'rtasida internet uzilsa yoki boshqa muammo bo'lsa, ustozingizga ayting — u natijani o'chirsa, unit qayta ochiladi.",
-    vrHwBeforeBodyPlan: "Natija darhol ustozingizga yoziladi. 85% dan past bo'lsa, xato so'zlarni Xatolarimda o'rganasiz va faqat bir marta qayta topshira olasiz. Test o'rtasida internet uzilsa — ustozingizga ayting.",
+    vrHwBeforeBodyPlan: "Natija darhol ustozingizga yoziladi. 80% dan past bo'lsa, xato so'zlarni Xatolarimda o'rganasiz va faqat bir marta qayta topshira olasiz. Test o'rtasida internet uzilsa — ustozingizga ayting.",
     vrHwBeforeTip: "Boshlashdan oldin internet yaxshi ishlayotganini va 10–15 daqiqa bo'sh vaqtingiz borligini tekshiring.",
     vrHwBeforeTipGeneral: n => `Bu test uzun: ${n} ta savol, taxminan ${Math.max(10, Math.round((n * 12) / 60))} daqiqa. Internet yaxshi ishlayotganini va vaqtingiz yetarli ekanini tekshiring.`,
     vrHwBeforeGo: 'Tushundim, boshlash',
@@ -7900,7 +7900,7 @@
     const section = b => {
       const open = !several || vr.hwOpenBook === b.key;
       const done = b.units.filter(u => u.percent !== null).length;
-      // Study plan pilot (2026-12-01): 85% to pass, Xatolarim, one retake.
+      // Study plan pilot (2026-12-01): 80% to pass (one mark for all homework, 2026-12-06), Xatolarim, one retake.
       const planRow = u => {
         const last = u.attempts?.length ? `${u.attempts[u.attempts.length - 1]}%` : '';
         if (u.state === 'open' || u.state === 'retake') {
@@ -10758,7 +10758,7 @@
         <div class="pl-units">${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
       </details>`;
     }).join('');
-    return `<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 85))}</section>${books}`;
+    return `<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 80))}</section>${books}`;
   }
 
   // ------------------------------------------------ reading stories (2026-12-02)
@@ -10978,14 +10978,14 @@
   // Part 3) passes and opens the next question.
 
   const SPK_UZ = {
-    rule: pass => `Har kuni bitta mockning savollari ochiladi. Savolni o‘qing, tayyorlaning va javobni yozib yuboring — natija darhol chiqadi. ${pass} ball va undan yuqori bo‘lsa, keyingi savol ochiladi. Qayta urinish mumkin.`,
+    rule: pass => `Har kuni bitta mockning savollari ochiladi. Savolni o‘qing, tayyorlaning va javobni yozib yuboring — natija darhol chiqadi. ${pass}% va undan yuqori bo‘lsa (masalan, 5 balldan 4), keyingi savol ochiladi. Qayta urinish mumkin.`,
     start: 'Boshlash', prep: 'Tayyorlaning', speak: 'Gapiring', stop: 'Tugatish', scoring: 'Baholanmoqda…',
     retry: 'Qayta urinish', next: 'Keyingi savol', list: 'Savollar', back: 'Speaking',
     later: 'Bugungi savollar tugadi — keyingilari ertaga ochiladi. Barakalla!',
     allDone: 'Bu bo‘limdagi barcha savollar o‘tildi!',
     noMic: 'Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida mikrofonni yoqing.',
     noRecorder: 'Bu brauzer ovoz yozishni qo‘llamaydi. Chrome orqali kiring.',
-    passed: 'O‘tdi! Keyingi savol ochildi.', notYet: pass => `O‘tish uchun ${pass} ball kerak. Maslahatni o‘qib, yana urinib ko‘ring.`,
+    passed: 'O‘tdi! Keyingi savol ochildi.', notYet: pass => `O‘tish uchun ${pass}% kerak. Maslahatni o‘qib, yana urinib ko‘ring.`,
     transcript: 'Siz aytgan gaplar (avtomatik yozuv)',
     state: { passed: 'o‘tdi', open: 'javob berish', locked: '', later: 'keyingi kunlarda' },
     forLbl: 'FOR', againstLbl: 'AGAINST', teacher: 'ustoz belgiladi'

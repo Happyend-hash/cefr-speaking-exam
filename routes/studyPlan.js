@@ -3,7 +3,7 @@ import multer from 'multer';
 import CourseStudent from '../models/CourseStudent.js';
 import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageService.js';
 import TranscriptionService from '../services/TranscriptionService.js';
-import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
+import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
 import { isPilot, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
@@ -156,7 +156,7 @@ router.get('/speaking', async (req, res, next) => {
     res.json({
       success: true,
       data: {
-        level: student.level, day: day + 1, pass: SPEAKING_PASS, usedToday, limit: DAILY_ANSWER_LIMIT,
+        level: student.level, day: day + 1, pass: SPEAKING_PASS_PCT, usedToday, limit: DAILY_ANSWER_LIMIT,
         tracks: tracks.map(t => ({
           part: t.part, name: t.name, max: t.max,
           items: t.items.map(it => {
@@ -185,7 +185,7 @@ router.post('/speaking/:key', audioUpload.single('audio'), async (req, res, next
     const item = tracks.flatMap(t => t.items).find(it => it.key === String(req.params.key));
     if (!item) throw new APIError('Savol topilmadi', 404);
     if (item.state === 'passed') throw new APIError('Bu savol allaqachon o‘tilgan', 400);
-    if (item.state === 'locked') throw new APIError(`Avval oldingi savolni ${SPEAKING_PASS} ball bilan o‘ting`, 400);
+    if (item.state === 'locked') throw new APIError(`Avval oldingi savolni ${SPEAKING_PASS_PCT}% bilan o‘ting`, 400);
     if (item.state === 'later') throw new APIError('Bu savol keyingi kunlarda ochiladi', 400);
     if (usedToday >= DAILY_ANSWER_LIMIT) throw new APIError(`Bugungi limit tugadi (${DAILY_ANSWER_LIMIT} ta javob). Ertaga davom eting.`, 429);
     if (!req.file?.buffer?.length) throw new APIError('Ovoz yozilmadi — mikrofonni tekshirib, qayta urinib ko‘ring', 400);
@@ -223,7 +223,7 @@ router.post('/speaking/:key', audioUpload.single('audio'), async (req, res, next
     const best = Math.max(mark.band, item.best ?? 0);
     res.json({
       success: true,
-      data: { band: mark.band, max: item.max, percent: Math.round((mark.band / item.max) * 100), passed: best >= SPEAKING_PASS, best, feedback: mark.feedback, tip: mark.tip, transcript: text || '', pass: SPEAKING_PASS }
+      data: { band: mark.band, max: item.max, percent: Math.round((mark.band / item.max) * 100), passed: best >= speakingPass(item.max), best, feedback: mark.feedback, tip: mark.tip, transcript: text || '', pass: SPEAKING_PASS_PCT, need: speakingPass(item.max) }
     });
   } catch (error) { next(error); }
 });

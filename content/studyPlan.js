@@ -20,14 +20,19 @@
  */
 
 export const PLAN_MONTH_DAYS = 30;
-export const VOCAB_PASS = 85;
+// One pass mark for every homework (Jamshid, 2026-12-06: "every single part of the
+// homework should resonate the same percentage"; 80% chosen): 4 of 5 on a video,
+// 8 of 10 on a story or a grammar test, 80% of a unit's words, 80% of a speaking
+// part's maximum. Was 85 (vocabulary) and 70 (grammar).
+export const PASS = 80;
+export const VOCAB_PASS = PASS;
 // Jamshid, 2026-12-03: "for now open all vocabulary without locking, let students
 // submit even 30%". false = every unit open, any result counts as submitted
 // (once per unit, as for everyone); true = the 85% gate with Xatolarim and one retake.
 export const VOCAB_GATE = false;
-export const GRAMMAR_PASS = 70;
-export const READING_PASS = 80;
-export const LISTENING_PASS = 80;   // short videos: 4 of 5
+export const GRAMMAR_PASS = PASS;
+export const READING_PASS = PASS;
+export const LISTENING_PASS = PASS;   // short videos: 4 of 5
 
 export const SECTIONS = [
   { key: 'vocab', name: 'Lug‘at', color: '#4f46e5' },
@@ -78,4 +83,4 @@ export const STUDY_PLAN = {
   }
 };
 
-export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };
+export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, PASS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };

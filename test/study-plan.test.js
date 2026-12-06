@@ -30,7 +30,7 @@ test('the level starts with its period; one book a month, units spread over the 
   assert.deepEqual(unitsDue(A2, '2026-11-01', '2027-03-01'), [30, 20, 20]);
 });
 
-test('with the gate on: 85% to pass; under it: learn the missed words, then one retake; then only the teacher', () => {
+test('with the gate on: 80% to pass (one mark for all homework); under it: learn the missed words, then one retake; then only the teacher', () => {
   const st = student();
   const book = A2[0].key;
   const unitId = A2[0].units[1].id;
@@ -42,9 +42,9 @@ test('with the gate on: 85% to pass; under it: learn the missed words, then one 
   assert.equal(units[2].state, 'locked');
   assert.match(vocabGate(st, A2, book, 2, new Map([[`${book}|${unitId}`, 4]]), true).reason, /4 ta so‘zni/);
   assert.equal(vocabGate(st, A2, book, 2, new Map(), true).ok, true, 'words learnt: the retake is open');
-  online(st, book, 2, 80, '2026-11-04');
+  online(st, book, 2, 79, '2026-11-04');
   units = vocabUnits(st, A2, new Map(), true)[0].units;
-  assert.equal(units[1].state, 'stuck');
+  assert.equal(units[1].state, 'stuck', '79% is under the mark');
   assert.equal(vocabGate(st, A2, book, 3, new Map(), true).ok, false);
   st.planPassed.push({ level: 'A2', section: 'vocab', book, unit: 2 });
   units = vocabUnits(st, A2, new Map(), true)[0].units;
