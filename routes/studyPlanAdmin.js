@@ -376,7 +376,17 @@ router.put('/kino/:level/:n', withVideo(async (req, res) => {
   if (!Number.isInteger(n) || n < 1 || n > 200) throw new APIError('A part number from 1 to 200', 400);
   const p = (await KinoPart.findOne({ level, n })) || new KinoPart({ level, n });
   if (req.body?.title !== undefined) p.title = String(req.body.title || '').replace(/\s+/g, ' ').trim().slice(0, 120);
-  if (req.body?.lines !== undefined) p.lines = cleanLines(req.body.lines);
+  if (p.youtube && (req.body?.start !== undefined || req.body?.end !== undefined)) {
+    const start = Number(req.body.start ?? p.start), end = Number(req.body.end ?? p.end);
+    if (!(start >= 0) || !(end > start)) throw new APIError('The part must end after it starts', 400);
+    p.start = Math.round(start * 100) / 100; p.end = Math.round(end * 100) / 100;
+  }
+  if (req.body?.lines !== undefined) {
+    try { p.lines = cleanLines(req.body.lines).sort((a, b) => a.start - b.start); } catch (e) { throw new APIError(e.message, 400); }
+    // A YouTube part: the lines are times in the film and must lie inside the part.
+    const outside = p.youtube ? p.lines.findIndex(l => l.start < p.start - 1 || l.end > p.end + 1) : -1;
+    if (outside >= 0) throw new APIError(`Line ${outside + 1} is outside the part (${Math.floor(p.start / 60)}:${String(Math.floor(p.start % 60)).padStart(2, '0')}–${Math.floor(p.end / 60)}:${String(Math.floor(p.end % 60)).padStart(2, '0')})`, 400);
+  }
   if (req.body?.questions !== undefined) p.questions = cleanKinoQuestions(req.body.questions);
   let old = null;
   if (req.file) { old = p.video?.key; p.video = { key: await storeVideo(req.file.path), ...fileInfo(req.file) }; }

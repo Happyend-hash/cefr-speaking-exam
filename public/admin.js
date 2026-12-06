@@ -1766,7 +1766,7 @@
       const det = state.kinoDetail?.id === p.id ? state.kinoDetail : null;
       const ytLink = p.youtube ? `https://www.youtube.com/watch?v=${encodeURIComponent(p.youtube)}&t=${Math.floor(p.start)}s` : '';
       const fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
-      actions = `${ytLink ? `<a class="hw-btn is-main" href="${esc(ytLink)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}${state.gramPlay === p.id && p.video ? `<video class="hw-video" src="${esc(p.video.url)}" controls playsinline preload="metadata"></video>` : p.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(p.id)}">Play part</button>` : ''}
+      actions = `<button class="hw-btn is-main" data-hw-kedit="${esc(p.id)}">Edit sentences &amp; times</button>${ytLink ? `<a class="hw-btn" href="${esc(ytLink)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>` : ''}${state.gramPlay === p.id && p.video ? `<video class="hw-video" src="${esc(p.video.url)}" controls playsinline preload="metadata"></video>` : p.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(p.id)}">Play part</button>` : ''}
         ${det ? `<div class="hw-klines">${det.lines.map((l, i) => `<p><small>${i + 1} · ${fmt(l.start)}–${fmt(l.end)}</small> ${esc(l.text)}</p>`).join('') || '<p class="muted">No lines.</p>'}
           ${det.questions.map((q, i) => `<p><small>Q${i + 1}</small> ${esc(q.q)} — <b>${esc(q.options[q.answer])}</b></p>`).join('')}</div>`
           : `<button class="hw-btn" data-hw-kdetail="${esc(p.id)}">Show lines &amp; questions</button>`}
@@ -1898,6 +1898,150 @@
     setState({ kinoUp: null, splContent: content || state.splContent, notice: `${plural(list.length, 'part video')} uploaded.` });
   }
 
+  // ---- Kino line editor (2026-12-06): fix each sentence's words and its start/end while watching the
+  // part; Save writes straight to the database, so students get it at once (no push).
+  // The player is YouTube's own (with its controls, for scrubbing) steered by messages, or the uploaded video.
+  const KE_YT = 'https://www.youtube-nocookie.com';
+  const ke = { time: 0, at: 0, playing: false, rate: 1, stopAt: null, tick: null };
+  window.addEventListener('message', event => {
+    if (event.origin !== KE_YT) return;
+    let d; try { d = JSON.parse(event.data); } catch { return; }
+    const i = d?.info || {};
+    if (typeof i.currentTime === 'number') { ke.time = i.currentTime; ke.at = performance.now(); }
+    if (typeof i.playerState === 'number') ke.playing = i.playerState === 1;
+    if (typeof i.playbackRate === 'number') ke.rate = i.playbackRate;
+  });
+  const keFmt = x => { const s = Math.max(0, Number(x) || 0); return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
+  const keParse = v => {
+    const m = String(v).trim().match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);
+    return m ? Math.round(((Number(m[1] || 0) * 60) + Number(m[2])) * 10) / 10 : null;
+  };
+
+  function mountKinoEditor() {
+    const box = document.getElementById('kino-editor');
+    const ed = state.kinoEdit;
+    if (!box || !ed || box.dataset.ready) return;
+    box.dataset.ready = '1';
+    clearInterval(ke.tick);
+    const yt = Boolean(ed.youtube);
+    box.innerHTML = `
+      <div class="ke-head">
+        <b>Part ${ed.n}</b>
+        <label>Title <input id="ke-title" value="${esc(ed.title || '')}" maxlength="120"></label>
+        ${yt ? `<label>Part from <input id="ke-pstart" class="ke-t" value="${keFmt(ed.start)}"></label><label>to <input id="ke-pend" class="ke-t" value="${keFmt(ed.end)}"></label>` : ''}
+        <span class="ke-spacer"></span>
+        <span class="ke-msg" role="status"></span>
+        <button type="button" class="hw-btn is-main" data-ke="save">Save — live at once</button>
+        <button type="button" class="hw-btn" data-ke="close">Close</button>
+      </div>
+      <div class="ke-body">
+        <div class="ke-player">
+          <div class="ke-stage">${yt
+            ? `<iframe src="${KE_YT}/embed/${encodeURIComponent(ed.youtube)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&start=${Math.floor(ed.start || 0)}&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+            : `<video src="${esc(ed.video?.url || '')}" controls playsinline preload="auto"></video>`}</div>
+          <div class="ke-ctrl">
+            <button type="button" data-ke="play" class="hw-btn">▶ / ❚❚</button>
+            <button type="button" data-ke="seek" data-d="-2" class="hw-btn">−2s</button>
+            <button type="button" data-ke="seek" data-d="-0.5" class="hw-btn">−0.5</button>
+            <button type="button" data-ke="seek" data-d="0.5" class="hw-btn">+0.5</button>
+            <button type="button" data-ke="seek" data-d="2" class="hw-btn">+2s</button>
+            <select id="ke-rate" aria-label="Speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option></select>
+            <b class="ke-now">0:00.0</b>
+          </div>
+          <p class="muted ke-help">Play the film. When a sentence starts, press <b>Start ⏱</b> on its row; when it ends, <b>End ⏱</b>. ◀ ▶ move a time by 0.1 s. <b>▶ line</b> plays just that sentence, as students hear it. Edit the words to match exactly what is said.</p>
+        </div>
+        <div class="ke-lines"></div>
+      </div>
+      <button type="button" class="hw-btn" data-ke="add">+ Add a sentence at the current time</button>`;
+    const vid = box.querySelector('video');
+    const frame = box.querySelector('iframe');
+    if (frame) frame.addEventListener('load', () => frame.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'ke', channel: 'widget' }), KE_YT));
+    const cmd = (func, args = []) => frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), KE_YT);
+    const P = {
+      time: () => (vid ? vid.currentTime : ke.playing ? ke.time + ((performance.now() - ke.at) / 1000) * ke.rate : ke.time),
+      play: () => (vid ? vid.play() : (cmd('playVideo'), ke.playing = true)),
+      pause: () => (vid ? vid.pause() : (cmd('pauseVideo'), ke.playing = false)),
+      playing: () => (vid ? !vid.paused : ke.playing),
+      seek: t => { if (vid) vid.currentTime = Math.max(0, t); else { cmd('seekTo', [Math.max(0, t), true]); ke.time = t; ke.at = performance.now(); } },
+      rate: r => { if (vid) vid.playbackRate = r; else { cmd('setPlaybackRate', [r]); ke.rate = r; } }
+    };
+    const rowsBox = box.querySelector('.ke-lines');
+    const msg = t => { box.querySelector('.ke-msg').textContent = t; };
+
+    const drawRows = () => {
+      rowsBox.innerHTML = ed.lines.map((l, i) => `<div class="ke-row" data-i="${i}">
+          <span class="ke-n">${i + 1}</span>
+          <span class="ke-time"><button type="button" data-ke="nudge" data-f="start" data-d="-0.1" aria-label="Start 0.1 s earlier">◀</button><input class="ke-t" data-f="start" value="${keFmt(l.start)}" aria-label="Start of sentence ${i + 1}"><button type="button" data-ke="nudge" data-f="start" data-d="0.1" aria-label="Start 0.1 s later">▶</button><button type="button" data-ke="now" data-f="start">Start ⏱</button></span>
+          <span class="ke-time"><button type="button" data-ke="nudge" data-f="end" data-d="-0.1" aria-label="End 0.1 s earlier">◀</button><input class="ke-t" data-f="end" value="${keFmt(l.end)}" aria-label="End of sentence ${i + 1}"><button type="button" data-ke="nudge" data-f="end" data-d="0.1" aria-label="End 0.1 s later">▶</button><button type="button" data-ke="now" data-f="end">End ⏱</button></span>
+          <input class="ke-text" data-f="text" value="${esc(l.text)}" aria-label="Words of sentence ${i + 1}">
+          <span class="ke-acts"><button type="button" data-ke="line" data-r="1">▶ line</button><button type="button" data-ke="line" data-r="0.5">0.5×</button><button type="button" data-ke="del" aria-label="Delete sentence ${i + 1}">✕</button></span>
+        </div>`).join('') || '<p class="muted">No sentences yet. Play the film and press “+ Add a sentence”.</p>';
+    };
+    drawRows();
+
+    rowsBox.addEventListener('input', e => {
+      const row = e.target.closest('.ke-row'); if (!row) return;
+      const l = ed.lines[Number(row.dataset.i)], f = e.target.dataset.f;
+      if (f === 'text') l.text = e.target.value;
+      else { const t = keParse(e.target.value); if (t !== null) l[f] = t; }
+      ed.dirty = true; msg('Not saved yet');
+    });
+    rowsBox.addEventListener('focusout', e => {
+      const row = e.target.closest('.ke-row'); if (!row || !e.target.classList.contains('ke-t')) return;
+      e.target.value = keFmt(ed.lines[Number(row.dataset.i)][e.target.dataset.f]);
+    });
+    box.querySelector('#ke-title').addEventListener('input', e => { ed.title = e.target.value; ed.dirty = true; msg('Not saved yet'); });
+    box.querySelectorAll('#ke-pstart, #ke-pend').forEach(inp => inp.addEventListener('change', e => {
+      const t = keParse(e.target.value); if (t === null) return;
+      ed[e.target.id === 'ke-pstart' ? 'start' : 'end'] = t; e.target.value = keFmt(t); ed.dirty = true; msg('Not saved yet');
+    }));
+    box.querySelector('#ke-rate').addEventListener('change', e => P.rate(Number(e.target.value)));
+
+    box.addEventListener('click', async e => {
+      const b = e.target.closest('[data-ke]'); if (!b) return;
+      const row = b.closest('.ke-row'); const i = row ? Number(row.dataset.i) : -1; const l = ed.lines[i];
+      const what = b.dataset.ke;
+      if (what === 'play') { ke.stopAt = null; P.playing() ? P.pause() : P.play(); return; }
+      if (what === 'seek') { P.seek(P.time() + Number(b.dataset.d)); return; }
+      if (what === 'now' && l) { l[b.dataset.f] = Math.round(P.time() * 10) / 10; row.querySelector(`.ke-t[data-f="${b.dataset.f}"]`).value = keFmt(l[b.dataset.f]); ed.dirty = true; msg('Not saved yet'); return; }
+      if (what === 'nudge' && l) { const f = b.dataset.f; l[f] = Math.max(0, Math.round((l[f] + Number(b.dataset.d)) * 10) / 10); row.querySelector(`.ke-t[data-f="${f}"]`).value = keFmt(l[f]); ed.dirty = true; msg('Not saved yet'); return; }
+      if (what === 'line' && l) { P.rate(Number(b.dataset.r)); P.seek(l.start - 0.1); P.play(); ke.stopAt = l.end + 0.15; return; }
+      if (what === 'del' && l) { if (!confirm(`Delete sentence ${i + 1}: “${l.text}”?`)) return; ed.lines.splice(i, 1); drawRows(); ed.dirty = true; msg('Not saved yet'); return; }
+      if (what === 'add') {
+        const t = Math.round(P.time() * 10) / 10;
+        ed.lines.push({ start: t, end: Math.round((t + 3) * 10) / 10, text: '' });
+        ed.lines.sort((a, b2) => a.start - b2.start);
+        drawRows(); ed.dirty = true; msg('Not saved yet');
+        const k = ed.lines.findIndex(x => x.start === t && !x.text);
+        rowsBox.querySelector(`.ke-row[data-i="${k}"] .ke-text`)?.focus();
+        return;
+      }
+      if (what === 'close') { if (ed.dirty && !confirm('Close without saving your changes?')) return; clearInterval(ke.tick); setState({ kinoEdit: null }); return; }
+      if (what === 'save') {
+        const bad = ed.lines.findIndex(x => !String(x.text).trim() || !(x.end > x.start));
+        if (bad >= 0) { msg(`Sentence ${bad + 1}: write its words and make it end after it starts.`); return; }
+        b.disabled = true; msg('Saving…');
+        try {
+          const body = { title: ed.title, lines: ed.lines.map(x => ({ start: x.start, end: x.end, text: String(x.text).trim() })) };
+          if (yt) Object.assign(body, { start: ed.start, end: ed.end });
+          state.splContent = await api(`/admin/study-plan/kino/${encodeURIComponent(ed.level)}/${ed.n}`, { method: 'PUT', body });
+          ed.lines.sort((a, b2) => a.start - b2.start); drawRows();
+          ed.dirty = false; msg(`Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} — students see it now.`);
+        } catch (error) { msg(error.message); }
+        b.disabled = false;
+      }
+    });
+
+    ke.tick = setInterval(() => {
+      if (!document.body.contains(box)) { clearInterval(ke.tick); return; }
+      const t = P.time();
+      box.querySelector('.ke-now').textContent = keFmt(t);
+      if (ke.stopAt !== null && t >= ke.stopAt) { P.pause(); ke.stopAt = null; }
+      const cur = ed.lines.findIndex(x => t >= x.start && t <= x.end);
+      rowsBox.querySelectorAll('.ke-row').forEach(r => r.classList.toggle('is-now', Number(r.dataset.i) === cur));
+    }, 80);
+  }
+
   function wireKino() {
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-hw-kscript]')?.addEventListener('change', async e => {
@@ -1914,6 +2058,14 @@
       const f = e.target.files?.[0];
       if (f) uploadKinoVideos([new File([f], `part-${el.dataset.hwKvideo}.mp4`, { type: f.type || 'video/mp4' })]);
     }));
+    root.querySelectorAll('[data-hw-kedit]').forEach(el => el.addEventListener('click', async () => {
+      try {
+        const d = await api(`/admin/study-plan/kino/${el.dataset.hwKedit}`);
+        setState({ kinoEdit: { ...d, lines: d.lines.map(l => ({ start: l.start, end: l.end, text: l.text })), dirty: false }, gramPlay: null });
+        document.getElementById('kino-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      } catch (error) { setState({ error: error.message }); }
+    }));
+    mountKinoEditor();
     root.querySelectorAll('[data-hw-kdetail]').forEach(el => el.addEventListener('click', async () => {
       try { setState({ kinoDetail: await api(`/admin/study-plan/kino/${el.dataset.hwKdetail}`) }); } catch (error) { setState({ error: error.message }); }
     }));
@@ -2024,6 +2176,7 @@
               <label class="hw-btn is-main" style="cursor:pointer">Upload part videos<input type="file" accept="video/mp4,.mp4,.mov" multiple data-hw-kvideos hidden></label>` : ''}</div>
         </div>
         ${draft ? `<div class="hw-draft">${draft}</div>` : ''}
+        ${sec === 'kino' && state.kinoEdit ? '<div class="hw-draft"><div id="kino-editor" class="ke"></div></div>' : ''}
         ${sec === 'kino' && state.kinoUp ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.kinoUp.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.kinoUp.pct}%"></span></div>
           <p class="muted" style="font-size:12.5px">${esc(state.kinoUp.text)}</p></div>` : ''}
         <div class="hw-body"><div class="hw-groups">${groups}</div>${splHwPanel(cur, c, sec)}</div>
