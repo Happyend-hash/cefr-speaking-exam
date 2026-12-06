@@ -4,6 +4,8 @@
 // part-of-speech/synonym data used elsewhere in the app).
 // Generated from english_hub_vocabulary_bundle.json -- do not hand-edit;
 // regenerate from the source export instead.
+// Grammarway 1 and 2 (2026-12-06): replaced by Jamshid's new lists (Final_GR1.pdf,
+// Final_GR2.pdf): 20 units of 30 words, with pronunciation and an example sentence.
 
 export const VOCAB_PACKS_EXTRA = [
   {
@@ -10359,480 +10361,560 @@ export const VOCAB_PACKS_EXTRA = [
     "title": "Grammarway 1",
     "units": [
       {
-        "id": "N1",
-        "title": "Unit N1",
+        "id": "1",
+        "title": "Unit 1",
         "words": [
           {
-            "word": "Car",
-            "uz": "avtomobil"
+            "word": "apple",
+            "uz": "olma",
+            "pron": "EPl",
+            "example": "I eat an apple every morning."
           },
           {
-            "word": "Bus",
-            "uz": "avtobus"
+            "word": "banana",
+            "uz": "banan",
+            "pron": "baNENa",
+            "example": "She bought three bananas at the market."
           },
           {
-            "word": "Dress",
-            "uz": "ko'ylak"
+            "word": "bread",
+            "uz": "non",
+            "pron": "BRED",
+            "example": "We need a loaf of bread from the bakery."
           },
           {
-            "word": "Brush",
-            "uz": "cho'tka"
+            "word": "butter",
+            "uz": "sariyog'",
+            "pron": "BUder",
+            "example": "She spread butter on her toast."
           },
           {
-            "word": "Torch",
-            "uz": "mash'ala / fonar"
+            "word": "cheese",
+            "uz": "pishloq",
+            "pron": "CHIIZ",
+            "example": "He put cheese on the sandwich."
           },
           {
-            "word": "Box",
-            "uz": "quti"
+            "word": "child",
+            "uz": "bola",
+            "pron": "CHAYLD",
+            "example": "Every child needs love and care."
           },
           {
-            "word": "Tomato",
-            "uz": "pomidor"
+            "word": "chocolate",
+            "uz": "shokolad",
+            "pron": "CHAKlit",
+            "example": "She gave me a bar of chocolate."
           },
           {
-            "word": "Radio",
-            "uz": "radio"
+            "word": "coffee",
+            "uz": "qahva",
+            "pron": "KAWfi",
+            "example": "I drink two cups of coffee each day."
           },
           {
-            "word": "Piano",
-            "uz": "fortepiano"
+            "word": "deer",
+            "uz": "bug'u",
+            "pron": "DIR",
+            "example": "The deer ran through the forest."
           },
           {
-            "word": "Photo",
-            "uz": "rasm / surat"
+            "word": "dolphin",
+            "uz": "delfin",
+            "pron": "DOLfin",
+            "example": "We saw a dolphin jumping in the sea."
           },
           {
-            "word": "Rhino",
-            "uz": "karkidon"
+            "word": "foot",
+            "uz": "oyoq",
+            "pron": "FUT",
+            "example": "He hurt his foot while playing football."
           },
           {
-            "word": "Hippo",
-            "uz": "begemot"
+            "word": "furniture",
+            "uz": "mebel",
+            "pron": "FERnichar",
+            "example": "They bought new furniture for the living room."
           },
           {
-            "word": "Video",
-            "uz": "video"
+            "word": "giraffe",
+            "uz": "jirafa",
+            "pron": "jaREF",
+            "example": "The giraffe has a very long neck."
           },
           {
-            "word": "Boy",
-            "uz": "o'g'il bola"
+            "word": "gold",
+            "uz": "oltin",
+            "pron": "GOULD",
+            "example": "The ring is made of gold."
           },
           {
-            "word": "Strawberry",
-            "uz": "qulupnay"
+            "word": "honey",
+            "uz": "asal",
+            "pron": "HAni",
+            "example": "He added honey to his tea."
           },
           {
-            "word": "Leaf",
-            "uz": "barg"
+            "word": "jar",
+            "uz": "kavanoz",
+            "pron": "JAAR",
+            "example": "There is a jar of jam on the table."
           },
           {
-            "word": "Wolf",
-            "uz": "bo'ri"
+            "word": "knife",
+            "uz": "pichoq",
+            "pron": "NAYF",
+            "example": "She used a knife to cut the bread."
           },
           {
-            "word": "Roof",
-            "uz": "tom / uy tom"
+            "word": "leaf",
+            "uz": "barg",
+            "pron": "LIIF",
+            "example": "A green leaf fell from the tree."
           },
           {
-            "word": "Giraffe",
-            "uz": "jirafa"
+            "word": "milk",
+            "uz": "sut",
+            "pron": "MILK",
+            "example": "Children should drink milk every day."
           },
           {
-            "word": "Cliff",
-            "uz": "qoya / jar"
+            "word": "mouse",
+            "uz": "sichqon",
+            "pron": "MAUS",
+            "example": "The cat chased the mouse around the room."
           },
           {
-            "word": "Lemon",
-            "uz": "limon"
+            "word": "news",
+            "uz": "yangilik",
+            "pron": "NUUZ",
+            "example": "Have you heard the latest news?"
           },
           {
-            "word": "Glass",
-            "uz": "stakan / oyna"
+            "word": "ostrich",
+            "uz": "tuyaqush",
+            "pron": "AWStrich",
+            "example": "An ostrich cannot fly but runs very fast."
           },
           {
-            "word": "Key",
-            "uz": "kalit"
+            "word": "paper",
+            "uz": "qog'oz",
+            "pron": "PEYper",
+            "example": "I need a piece of paper to write on."
           },
           {
-            "word": "Peach",
-            "uz": "shaftoli"
+            "word": "parrot",
+            "uz": "to'ti",
+            "pron": "PErat",
+            "example": "The parrot repeated every word I said."
           },
           {
-            "word": "Potato",
-            "uz": "kartoshka"
+            "word": "potato",
+            "uz": "kartoshka",
+            "pron": "paTEYdo",
+            "example": "She boiled potatoes for dinner."
           },
           {
-            "word": "Cherry",
-            "uz": "gilos"
+            "word": "sheep",
+            "uz": "qo'y",
+            "pron": "SHIIP",
+            "example": "The farmer has fifty sheep on his farm."
           },
           {
-            "word": "Ball",
-            "uz": "to'p"
+            "word": "sugar",
+            "uz": "shakar",
+            "pron": "SHUger",
+            "example": "He added sugar to his coffee."
           },
           {
-            "word": "Fox",
-            "uz": "tulki"
+            "word": "tooth",
+            "uz": "tish",
+            "pron": "TUUTH",
+            "example": "She brushed her tooth before sleeping."
           },
           {
-            "word": "Book",
-            "uz": "kitob"
+            "word": "water",
+            "uz": "suv",
+            "pron": "WAWder",
+            "example": "Drink at least eight glasses of water daily."
           },
           {
-            "word": "Baby",
-            "uz": "chaqaloq / go'dak"
-          },
-          {
-            "word": "Toy",
-            "uz": "o'yinchoq"
-          },
-          {
-            "word": "Knife",
-            "uz": "pichoq"
-          },
-          {
-            "word": "Raspberry",
-            "uz": "malina"
-          },
-          {
-            "word": "Sandwich",
-            "uz": "sendvich"
-          },
-          {
-            "word": "Pen",
-            "uz": "qalam (ruchka)"
+            "word": "wolf",
+            "uz": "bo'ri",
+            "pron": "WULF",
+            "example": "The wolf howled at the full moon."
           }
         ]
       },
       {
-        "id": "N2",
-        "title": "Unit N2",
+        "id": "2",
+        "title": "Unit 2",
         "words": [
           {
-            "word": "Watch",
-            "uz": "soat (qo'l)"
+            "word": "address",
+            "uz": "manzil",
+            "pron": "EDres",
+            "example": "What is your home address?"
           },
           {
-            "word": "Duck",
-            "uz": "o'rdak"
+            "word": "age",
+            "uz": "yosh",
+            "pron": "EYJ",
+            "example": "What is the age of that building?"
           },
           {
-            "word": "Parrot",
-            "uz": "to'ti qush"
+            "word": "answer",
+            "uz": "javob",
+            "pron": "ENser",
+            "example": "Please give me the right answer."
           },
           {
-            "word": "Swan",
-            "uz": "oqqush"
+            "word": "aunt",
+            "uz": "xola / amaki",
+            "pron": "ENT",
+            "example": "My aunt lives in a big city."
           },
           {
-            "word": "Turkey",
-            "uz": "kurka"
+            "word": "bicycle",
+            "uz": "velosiped",
+            "pron": "BAYsikl",
+            "example": "He rides his bicycle to school every day."
           },
           {
-            "word": "Dolphin",
-            "uz": "delfin"
+            "word": "captain",
+            "uz": "kapitan",
+            "pron": "KEPtin",
+            "example": "The captain led the team to victory."
           },
           {
-            "word": "Calf",
-            "uz": "buzoq"
+            "word": "city",
+            "uz": "shahar",
+            "pron": "SIDi",
+            "example": "London is a very large city."
           },
           {
-            "word": "Bicycle",
-            "uz": "velosiped"
+            "word": "classroom",
+            "uz": "sinf xonasi",
+            "pron": "KLESrum",
+            "example": "The classroom is clean and bright."
           },
           {
-            "word": "Apple",
-            "uz": "olma"
+            "word": "country",
+            "uz": "mamlakat",
+            "pron": "KANtri",
+            "example": "Uzbekistan is a beautiful country."
           },
           {
-            "word": "House",
-            "uz": "uy"
+            "word": "daughter",
+            "uz": "qiz",
+            "pron": "DAWder",
+            "example": "Their daughter is a doctor."
           },
           {
-            "word": "Ferry",
-            "uz": "parom"
+            "word": "doctor",
+            "uz": "shifokor",
+            "pron": "DAKter",
+            "example": "The doctor checked my blood pressure."
           },
           {
-            "word": "City",
-            "uz": "shahar"
+            "word": "engineer",
+            "uz": "muhandis",
+            "pron": "enjaNIR",
+            "example": "My father is a civil engineer."
           },
           {
-            "word": "Wife",
-            "uz": "xotin / rafiqa"
+            "word": "family",
+            "uz": "oila",
+            "pron": "FEMili",
+            "example": "She has a large and happy family."
           },
           {
-            "word": "Dish",
-            "uz": "likopcha / idish"
+            "word": "farmer",
+            "uz": "dehqon",
+            "pron": "FARmer",
+            "example": "The farmer works hard in the fields."
           },
           {
-            "word": "Lady",
-            "uz": "xonim"
+            "word": "flag",
+            "uz": "bayroq",
+            "pron": "FLEG",
+            "example": "Every country has its own flag."
           },
           {
-            "word": "Armchair",
-            "uz": "kreslo"
+            "word": "friend",
+            "uz": "do'st",
+            "pron": "FREND",
+            "example": "He is my best friend at school."
           },
           {
-            "word": "Melon",
-            "uz": "qovun"
+            "word": "hospital",
+            "uz": "kasalxona",
+            "pron": "HASpitl",
+            "example": "The hospital has many good doctors."
           },
           {
-            "word": "Desk",
-            "uz": "yozuv stoli"
+            "word": "husband",
+            "uz": "er",
+            "pron": "HAZband",
+            "example": "Her husband is a kind man."
           },
           {
-            "word": "Church",
-            "uz": "cherkov"
+            "word": "island",
+            "uz": "orol",
+            "pron": "AYland",
+            "example": "They spent their holiday on an island."
           },
           {
-            "word": "Chair",
-            "uz": "stul"
+            "word": "letter",
+            "uz": "maktub",
+            "pron": "LETer",
+            "example": "She wrote a letter to her pen friend."
           },
           {
-            "word": "Hat",
-            "uz": "shlyapa / qalpoq"
+            "word": "manager",
+            "uz": "menejer",
+            "pron": "MENijer",
+            "example": "The manager opened the meeting at nine."
           },
           {
-            "word": "Shirt",
-            "uz": "ko'ylak (erkak)"
+            "word": "nationality",
+            "uz": "millat",
+            "pron": "neshaNELidi",
+            "example": "What is your nationality?"
           },
           {
-            "word": "Rose",
-            "uz": "atirgul"
+            "word": "neighbour",
+            "uz": "qo'shni",
+            "pron": "NEYber",
+            "example": "Our neighbour is very friendly."
           },
           {
-            "word": "Skirt",
-            "uz": "yubka"
+            "word": "nurse",
+            "uz": "hamshira",
+            "pron": "NERS",
+            "example": "The nurse helped the patient quickly."
           },
           {
-            "word": "Bag",
-            "uz": "sumka / xalta"
+            "word": "occupation",
+            "uz": "kasb",
+            "pron": "akyuPEYshn",
+            "example": "What is your occupation?"
           },
           {
-            "word": "Clock",
-            "uz": "soat (devor)"
+            "word": "pilot",
+            "uz": "uchuvchi",
+            "pron": "PAYlat",
+            "example": "The pilot landed the plane safely."
           },
           {
-            "word": "Onion",
-            "uz": "piyoz"
+            "word": "school",
+            "uz": "maktab",
+            "pron": "SKUUL",
+            "example": "The children walk to school together."
           },
           {
-            "word": "Basket",
-            "uz": "savat"
+            "word": "sister",
+            "uz": "singil / opa",
+            "pron": "SISter",
+            "example": "My sister is older than me."
           },
           {
-            "word": "Bush",
-            "uz": "buta"
+            "word": "teacher",
+            "uz": "o'qituvchi",
+            "pron": "TIIcher",
+            "example": "Our teacher explains everything clearly."
           },
           {
-            "word": "Cage",
-            "uz": "qafas"
-          },
-          {
-            "word": "Myth",
-            "uz": "afsona / mif"
-          },
-          {
-            "word": "Door",
-            "uz": "eshik"
-          },
-          {
-            "word": "Flower",
-            "uz": "gul"
-          },
-          {
-            "word": "Ostrich",
-            "uz": "tuyaqush"
-          },
-          {
-            "word": "Plate",
-            "uz": "tovoq / lagan"
-          },
-          {
-            "word": "Carrot",
-            "uz": "sabzi"
-          },
-          {
-            "word": "Ring",
-            "uz": "uzuk"
-          },
-          {
-            "word": "Jar",
-            "uz": "shisha idish / banka"
-          },
-          {
-            "word": "Bottle",
-            "uz": "shisha"
-          },
-          {
-            "word": "Cup",
-            "uz": "piyola / chashka"
+            "word": "wife",
+            "uz": "xotin",
+            "pron": "WAYF",
+            "example": "His wife is a talented artist."
           }
         ]
       },
       {
-        "id": "N3",
-        "title": "Unit N3",
+        "id": "3",
+        "title": "Unit 3",
         "words": [
           {
-            "word": "Bar",
-            "uz": "bo'lak / tayoqcha"
+            "word": "airport",
+            "uz": "aeroport",
+            "pron": "ERport",
+            "example": "We arrived at the airport two hours early."
           },
           {
-            "word": "Bowl",
-            "uz": "kosa / likopcha"
+            "word": "animal",
+            "uz": "hayvon",
+            "pron": "ENiml",
+            "example": "An elephant is the largest land animal."
           },
           {
-            "word": "Can",
-            "uz": "konserva quti"
+            "word": "bank",
+            "uz": "bank",
+            "pron": "BENK",
+            "example": "She works at the bank near the market."
           },
           {
-            "word": "Jug",
-            "uz": "ko'za / krug"
+            "word": "bus stop",
+            "uz": "avtobus bekati",
+            "pron": "BAS staap",
+            "example": "I waited at the bus stop for ten minutes."
           },
           {
-            "word": "Slice",
-            "uz": "tilim"
+            "word": "cafe",
+            "uz": "kafe",
+            "pron": "keFEY",
+            "example": "Let's meet at the cafe after work."
           },
           {
-            "word": "Tin",
-            "uz": "qalay quti"
+            "word": "camera",
+            "uz": "kamera",
+            "pron": "KEMra",
+            "example": "He took photos with his new camera."
           },
           {
-            "word": "Packet",
-            "uz": "paket / qadoq"
+            "word": "church",
+            "uz": "cherkov",
+            "pron": "CHERCH",
+            "example": "The church is very old and beautiful."
           },
           {
-            "word": "Piece",
-            "uz": "bo'lak / qism"
+            "word": "cinema",
+            "uz": "kino teatr",
+            "pron": "SINima",
+            "example": "We went to the cinema on Saturday."
           },
           {
-            "word": "Loaf",
-            "uz": "non bo'lagi"
+            "word": "elephant",
+            "uz": "fil",
+            "pron": "ELifant",
+            "example": "The elephant lifted the log with its trunk."
           },
           {
-            "word": "Kilo",
-            "uz": "kilogram"
+            "word": "event",
+            "uz": "tadbir",
+            "pron": "iVENT",
+            "example": "It was an important event in history."
           },
           {
-            "word": "Carton",
-            "uz": "karton quti"
+            "word": "example",
+            "uz": "misol",
+            "pron": "igZEMpl",
+            "example": "Can you give me an example sentence?"
           },
           {
-            "word": "Doll",
-            "uz": "qo'g'irchoq"
+            "word": "hotel",
+            "uz": "mehmonxona",
+            "pron": "houTEL",
+            "example": "They stayed at a comfortable hotel."
           },
           {
-            "word": "Biscuit",
-            "uz": "pechene / biskvit"
+            "word": "library",
+            "uz": "kutubxona",
+            "pron": "LAYbreri",
+            "example": "The library has thousands of books."
           },
           {
-            "word": "Song",
-            "uz": "qo'shiq"
+            "word": "map",
+            "uz": "xarita",
+            "pron": "MEP",
+            "example": "He used a map to find the street."
           },
           {
-            "word": "Bird",
-            "uz": "qush"
+            "word": "market",
+            "uz": "bozor",
+            "pron": "MARkit",
+            "example": "Fresh vegetables are sold at the market."
           },
           {
-            "word": "Orange",
-            "uz": "apelsin"
+            "word": "moon",
+            "uz": "oy",
+            "pron": "MUUN",
+            "example": "The moon shines brightly at night."
           },
           {
-            "word": "Egg",
-            "uz": "tuxum"
+            "word": "mountain",
+            "uz": "tog'",
+            "pron": "MAUNtn",
+            "example": "They climbed the mountain in summer."
           },
           {
-            "word": "Elephant",
-            "uz": "fil"
+            "word": "museum",
+            "uz": "muzey",
+            "pron": "myuuZIam",
+            "example": "The museum has ancient paintings."
           },
           {
-            "word": "Cake",
-            "uz": "tort / pirog"
+            "word": "ocean",
+            "uz": "okean",
+            "pron": "OUshn",
+            "example": "The Pacific is the largest ocean."
           },
           {
-            "word": "Child",
-            "uz": "bola"
+            "word": "office",
+            "uz": "idora",
+            "pron": "AWfis",
+            "example": "She works in a busy office."
           },
           {
-            "word": "Man",
-            "uz": "erkak / odam"
+            "word": "palace",
+            "uz": "saroy",
+            "pron": "PELis",
+            "example": "The palace was built five hundred years ago."
           },
           {
-            "word": "Woman",
-            "uz": "ayol"
+            "word": "park",
+            "uz": "bog'",
+            "pron": "PAARK",
+            "example": "Children play in the park after school."
           },
           {
-            "word": "Goose",
-            "uz": "g'oz"
+            "word": "planet",
+            "uz": "sayyora",
+            "pron": "PLENit",
+            "example": "Earth is the third planet from the sun."
           },
           {
-            "word": "Tooth",
-            "uz": "tish"
+            "word": "restaurant",
+            "uz": "restoran",
+            "pron": "REStrant",
+            "example": "The restaurant serves delicious food."
           },
           {
-            "word": "Foot",
-            "uz": "oyoq (panja)"
+            "word": "river",
+            "uz": "daryo",
+            "pron": "RIVer",
+            "example": "The river flows through the valley."
           },
           {
-            "word": "Ox",
-            "uz": "ho'kiz"
+            "word": "sky",
+            "uz": "osmon",
+            "pron": "SKAY",
+            "example": "The sky was clear and blue today."
           },
           {
-            "word": "Mouse",
-            "uz": "sichqon"
+            "word": "station",
+            "uz": "stantsiya",
+            "pron": "STEYshn",
+            "example": "The train station is near the centre."
           },
           {
-            "word": "Sheep",
-            "uz": "qo'y"
+            "word": "street",
+            "uz": "ko'cha",
+            "pron": "STRIIT",
+            "example": "She lives on a quiet street."
           },
           {
-            "word": "Deer",
-            "uz": "kiyik"
+            "word": "umbrella",
+            "uz": "soyabon",
+            "pron": "amBRELa",
+            "example": "Take an umbrella; it might rain."
           },
           {
-            "word": "Policeman",
-            "uz": "politsiyachi"
-          },
-          {
-            "word": "Soup",
-            "uz": "sho'rva"
-          },
-          {
-            "word": "Cheese",
-            "uz": "pishloq"
-          },
-          {
-            "word": "Butter",
-            "uz": "sariyog'"
-          },
-          {
-            "word": "Meat",
-            "uz": "go'sht"
-          },
-          {
-            "word": "Salt",
-            "uz": "tuz"
-          },
-          {
-            "word": "Pepper",
-            "uz": "qalampir"
-          },
-          {
-            "word": "Bacon",
-            "uz": "bekon"
-          },
-          {
-            "word": "Bread",
-            "uz": "non"
-          },
-          {
-            "word": "Chocolate",
-            "uz": "shokolad"
-          },
-          {
-            "word": "Honey",
-            "uz": "asal"
+            "word": "university",
+            "uz": "universitet",
+            "pron": "yuniVERsidi",
+            "example": "She studies medicine at the university."
           }
         ]
       },
@@ -10841,318 +10923,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 4",
         "words": [
           {
-            "word": "Belong to",
-            "uz": "ga tegishli bo'lmoq"
+            "word": "ability",
+            "uz": "qobiliyat",
+            "pron": "aBILidi",
+            "example": "She has the ability to learn quickly."
           },
           {
-            "word": "Describe",
-            "uz": "tasvirlamoq"
+            "word": "aquarium",
+            "uz": "akvarium",
+            "pron": "aKWERiam",
+            "example": "The aquarium has colourful tropical fish."
           },
           {
-            "word": "Fill in",
-            "uz": "ni to'ldirmoq"
+            "word": "beard",
+            "uz": "soqol",
+            "pron": "BIRD",
+            "example": "My uncle has a long grey beard."
           },
           {
-            "word": "Use",
-            "uz": "foydalanmoq"
+            "word": "cage",
+            "uz": "qafas",
+            "pron": "KEYJ",
+            "example": "The bird sang inside the cage."
           },
           {
-            "word": "Look at",
-            "uz": "ga qaramoq"
+            "word": "curly",
+            "uz": "jingalak",
+            "pron": "KERli",
+            "example": "She has curly hair and green eyes."
           },
           {
-            "word": "Put",
-            "uz": "qo'ymoq"
+            "word": "drive",
+            "uz": "haydamoq",
+            "pron": "DRAYV",
+            "example": "Can you drive a car?"
           },
           {
-            "word": "Prompt",
-            "uz": "nima deyishini eslatuvchi (jumla)"
+            "word": "excuse",
+            "uz": "uzr",
+            "pron": "ikSKYUUZ",
+            "example": "He made an excuse for being late."
           },
           {
-            "word": "Complete",
-            "uz": "to'ldirmoq"
+            "word": "fur",
+            "uz": "jun",
+            "pron": "FER",
+            "example": "The cat has soft white fur."
           },
           {
-            "word": "Feel",
-            "uz": "his qilmoq"
+            "word": "guitar",
+            "uz": "gitara",
+            "pron": "giTAAR",
+            "example": "She can play the guitar very well."
           },
           {
-            "word": "To be going to",
-            "uz": "-moqchi"
+            "word": "hamster",
+            "uz": "hamster",
+            "pron": "HEMster",
+            "example": "My sister has a small hamster as a pet."
           },
           {
-            "word": "Read",
-            "uz": "o'qimoq"
+            "word": "kitten",
+            "uz": "mushuk bolasi",
+            "pron": "KIdn",
+            "example": "The kitten slept on the warm blanket."
           },
           {
-            "word": "Call",
-            "uz": "qo'ng'iroq qilmoq"
+            "word": "language",
+            "uz": "til",
+            "pron": "LENGwij",
+            "example": "He can speak three languages fluently."
           },
           {
-            "word": "Go",
-            "uz": "bormoq"
+            "word": "moustache",
+            "uz": "mo'ylov",
+            "pron": "maSTESH",
+            "example": "He has a thick brown moustache."
           },
           {
-            "word": "Ride",
-            "uz": "minmoq"
+            "word": "parrot",
+            "uz": "to'ti",
+            "pron": "PErat",
+            "example": "His parrot can say simple words."
           },
           {
-            "word": "Play",
-            "uz": "o'ynamoq"
+            "word": "permission",
+            "uz": "ruxsat",
+            "pron": "perMISHn",
+            "example": "You need permission to enter the building."
           },
           {
-            "word": "Followed",
-            "uz": "dan keyin bajarmoq"
+            "word": "pet",
+            "uz": "uy hayvoni",
+            "pron": "PET",
+            "example": "Do you have a pet at home?"
           },
           {
-            "word": "Ask",
-            "uz": "so'ramoq"
+            "word": "piano",
+            "uz": "pianino",
+            "pron": "piENou",
+            "example": "She can play the piano beautifully."
           },
           {
-            "word": "Permit",
-            "uz": "ruxsat bermoq"
+            "word": "puppy",
+            "uz": "kuchuk bolasi",
+            "pron": "PAPi",
+            "example": "The puppy jumped around the garden."
           },
           {
-            "word": "Permission",
-            "uz": "ruxsat"
+            "word": "rabbit",
+            "uz": "quyon",
+            "pron": "REbit",
+            "example": "They have two rabbits in a hutch."
           },
           {
-            "word": "Open",
-            "uz": "ochmoq"
+            "word": "repair",
+            "uz": "ta'mirlash",
+            "pron": "riPER",
+            "example": "Can you repair this broken machine?"
           },
           {
-            "word": "Walk",
-            "uz": "yurmoq"
+            "word": "run",
+            "uz": "yugurmoq",
+            "pron": "RAN",
+            "example": "He can run five kilometres in twenty minutes."
           },
           {
-            "word": "Ski",
-            "uz": "chang'i uchmoq"
+            "word": "sing",
+            "uz": "kuylash",
+            "pron": "SING",
+            "example": "She can sing in four different styles."
           },
           {
-            "word": "Swim",
-            "uz": "suzmoq"
+            "word": "skill",
+            "uz": "mahorat",
+            "pron": "SKIL",
+            "example": "Learning a new skill takes time."
           },
           {
-            "word": "Jump",
-            "uz": "sakramoq"
+            "word": "swim",
+            "uz": "suzmoq",
+            "pron": "SWIM",
+            "example": "All children should learn to swim."
           },
           {
-            "word": "Talk",
-            "uz": "gapirmoq"
+            "word": "tail",
+            "uz": "dum",
+            "pron": "TEYL",
+            "example": "The dog wagged its tail happily."
           },
           {
-            "word": "Take photograph",
-            "uz": "sur'atga olmoq"
+            "word": "tortoise",
+            "uz": "toshbaqa",
+            "pron": "TORtas",
+            "example": "A tortoise can live for over a hundred years."
           },
           {
-            "word": "Fly",
-            "uz": "uchmoq"
+            "word": "trumpet",
+            "uz": "truba",
+            "pron": "TRAMpit",
+            "example": "He can play the trumpet in the band."
           },
           {
-            "word": "Paint",
-            "uz": "rasm chizmoq"
+            "word": "violin",
+            "uz": "skripka",
+            "pron": "vayaLIN",
+            "example": "She plays the violin in the orchestra."
           },
           {
-            "word": "Climb",
-            "uz": "tirmashib chiqmoq"
+            "word": "wing",
+            "uz": "qanot",
+            "pron": "WING",
+            "example": "The eagle spread its wings and flew away."
           },
           {
-            "word": "Run",
-            "uz": "yugurmoq"
-          },
-          {
-            "word": "Make",
-            "uz": "tayyorlamoq"
-          },
-          {
-            "word": "Do",
-            "uz": "bajarmoq"
-          },
-          {
-            "word": "Tell",
-            "uz": "aytmoq"
-          },
-          {
-            "word": "Speak",
-            "uz": "gapirmoq"
-          },
-          {
-            "word": "Cook",
-            "uz": "pishirmoq"
-          },
-          {
-            "word": "Drive",
-            "uz": "haydamoq"
-          },
-          {
-            "word": "Draw",
-            "uz": "chizmoq"
-          },
-          {
-            "word": "Type",
-            "uz": "yozmoq"
-          },
-          {
-            "word": "Borrow",
-            "uz": "qarzga berib turmoq"
-          },
-          {
-            "word": "Carry",
-            "uz": "olib yurmoq"
-          },
-          {
-            "word": "Have",
-            "uz": "bor bo'lmoq"
-          },
-          {
-            "word": "Help",
-            "uz": "yordam bermoq"
-          },
-          {
-            "word": "Iron",
-            "uz": "dazmollamoq"
-          },
-          {
-            "word": "Dive",
-            "uz": "sho'ng'imoq"
-          },
-          {
-            "word": "Broke",
-            "uz": "sindirib qo'ymoq"
-          }
-        ]
-      },
-      {
-        "id": "N4",
-        "title": "Unit N4",
-        "words": [
-          {
-            "word": "Jam",
-            "uz": "murabbo"
-          },
-          {
-            "word": "Coffee",
-            "uz": "qahva"
-          },
-          {
-            "word": "Milk",
-            "uz": "sut"
-          },
-          {
-            "word": "Water",
-            "uz": "suv"
-          },
-          {
-            "word": "Tea",
-            "uz": "choy"
-          },
-          {
-            "word": "Wine",
-            "uz": "sharob"
-          },
-          {
-            "word": "Lemonade",
-            "uz": "limonad"
-          },
-          {
-            "word": "Petrol",
-            "uz": "benzin"
-          },
-          {
-            "word": "Oil",
-            "uz": "yog' / moy"
-          },
-          {
-            "word": "Gold",
-            "uz": "oltin"
-          },
-          {
-            "word": "Iron",
-            "uz": "temir"
-          },
-          {
-            "word": "Silver",
-            "uz": "kumush"
-          },
-          {
-            "word": "Wood",
-            "uz": "yog'och"
-          },
-          {
-            "word": "Paper",
-            "uz": "qog'oz"
-          },
-          {
-            "word": "Beauty",
-            "uz": "go'zallik"
-          },
-          {
-            "word": "Love",
-            "uz": "muhabbat / sevgi"
-          },
-          {
-            "word": "Happiness",
-            "uz": "baxt"
-          },
-          {
-            "word": "Hair",
-            "uz": "soch"
-          },
-          {
-            "word": "Money",
-            "uz": "pul"
-          },
-          {
-            "word": "News",
-            "uz": "yangilik / xabar"
-          },
-          {
-            "word": "Snow",
-            "uz": "qor"
-          },
-          {
-            "word": "Furniture",
-            "uz": "mebel"
-          },
-          {
-            "word": "Weather",
-            "uz": "ob-havo"
-          },
-          {
-            "word": "Advice",
-            "uz": "maslahat"
-          },
-          {
-            "word": "Marmalade",
-            "uz": "marmelad"
-          },
-          {
-            "word": "Beer",
-            "uz": "pivo"
-          },
-          {
-            "word": "Fruit juice",
-            "uz": "meva sharbati"
-          },
-          {
-            "word": "Orange juice",
-            "uz": "apelsin sharbati"
-          },
-          {
-            "word": "Spaghetti",
-            "uz": "spagetti"
-          },
-          {
-            "word": "Soap",
-            "uz": "sovun"
-          },
-          {
-            "word": "Coke",
-            "uz": "kola ichimlik"
-          },
-          {
-            "word": "Beans",
-            "uz": "loviya / no'xat"
+            "word": "zoo",
+            "uz": "hayvonot bog'i",
+            "pron": "ZUU",
+            "example": "We visited the zoo on Sunday."
           }
         ]
       },
@@ -11161,112 +11109,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 5",
         "words": [
           {
-            "word": "Explain",
-            "uz": "tushuntirmoq"
+            "word": "backpack",
+            "uz": "ryukzak",
+            "pron": "BEKpek",
+            "example": "Her backpack is full of heavy books."
           },
           {
-            "word": "Form",
-            "uz": "hosil qilmoq"
+            "word": "bedroom",
+            "uz": "yotoq xona",
+            "pron": "BEDrum",
+            "example": "His bedroom is on the second floor."
           },
           {
-            "word": "End",
-            "uz": "tugamoq"
+            "word": "belt",
+            "uz": "kamar",
+            "pron": "BELT",
+            "example": "He fastened his belt before work."
           },
           {
-            "word": "Take",
-            "uz": "olmoq"
+            "word": "bracelet",
+            "uz": "bilaguzuk",
+            "pron": "BREYslit",
+            "example": "She wears a golden bracelet every day."
           },
           {
-            "word": "Add",
-            "uz": "qo'shmoq"
+            "word": "brother",
+            "uz": "aka / uka",
+            "pron": "BRADer",
+            "example": "Her brother studies at a university."
           },
           {
-            "word": "Want to",
-            "uz": "xohlamoq"
+            "word": "cap",
+            "uz": "kepka",
+            "pron": "KEP",
+            "example": "He always wears his cap backwards."
           },
           {
-            "word": "Know",
-            "uz": "bilmoq"
+            "word": "coat",
+            "uz": "palto",
+            "pron": "KOUT",
+            "example": "It is cold, so wear your coat."
           },
           {
-            "word": "Choose",
-            "uz": "tanlamoq"
+            "word": "cousin",
+            "uz": "amakivachcha",
+            "pron": "KAZn",
+            "example": "My cousin is visiting us this weekend."
           },
           {
-            "word": "Read",
-            "uz": "o'qimoq"
+            "word": "earring",
+            "uz": "sirg'a",
+            "pron": "IRring",
+            "example": "She lost one of her silver earrings."
           },
           {
-            "word": "Buy",
-            "uz": "sotib olmoq"
+            "word": "glasses",
+            "uz": "ko'zoynak",
+            "pron": "GLEsiz",
+            "example": "He needs glasses to read small text."
           },
           {
-            "word": "Marry",
-            "uz": "turmush qurmoq"
+            "word": "gloves",
+            "uz": "qo'lqop",
+            "pron": "GLAVZ",
+            "example": "She wore warm gloves in the snow."
           },
           {
-            "word": "Lost",
-            "uz": "yo'qotmoq"
+            "word": "grandparents",
+            "uz": "bobou bibi",
+            "pron": "GREDperents",
+            "example": "We visit our grandparents every weekend."
           },
           {
-            "word": "Live",
-            "uz": "yashamoq"
+            "word": "handbag",
+            "uz": "sumka",
+            "pron": "HENDbeg",
+            "example": "She put her keys inside her handbag."
           },
           {
-            "word": "Left",
-            "uz": "qoldirib ketmoq"
+            "word": "jacket",
+            "uz": "kurtka",
+            "pron": "JEKit",
+            "example": "He left his jacket on the chair."
           },
           {
-            "word": "Match",
-            "uz": "belgilamoq"
+            "word": "jeans",
+            "uz": "jinsi shim",
+            "pron": "JIINZ",
+            "example": "She often wears jeans and a T-shirt."
           },
           {
-            "word": "Come",
-            "uz": "kelmoq"
+            "word": "jumper",
+            "uz": "sviter",
+            "pron": "JAMper",
+            "example": "He put on a warm jumper."
           },
           {
-            "word": "Remember",
-            "uz": "eslab qolmoq"
+            "word": "necklace",
+            "uz": "marjon",
+            "pron": "NEKlis",
+            "example": "She received a beautiful necklace as a gift."
           },
           {
-            "word": "Invite",
-            "uz": "taklif qilmoq"
+            "word": "nephew",
+            "uz": "jiyani (o'g'il)",
+            "pron": "NEFyuu",
+            "example": "Her nephew is only five years old."
           },
           {
-            "word": "Think",
-            "uz": "o'ylamoq"
+            "word": "niece",
+            "uz": "jiyani (qiz)",
+            "pron": "NIIS",
+            "example": "His niece loves painting and drawing."
           },
           {
-            "word": "Excuse me",
-            "uz": "kechirasiz"
+            "word": "parent",
+            "uz": "ota-ona",
+            "pron": "PERant",
+            "example": "His parents are both teachers."
           },
           {
-            "word": "Enjoy",
-            "uz": "zavq olmoq"
+            "word": "ring",
+            "uz": "uzuk",
+            "pron": "RING",
+            "example": "She wears a diamond ring on her finger."
           },
           {
-            "word": "Swim",
-            "uz": "suzmoq"
+            "word": "scarf",
+            "uz": "sharf",
+            "pron": "SKAARF",
+            "example": "He wrapped a scarf around his neck."
           },
           {
-            "word": "Take the bus",
-            "uz": "avtobus to'xtatmoq"
+            "word": "shoes",
+            "uz": "oyoq kiyim",
+            "pron": "SHUUZ",
+            "example": "Her shoes are made of leather."
           },
           {
-            "word": "Country",
-            "uz": "mamlakat"
+            "word": "shorts",
+            "uz": "shim (qisqa)",
+            "pron": "SHOOTS",
+            "example": "He wears shorts when it is hot."
           },
           {
-            "word": "Briefcase",
-            "uz": "chamadon"
+            "word": "skirt",
+            "uz": "yubka",
+            "pron": "SKERT",
+            "example": "She put on a blue skirt for the party."
           },
           {
-            "word": "Uniform",
-            "uz": "forma"
+            "word": "socks",
+            "uz": "paypoq",
+            "pron": "SAAKS",
+            "example": "He always loses one of his socks."
           },
           {
-            "word": "Beach",
-            "uz": "sohil"
+            "word": "suit",
+            "uz": "kostyum",
+            "pron": "SUUT",
+            "example": "He wore a black suit to the wedding."
+          },
+          {
+            "word": "tie",
+            "uz": "galstuk",
+            "pron": "TAY",
+            "example": "His father always wears a tie to work."
+          },
+          {
+            "word": "uncle",
+            "uz": "amaki / tog'a",
+            "pron": "ANKl",
+            "example": "My uncle gave me a great birthday gift."
+          },
+          {
+            "word": "wallet",
+            "uz": "hamyon",
+            "pron": "WAWlit",
+            "example": "He lost his wallet on the bus."
           }
         ]
       },
@@ -11275,104 +11295,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 6",
         "words": [
           {
-            "word": "Shine",
-            "uz": "nur sochmoq"
+            "word": "argue",
+            "uz": "bahslashmoq",
+            "pron": "AARgyuu",
+            "example": "They are arguing about the project plan."
           },
           {
-            "word": "Swim",
-            "uz": "suzmoq"
+            "word": "bakery",
+            "uz": "nonvoyxona",
+            "pron": "BEYkeri",
+            "example": "He works at a bakery near the station."
           },
           {
-            "word": "Walk",
-            "uz": "yurmoq"
+            "word": "businessman",
+            "uz": "tadbirkor",
+            "pron": "BIZnismen",
+            "example": "The businessman travels to London often."
           },
           {
-            "word": "Sun-bathing",
-            "uz": "quyoshda toblanmoq"
+            "word": "cereal",
+            "uz": "don mahsulot",
+            "pron": "SIrial",
+            "example": "She has cereal for breakfast every morning."
           },
           {
-            "word": "Drop",
-            "uz": "tushirib qoldirmoq"
+            "word": "clean",
+            "uz": "tozalamoq",
+            "pron": "KLIIN",
+            "example": "He is cleaning his room right now."
           },
           {
-            "word": "Lie",
-            "uz": "yotmoq, aldamoq"
+            "word": "cook",
+            "uz": "pishirmoq",
+            "pron": "KUK",
+            "example": "My mother is cooking soup in the kitchen."
           },
           {
-            "word": "Study",
-            "uz": "o'qimoq"
+            "word": "dance",
+            "uz": "raqs tushmoq",
+            "pron": "DENS",
+            "example": "They are dancing at the school party."
           },
           {
-            "word": "Laugh",
-            "uz": "kulmoq"
+            "word": "dinner",
+            "uz": "kechki ovqat",
+            "pron": "DINer",
+            "example": "The family is having dinner together."
           },
           {
-            "word": "Smoke",
-            "uz": "chekmoq"
+            "word": "holiday",
+            "uz": "ta'til",
+            "pron": "HALidey",
+            "example": "They are on holiday in Turkey this week."
           },
           {
-            "word": "Sleep",
-            "uz": "uxlamoq"
+            "word": "housework",
+            "uz": "uy ishlari",
+            "pron": "HAUSwerk",
+            "example": "She is doing the housework at the moment."
           },
           {
-            "word": "Die",
-            "uz": "o'lmoq"
+            "word": "interrupt",
+            "uz": "to'xtatmoq",
+            "pron": "intaRAPT",
+            "example": "Please do not interrupt while I am speaking."
           },
           {
-            "word": "Temporary",
-            "uz": "vaqtinchalik"
+            "word": "journey",
+            "uz": "sayohat",
+            "pron": "JERni",
+            "example": "They are going on a long journey."
           },
           {
-            "word": "Catch the bus",
-            "uz": "avtobus to'xtatmoq"
+            "word": "listen",
+            "uz": "tinglash",
+            "pron": "LISn",
+            "example": "She is listening to music in her room."
           },
           {
-            "word": "Repeat",
-            "uz": "qaytarmoq"
+            "word": "mend",
+            "uz": "tuzatmoq",
+            "pron": "MEND",
+            "example": "My father is mending the broken chair."
           },
           {
-            "word": "Wear",
-            "uz": "kiymoq"
+            "word": "moment",
+            "uz": "lahza",
+            "pron": "MOUmant",
+            "example": "She is busy at the moment."
           },
           {
-            "word": "Push",
-            "uz": "itarmoq"
+            "word": "pack",
+            "uz": "yig'moq",
+            "pron": "PEK",
+            "example": "He is packing his suitcase for the trip."
           },
           {
-            "word": "Cut",
-            "uz": "qisqartirmoq"
+            "word": "paint",
+            "uz": "bo'yamoq",
+            "pron": "PEYNT",
+            "example": "They are painting the walls of the house."
           },
           {
-            "word": "Knit",
-            "uz": "tikmoq"
+            "word": "plan",
+            "uz": "reja tuzmoq",
+            "pron": "PLEN",
+            "example": "She is planning a surprise party."
           },
           {
-            "word": "Chase",
-            "uz": "quvmoq"
+            "word": "practise",
+            "uz": "mashq qilmoq",
+            "pron": "PREKtis",
+            "example": "She is practising the piano for the concert."
           },
           {
-            "word": "Deliver",
-            "uz": "jo'natma tashimoq"
+            "word": "read",
+            "uz": "o'qimoq",
+            "pron": "RIID",
+            "example": "He is reading a novel by the window."
           },
           {
-            "word": "Stand",
-            "uz": "turmoq"
+            "word": "restaurant",
+            "uz": "restoran",
+            "pron": "REStrant",
+            "example": "They are eating at a nice restaurant tonight."
           },
           {
-            "word": "Tidy",
-            "uz": "yig'ishtirmoq"
+            "word": "run",
+            "uz": "yugurmoq",
+            "pron": "RAN",
+            "example": "She is running in the park this morning."
           },
           {
-            "word": "Smile",
-            "uz": "kulmoq"
+            "word": "suitcase",
+            "uz": "chemodan",
+            "pron": "SUUTkeys",
+            "example": "He is packing his suitcase for the holiday."
           },
           {
-            "word": "Repair",
-            "uz": "tuzatmoq"
+            "word": "tidy",
+            "uz": "tartibga solmoq",
+            "pron": "TAYdi",
+            "example": "She is tidying her desk before class."
           },
           {
-            "word": "Clean",
-            "uz": "tozalamoq"
+            "word": "travel",
+            "uz": "sayohat qilmoq",
+            "pron": "TREVl",
+            "example": "They are travelling across Europe this month."
+          },
+          {
+            "word": "visit",
+            "uz": "tashrif buyurmoq",
+            "pron": "VIZit",
+            "example": "She is visiting her aunt this weekend."
+          },
+          {
+            "word": "wait",
+            "uz": "kutmoq",
+            "pron": "WEYT",
+            "example": "He is waiting for the bus at the stop."
+          },
+          {
+            "word": "wear",
+            "uz": "kiymoq",
+            "pron": "WER",
+            "example": "She is wearing a red dress today."
+          },
+          {
+            "word": "work",
+            "uz": "ishlash",
+            "pron": "WERK",
+            "example": "He is working very hard these days."
+          },
+          {
+            "word": "write",
+            "uz": "yozmoq",
+            "pron": "RAYT",
+            "example": "She is writing a letter to her friend."
           }
         ]
       },
@@ -11381,104 +11481,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 7",
         "words": [
           {
-            "word": "Enjoy",
-            "uz": "zavq olmoq"
+            "word": "basket",
+            "uz": "savat",
+            "pron": "BESkit",
+            "example": "Put the fruit in the basket, please."
           },
           {
-            "word": "Swim",
-            "uz": "suzmoq"
+            "word": "behave",
+            "uz": "yaxshi xulq ko'rsatmoq",
+            "pron": "biHEYV",
+            "example": "Please behave well in class."
           },
           {
-            "word": "Take the bus",
-            "uz": "avtobus to'xtatmoq"
+            "word": "borrow",
+            "uz": "qarz olmoq",
+            "pron": "BAWrou",
+            "example": "Can I borrow your pen for a minute?"
           },
           {
-            "word": "Country",
-            "uz": "mamlakat"
+            "word": "carefully",
+            "uz": "ehtiyotkorlik bilan",
+            "pron": "KERfuli",
+            "example": "Please carry the glass carefully."
           },
           {
-            "word": "Briefcase",
-            "uz": "chamadon"
+            "word": "close",
+            "uz": "yopmoq",
+            "pron": "KLOUZ",
+            "example": "Please close the door quietly."
           },
           {
-            "word": "Uniform",
-            "uz": "forma"
+            "word": "command",
+            "uz": "buyruq",
+            "pron": "kaMAND",
+            "example": "The teacher gave a simple command."
           },
           {
-            "word": "Beach",
-            "uz": "sohil"
+            "word": "cross",
+            "uz": "kesib o'tmoq",
+            "pron": "KRAWS",
+            "example": "Cross the road at the zebra crossing."
           },
           {
-            "word": "Rain",
-            "uz": "yomg'ir yog'moq"
+            "word": "door",
+            "uz": "eshik",
+            "pron": "DOR",
+            "example": "Please open the door for me."
           },
           {
-            "word": "Clothes",
-            "uz": "kiyimlar"
+            "word": "eat",
+            "uz": "yemoq",
+            "pron": "IIT",
+            "example": "Eat your vegetables every day."
           },
           {
-            "word": "Window",
-            "uz": "deraza"
+            "word": "enough",
+            "uz": "yetarli",
+            "pron": "iNAF",
+            "example": "Have you had enough to eat?"
           },
           {
-            "word": "Look after",
-            "uz": "g'amxo'rlik qilmoq"
+            "word": "exercise",
+            "uz": "mashq",
+            "pron": "EKsersayz",
+            "example": "Exercise for at least thirty minutes daily."
           },
           {
-            "word": "Find",
-            "uz": "topmoq"
+            "word": "explain",
+            "uz": "tushuntirmoq",
+            "pron": "ikSPLEYN",
+            "example": "Please explain the question to me."
           },
           {
-            "word": "Join",
-            "uz": "qo'shilmoq"
+            "word": "fetch",
+            "uz": "olib kelmoq",
+            "pron": "FECH",
+            "example": "Could you fetch my bag from the car?"
           },
           {
-            "word": "Build",
-            "uz": "qurmoq"
+            "word": "forget",
+            "uz": "unutmoq",
+            "pron": "ferGET",
+            "example": "Don't forget to do your homework."
           },
           {
-            "word": "Request",
-            "uz": "so'rov"
+            "word": "gift",
+            "uz": "sovg'a",
+            "pron": "GIFT",
+            "example": "He gave her a gift on her birthday."
           },
           {
-            "word": "Move",
-            "uz": "harakatlanmoq"
+            "word": "hand",
+            "uz": "uzatmoq",
+            "pron": "HEND",
+            "example": "Please hand me the book on the desk."
           },
           {
-            "word": "Open",
-            "uz": "ochmoq"
+            "word": "hurry",
+            "uz": "shoshmoq",
+            "pron": "HERi",
+            "example": "Hurry up or we will miss the train."
           },
           {
-            "word": "Touch",
-            "uz": "ushlamoq"
+            "word": "invite",
+            "uz": "taklif qilmoq",
+            "pron": "inVAYT",
+            "example": "Let's invite them to the party."
           },
           {
-            "word": "Would like",
-            "uz": "xohlamoq"
+            "word": "lend",
+            "uz": "qarz bermoq",
+            "pron": "LEND",
+            "example": "Can you lend me your dictionary?"
           },
           {
-            "word": "Hungry",
-            "uz": "och qolmoq"
+            "word": "loudly",
+            "uz": "baland ovozda",
+            "pron": "LAUDli",
+            "example": "Please do not speak loudly in the library."
           },
           {
-            "word": "Phone",
-            "uz": "qo'ng'iroq qilmoq"
+            "word": "message",
+            "uz": "xabar",
+            "pron": "MESij",
+            "example": "Send me a message when you arrive."
           },
           {
-            "word": "Look for",
-            "uz": "qidirmoq"
+            "word": "noise",
+            "uz": "shovqin",
+            "pron": "NOYZ",
+            "example": "Do not make noise in the corridor."
           },
           {
-            "word": "Hurt",
-            "uz": "jarohatlanmoq"
+            "word": "note",
+            "uz": "eslatma",
+            "pron": "NOUT",
+            "example": "Write a note so you don't forget."
           },
           {
-            "word": "Lend",
-            "uz": "qarzga bermoq"
+            "word": "order",
+            "uz": "buyurtma",
+            "pron": "ORder",
+            "example": "She ordered a coffee and a cake."
           },
           {
-            "word": "Spend",
-            "uz": "vaqtini sarflamoq"
+            "word": "polite",
+            "uz": "odobli",
+            "pron": "paLAYT",
+            "example": "Always be polite to your teachers."
+          },
+          {
+            "word": "quickly",
+            "uz": "tez",
+            "pron": "KWIKli",
+            "example": "Come here quickly, please."
+          },
+          {
+            "word": "quietly",
+            "uz": "jimgina",
+            "pron": "KWAYitli",
+            "example": "Walk quietly in the hallway."
+          },
+          {
+            "word": "remember",
+            "uz": "esga olmoq",
+            "pron": "riMEMber",
+            "example": "Remember to bring your textbook tomorrow."
+          },
+          {
+            "word": "show",
+            "uz": "ko'rsatmoq",
+            "pron": "SHOU",
+            "example": "Show me your homework, please."
+          },
+          {
+            "word": "turn off",
+            "uz": "o'chirmoq",
+            "pron": "TERN awf",
+            "example": "Turn off the lights before you leave."
           }
         ]
       },
@@ -11487,104 +11667,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 8",
         "words": [
           {
-            "word": "Attempt",
-            "uz": "harakat qilmoq"
+            "word": "armchair",
+            "uz": "kreslo",
+            "pron": "AARMcher",
+            "example": "There is a comfortable armchair in the corner."
           },
           {
-            "word": "Chase",
-            "uz": "quvmoq"
+            "word": "bathroom",
+            "uz": "hammom",
+            "pron": "BETHrum",
+            "example": "There is a bathroom on each floor."
           },
           {
-            "word": "Mix",
-            "uz": "aralashtirmoq"
+            "word": "bookcase",
+            "uz": "kitob javoni",
+            "pron": "BUKkeys",
+            "example": "There are many books on the bookcase."
           },
           {
-            "word": "Nation",
-            "uz": "mamlakat"
+            "word": "bookshelf",
+            "uz": "kitob tokchasi",
+            "pron": "BUKshelf",
+            "example": "There are some magazines on the bookshelf."
           },
           {
-            "word": "Backpack",
-            "uz": "ryukzak, sumka"
+            "word": "building",
+            "uz": "bino",
+            "pron": "BILding",
+            "example": "There is a tall building near the park."
           },
           {
-            "word": "Dress code",
-            "uz": "forma"
+            "word": "carpet",
+            "uz": "gilam",
+            "pron": "KARpit",
+            "example": "There is a colourful carpet on the floor."
           },
           {
-            "word": "Chew",
-            "uz": "chaynamoq"
+            "word": "ceiling",
+            "uz": "shift",
+            "pron": "SIIling",
+            "example": "There is a lamp hanging from the ceiling."
           },
           {
-            "word": "Pour",
-            "uz": "quymoq"
+            "word": "corridor",
+            "uz": "yo'lak",
+            "pron": "KORidor",
+            "example": "There are lockers in the school corridor."
           },
           {
-            "word": "Medication",
-            "uz": "dori"
+            "word": "curtain",
+            "uz": "parda",
+            "pron": "KERtn",
+            "example": "There are white curtains on the window."
           },
           {
-            "word": "Look up",
-            "uz": "qidirmoq"
+            "word": "cushion",
+            "uz": "yostiq",
+            "pron": "KUSHn",
+            "example": "There are three cushions on the sofa."
           },
           {
-            "word": "Look forward",
-            "uz": "kutmoq"
+            "word": "dining room",
+            "uz": "ovqatlanish xonasi",
+            "pron": "DAYNing rum",
+            "example": "There is a large table in the dining room."
           },
           {
-            "word": "Skip",
-            "uz": "o'tkazib yubormoq"
+            "word": "drawer",
+            "uz": "tortma",
+            "pron": "DROOR",
+            "example": "There are some pens in the drawer."
           },
           {
-            "word": "Add",
-            "uz": "qo'shmoq"
+            "word": "floor",
+            "uz": "pol",
+            "pron": "FLOR",
+            "example": "There is a rug on the wooden floor."
           },
           {
-            "word": "Construct",
-            "uz": "qurmoq"
+            "word": "garage",
+            "uz": "garaj",
+            "pron": "gaRAYJ",
+            "example": "There is a car in the garage."
           },
           {
-            "word": "Question",
-            "uz": "so'roq qilmoq"
+            "word": "garden",
+            "uz": "bog'",
+            "pron": "GARdn",
+            "example": "There are beautiful flowers in the garden."
           },
           {
-            "word": "Interpret",
-            "uz": "tushuntirmoq"
+            "word": "hall",
+            "uz": "koridor",
+            "pron": "HOOL",
+            "example": "There are shoes on the floor of the hall."
           },
           {
-            "word": "Result in",
-            "uz": "sababchi bo'lmoq"
+            "word": "kitchen",
+            "uz": "oshxona",
+            "pron": "KIchin",
+            "example": "There is a microwave in the kitchen."
           },
           {
-            "word": "Hold",
-            "uz": "ushlamoq"
+            "word": "lamp",
+            "uz": "chiroq",
+            "pron": "LEMP",
+            "example": "There is a lamp on the bedside table."
           },
           {
-            "word": "Would love",
-            "uz": "xohlamoq"
+            "word": "living room",
+            "uz": "mehmonxona",
+            "pron": "LIVing rum",
+            "example": "There is a TV in the living room."
           },
           {
-            "word": "Obesity",
-            "uz": "semizlik"
+            "word": "mirror",
+            "uz": "ko'zgu",
+            "pron": "MIRer",
+            "example": "There is a large mirror in the hallway."
           },
           {
-            "word": "Call",
-            "uz": "qo'ng'iroq qilmoq"
+            "word": "neighbour",
+            "uz": "qo'shni",
+            "pron": "NEYber",
+            "example": "There are no neighbours on our street."
           },
           {
-            "word": "Look like",
-            "uz": "o'xshamoq"
+            "word": "painting",
+            "uz": "rasm",
+            "pron": "PEYNding",
+            "example": "There are some paintings on the walls."
           },
           {
-            "word": "Jealousy",
-            "uz": "hasadgo'ylik"
+            "word": "pillow",
+            "uz": "yostiq",
+            "pron": "PILou",
+            "example": "There are two soft pillows on the bed."
           },
           {
-            "word": "Protect",
-            "uz": "himoya qilmoq"
+            "word": "poster",
+            "uz": "plakat",
+            "pron": "POUSter",
+            "example": "There is a music poster on his wall."
           },
           {
-            "word": "Leisure",
-            "uz": "bo'sh vaqt"
+            "word": "shelf",
+            "uz": "tokcha",
+            "pron": "SHELF",
+            "example": "There are cups on the kitchen shelf."
+          },
+          {
+            "word": "sofa",
+            "uz": "divan",
+            "pron": "SOUfa",
+            "example": "There is a sofa in the living room."
+          },
+          {
+            "word": "stairs",
+            "uz": "zinapoya",
+            "pron": "STERZ",
+            "example": "There are twelve stairs to the top floor."
+          },
+          {
+            "word": "study",
+            "uz": "o'qish xonasi",
+            "pron": "STAdi",
+            "example": "There is a desk in his study."
+          },
+          {
+            "word": "toilet",
+            "uz": "hojatxona",
+            "pron": "TOYlit",
+            "example": "There is a toilet on the ground floor."
+          },
+          {
+            "word": "window",
+            "uz": "deraza",
+            "pron": "WINdou",
+            "example": "There are two windows in the bedroom."
           }
         ]
       },
@@ -11593,104 +11853,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 9",
         "words": [
           {
-            "word": "Rose",
-            "uz": "atirgul"
+            "word": "alarm",
+            "uz": "soat signali",
+            "pron": "aLAARM",
+            "example": "His alarm goes off at six every morning."
           },
           {
-            "word": "Spend",
-            "uz": "vaqtini sarflamoq"
+            "word": "athlete",
+            "uz": "sportchi",
+            "pron": "ETliit",
+            "example": "She trains like a professional athlete."
           },
           {
-            "word": "Garden",
-            "uz": "bog'"
+            "word": "attend",
+            "uz": "qatnashmoq",
+            "pron": "aTEND",
+            "example": "He attends English class three times a week."
           },
           {
-            "word": "Drop",
-            "uz": "tushirib qoldirmoq"
+            "word": "brush",
+            "uz": "cho'tka",
+            "pron": "BRASH",
+            "example": "She brushes her teeth twice a day."
           },
           {
-            "word": "Brush",
-            "uz": "yuzmoq (brush teeth - tishni"
+            "word": "competition",
+            "uz": "musobaqa",
+            "pron": "kampiTISHn",
+            "example": "He enters a swimming competition every year."
           },
           {
-            "word": "Fry",
-            "uz": "qovurmoq"
+            "word": "daily",
+            "uz": "kunlik",
+            "pron": "DEYli",
+            "example": "She follows a strict daily routine."
           },
           {
-            "word": "Catch",
-            "uz": "qo'lga olmoq"
+            "word": "dawn",
+            "uz": "tong",
+            "pron": "DAWN",
+            "example": "He wakes up at dawn every day."
           },
           {
-            "word": "Copy",
-            "uz": "nusxalamoq"
+            "word": "earth",
+            "uz": "yer",
+            "pron": "ERTH",
+            "example": "The Earth moves around the sun."
           },
           {
-            "word": "Pass",
-            "uz": "o'tmoq"
+            "word": "evening",
+            "uz": "oqshom",
+            "pron": "IIVning",
+            "example": "They usually relax in the evening."
           },
           {
-            "word": "Permanent",
-            "uz": "doimiy"
+            "word": "fact",
+            "uz": "fakt",
+            "pron": "FEKT",
+            "example": "Water freezes at zero degrees – that is a fact."
           },
           {
-            "word": "Sunset",
-            "uz": "quyosh botmoq"
+            "word": "fish",
+            "uz": "baliq ovi qilmoq",
+            "pron": "FISH",
+            "example": "He often goes fishing on weekends."
           },
           {
-            "word": "Boil",
-            "uz": "qaynamoq"
+            "word": "flat",
+            "uz": "kvartira",
+            "pron": "FLET",
+            "example": "She lives in a flat on the fifth floor."
           },
           {
-            "word": "Called",
-            "uz": "atamoq"
+            "word": "flight",
+            "uz": "parvoz",
+            "pron": "FLAYT",
+            "example": "His flight to Paris leaves at eight."
           },
           {
-            "word": "Waiter",
-            "uz": "ofitsiant"
+            "word": "get up",
+            "uz": "turmoq",
+            "pron": "get AP",
+            "example": "She gets up at seven every day."
           },
           {
-            "word": "Prepare",
-            "uz": "tayyorlamoq"
+            "word": "go to bed",
+            "uz": "yotmoq",
+            "pron": "gou tu BED",
+            "example": "He goes to bed at ten every night."
           },
           {
-            "word": "Seldom/Rarely",
-            "uz": "kamdan kam"
+            "word": "habit",
+            "uz": "odat",
+            "pron": "HEBit",
+            "example": "Reading is a great habit to form."
           },
           {
-            "word": "Cold",
-            "uz": "shamollab qolmoq"
+            "word": "happen",
+            "uz": "sodir bo'lmoq",
+            "pron": "HEPn",
+            "example": "What happens if you miss the class?"
           },
           {
-            "word": "Find out",
-            "uz": "bilib olmoq"
+            "word": "healthy",
+            "uz": "sog'lom",
+            "pron": "HELTHi",
+            "example": "She eats healthy food every day."
           },
           {
-            "word": "Wardrobe",
-            "uz": "kiyim shkafi"
+            "word": "hobby",
+            "uz": "sevimli mashg'ulot",
+            "pron": "HAWbi",
+            "example": "His hobby is collecting stamps."
           },
           {
-            "word": "Newspaper",
-            "uz": "gazeta"
+            "word": "late",
+            "uz": "kech",
+            "pron": "LEYT",
+            "example": "He is often late for school."
           },
           {
-            "word": "Be quiet",
-            "uz": "jim bo'l"
+            "word": "leave",
+            "uz": "ketmoq",
+            "pron": "LIIV",
+            "example": "She leaves home at half past seven."
           },
           {
-            "word": "Go for a walk",
-            "uz": "piyoda yurmoq"
+            "word": "moon",
+            "uz": "oy",
+            "pron": "MUUN",
+            "example": "The moon goes around the earth."
           },
           {
-            "word": "Smell",
-            "uz": "hid taratmoq"
+            "word": "nature",
+            "uz": "tabiat",
+            "pron": "NEYcher",
+            "example": "She loves spending time in nature."
           },
           {
-            "word": "Repair",
-            "uz": "tuzatmoq"
+            "word": "once",
+            "uz": "bir marta",
+            "pron": "WANS",
+            "example": "He goes to the gym once a week."
           },
           {
-            "word": "History",
-            "uz": "tarix"
+            "word": "routine",
+            "uz": "kundalik tartib",
+            "pron": "ruuTIIN",
+            "example": "A morning routine helps you stay focused."
+          },
+          {
+            "word": "season",
+            "uz": "fasl",
+            "pron": "SIIzn",
+            "example": "His favourite season is autumn."
+          },
+          {
+            "word": "shower",
+            "uz": "dush",
+            "pron": "SHAUer",
+            "example": "She takes a shower every morning."
+          },
+          {
+            "word": "sunrise",
+            "uz": "quyosh chiqishi",
+            "pron": "SANrayz",
+            "example": "He jogs at sunrise before work."
+          },
+          {
+            "word": "weekend",
+            "uz": "hafta oxiri",
+            "pron": "wiikEND",
+            "example": "They visit the market at the weekend."
+          },
+          {
+            "word": "twice",
+            "uz": "ikki marta",
+            "pron": "TWAYSS",
+            "example": "She calls her mother twice a week."
           }
         ]
       },
@@ -11699,104 +12039,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 10",
         "words": [
           {
-            "word": "Plate",
-            "uz": "likopcha"
+            "word": "amount",
+            "uz": "miqdor",
+            "pron": "aMAUNT",
+            "example": "A large amount of rain fell last night."
           },
           {
-            "word": "Fridge",
-            "uz": "muzlatgich"
+            "word": "audience",
+            "uz": "tomoshabinlar",
+            "pron": "AWdians",
+            "example": "There were a lot of people in the audience."
           },
           {
-            "word": "Cinema",
-            "uz": "kino"
+            "word": "bottle",
+            "uz": "shisha",
+            "pron": "BAWtl",
+            "example": "She drank two bottles of water today."
           },
           {
-            "word": "Exam",
-            "uz": "imtihon"
+            "word": "calories",
+            "uz": "kaloriya",
+            "pron": "KELariz",
+            "example": "This meal has too many calories."
           },
           {
-            "word": "Cupboard",
-            "uz": "tokcha"
+            "word": "crowd",
+            "uz": "olomon",
+            "pron": "KRAUD",
+            "example": "There was a large crowd at the concert."
           },
           {
-            "word": "Outside",
-            "uz": "tashqari"
+            "word": "damage",
+            "uz": "zarar",
+            "pron": "DEMij",
+            "example": "The storm caused a lot of damage."
           },
           {
-            "word": "Flour",
-            "uz": "un"
+            "word": "energy",
+            "uz": "energiya",
+            "pron": "ENerji",
+            "example": "She has little energy in the evening."
           },
           {
-            "word": "Butter",
-            "uz": "sariyog'"
+            "word": "experience",
+            "uz": "tajriba",
+            "pron": "ikSPIrians",
+            "example": "He has much experience in teaching."
           },
           {
-            "word": "Toothpaste",
-            "uz": "tish pastasi"
+            "word": "few",
+            "uz": "bir nechta",
+            "pron": "FYUU",
+            "example": "Only a few students passed the exam."
           },
           {
-            "word": "Bread",
-            "uz": "non"
+            "word": "grain",
+            "uz": "don",
+            "pron": "GREYN",
+            "example": "He poured a little grain into the bowl."
           },
           {
-            "word": "Prefer",
-            "uz": "afzal ko'rmoq"
+            "word": "information",
+            "uz": "ma'lumot",
+            "pron": "inforMEYshn",
+            "example": "There is a lot of information on the internet."
           },
           {
-            "word": "To be on a diet",
-            "uz": "dieta qilmoq"
+            "word": "ingredient",
+            "uz": "ingredient",
+            "pron": "inGRIIdiant",
+            "example": "She used few ingredients for the recipe."
           },
           {
-            "word": "Theatre",
-            "uz": "teatr"
+            "word": "juice",
+            "uz": "sharbat",
+            "pron": "JUUS",
+            "example": "He drank a lot of orange juice."
           },
           {
-            "word": "Turn on",
-            "uz": "yoqmoq"
+            "word": "knowledge",
+            "uz": "bilim",
+            "pron": "NALij",
+            "example": "She has much knowledge about history."
           },
           {
-            "word": "Broke",
-            "uz": "sindirmoq"
+            "word": "litre",
+            "uz": "litr",
+            "pron": "LIIder",
+            "example": "They need three litres of water."
           },
           {
-            "word": "Delicious",
-            "uz": "mazali"
+            "word": "little",
+            "uz": "ozgina",
+            "pron": "LIdl",
+            "example": "There is a little time before the lesson."
           },
           {
-            "word": "Full",
-            "uz": "to'la"
+            "word": "luck",
+            "uz": "omad",
+            "pron": "LAK",
+            "example": "I had little luck finding a taxi."
           },
           {
-            "word": "Rude",
-            "uz": "qo'pol"
+            "word": "many",
+            "uz": "ko'p (sanaladigan)",
+            "pron": "MENi",
+            "example": "There are many chairs in the room."
           },
           {
-            "word": "Cry",
-            "uz": "yig'lamoq"
+            "word": "much",
+            "uz": "ko'p (sanalmaydigan)",
+            "pron": "MACH",
+            "example": "There is not much coffee left."
           },
           {
-            "word": "Make a noise",
-            "uz": "shovqin qilmoq"
+            "word": "passenger",
+            "uz": "yo'lovchi",
+            "pron": "PESnjer",
+            "example": "There were not many passengers on the bus."
           },
           {
-            "word": "Polite",
-            "uz": "odobli"
+            "word": "pollution",
+            "uz": "ifloslanish",
+            "pron": "paLUUshn",
+            "example": "There is a lot of pollution in the city."
           },
           {
-            "word": "Luck",
-            "uz": "omad"
+            "word": "population",
+            "uz": "aholi",
+            "pron": "papyuLEYshn",
+            "example": "Tokyo has a very large population."
           },
           {
-            "word": "Found",
-            "uz": "asos solmoq"
+            "word": "progress",
+            "uz": "taraqqiyot",
+            "pron": "PRAWgres",
+            "example": "She has made a lot of progress this term."
           },
           {
-            "word": "Letter",
-            "uz": "xat"
+            "word": "rain",
+            "uz": "yomg'ir",
+            "pron": "REYN",
+            "example": "There is too much rain in spring."
           },
           {
-            "word": "Clever",
-            "uz": "aqlli"
+            "word": "salt",
+            "uz": "tuz",
+            "pron": "SAWLT",
+            "example": "Add a little salt to improve the taste."
+          },
+          {
+            "word": "sand",
+            "uz": "qum",
+            "pron": "SEND",
+            "example": "There is a lot of sand on the beach."
+          },
+          {
+            "word": "space",
+            "uz": "joy",
+            "pron": "SPEYS",
+            "example": "There is a little space left in the bag."
+          },
+          {
+            "word": "time",
+            "uz": "vaqt",
+            "pron": "TAYM",
+            "example": "He has very little time to finish the work."
+          },
+          {
+            "word": "traffic",
+            "uz": "trafik",
+            "pron": "TREFik",
+            "example": "There is a lot of traffic during rush hour."
+          },
+          {
+            "word": "waste",
+            "uz": "isrof qilmoq",
+            "pron": "WEYST",
+            "example": "Don't waste too much electricity."
           }
         ]
       },
@@ -11805,104 +12225,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 11",
         "words": [
           {
-            "word": "Happen",
-            "uz": "sodir bo'lmoq"
+            "word": "absent",
+            "uz": "yo'q",
+            "pron": "EBsant",
+            "example": "He was absent from school yesterday."
           },
           {
-            "word": "Finish",
-            "uz": "tugatmoq"
+            "word": "accident",
+            "uz": "baxtsiz hodisa",
+            "pron": "EKsidant",
+            "example": "There was a car accident on the road."
           },
           {
-            "word": "Hospital",
-            "uz": "kasalxona"
+            "word": "ago",
+            "uz": "oldin",
+            "pron": "aGOU",
+            "example": "She moved to this city two years ago."
           },
           {
-            "word": "Alive",
-            "uz": "tirik"
+            "word": "ancient",
+            "uz": "qadimiy",
+            "pron": "EYNshant",
+            "example": "The building was ancient and very beautiful."
           },
           {
-            "word": "Famous",
-            "uz": "mashhur"
+            "word": "born",
+            "uz": "tug'ilgan",
+            "pron": "BORN",
+            "example": "He was born in a small village."
           },
           {
-            "word": "Inventor",
-            "uz": "kashfiyotchi"
+            "word": "busy",
+            "uz": "band",
+            "pron": "BIZi",
+            "example": "She was very busy at the office yesterday."
           },
           {
-            "word": "Tire",
-            "uz": "charchamoq"
+            "word": "capital",
+            "uz": "poytaxt",
+            "pron": "KEPidl",
+            "example": "Rome was the capital of a great empire."
           },
           {
-            "word": "Next",
-            "uz": "keyingi"
+            "word": "century",
+            "uz": "asr",
+            "pron": "SENchuri",
+            "example": "The castle was built in the fifteenth century."
           },
           {
-            "word": "Modern",
-            "uz": "zamonaviy"
+            "word": "crowded",
+            "uz": "gavjum",
+            "pron": "KRAUdid",
+            "example": "The market was very crowded on Saturday."
           },
           {
-            "word": "Peace",
-            "uz": "tinchlik"
+            "word": "dangerous",
+            "uz": "xavfli",
+            "pron": "DEYNjeras",
+            "example": "The road was dangerous during the storm."
           },
           {
-            "word": "The same",
-            "uz": "bir xil"
+            "word": "earthquake",
+            "uz": "zilzila",
+            "pron": "ERTHkweyk",
+            "example": "There was a large earthquake in the region."
           },
           {
-            "word": "Noise",
-            "uz": "shovqin"
+            "word": "emperor",
+            "uz": "imperator",
+            "pron": "EMperer",
+            "example": "He was a great emperor many centuries ago."
           },
           {
-            "word": "Building",
-            "uz": "bino"
+            "word": "empire",
+            "uz": "imperiya",
+            "pron": "EMpayer",
+            "example": "The Roman Empire was very powerful."
           },
           {
-            "word": "Message",
-            "uz": "xabar"
+            "word": "exhibition",
+            "uz": "ko'rgazma",
+            "pron": "eksiBISHn",
+            "example": "The art exhibition was really impressive."
           },
           {
-            "word": "Guest",
-            "uz": "mehmon"
+            "word": "explorer",
+            "uz": "tadqiqotchi",
+            "pron": "ikSPLORer",
+            "example": "He was a famous explorer in the 1800s."
           },
           {
-            "word": "Wedding",
-            "uz": "to'y"
+            "word": "famous",
+            "uz": "mashhur",
+            "pron": "FEYmas",
+            "example": "She was famous for her beautiful voice."
           },
           {
-            "word": "Call for",
-            "uz": "talab qilmoq"
+            "word": "fog",
+            "uz": "tuman",
+            "pron": "FAWG",
+            "example": "There was thick fog on the mountain road."
           },
           {
-            "word": "Hole",
-            "uz": "teshik"
+            "word": "invention",
+            "uz": "ixtiro",
+            "pron": "inVENshn",
+            "example": "It was a great invention of the century."
           },
           {
-            "word": "Crowded",
-            "uz": "odamlar bilan to'lib toshgan"
+            "word": "kingdom",
+            "uz": "qirollik",
+            "pron": "KINGdam",
+            "example": "It was a powerful kingdom for hundreds of years."
           },
           {
-            "word": "Toothache",
-            "uz": "tish og'rig'i"
+            "word": "last",
+            "uz": "o'tgan",
+            "pron": "LEST",
+            "example": "The weather was cold last week."
           },
           {
-            "word": "Relatives",
-            "uz": "qarindoshlar"
+            "word": "legend",
+            "uz": "afsonaviy shaxs",
+            "pron": "LEJand",
+            "example": "He was a legend in the world of sport."
           },
           {
-            "word": "Decent",
-            "uz": "yaxshi"
+            "word": "nationality",
+            "uz": "millat",
+            "pron": "neshaNELidi",
+            "example": "His nationality was French."
           },
           {
-            "word": "Mention",
-            "uz": "aytib o'tmoq"
+            "word": "portrait",
+            "uz": "portret",
+            "pron": "PORtrit",
+            "example": "The portrait was painted in 1850."
           },
           {
-            "word": "Simultaneously",
-            "uz": "bir vaqtda"
+            "word": "queen",
+            "uz": "qirolicha",
+            "pron": "KWIIN",
+            "example": "She was the most beloved queen in history."
           },
           {
-            "word": "Withdraw",
-            "uz": "voz kechmoq"
+            "word": "scientist",
+            "uz": "olim",
+            "pron": "SAYantist",
+            "example": "He was a brilliant scientist and inventor."
+          },
+          {
+            "word": "storm",
+            "uz": "bo'ron",
+            "pron": "STORM",
+            "example": "The storm was very strong last night."
+          },
+          {
+            "word": "terrible",
+            "uz": "dahshatli",
+            "pron": "TERibl",
+            "example": "The earthquake was terrible and destructive."
+          },
+          {
+            "word": "treasure",
+            "uz": "xazina",
+            "pron": "TREZher",
+            "example": "The treasure was hidden in the cave."
+          },
+          {
+            "word": "volcano",
+            "uz": "vulqon",
+            "pron": "valKEYnou",
+            "example": "The volcano was last active in 1900."
+          },
+          {
+            "word": "warrior",
+            "uz": "jangchi",
+            "pron": "WORier",
+            "example": "He was a brave and skilled warrior."
           }
         ]
       },
@@ -11911,104 +12411,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 12",
         "words": [
           {
-            "word": "Have lunch",
-            "uz": "tushlik qilmoq"
+            "word": "admire",
+            "uz": "hayranlik bilan qarash",
+            "pron": "adMAYer",
+            "example": "She admired the beautiful sunset."
           },
           {
-            "word": "Steal",
-            "uz": "o'g'irlamoq"
+            "word": "arrive",
+            "uz": "yetib kelmoq",
+            "pron": "aRAYV",
+            "example": "They arrived at the station an hour early."
           },
           {
-            "word": "Aspirin",
-            "uz": "dori"
+            "word": "broke",
+            "uz": "sindirdi",
+            "pron": "BROUK",
+            "example": "He broke his arm during the game."
           },
           {
-            "word": "Shout",
-            "uz": "baqirmoq"
+            "word": "bought",
+            "uz": "sotib oldi",
+            "pron": "BAWT",
+            "example": "She bought a new pair of shoes yesterday."
           },
           {
-            "word": "Dentist",
-            "uz": "tish shifokori"
+            "word": "came",
+            "uz": "keldi",
+            "pron": "KEYM",
+            "example": "They came to visit us last Sunday."
           },
           {
-            "word": "Countryside",
-            "uz": "shahar chekkasi"
+            "word": "chose",
+            "uz": "tanladi",
+            "pron": "CHOUZ",
+            "example": "He chose the red jacket from the shop."
           },
           {
-            "word": "Pick",
-            "uz": "termoq, tanlamoq"
+            "word": "discover",
+            "uz": "kashf etmoq",
+            "pron": "diSKAVer",
+            "example": "They discovered a hidden cave in the hills."
           },
           {
-            "word": "Truth",
-            "uz": "haqiqat"
+            "word": "drank",
+            "uz": "ichdi",
+            "pron": "DRENK",
+            "example": "She drank a glass of juice after exercise."
           },
           {
-            "word": "Serve",
-            "uz": "xizmat qilmoq"
+            "word": "drove",
+            "uz": "haydadi",
+            "pron": "DROUV",
+            "example": "He drove to the airport early in the morning."
           },
           {
-            "word": "Invite",
-            "uz": "taklif qilmoq"
+            "word": "fall",
+            "uz": "yiqilmoq",
+            "pron": "FAWL",
+            "example": "She fell while climbing the stairs."
           },
           {
-            "word": "Abroad",
-            "uz": "xorij"
+            "word": "flew",
+            "uz": "uchdi",
+            "pron": "FLUUU",
+            "example": "They flew to Paris for the weekend."
           },
           {
-            "word": "East",
-            "uz": "sharq"
+            "word": "forgot",
+            "uz": "unutdi",
+            "pron": "ferGAWT",
+            "example": "He forgot his passport at home."
           },
           {
-            "word": "Accident",
-            "uz": "baxtsiz hodisa"
+            "word": "gave",
+            "uz": "berdi",
+            "pron": "GEYV",
+            "example": "She gave me a lovely birthday card."
           },
           {
-            "word": "Shell",
-            "uz": "chig'anoq"
+            "word": "got",
+            "uz": "oldi",
+            "pron": "GAWT",
+            "example": "He got a promotion at his job."
           },
           {
-            "word": "Compile",
-            "uz": "to'plamoq"
+            "word": "journey",
+            "uz": "sayohat",
+            "pron": "JERni",
+            "example": "They had a long journey across the mountains."
           },
           {
-            "word": "Predict",
-            "uz": "bashorat qilmoq"
+            "word": "knew",
+            "uz": "bildi",
+            "pron": "NYUU",
+            "example": "She knew the answer immediately."
           },
           {
-            "word": "Entail",
-            "uz": "talab qilmoq"
+            "word": "left",
+            "uz": "ketdi",
+            "pron": "LEFT",
+            "example": "He left the office at five o'clock."
           },
           {
-            "word": "Disruptive",
-            "uz": "bezovta qiluvchi"
+            "word": "lost",
+            "uz": "yo'qotdi",
+            "pron": "LAWST",
+            "example": "She lost her phone at the shopping centre."
           },
           {
-            "word": "Background",
-            "uz": "tajriba"
+            "word": "made",
+            "uz": "yasadi",
+            "pron": "MEYD",
+            "example": "They made a delicious cake together."
           },
           {
-            "word": "Overcome",
-            "uz": "yengmoq"
+            "word": "met",
+            "uz": "uchrashdi",
+            "pron": "MET",
+            "example": "He met his old friend in town."
           },
           {
-            "word": "Stay",
-            "uz": "qolmoq"
+            "word": "rain",
+            "uz": "yomg'ir yog'moq",
+            "pron": "REYN",
+            "example": "It rained heavily throughout the night."
           },
           {
-            "word": "Travel",
-            "uz": "sayohat qilmoq"
+            "word": "ran",
+            "uz": "yugurib ketdi",
+            "pron": "REN",
+            "example": "She ran to catch the last bus."
           },
           {
-            "word": "Cinema",
-            "uz": "kino"
+            "word": "saw",
+            "uz": "ko'rdi",
+            "pron": "SAW",
+            "example": "He saw an eagle on the mountain."
           },
           {
-            "word": "Underline",
-            "uz": "tagiga chizmoq"
+            "word": "spoke",
+            "uz": "gapirdi",
+            "pron": "SPOUK",
+            "example": "She spoke to the manager about the problem."
           },
           {
-            "word": "Item",
-            "uz": "narsa"
+            "word": "stayed",
+            "uz": "qoldi",
+            "pron": "STEYD",
+            "example": "They stayed at a small hotel by the sea."
+          },
+          {
+            "word": "thought",
+            "uz": "o'yladi",
+            "pron": "THAWT",
+            "example": "He thought about the problem all night."
+          },
+          {
+            "word": "took",
+            "uz": "oldi",
+            "pron": "TUK",
+            "example": "She took her medicine in the morning."
+          },
+          {
+            "word": "travelled",
+            "uz": "sayohat qildi",
+            "pron": "TREVld",
+            "example": "They travelled across Europe by train."
+          },
+          {
+            "word": "visited",
+            "uz": "tashrif buyurdi",
+            "pron": "VIZidid",
+            "example": "He visited the museum last Friday."
+          },
+          {
+            "word": "won",
+            "uz": "yutdi",
+            "pron": "WAN",
+            "example": "She won the first prize in the competition."
           }
         ]
       },
@@ -12017,104 +12597,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 13",
         "words": [
           {
-            "word": "Feed",
-            "uz": "ovqatlantirmoq"
+            "word": "achieve",
+            "uz": "erishmoq",
+            "pron": "aCHIIV",
+            "example": "She has achieved a lot this year."
           },
           {
-            "word": "Teach",
-            "uz": "o'qitmoq"
+            "word": "already",
+            "uz": "allaqachon",
+            "pron": "awlREDi",
+            "example": "He has already finished his homework."
           },
           {
-            "word": "Ring",
-            "uz": "qo'ng'iroq qilmoq"
+            "word": "award",
+            "uz": "mukofot",
+            "pron": "aWORD",
+            "example": "She has won many awards for her work."
           },
           {
-            "word": "Give",
-            "uz": "bermoq"
+            "word": "career",
+            "uz": "martaba",
+            "pron": "kaRIR",
+            "example": "He has built a successful career."
           },
           {
-            "word": "Fence",
-            "uz": "to'siq"
+            "word": "collect",
+            "uz": "yig'moq",
+            "pron": "kaLEKT",
+            "example": "She has collected stamps for ten years."
           },
           {
-            "word": "Wet",
-            "uz": "nam"
+            "word": "competition",
+            "uz": "musobaqa",
+            "pron": "kampiTISHn",
+            "example": "He has entered three competitions this month."
           },
           {
-            "word": "Bake",
-            "uz": "pishirmoq"
+            "word": "done",
+            "uz": "bajargan",
+            "pron": "DAN",
+            "example": "She has done all her chores today."
           },
           {
-            "word": "Knit",
-            "uz": "to'qimoq"
+            "word": "earn",
+            "uz": "ishlash orqali topmoq",
+            "pron": "ERN",
+            "example": "He has earned respect from his colleagues."
           },
           {
-            "word": "Lose",
-            "uz": "yo'qotmoq"
+            "word": "ever",
+            "uz": "hech qachon",
+            "pron": "EVer",
+            "example": "Have you ever been to Japan?"
           },
           {
-            "word": "Forget",
-            "uz": "unutmoq"
+            "word": "experience",
+            "uz": "tajriba",
+            "pron": "ikSPIrians",
+            "example": "She has had a lot of work experience."
           },
           {
-            "word": "Water",
-            "uz": "suv quymoq"
+            "word": "for",
+            "uz": "... davomida",
+            "pron": "FOR",
+            "example": "She has lived here for five years."
           },
           {
-            "word": "Cut",
-            "uz": "kesmoq"
+            "word": "gone",
+            "uz": "ketgan",
+            "pron": "GAWN",
+            "example": "He has gone to the market already."
           },
           {
-            "word": "Pack",
-            "uz": "joylamoq"
+            "word": "interview",
+            "uz": "suhbat",
+            "pron": "INtervyuu",
+            "example": "She has had three job interviews this week."
           },
           {
-            "word": "Letter",
-            "uz": "xat"
+            "word": "just",
+            "uz": "hozirgina",
+            "pron": "JAST",
+            "example": "He has just arrived at the airport."
           },
           {
-            "word": "Fly",
-            "uz": "uchmoq"
+            "word": "lately",
+            "uz": "oxirgi paytlarda",
+            "pron": "LEYTli",
+            "example": "She has been very busy lately."
           },
           {
-            "word": "Empty",
-            "uz": "bo'sh"
+            "word": "never",
+            "uz": "hech qachon emas",
+            "pron": "NEVer",
+            "example": "He has never tried sushi before."
           },
           {
-            "word": "Cage",
-            "uz": "qafas"
+            "word": "once",
+            "uz": "bir marta",
+            "pron": "WANS",
+            "example": "She has visited Paris once."
           },
           {
-            "word": "Enhance",
-            "uz": "rivojlantirmoq"
+            "word": "promotion",
+            "uz": "lavozim ko'tarilishi",
+            "pron": "praMOUshn",
+            "example": "He has just received a promotion."
           },
           {
-            "word": "Glimpse",
-            "uz": "ko'z tashlamoq"
+            "word": "publish",
+            "uz": "nashr etmoq",
+            "pron": "PABlish",
+            "example": "She has published two books so far."
           },
           {
-            "word": "Curtain",
-            "uz": "parda"
+            "word": "recently",
+            "uz": "yaqinda",
+            "pron": "RIIsntli",
+            "example": "They have recently moved to a new flat."
           },
           {
-            "word": "Large",
-            "uz": "ulkan"
+            "word": "record",
+            "uz": "rekord",
+            "pron": "REKerd",
+            "example": "She has broken the school record."
           },
           {
-            "word": "Bilingual",
-            "uz": "ikki tilda gaplasha oladigan"
+            "word": "result",
+            "uz": "natija",
+            "pron": "riZALT",
+            "example": "He has not seen his results yet."
           },
           {
-            "word": "Alter",
-            "uz": "o'zgartirmoq"
+            "word": "since",
+            "uz": "beri",
+            "pron": "SINS",
+            "example": "She has lived here since 2018."
           },
           {
-            "word": "Declare",
-            "uz": "aytmoq"
+            "word": "so far",
+            "uz": "hozirgacha",
+            "pron": "sou FAR",
+            "example": "He has studied ten chapters so far."
           },
           {
-            "word": "Tomorrow",
-            "uz": "ertaga"
+            "word": "succeed",
+            "uz": "muvaffaqiyat qozonmoq",
+            "pron": "sakSIID",
+            "example": "She has succeeded in her exams."
+          },
+          {
+            "word": "three times",
+            "uz": "uch marta",
+            "pron": "THRI TAYMZ",
+            "example": "He has phoned her three times today."
+          },
+          {
+            "word": "travel",
+            "uz": "sayohat qilmoq",
+            "pron": "TREVl",
+            "example": "She has travelled to many countries."
+          },
+          {
+            "word": "try",
+            "uz": "urinmoq",
+            "pron": "TRAY",
+            "example": "He has tried to fix it twice."
+          },
+          {
+            "word": "twice",
+            "uz": "ikki marta",
+            "pron": "TWAYSS",
+            "example": "She has called the office twice today."
+          },
+          {
+            "word": "yet",
+            "uz": "hali",
+            "pron": "YET",
+            "example": "Have you finished the task yet?"
           }
         ]
       },
@@ -12123,104 +12783,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 14",
         "words": [
           {
-            "word": "Decorate",
-            "uz": "bezatmoq"
+            "word": "above",
+            "uz": "ustida",
+            "pron": "aBOV",
+            "example": "The lamp is above the dining table."
           },
           {
-            "word": "Born",
-            "uz": "tug'ilmoq"
+            "word": "across",
+            "uz": "orqali",
+            "pron": "aKROSS",
+            "example": "She walked across the bridge."
           },
           {
-            "word": "Stay",
-            "uz": "qolmoq"
+            "word": "along",
+            "uz": "bo'ylab",
+            "pron": "aLONG",
+            "example": "They walked along the river bank."
           },
           {
-            "word": "To be busy",
-            "uz": "band bo'lmoq"
+            "word": "at noon",
+            "uz": "tushda",
+            "pron": "et NUUN",
+            "example": "The meeting is scheduled at noon."
           },
           {
-            "word": "Appointment",
-            "uz": "uchrashuv"
+            "word": "behind",
+            "uz": "orqasida",
+            "pron": "biHAYND",
+            "example": "The cat is hiding behind the sofa."
           },
           {
-            "word": "Present",
-            "uz": "sovg'a"
+            "word": "below",
+            "uz": "ostida",
+            "pron": "biLOU",
+            "example": "He lives in the flat below ours."
           },
           {
-            "word": "Midnight",
-            "uz": "yarim tun"
+            "word": "beside",
+            "uz": "yonida",
+            "pron": "biSAYD",
+            "example": "She sat beside her best friend."
           },
           {
-            "word": "Near",
-            "uz": "yaqinida"
+            "word": "between",
+            "uz": "orasida",
+            "pron": "biTWIIN",
+            "example": "The school is between the bank and the park."
           },
           {
-            "word": "Pocket",
-            "uz": "cho'ntak"
+            "word": "bridge",
+            "uz": "ko'prik",
+            "pron": "BRIJ",
+            "example": "They drove over the bridge to the town."
           },
           {
-            "word": "Large",
-            "uz": "ulkan"
+            "word": "by",
+            "uz": "yonida / orqali",
+            "pron": "BAY",
+            "example": "She was sitting by the window."
           },
           {
-            "word": "Lying",
-            "uz": "yotyapti"
+            "word": "corner",
+            "uz": "burchak",
+            "pron": "KORner",
+            "example": "Turn left at the corner of the street."
           },
           {
-            "word": "Fire",
-            "uz": "yong'in"
+            "word": "direction",
+            "uz": "yo'nalish",
+            "pron": "diREKshn",
+            "example": "Walk in the direction of the train station."
           },
           {
-            "word": "Corner",
-            "uz": "burchak"
+            "word": "during",
+            "uz": "davomida",
+            "pron": "DURing",
+            "example": "She fell asleep during the film."
           },
           {
-            "word": "Through",
-            "uz": "orqali"
+            "word": "in front of",
+            "uz": "oldida",
+            "pron": "in FRANT av",
+            "example": "He parked his car in front of the shop."
           },
           {
-            "word": "Hill",
-            "uz": "tepalik"
+            "word": "inside",
+            "uz": "ichida",
+            "pron": "inSAYD",
+            "example": "Stay inside when it rains heavily."
           },
           {
-            "word": "Ladder",
-            "uz": "narvon"
+            "word": "into",
+            "uz": "ichiga",
+            "pron": "INtuu",
+            "example": "She walked into the room quietly."
           },
           {
-            "word": "Take off",
-            "uz": "yechmoq"
+            "word": "middle",
+            "uz": "o'rtasida",
+            "pron": "MIDl",
+            "example": "The fountain is in the middle of the square."
           },
           {
-            "word": "Under",
-            "uz": "tagida"
+            "word": "next to",
+            "uz": "yonida",
+            "pron": "NEKST tuu",
+            "example": "He sat next to his brother on the bus."
           },
           {
-            "word": "On",
-            "uz": "ustida"
+            "word": "on the left",
+            "uz": "chapda",
+            "pron": "on da LEFT",
+            "example": "The post office is on the left."
           },
           {
-            "word": "In",
-            "uz": "ichida"
+            "word": "on the right",
+            "uz": "o'ngda",
+            "pron": "on da RAYT",
+            "example": "The pharmacy is on the right side."
           },
           {
-            "word": "In front of",
-            "uz": "oldida"
+            "word": "opposite",
+            "uz": "qarshisida",
+            "pron": "AWpazit",
+            "example": "The supermarket is opposite the hospital."
           },
           {
-            "word": "Behind",
-            "uz": "orqasida"
+            "word": "out of",
+            "uz": "tashqarisiga",
+            "pron": "AUT av",
+            "example": "She walked out of the classroom."
           },
           {
-            "word": "Beside/Next to",
-            "uz": "yonida"
+            "word": "outside",
+            "uz": "tashqarida",
+            "pron": "AUTsayd",
+            "example": "He waited outside the building."
           },
           {
-            "word": "Among",
-            "uz": "orasida"
+            "word": "over",
+            "uz": "ustidan",
+            "pron": "OUver",
+            "example": "The plane flew over the mountains."
           },
           {
-            "word": "Between",
-            "uz": "o'rtasida"
+            "word": "past",
+            "uz": "yonidan o'tib",
+            "pron": "PEST",
+            "example": "Walk past the church and turn right."
+          },
+          {
+            "word": "roundabout",
+            "uz": "aylanma chorraha",
+            "pron": "RAUNDabaut",
+            "example": "Turn left at the roundabout."
+          },
+          {
+            "word": "through",
+            "uz": "orqali",
+            "pron": "THRUU",
+            "example": "They drove through the tunnel."
+          },
+          {
+            "word": "towards",
+            "uz": "tomon",
+            "pron": "toWORDZ",
+            "example": "She walked towards the exit slowly."
+          },
+          {
+            "word": "under",
+            "uz": "ostida",
+            "pron": "ANder",
+            "example": "The dog is sleeping under the table."
+          },
+          {
+            "word": "until",
+            "uz": "gacha",
+            "pron": "anTIL",
+            "example": "She waited until the bus arrived."
           }
         ]
       },
@@ -12229,104 +12969,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 15",
         "words": [
           {
-            "word": "Earring",
-            "uz": "sirg'a"
+            "word": "appointment",
+            "uz": "uchrashuv",
+            "pron": "aPOYNTmant",
+            "example": "She has an appointment with the doctor tomorrow."
           },
           {
-            "word": "Cash",
-            "uz": "naqd pul"
+            "word": "career",
+            "uz": "martaba",
+            "pron": "kaRIR",
+            "example": "He plans to have a career in medicine."
           },
           {
-            "word": "Sing",
-            "uz": "kuylamoq"
+            "word": "certainly",
+            "uz": "albatta",
+            "pron": "SERTnli",
+            "example": "She will certainly pass the exam."
           },
           {
-            "word": "Expect",
-            "uz": "kutmoq"
+            "word": "decide",
+            "uz": "qaror qilmoq",
+            "pron": "diSAYD",
+            "example": "He will decide by tomorrow morning."
           },
           {
-            "word": "Tonight",
-            "uz": "kechasi"
+            "word": "dream",
+            "uz": "orzu",
+            "pron": "DRIIM",
+            "example": "She is going to follow her dream."
           },
           {
-            "word": "Wallet",
-            "uz": "hamyon"
+            "word": "flight",
+            "uz": "parvoz",
+            "pron": "FLAYT",
+            "example": "Their flight is at six in the morning."
           },
           {
-            "word": "Never mind",
-            "uz": "hechqisi yo'q"
+            "word": "forecast",
+            "uz": "bashorat",
+            "pron": "FORkest",
+            "example": "The weather forecast says it will snow."
           },
           {
-            "word": "Back",
-            "uz": "qaytmoq"
+            "word": "future",
+            "uz": "kelajak",
+            "pron": "FYUUcher",
+            "example": "Nobody knows what the future holds."
           },
           {
-            "word": "Fix",
-            "uz": "tuzatmoq"
+            "word": "goal",
+            "uz": "maqsad",
+            "pron": "GOUL",
+            "example": "His goal is to learn English fluently."
           },
           {
-            "word": "Pianist",
-            "uz": "pianinochi"
+            "word": "graduate",
+            "uz": "bitirmoq",
+            "pron": "GREJueit",
+            "example": "She is going to graduate next summer."
           },
           {
-            "word": "Meeting",
-            "uz": "uchrashuv"
+            "word": "immediately",
+            "uz": "darhol",
+            "pron": "iMIIdiatli",
+            "example": "He will call you immediately."
           },
           {
-            "word": "Untidy",
-            "uz": "yig'ishtirilmagan"
+            "word": "intend",
+            "uz": "niyat qilmoq",
+            "pron": "inTEND",
+            "example": "They intend to travel abroad next year."
           },
           {
-            "word": "Sore throat",
-            "uz": "tomoq og'rig'i"
+            "word": "interview",
+            "uz": "suhbat",
+            "pron": "INtervyuu",
+            "example": "He has a job interview on Friday."
           },
           {
-            "word": "Catch a cold",
-            "uz": "shamollamoq"
+            "word": "invitation",
+            "uz": "taklif",
+            "pron": "inviTEYshn",
+            "example": "She accepted the invitation to the party."
           },
           {
-            "word": "Evidence",
-            "uz": "dalil"
+            "word": "launch",
+            "uz": "ishga tushirmoq",
+            "pron": "LAWNCH",
+            "example": "The company will launch a new product."
           },
           {
-            "word": "Intention",
-            "uz": "niyat"
+            "word": "move",
+            "uz": "ko'chmoq",
+            "pron": "MUUV",
+            "example": "They are going to move to a bigger house."
           },
           {
-            "word": "Threat",
-            "uz": "xavf"
+            "word": "offer",
+            "uz": "taklif",
+            "pron": "AWfer",
+            "example": "He will offer you a great deal."
           },
           {
-            "word": "Warning",
-            "uz": "ogohlantirish"
+            "word": "plan",
+            "uz": "reja",
+            "pron": "PLEN",
+            "example": "They have a plan to open a restaurant."
           },
           {
-            "word": "Prediction",
-            "uz": "taxmin"
+            "word": "prediction",
+            "uz": "bashorat",
+            "pron": "priDIKshn",
+            "example": "My prediction is that summer will be hot."
           },
           {
-            "word": "Order",
-            "uz": "buyruq"
+            "word": "promise",
+            "uz": "va'da",
+            "pron": "PRAWmis",
+            "example": "He promised he will finish on time."
           },
           {
-            "word": "Finally",
-            "uz": "nihoyat"
+            "word": "project",
+            "uz": "loyiha",
+            "pron": "PRAWjekt",
+            "example": "They are going to start a new project."
           },
           {
-            "word": "After that",
-            "uz": "o'shandan keyin"
+            "word": "rent",
+            "uz": "ijara",
+            "pron": "RENT",
+            "example": "She is going to rent a flat in the city."
           },
           {
-            "word": "Kitchen",
-            "uz": "oshxona"
+            "word": "reservation",
+            "uz": "bron",
+            "pron": "rezaVEYshn",
+            "example": "He has made a reservation at the restaurant."
           },
           {
-            "word": "Decision",
-            "uz": "qaror"
+            "word": "retire",
+            "uz": "nafaqaga chiqmoq",
+            "pron": "riTAYer",
+            "example": "My grandfather will retire next year."
           },
           {
-            "word": "Make a decision",
-            "uz": "qaror qabul qilmoq"
+            "word": "soon",
+            "uz": "tez orada",
+            "pron": "SUUN",
+            "example": "The bus will arrive soon."
+          },
+          {
+            "word": "study",
+            "uz": "o'qimoq",
+            "pron": "STAdi",
+            "example": "She is going to study law at university."
+          },
+          {
+            "word": "tomorrow",
+            "uz": "ertaga",
+            "pron": "taMARou",
+            "example": "He will call you tomorrow morning."
+          },
+          {
+            "word": "travel",
+            "uz": "sayohat qilmoq",
+            "pron": "TREVl",
+            "example": "They are going to travel to Japan next month."
+          },
+          {
+            "word": "wedding",
+            "uz": "to'y",
+            "pron": "WEDing",
+            "example": "They will get married at the wedding in June."
+          },
+          {
+            "word": "willing",
+            "uz": "tayyorman",
+            "pron": "WILing",
+            "example": "She is willing to help anyone who needs it."
           }
         ]
       },
@@ -12335,104 +13155,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 16",
         "words": [
           {
-            "word": "Racing driver",
-            "uz": "poygachi"
+            "word": "attractive",
+            "uz": "jozibador",
+            "pron": "aTREKtiv",
+            "example": "The new design is more attractive than the old one."
           },
           {
-            "word": "Slowly",
-            "uz": "sekin"
+            "word": "awful",
+            "uz": "dahshatli",
+            "pron": "AWfl",
+            "example": "The weather was awful during the holiday."
           },
           {
-            "word": "Soft",
-            "uz": "yumshoq"
+            "word": "basic",
+            "uz": "asosiy",
+            "pron": "BEYsik",
+            "example": "The instructions are basic and easy to follow."
           },
           {
-            "word": "Terrible",
-            "uz": "qo'rqinchli"
+            "word": "bright",
+            "uz": "yorqin",
+            "pron": "BRAYT",
+            "example": "She is the brightest student in the class."
           },
           {
-            "word": "Awful",
-            "uz": "yomon"
+            "word": "carefully",
+            "uz": "ehtiyotkorlik bilan",
+            "pron": "KERfuli",
+            "example": "She answered the question more carefully."
           },
           {
-            "word": "Hard",
-            "uz": "qattiq"
+            "word": "cheap",
+            "uz": "arzon",
+            "pron": "CHIIP",
+            "example": "This shop is cheaper than the one downtown."
           },
           {
-            "word": "Easy",
-            "uz": "oson"
+            "word": "comfortable",
+            "uz": "qulay",
+            "pron": "KAMftabl",
+            "example": "This chair is the most comfortable in the house."
           },
           {
-            "word": "Safe",
-            "uz": "xavfsiz"
+            "word": "convenient",
+            "uz": "qulay (joylashuv)",
+            "pron": "kanVIIniant",
+            "example": "The hotel is in the most convenient location."
           },
           {
-            "word": "Cheap",
-            "uz": "arzon"
+            "word": "crowded",
+            "uz": "gavjum",
+            "pron": "KRAUdid",
+            "example": "The city centre is more crowded on weekends."
           },
           {
-            "word": "Careful",
-            "uz": "ehtiyotkor"
+            "word": "delicious",
+            "uz": "mazali",
+            "pron": "diLISHas",
+            "example": "This is the most delicious soup I have ever eaten."
           },
           {
-            "word": "Early",
-            "uz": "erta"
+            "word": "enough",
+            "uz": "yetarli",
+            "pron": "iNAF",
+            "example": "He is old enough to travel alone."
           },
           {
-            "word": "Manner",
-            "uz": "xulq-atvor"
+            "word": "expensive",
+            "uz": "qimmat",
+            "pron": "ikSPENsiv",
+            "example": "This phone is more expensive than mine."
           },
           {
-            "word": "Eat out",
-            "uz": "restoranda ovqatlanmoq"
+            "word": "far",
+            "uz": "uzoq",
+            "pron": "FAR",
+            "example": "The station is farther than I thought."
           },
           {
-            "word": "Pretty",
-            "uz": "chiroyli"
+            "word": "fast",
+            "uz": "tez",
+            "pron": "FEST",
+            "example": "She runs faster than her sister."
           },
           {
-            "word": "Naughty",
-            "uz": "o'jar"
+            "word": "flat",
+            "uz": "tekis",
+            "pron": "FLET",
+            "example": "The road was flat and easy to drive on."
           },
           {
-            "word": "Bite",
-            "uz": "tishlamoq"
+            "word": "fluently",
+            "uz": "ravon",
+            "pron": "FLUUantli",
+            "example": "She speaks French more fluently now."
           },
           {
-            "word": "Fat",
-            "uz": "semiz"
+            "word": "gentle",
+            "uz": "yumshoq",
+            "pron": "JENdl",
+            "example": "He has the gentlest manner of speaking."
           },
           {
-            "word": "Carelessly",
-            "uz": "e'tiborsizlik bilan"
+            "word": "hard",
+            "uz": "qiyin / qattiq",
+            "pron": "HARD",
+            "example": "He works harder than anyone in the office."
           },
           {
-            "word": "Generously",
-            "uz": "saxiylik bilan"
+            "word": "heavy",
+            "uz": "og'ir",
+            "pron": "HEVi",
+            "example": "This bag is heavier than the other one."
           },
           {
-            "word": "Health",
-            "uz": "sog'liq"
+            "word": "modern",
+            "uz": "zamonaviy",
+            "pron": "MAWdern",
+            "example": "The new office is more modern than expected."
           },
           {
-            "word": "Horrible",
-            "uz": "qo'rqinchli"
+            "word": "noisy",
+            "uz": "shovqinli",
+            "pron": "NOYZi",
+            "example": "The street is noisier in the morning."
           },
           {
-            "word": "Tasty",
-            "uz": "mazali"
+            "word": "popular",
+            "uz": "mashhur",
+            "pron": "PAWpyuler",
+            "example": "Football is the most popular sport here."
           },
           {
-            "word": "Intelligent",
-            "uz": "aqlli"
+            "word": "quietly",
+            "uz": "jimgina",
+            "pron": "KWAYitli",
+            "example": "She spoke more quietly than before."
           },
           {
-            "word": "Petrol station",
-            "uz": "yoqilg'i shahobchasi"
+            "word": "slim",
+            "uz": "ozg'in",
+            "pron": "SLIM",
+            "example": "She looks slimmer since she started jogging."
           },
           {
-            "word": "Trip",
-            "uz": "sayohat"
+            "word": "slowly",
+            "uz": "sekin",
+            "pron": "SLOUli",
+            "example": "He walked more slowly on his injured foot."
+          },
+          {
+            "word": "smart",
+            "uz": "aqlli",
+            "pron": "SMAART",
+            "example": "She is smarter than she thinks."
+          },
+          {
+            "word": "tall",
+            "uz": "baland bo'yli",
+            "pron": "TAWL",
+            "example": "He is taller than his father."
+          },
+          {
+            "word": "tidy",
+            "uz": "tartibli",
+            "pron": "TAYdi",
+            "example": "His room is tidier than his sister's."
+          },
+          {
+            "word": "well",
+            "uz": "yaxshi",
+            "pron": "WEL",
+            "example": "She speaks English better than her classmates."
+          },
+          {
+            "word": "wide",
+            "uz": "keng",
+            "pron": "WAYD",
+            "example": "This road is wider than the old one."
           }
         ]
       },
@@ -12441,108 +13341,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 17",
         "words": [
           {
-            "word": "Cost",
-            "uz": "narx"
+            "word": "agree",
+            "uz": "kelishmoq",
+            "pron": "aGRII",
+            "example": "You agree with me, don't you?"
           },
           {
-            "word": "Main",
-            "uz": "asosiy"
+            "word": "angry",
+            "uz": "g'azablangan",
+            "pron": "ENGri",
+            "example": "She was angry, wasn't she?"
           },
           {
-            "word": "Come back",
-            "uz": "qaytib kelmoq"
+            "word": "awful",
+            "uz": "yomon",
+            "pron": "AWfl",
+            "example": "The film was awful, wasn't it?"
           },
           {
-            "word": "Science",
-            "uz": "tabiiy fan"
+            "word": "barely",
+            "uz": "deyarli emas",
+            "pron": "BERli",
+            "example": "She can barely speak, can she?"
           },
           {
-            "word": "Closed",
-            "uz": "yopiq"
+            "word": "certain",
+            "uz": "aniq",
+            "pron": "SERTn",
+            "example": "He is certain about the answer, isn't he?"
           },
           {
-            "word": "Curtains",
-            "uz": "pardalar"
+            "word": "comfortable",
+            "uz": "qulay",
+            "pron": "KAMftabl",
+            "example": "It is comfortable here, isn't it?"
           },
           {
-            "word": "Alternative",
-            "uz": "o'rnini bosuvchi"
+            "word": "complain",
+            "uz": "shikoyat qilmoq",
+            "pron": "kamPLEYN",
+            "example": "You were complaining, weren't you?"
           },
           {
-            "word": "Abroad",
-            "uz": "xorij"
+            "word": "confirm",
+            "uz": "tasdiqlash",
+            "pron": "kanFERM",
+            "example": "Can you confirm the booking, please?"
           },
           {
-            "word": "Frighten",
-            "uz": "qo'rqmoq"
+            "word": "could",
+            "uz": "qila olardi",
+            "pron": "KUD",
+            "example": "He could play chess, couldn't he?"
           },
           {
-            "word": "Town centre",
-            "uz": "shahar markazi"
+            "word": "curious",
+            "uz": "qiziquvchan",
+            "pron": "KYURias",
+            "example": "She is curious about science, isn't she?"
           },
           {
-            "word": "Once",
-            "uz": "bir marta"
+            "word": "deny",
+            "uz": "inkor qilmoq",
+            "pron": "diNAY",
+            "example": "He denied everything, didn't he?"
           },
           {
-            "word": "Having a rest",
-            "uz": "dam olmoq"
+            "word": "detail",
+            "uz": "tafsilot",
+            "pron": "DIIteil",
+            "example": "Can you give me more details?"
           },
           {
-            "word": "Do exercise",
-            "uz": "mashq qilmoq"
+            "word": "disagree",
+            "uz": "kelishmaslik",
+            "pron": "disaGRII",
+            "example": "You disagree with his opinion, don't you?"
           },
           {
-            "word": "Across",
-            "uz": "bo'ylab"
+            "word": "emphasise",
+            "uz": "ta'kidlamoq",
+            "pron": "EMfasayz",
+            "example": "She always emphasises the key points."
           },
           {
-            "word": "Pay",
-            "uz": "to'lamoq"
+            "word": "hardly",
+            "uz": "deyarli",
+            "pron": "HARDli",
+            "example": "He hardly ever eats vegetables, does he?"
           },
           {
-            "word": "Speech",
-            "uz": "nutq"
+            "word": "hesitate",
+            "uz": "ikkilanmoq",
+            "pron": "HEZiteit",
+            "example": "You hesitated before answering, didn't you?"
           },
           {
-            "word": "Allocate",
-            "uz": "ajratmoq"
+            "word": "indirect",
+            "uz": "bilvosita",
+            "pron": "indiREKT",
+            "example": "She asked an indirect question."
           },
           {
-            "word": "Castle",
-            "uz": "qal'a"
+            "word": "interesting",
+            "uz": "qiziqarli",
+            "pron": "INtrasting",
+            "example": "It is an interesting topic, isn't it?"
           },
           {
-            "word": "Pot",
-            "uz": "qozon, kosa"
+            "word": "invite",
+            "uz": "taklif qilmoq",
+            "pron": "inVAYT",
+            "example": "She invited you, didn't she?"
           },
           {
-            "word": "Switch",
-            "uz": "yoqmoq"
+            "word": "mention",
+            "uz": "aytib o'tmoq",
+            "pron": "MENshn",
+            "example": "You mentioned the problem, didn't you?"
           },
           {
-            "word": "Acquire",
-            "uz": "bilimni egallamoq"
+            "word": "negative",
+            "uz": "salbiy",
+            "pron": "NEGativ",
+            "example": "It's not a negative outcome, is it?"
           },
           {
-            "word": "Domain",
-            "uz": "soha"
+            "word": "neither",
+            "uz": "na ... na ...",
+            "pron": "NIIder",
+            "example": "Neither of them came, did they?"
           },
           {
-            "word": "Siblings",
-            "uz": "opa-singil, aka-ukalar"
+            "word": "obvious",
+            "uz": "ravshan",
+            "pron": "AWBvias",
+            "example": "It is obvious, isn't it?"
           },
           {
-            "word": "Male",
-            "uz": "erkak"
+            "word": "polite",
+            "uz": "odobli",
+            "pron": "paLAYT",
+            "example": "You are always polite, aren't you?"
           },
           {
-            "word": "Female",
-            "uz": "ayol kishi"
+            "word": "question",
+            "uz": "savol",
+            "pron": "KWESTshan",
+            "example": "Who asked you that question?"
           },
           {
-            "word": "Goal",
-            "uz": "maqsad, niyat"
+            "word": "rarely",
+            "uz": "kamdan-kam",
+            "pron": "RERli",
+            "example": "He rarely sleeps late, does he?"
+          },
+          {
+            "word": "reason",
+            "uz": "sabab",
+            "pron": "RIIzn",
+            "example": "What is the reason for your decision?"
+          },
+          {
+            "word": "respond",
+            "uz": "javob bermoq",
+            "pron": "riSPAWND",
+            "example": "She responded politely, didn't she?"
+          },
+          {
+            "word": "subject",
+            "uz": "mavzu",
+            "pron": "SABjikt",
+            "example": "What subject did he teach?"
+          },
+          {
+            "word": "wonder",
+            "uz": "hayron bo'lmoq",
+            "pron": "WANder",
+            "example": "I wonder who sent that email."
           }
         ]
       },
@@ -12551,104 +13527,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 18",
         "words": [
           {
-            "word": "Appear",
-            "uz": "ko'rinmoq"
+            "word": "advise",
+            "uz": "maslahat bermoq",
+            "pron": "adVAYZ",
+            "example": "The doctor advised him to rest."
           },
           {
-            "word": "Dive",
-            "uz": "sho'ng'imoq"
+            "word": "allowed",
+            "uz": "ruxsat etilgan",
+            "pron": "aLAUD",
+            "example": "You are not allowed to park here."
           },
           {
-            "word": "Lift",
-            "uz": "ko'tarmoq"
+            "word": "ambulance",
+            "uz": "tez yordam",
+            "pron": "EMbyulans",
+            "example": "You must call an ambulance immediately."
           },
           {
-            "word": "Young",
-            "uz": "yosh"
+            "word": "appointment",
+            "uz": "uchrashuv",
+            "pron": "aPOYNTmant",
+            "example": "She must not miss her appointment."
           },
           {
-            "word": "Ability",
-            "uz": "qobiliyat"
+            "word": "break",
+            "uz": "buzmoq",
+            "pron": "BREYK",
+            "example": "You must not break the school rules."
           },
           {
-            "word": "Cross",
-            "uz": "bo'ylab"
+            "word": "capability",
+            "uz": "imkoniyat",
+            "pron": "keypaBILidi",
+            "example": "He has the capability to lead the team."
           },
           {
-            "word": "Count",
-            "uz": "hisoblamoq"
+            "word": "careful",
+            "uz": "ehtiyotkor",
+            "pron": "KERfl",
+            "example": "You should be more careful on icy roads."
           },
           {
-            "word": "Introduce",
-            "uz": "tanishtirmoq"
+            "word": "compulsory",
+            "uz": "majburiy",
+            "pron": "kamPALseri",
+            "example": "School attendance is compulsory for all children."
           },
           {
-            "word": "Allow",
-            "uz": "ruxsat bermoq"
+            "word": "could",
+            "uz": "qila olardi",
+            "pron": "KUD",
+            "example": "He could lift heavy boxes when he was younger."
           },
           {
-            "word": "Enhance",
-            "uz": "yaxshilamoq"
+            "word": "crash",
+            "uz": "to'qnashuv",
+            "pron": "KRASH",
+            "example": "She may have caused the crash."
           },
           {
-            "word": "Suggest",
-            "uz": "taklif qilmoq"
+            "word": "emergency",
+            "uz": "favqulodda",
+            "pron": "iMERjansi",
+            "example": "In an emergency, dial the police."
           },
           {
-            "word": "Ladder",
-            "uz": "narvon"
+            "word": "entrance",
+            "uz": "kirish",
+            "pron": "ENtrans",
+            "example": "You must show your ticket at the entrance."
           },
           {
-            "word": "Spell",
-            "uz": "talaffuz qilmoq"
+            "word": "formal",
+            "uz": "rasmiy",
+            "pron": "FORml",
+            "example": "'May I use your phone?' is more formal."
           },
           {
-            "word": "Snack",
-            "uz": "shirinlik"
+            "word": "gallery",
+            "uz": "galereya",
+            "pron": "GELari",
+            "example": "You must not take photos in the gallery."
           },
           {
-            "word": "Express",
-            "uz": "ifodalamoq"
+            "word": "heal",
+            "uz": "tuzalmoq",
+            "pron": "HIIL",
+            "example": "The wound may take a few weeks to heal."
           },
           {
-            "word": "Match",
-            "uz": "gugurt"
+            "word": "library",
+            "uz": "kutubxona",
+            "pron": "LAYbreri",
+            "example": "You must be quiet in the library."
           },
           {
-            "word": "Oven",
-            "uz": "pechka"
+            "word": "litter",
+            "uz": "axlat tashlash",
+            "pron": "LIder",
+            "example": "You must not litter in the park."
           },
           {
-            "word": "Deliver",
-            "uz": "yetkazib bermoq"
+            "word": "necessary",
+            "uz": "zaruriy",
+            "pron": "NESaseri",
+            "example": "It is not necessary to come early."
           },
           {
-            "word": "Dynamic",
-            "uz": "faol"
+            "word": "obligation",
+            "uz": "majburiyat",
+            "pron": "abliGEYshn",
+            "example": "It is an obligation to pay your taxes."
           },
           {
-            "word": "Attractive",
-            "uz": "jozibador"
+            "word": "permission",
+            "uz": "ruxsat",
+            "pron": "perMISHn",
+            "example": "May I have permission to leave early?"
           },
           {
-            "word": "Go out",
-            "uz": "ko'chaga chiqmoq"
+            "word": "possibility",
+            "uz": "imkoniyat",
+            "pron": "pasaBILidi",
+            "example": "There is a possibility of rain tomorrow."
           },
           {
-            "word": "Medicine",
-            "uz": "dori"
+            "word": "prohibition",
+            "uz": "taqiq",
+            "pron": "prouhiBISHn",
+            "example": "No smoking is a prohibition in this area."
           },
           {
-            "word": "Improve",
-            "uz": "yaxshilamoq"
+            "word": "request",
+            "uz": "so'rov",
+            "pron": "riKWEST",
+            "example": "Could you help me carry this, please?"
           },
           {
-            "word": "Invitation",
-            "uz": "taklifnoma"
+            "word": "reservation",
+            "uz": "bron",
+            "pron": "rezaVEYshn",
+            "example": "Shall I make a reservation for dinner?"
           },
           {
-            "word": "Move",
-            "uz": "harakatlanmoq"
+            "word": "rule",
+            "uz": "qoida",
+            "pron": "RUUL",
+            "example": "You must follow the rules at all times."
+          },
+          {
+            "word": "safety",
+            "uz": "xavfsizlik",
+            "pron": "SEYFdi",
+            "example": "You must wear a helmet for safety."
+          },
+          {
+            "word": "suggest",
+            "uz": "taklif qilmoq",
+            "pron": "sagJEST",
+            "example": "Shall we suggest a different meeting time?"
+          },
+          {
+            "word": "symptom",
+            "uz": "belgi",
+            "pron": "SIMptam",
+            "example": "You must see a doctor if the symptoms worsen."
+          },
+          {
+            "word": "unnecessary",
+            "uz": "keraksiz",
+            "pron": "anNESaseri",
+            "example": "There is no need to be nervous; it is unnecessary."
+          },
+          {
+            "word": "warn",
+            "uz": "ogohlantirmoq",
+            "pron": "WORN",
+            "example": "She warned him that he must not be late again."
           }
         ]
       },
@@ -12657,104 +13713,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 19",
         "words": [
           {
-            "word": "Barely",
-            "uz": "zo'rg'a"
+            "word": "admit",
+            "uz": "tan olmoq",
+            "pron": "adMIT",
+            "example": "He admitted making a mistake."
           },
           {
-            "word": "Baker",
-            "uz": "nonvoy"
+            "word": "afford",
+            "uz": "imkoni bo'lmoq",
+            "pron": "aFORD",
+            "example": "She cannot afford to buy that laptop."
           },
           {
-            "word": "Relax",
-            "uz": "dam olmoq"
+            "word": "agree",
+            "uz": "kelishmoq",
+            "pron": "aGRII",
+            "example": "They agreed to meet on Monday."
           },
           {
-            "word": "Sugar",
-            "uz": "shakar"
+            "word": "apply",
+            "uz": "ariza bermoq",
+            "pron": "aPLAY",
+            "example": "She decided to apply for the job."
           },
           {
-            "word": "Sweater",
-            "uz": "jemper"
+            "word": "avoid",
+            "uz": "qochmoq",
+            "pron": "aVOYD",
+            "example": "He tries to avoid eating junk food."
           },
           {
-            "word": "Reach",
-            "uz": "yetmoq"
+            "word": "begin",
+            "uz": "boshlash",
+            "pron": "biGIN",
+            "example": "She began studying medicine last year."
           },
           {
-            "word": "Shelf",
-            "uz": "tokcha"
+            "word": "choose",
+            "uz": "tanlash",
+            "pron": "CHUUZ",
+            "example": "He chose to study engineering."
           },
           {
-            "word": "Stamp",
-            "uz": "marka"
+            "word": "consider",
+            "uz": "ko'rib chiqmoq",
+            "pron": "kanSIDer",
+            "example": "She is considering moving to a new city."
           },
           {
-            "word": "Grow up",
-            "uz": "ulg'aymoq"
+            "word": "continue",
+            "uz": "davom ettirish",
+            "pron": "kanTINyuu",
+            "example": "He continued working late into the night."
           },
           {
-            "word": "Coke",
-            "uz": "Coca-Cola"
+            "word": "deny",
+            "uz": "inkor qilmoq",
+            "pron": "diNAY",
+            "example": "She denied taking the money."
           },
           {
-            "word": "Horror film",
-            "uz": "qo'rqinchli film"
+            "word": "enjoy",
+            "uz": "xush ko'rmoq",
+            "pron": "inJOY",
+            "example": "They enjoy watching films at the cinema."
           },
           {
-            "word": "Successful",
-            "uz": "muvaffaqiyatli"
+            "word": "enough",
+            "uz": "yetarli",
+            "pron": "iNAF",
+            "example": "She is old enough to travel alone."
           },
           {
-            "word": "Ship",
-            "uz": "kema"
+            "word": "expect",
+            "uz": "kutmoq",
+            "pron": "ikSPEKT",
+            "example": "He expects to get a good grade."
           },
           {
-            "word": "Cupboard",
-            "uz": "tokcha, idishlar turadigan joy"
+            "word": "fail",
+            "uz": "muvaffaqiyatsizlikka uchrash",
+            "pron": "FEYL",
+            "example": "She failed to submit the report on time."
           },
           {
-            "word": "Ceiling",
-            "uz": "shift"
+            "word": "fancy",
+            "uz": "xohlamoq",
+            "pron": "FENsi",
+            "example": "Do you fancy going to the cinema tonight?"
           },
           {
-            "word": "Dislike",
-            "uz": "yoqtirmaslik"
+            "word": "feel like",
+            "uz": "xohlamoq",
+            "pron": "FIIL layk",
+            "example": "She felt like taking a long walk."
           },
           {
-            "word": "Enough",
-            "uz": "yetarlicha"
+            "word": "finish",
+            "uz": "tugatmoq",
+            "pron": "FINish",
+            "example": "He finished writing the report."
           },
           {
-            "word": "Idea",
-            "uz": "g'oya"
+            "word": "hate",
+            "uz": "yomon ko'rmoq",
+            "pron": "HEYT",
+            "example": "She hates waking up early."
           },
           {
-            "word": "Educate",
-            "uz": "o'qitmoq"
+            "word": "hope",
+            "uz": "umid qilmoq",
+            "pron": "HOUP",
+            "example": "He hopes to visit Italy one day."
           },
           {
-            "word": "Physical",
-            "uz": "jismoniy"
+            "word": "keep",
+            "uz": "davom ettirmoq",
+            "pron": "KIIP",
+            "example": "She keeps making the same mistake."
           },
           {
-            "word": "Bias",
-            "uz": "tarafkash"
+            "word": "learn",
+            "uz": "o'rganmoq",
+            "pron": "LERN",
+            "example": "He wants to learn to cook."
           },
           {
-            "word": "Attempt to",
-            "uz": "harakat qilmoq"
+            "word": "like",
+            "uz": "yoqtirmoq",
+            "pron": "LAYK",
+            "example": "She likes swimming in the morning."
           },
           {
-            "word": "Advertise",
-            "uz": "reklama qilmoq"
+            "word": "love",
+            "uz": "sevmoq",
+            "pron": "LAV",
+            "example": "He loves reading science books."
           },
           {
-            "word": "Sneaker",
-            "uz": "krasovka"
+            "word": "manage",
+            "uz": "uddalash",
+            "pron": "MENij",
+            "example": "She managed to finish the project on time."
           },
           {
-            "word": "Warm",
-            "uz": "iliq"
+            "word": "mind",
+            "uz": "e'tiroz qilmoq",
+            "pron": "MAYND",
+            "example": "Do you mind closing the window?"
+          },
+          {
+            "word": "miss",
+            "uz": "sog'inmoq",
+            "pron": "MIS",
+            "example": "He misses living near the sea."
+          },
+          {
+            "word": "plan",
+            "uz": "reja qilmoq",
+            "pron": "PLEN",
+            "example": "They plan to open a new shop."
+          },
+          {
+            "word": "prefer",
+            "uz": "afzal ko'rmoq",
+            "pron": "priFER",
+            "example": "She prefers reading to watching TV."
+          },
+          {
+            "word": "too",
+            "uz": "juda (haddan oshiq)",
+            "pron": "TUU",
+            "example": "The bag is too heavy to carry alone."
+          },
+          {
+            "word": "want",
+            "uz": "xohlamoq",
+            "pron": "WAWNT",
+            "example": "He wants to become a great teacher."
           }
         ]
       },
@@ -12763,104 +13899,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 20",
         "words": [
           {
-            "word": "Instrument",
-            "uz": "asbob"
+            "word": "addition",
+            "uz": "qo'shimcha",
+            "pron": "aDISHn",
+            "example": "In addition to English, she speaks French."
           },
           {
-            "word": "Standing",
-            "uz": "turgan"
+            "word": "although",
+            "uz": "garchi",
+            "pron": "awlDOU",
+            "example": "Although it rained, they enjoyed the trip."
           },
           {
-            "word": "Both...and...",
-            "uz": "ham...ham..."
+            "word": "as a result",
+            "uz": "natijada",
+            "pron": "ez a riZALT",
+            "example": "As a result, they had to cancel the event."
           },
           {
-            "word": "Neither...nor...",
-            "uz": "na...na..."
+            "word": "as well as",
+            "uz": "shuningdek",
+            "pron": "ez WEL ez",
+            "example": "She plays piano as well as violin."
           },
           {
-            "word": "All of",
-            "uz": "hammasi"
+            "word": "because",
+            "uz": "chunki",
+            "pron": "biKAZ",
+            "example": "He stayed home because he was sick."
           },
           {
-            "word": "None of",
-            "uz": "hech biri"
+            "word": "besides",
+            "uz": "bundan tashqari",
+            "pron": "biSAYDZ",
+            "example": "Besides English, he studies German."
           },
           {
-            "word": "Goat",
-            "uz": "echki"
+            "word": "both",
+            "uz": "ikkalasi ham",
+            "pron": "BOTH",
+            "example": "Both sisters are studying medicine."
           },
           {
-            "word": "Pig",
-            "uz": "cho'chqa"
+            "word": "but",
+            "uz": "lekin",
+            "pron": "BAT",
+            "example": "He tried hard, but he did not succeed."
           },
           {
-            "word": "Economic",
-            "uz": "iqtisodiy"
+            "word": "contrast",
+            "uz": "qarama-qarshilik",
+            "pron": "KAWNtraast",
+            "example": "The two paintings show a strong contrast."
           },
           {
-            "word": "Economy",
-            "uz": "iqtisodiyot"
+            "word": "despite",
+            "uz": "qaramay",
+            "pron": "diSPAYT",
+            "example": "Despite the rain, they went for a walk."
           },
           {
-            "word": "Skirt",
-            "uz": "yupka"
+            "word": "either",
+            "uz": "ikkalasidan biri",
+            "pron": "IIder",
+            "example": "Either option is acceptable to me."
           },
           {
-            "word": "Dictionary",
-            "uz": "lug'at"
+            "word": "eventually",
+            "uz": "oxir-oqibat",
+            "pron": "iVENchuli",
+            "example": "He eventually passed the driving test."
           },
           {
-            "word": "Interrupt",
-            "uz": "bezovta qilmoq"
+            "word": "firstly",
+            "uz": "birinchi navbatda",
+            "pron": "FERSTli",
+            "example": "Firstly, let me explain the main points."
           },
           {
-            "word": "Worldwide",
-            "uz": "dunyo bo'ylab"
+            "word": "furthermore",
+            "uz": "bundan tashqari",
+            "pron": "FERderMOR",
+            "example": "Furthermore, the new plan saves money."
           },
           {
-            "word": "Souvenir",
-            "uz": "esdalik sovg'a"
+            "word": "however",
+            "uz": "biroq",
+            "pron": "hauEVer",
+            "example": "It was raining; however, they still went."
           },
           {
-            "word": "Spare time",
-            "uz": "bo'sh vaqt"
+            "word": "in contrast",
+            "uz": "boshqa tomondan",
+            "pron": "in KAWNtraast",
+            "example": "She is quiet; in contrast, her brother talks a lot."
           },
           {
-            "word": "Neighbourhood",
-            "uz": "mahalla"
+            "word": "in spite of",
+            "uz": "qaramay",
+            "pron": "in SPAYT av",
+            "example": "In spite of the cold, he went swimming."
           },
           {
-            "word": "Hang out",
-            "uz": "suhbatlashmoq"
+            "word": "link",
+            "uz": "bog'lamoq",
+            "pron": "LINK",
+            "example": "These words link ideas in a sentence."
           },
           {
-            "word": "Hit",
-            "uz": "urmoq"
+            "word": "neither",
+            "uz": "ikkalasi ham emas",
+            "pron": "NIIder",
+            "example": "Neither of the shops was open."
           },
           {
-            "word": "Opt for",
-            "uz": "tanlamoq"
+            "word": "nevertheless",
+            "uz": "shunga qaramay",
+            "pron": "neverdaLES",
+            "example": "It was expensive; nevertheless, she bought it."
           },
           {
-            "word": "Perform",
-            "uz": "ijro etmoq"
+            "word": "none",
+            "uz": "hech biri emas",
+            "pron": "NAN",
+            "example": "None of the answers were correct."
           },
           {
-            "word": "Dedication",
-            "uz": "bag'ishlash"
+            "word": "on the other hand",
+            "uz": "boshqa tomondan",
+            "pron": "on di ADer hend",
+            "example": "On the other hand, it could be a great idea."
           },
           {
-            "word": "Willpower",
-            "uz": "iroda"
+            "word": "otherwise",
+            "uz": "aks holda",
+            "pron": "ADerwayZ",
+            "example": "Study hard; otherwise, you will fail."
           },
           {
-            "word": "Assess",
-            "uz": "baholamoq"
+            "word": "similarly",
+            "uz": "xuddi shunday",
+            "pron": "SIMilerly",
+            "example": "Similarly, the second study shows the same result."
           },
           {
-            "word": "Accurate",
-            "uz": "aniq"
+            "word": "since",
+            "uz": "chunki / ... beri",
+            "pron": "SINS",
+            "example": "Since she was tired, she went to bed early."
+          },
+          {
+            "word": "so",
+            "uz": "shuning uchun",
+            "pron": "SOU",
+            "example": "It was late, so she took a taxi."
+          },
+          {
+            "word": "such as",
+            "uz": "masalan",
+            "pron": "SACH ez",
+            "example": "She enjoys sports such as tennis and swimming."
+          },
+          {
+            "word": "therefore",
+            "uz": "shuning uchun",
+            "pron": "DERfor",
+            "example": "He studied hard; therefore, he passed."
+          },
+          {
+            "word": "though",
+            "uz": "garchi",
+            "pron": "DOU",
+            "example": "She smiled, though she was upset."
+          },
+          {
+            "word": "while",
+            "uz": "esa, holbuki",
+            "pron": "WAYL",
+            "example": "He likes tea, while his wife prefers coffee."
           }
         ]
       }
@@ -12875,104 +14091,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 1",
         "words": [
           {
-            "word": "Acquire",
-            "uz": "egallamoq / qo'lga kiritmoq"
+            "word": "practise",
+            "uz": "mashq qilmoq",
+            "pron": "PREKtis",
+            "example": "She is practising for the concert these days."
           },
           {
-            "word": "Achieve",
-            "uz": "erishmoq"
+            "word": "interrupt",
+            "uz": "to'xtatmoq, bo'lmoq",
+            "pron": "inteRUPT",
+            "example": "You are always interrupting me when I speak!"
           },
           {
-            "word": "Accurate",
-            "uz": "aniq"
+            "word": "tidy",
+            "uz": "tartibga solmoq",
+            "pron": "TAYdi",
+            "example": "We are tidying the garden right now."
           },
           {
-            "word": "Analyze",
-            "uz": "tahlil qilmoq"
+            "word": "routine",
+            "uz": "kundalik tartib",
+            "pron": "ruuTIIN",
+            "example": "He usually follows the same morning routine."
           },
           {
-            "word": "Approach",
-            "uz": "yondashuv / yaqinlashmoq"
+            "word": "commute",
+            "uz": "ishga qatnashmoq",
+            "pron": "kuMYUUT",
+            "example": "She commutes to work by train every day."
           },
           {
-            "word": "Assume",
-            "uz": "taxmin qilmoq"
+            "word": "deliver",
+            "uz": "yetkazib bermoq",
+            "pron": "diLIver",
+            "example": "The postman is delivering letters at the moment."
           },
           {
-            "word": "Benefit",
-            "uz": "foyda"
+            "word": "complain",
+            "uz": "shikoyat qilmoq",
+            "pron": "kumPLEYN",
+            "example": "He is always complaining about the weather."
           },
           {
-            "word": "Challenge",
-            "uz": "qiyinchilik"
+            "word": "involve",
+            "uz": "o'z ichiga olmoq",
+            "pron": "inVALV",
+            "example": "This job involves a lot of travel."
           },
           {
-            "word": "Complex",
-            "uz": "murakkab"
+            "word": "insist",
+            "uz": "qat'iy talab qilmoq",
+            "pron": "inSIST",
+            "example": "She is insisting on coming with us."
           },
           {
-            "word": "Contribute",
-            "uz": "hissa qo'shmoq"
+            "word": "tend",
+            "uz": "moyil bo'lmoq",
+            "pron": "TEND",
+            "example": "He tends to wake up late on weekends."
           },
           {
-            "word": "Create",
-            "uz": "yaratmoq"
+            "word": "glance",
+            "uz": "bir qaramoq",
+            "pron": "GLENS",
+            "example": "She is glancing at her phone right now."
           },
           {
-            "word": "Decrease",
-            "uz": "kamaymoq"
+            "word": "stare",
+            "uz": "tikilmoq",
+            "pron": "STER",
+            "example": "Why are you staring at me?"
           },
           {
-            "word": "Demand",
-            "uz": "talab"
+            "word": "whisper",
+            "uz": "shivirlamoq",
+            "pron": "WISper",
+            "example": "They are whispering in the library."
           },
           {
-            "word": "Develop",
-            "uz": "rivojlantirmoq"
+            "word": "argue",
+            "uz": "bahslashmoq",
+            "pron": "ARgyuu",
+            "example": "They always argue about small things."
           },
           {
-            "word": "Environment",
-            "uz": "atrof-muhit"
+            "word": "concentrate",
+            "uz": "diqqat qilmoq",
+            "pron": "KANsentrayt",
+            "example": "I can't concentrate when you talk."
           },
           {
-            "word": "Establish",
-            "uz": "tashkil etmoq"
+            "word": "bother",
+            "uz": "bezovta qilmoq",
+            "pron": "BAWder",
+            "example": "Stop bothering me – I am studying!"
           },
           {
-            "word": "Increase",
-            "uz": "oshmoq"
+            "word": "seem",
+            "uz": "ko'rinmoq",
+            "pron": "SIIM",
+            "example": "She seems tired today."
           },
           {
-            "word": "Maintain",
-            "uz": "saqlab qolmoq"
+            "word": "consist",
+            "uz": "iborat bo'lmoq",
+            "pron": "kunSIST",
+            "example": "The test consists of three parts."
           },
           {
-            "word": "Opportunity",
-            "uz": "imkoniyat"
+            "word": "contain",
+            "uz": "o'z ichiga olmoq",
+            "pron": "kunTEYN",
+            "example": "This bottle contains clean water."
           },
           {
-            "word": "Require",
-            "uz": "talab qilmoq"
+            "word": "resemble",
+            "uz": "o'xshamoq",
+            "pron": "riZEMbl",
+            "example": "He resembles his father a lot."
           },
           {
-            "word": "Practice",
-            "uz": "amalda bajarmoq"
+            "word": "belong",
+            "uz": "tegishli bo'lmoq",
+            "pron": "biLAWNG",
+            "example": "This book belongs to the library."
           },
           {
-            "word": "Interrupt",
-            "uz": "bezovta qilmoq"
+            "word": "bakery",
+            "uz": "non do'koni",
+            "pron": "BEYkeri",
+            "example": "He works at a bakery near our school."
           },
           {
-            "word": "The same",
-            "uz": "bir xil"
+            "word": "schedule",
+            "uz": "jadval, reja",
+            "pron": "SKEJul",
+            "example": "She has a busy schedule this week."
           },
           {
-            "word": "Cough",
-            "uz": "yo'talmoq"
+            "word": "announcement",
+            "uz": "e'lon",
+            "pron": "eNAWNSment",
+            "example": "The teacher is making an announcement."
           },
           {
-            "word": "Bakery",
-            "uz": "nonvoyxona"
+            "word": "flight",
+            "uz": "parvoz",
+            "pron": "FLAYT",
+            "example": "His flight leaves in an hour."
+          },
+          {
+            "word": "appointment",
+            "uz": "uchrashuv, navbat",
+            "pron": "ePOYNTment",
+            "example": "She has a doctor's appointment at 3 pm."
+          },
+          {
+            "word": "temporary",
+            "uz": "vaqtinchalik",
+            "pron": "TEMporeri",
+            "example": "He is doing a temporary job this summer."
+          },
+          {
+            "word": "permanent",
+            "uz": "doimiy",
+            "pron": "PERmenent",
+            "example": "She lives in a permanent house now."
+          },
+          {
+            "word": "frequency",
+            "uz": "tez-tezlik",
+            "pron": "FRIIkwensi",
+            "example": "He visits his grandmother with great frequency."
+          },
+          {
+            "word": "seldom",
+            "uz": "kamdan-kam",
+            "pron": "SELdum",
+            "example": "She seldom eats fast food."
           }
         ]
       },
@@ -12981,104 +14277,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 2",
         "words": [
           {
-            "word": "Implement",
-            "uz": "amalga oshirmoq"
+            "word": "childhood",
+            "uz": "bolalik",
+            "pron": "CHAYLDhud",
+            "example": "She used to play outside in her childhood."
           },
           {
-            "word": "Outcome",
-            "uz": "natija"
+            "word": "remind",
+            "uz": "eslatmoq",
+            "pron": "riMAYND",
+            "example": "That song reminds me of my school days."
           },
           {
-            "word": "Enhance",
-            "uz": "yaxshilamoq / kuchaytirmoq"
+            "word": "nervous",
+            "uz": "xavotirli",
+            "pron": "NERvus",
+            "example": "He used to be very nervous before exams."
           },
           {
-            "word": "Issue",
-            "uz": "muammo / masala"
+            "word": "punish",
+            "uz": "jazolashmoq",
+            "pron": "PUNish",
+            "example": "The teacher punished the student for cheating."
           },
           {
-            "word": "Interpret",
-            "uz": "talqin qilmoq"
+            "word": "wander",
+            "uz": "kezmoq, sayrlamoq",
+            "pron": "WAWNder",
+            "example": "They used to wander in the forest after school."
           },
           {
-            "word": "Factor",
-            "uz": "omil"
+            "word": "admire",
+            "uz": "hayran bo'lmoq",
+            "pron": "edMAYR",
+            "example": "She admired her teacher when she was young."
           },
           {
-            "word": "Justify",
-            "uz": "asoslamoq"
+            "word": "pretend",
+            "uz": "ko'rinish qilmoq",
+            "pron": "priTEND",
+            "example": "He used to pretend to be sick to skip school."
           },
           {
-            "word": "Impact",
-            "uz": "ta'sir"
+            "word": "bully",
+            "uz": "qo'rqitmoq, zulm qilmoq",
+            "pron": "BULi",
+            "example": "Some children bullied him at school."
           },
           {
-            "word": "Monitor",
-            "uz": "kuzatmoq"
+            "word": "mischief",
+            "uz": "yomonlik, hiyla",
+            "pron": "MISchif",
+            "example": "He got into a lot of mischief as a boy."
           },
           {
-            "word": "Trend",
-            "uz": "tendensiya"
+            "word": "tease",
+            "uz": "masxara qilmoq",
+            "pron": "TIIZ",
+            "example": "His brothers used to tease him every day."
           },
           {
-            "word": "Neglect",
-            "uz": "e'tiborsiz qoldirmoq"
+            "word": "mend",
+            "uz": "ta'mirlamoq, tuzatmoq",
+            "pron": "MEND",
+            "example": "My grandfather used to mend old shoes."
           },
           {
-            "word": "Access",
-            "uz": "kirish imkoniyati"
+            "word": "carve",
+            "uz": "o'ymoq, kesilmoq",
+            "pron": "KARV",
+            "example": "She carved her name into the tree long ago."
           },
           {
-            "word": "Pursue",
-            "uz": "intilmoq"
+            "word": "weave",
+            "uz": "to'qimoq",
+            "pron": "WIIV",
+            "example": "Women used to weave cloth by hand."
           },
           {
-            "word": "Strategy",
-            "uz": "strategiya"
+            "word": "harvest",
+            "uz": "hosil yig'moq",
+            "pron": "HARvest",
+            "example": "Farmers harvested the crops every autumn."
           },
           {
-            "word": "Regulate",
-            "uz": "tartibga solmoq"
+            "word": "trade",
+            "uz": "savdo qilmoq",
+            "pron": "TREYD",
+            "example": "Merchants used to trade goods by ship."
           },
           {
-            "word": "Policy",
-            "uz": "siyosat / qoida"
+            "word": "escape",
+            "uz": "qochmoq",
+            "pron": "esSKEYP",
+            "example": "He escaped from danger in the forest."
           },
           {
-            "word": "Rely",
-            "uz": "tayanmoq"
+            "word": "legend",
+            "uz": "afsona",
+            "pron": "LEJend",
+            "example": "My grandmother used to tell us old legends."
           },
           {
-            "word": "Resource",
-            "uz": "resurs"
+            "word": "myth",
+            "uz": "mif, uydirma",
+            "pron": "MITH",
+            "example": "They believed in myths about sea monsters."
           },
           {
-            "word": "Sustain",
-            "uz": "davom ettirmoq / qo'llab turmoq"
+            "word": "voyage",
+            "uz": "dengiz safari",
+            "pron": "VOYij",
+            "example": "Sailors used to make long voyages by sea."
           },
           {
-            "word": "Evidence",
-            "uz": "dalil"
+            "word": "cottage",
+            "uz": "kichik uy, kulba",
+            "pron": "KAWtij",
+            "example": "They used to live in a cottage by the lake."
           },
           {
-            "word": "Undermine",
-            "uz": "zaiflashtirmoq"
+            "word": "poverty",
+            "uz": "qashshoqlik",
+            "pron": "PAWverti",
+            "example": "Many families lived in poverty long ago."
           },
           {
-            "word": "Approach",
-            "uz": "yondashuv"
+            "word": "treasure",
+            "uz": "xazina",
+            "pron": "TREZHer",
+            "example": "Pirates used to hide treasure on islands."
           },
           {
-            "word": "Evaluate",
-            "uz": "baholamoq"
+            "word": "kingdom",
+            "uz": "qirollik",
+            "pron": "KINGdum",
+            "example": "She used to dream of a magical kingdom."
           },
           {
-            "word": "Benefit",
-            "uz": "foyda"
+            "word": "sword",
+            "uz": "qilich",
+            "pron": "SORD",
+            "example": "Knights used to carry swords into battle."
           },
           {
-            "word": "Achieve",
-            "uz": "erishmoq"
+            "word": "battle",
+            "uz": "jang, urush",
+            "pron": "BEDl",
+            "example": "Soldiers fought in many battles that year."
+          },
+          {
+            "word": "defeat",
+            "uz": "yengmoq, mag'lubiyat",
+            "pron": "diFIIT",
+            "example": "The army defeated its enemy in the mountains."
+          },
+          {
+            "word": "settlement",
+            "uz": "aholi punkti",
+            "pron": "SEDlment",
+            "example": "People built settlements near the river."
+          },
+          {
+            "word": "noble",
+            "uz": "zodagon, olijanob",
+            "pron": "NOHbl",
+            "example": "He came from a noble family."
+          },
+          {
+            "word": "servant",
+            "uz": "xizmatkor",
+            "pron": "SERvent",
+            "example": "She worked as a servant in a large house."
+          },
+          {
+            "word": "custom",
+            "uz": "odat, an'ana",
+            "pron": "KUStum",
+            "example": "People used to follow different customs."
           }
         ]
       },
@@ -13087,104 +14463,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 3",
         "words": [
           {
-            "word": "Accept",
-            "uz": "qabul qilmoq"
+            "word": "witness",
+            "uz": "ko'rmoq, guvoh bo'lmoq",
+            "pron": "WITnes",
+            "example": "She was walking home when she witnessed the accident."
           },
           {
-            "word": "Attempt",
-            "uz": "urinmoq"
+            "word": "crash",
+            "uz": "to'qnashmoq, urilmoq",
+            "pron": "KRASH",
+            "example": "The car crashed while it was raining heavily."
           },
           {
-            "word": "Balance",
-            "uz": "muvozanat"
+            "word": "slip",
+            "uz": "sirpanmoq",
+            "pron": "SLIP",
+            "example": "He slipped on the wet floor while running."
           },
           {
-            "word": "Cause",
-            "uz": "sabab bo'lmoq"
+            "word": "overtake",
+            "uz": "quvib o'tmoq",
+            "pron": "ohverTEYK",
+            "example": "He was driving fast when another car overtook him."
           },
           {
-            "word": "Chance",
-            "uz": "imkoniyat"
+            "word": "emergency",
+            "uz": "favqulodda holat",
+            "pron": "iMERjensi",
+            "example": "She called an ambulance during the emergency."
           },
           {
-            "word": "Choice",
-            "uz": "tanlov"
+            "word": "ambulance",
+            "uz": "tez yordam mashinasi",
+            "pron": "EMbyulens",
+            "example": "The ambulance arrived while he was still lying on the road."
           },
           {
-            "word": "Communicate",
-            "uz": "muloqot qilmoq"
+            "word": "investigate",
+            "uz": "tekshirmoq",
+            "pron": "inVEStigayt",
+            "example": "Police were investigating the crime scene all night."
           },
           {
-            "word": "Create",
-            "uz": "yaratmoq"
+            "word": "interrupt",
+            "uz": "to'xtatmoq",
+            "pron": "inteRUPT",
+            "example": "The phone rang and interrupted him while he was sleeping."
           },
           {
-            "word": "Decision",
-            "uz": "qaror"
+            "word": "nightmare",
+            "uz": "yomon tush",
+            "pron": "NAYTmer",
+            "example": "She was sleeping when she had a terrible nightmare."
           },
           {
-            "word": "Detail",
-            "uz": "tafsilot"
+            "word": "suspect",
+            "uz": "shubhali kishi",
+            "pron": "SUSspekt",
+            "example": "Police questioned the suspect while he was leaving the building."
           },
           {
-            "word": "Experience",
-            "uz": "tajriba"
+            "word": "clue",
+            "uz": "iz, belgi",
+            "pron": "KLUU",
+            "example": "Detectives were looking for clues all morning."
           },
           {
-            "word": "Focus",
-            "uz": "diqqat qaratmoq"
+            "word": "scene",
+            "uz": "sahna, joyi",
+            "pron": "SIIN",
+            "example": "They arrived at the crime scene while rain was still falling."
           },
           {
-            "word": "Goal",
-            "uz": "maqsad"
+            "word": "collision",
+            "uz": "to'qnashuv",
+            "pron": "kuLIZHen",
+            "example": "The collision happened when both drivers were distracted."
           },
           {
-            "word": "Increase",
-            "uz": "oshirmoq"
+            "word": "escape",
+            "uz": "qochmoq",
+            "pron": "esSKEYP",
+            "example": "The thief escaped while the guard was talking."
           },
           {
-            "word": "Lead",
-            "uz": "yetaklamoq"
+            "word": "pursuit",
+            "uz": "ta'qib",
+            "pron": "perSYUUT",
+            "example": "Police were in pursuit of the car for two hours."
           },
           {
-            "word": "Opportunity",
-            "uz": "imkoniyat"
+            "word": "tremble",
+            "uz": "titirmoq",
+            "pron": "TREMbl",
+            "example": "His hands were trembling when he answered the door."
           },
           {
-            "word": "Prepare",
-            "uz": "tayyorlanmoq"
+            "word": "sob",
+            "uz": "o'kirib yig'lamoq",
+            "pron": "SAB",
+            "example": "She was sobbing when her mother came home."
           },
           {
-            "word": "Protect",
-            "uz": "himoya qilmoq"
+            "word": "shout",
+            "uz": "qichqirmoq",
+            "pron": "SHAWT",
+            "example": "Everyone was shouting when the fire alarm went off."
           },
           {
-            "word": "Provide",
-            "uz": "ta'minlamoq"
+            "word": "panic",
+            "uz": "vahima, dahshat",
+            "pron": "PENik",
+            "example": "People were panicking when the lights went out."
           },
           {
-            "word": "Reach",
-            "uz": "yetib bormoq"
+            "word": "burst",
+            "uz": "portlashmoq, yorilmoq",
+            "pron": "BERST",
+            "example": "The pipe burst while he was repairing it."
           },
           {
-            "word": "Reason",
-            "uz": "sabab"
+            "word": "announce",
+            "uz": "e'lon qilmoq",
+            "pron": "eNAWNS",
+            "example": "She was speaking when the teacher announced the results."
           },
           {
-            "word": "Recognize",
-            "uz": "tanimoq / anglamoq"
+            "word": "surround",
+            "uz": "o'rab olmoq",
+            "pron": "seRAWND",
+            "example": "Police surrounded the building while the thief was hiding inside."
           },
           {
-            "word": "Replace",
-            "uz": "almashtirmoq"
+            "word": "wander",
+            "uz": "adashib yurmoq",
+            "pron": "WAWNder",
+            "example": "He was wandering around town when he found the lost wallet."
           },
           {
-            "word": "Responsible",
-            "uz": "mas'ul"
+            "word": "murmur",
+            "uz": "g'o'ldirillamoq",
+            "pron": "MERmer",
+            "example": "People were murmuring when the speaker walked in."
           },
           {
-            "word": "Suggest",
-            "uz": "taklif qilmoq"
+            "word": "knock",
+            "uz": "taqillatmoq",
+            "pron": "NAK",
+            "example": "She was cooking when someone knocked at the door."
+          },
+          {
+            "word": "glance",
+            "uz": "nazar tashlamoq",
+            "pron": "GLENS",
+            "example": "He was glancing out the window when he saw the dog."
+          },
+          {
+            "word": "chase",
+            "uz": "quvmoq",
+            "pron": "CHEYS",
+            "example": "The dog was chasing the cat when it suddenly stopped."
+          },
+          {
+            "word": "leap",
+            "uz": "sakramoq",
+            "pron": "LIIP",
+            "example": "She leaped out of the way while the car was coming."
+          },
+          {
+            "word": "flee",
+            "uz": "qochmoq, qochib ketmoq",
+            "pron": "FLII",
+            "example": "The thieves were fleeing when police caught them."
+          },
+          {
+            "word": "examine",
+            "uz": "tekshirmoq, ko'zdan kechirmoq",
+            "pron": "igZEMin",
+            "example": "The doctor was examining the patient when the nurse came in."
           }
         ]
       },
@@ -13193,104 +14649,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 4",
         "words": [
           {
-            "word": "Eliminate",
-            "uz": "yo'q qilmoq"
+            "word": "achieve",
+            "uz": "erishmoq",
+            "pron": "eCHIIV",
+            "example": "She has achieved a lot in her life."
           },
           {
-            "word": "Exceed",
-            "uz": "oshib ketmoq"
+            "word": "accomplish",
+            "uz": "bajarmoq, amalga oshirmoq",
+            "pron": "eKAMplish",
+            "example": "He has accomplished all his goals this year."
           },
           {
-            "word": "Maintain",
-            "uz": "saqlab qolmoq"
+            "word": "discover",
+            "uz": "kashf qilmoq",
+            "pron": "diSKUver",
+            "example": "Scientists have discovered a new planet."
           },
           {
-            "word": "Indicate",
-            "uz": "ko'rsatmoq"
+            "word": "invent",
+            "uz": "ixtiro qilmoq",
+            "pron": "inVENT",
+            "example": "She has invented a device that saves energy."
           },
           {
-            "word": "Restrict",
-            "uz": "cheklamoq"
+            "word": "publish",
+            "uz": "nashr qilmoq",
+            "pron": "PUBlish",
+            "example": "He has already published three books."
           },
           {
-            "word": "Perceive",
-            "uz": "idrok etmoq"
+            "word": "release",
+            "uz": "chiqarmoq, ozod qilmoq",
+            "pron": "riLIIS",
+            "example": "The band has just released a new album."
           },
           {
-            "word": "Engage",
-            "uz": "jalb qilmoq"
+            "word": "announce",
+            "uz": "e'lon qilmoq",
+            "pron": "eNAWNS",
+            "example": "The president has announced a new law."
           },
           {
-            "word": "Expand",
-            "uz": "kengaytirmoq"
+            "word": "fail",
+            "uz": "muvaffaqiyatsizlikka uchrash",
+            "pron": "FEYL",
+            "example": "She has never failed an exam in her life."
           },
           {
-            "word": "Obtain",
-            "uz": "qo'lga kiritmoq"
+            "word": "improve",
+            "uz": "yaxshilanmoq",
+            "pron": "imPRUUV",
+            "example": "His English has improved a lot since January."
           },
           {
-            "word": "Conduct",
-            "uz": "o'tkazmoq (tadqiqot)"
+            "word": "increase",
+            "uz": "oshmoq, ko'paymoq",
+            "pron": "inKRIIS",
+            "example": "Prices have increased a lot since last year."
           },
           {
-            "word": "Preserve",
-            "uz": "saqlamoq"
+            "word": "decrease",
+            "uz": "kamaymoq, tushmoq",
+            "pron": "diKRIIS",
+            "example": "The number of accidents has decreased recently."
           },
           {
-            "word": "Enhancement",
-            "uz": "yaxshilanish"
+            "word": "solve",
+            "uz": "hal qilmoq, yechmoq",
+            "pron": "SALV",
+            "example": "The detective has just solved the mystery."
           },
           {
-            "word": "Shortage",
-            "uz": "yetishmovchilik"
+            "word": "complete",
+            "uz": "tugatmoq, yakunlamoq",
+            "pron": "kumPLIIT",
+            "example": "She has already completed the project."
           },
           {
-            "word": "Abandon",
-            "uz": "tark etmoq"
+            "word": "repair",
+            "uz": "ta'mirlamoq",
+            "pron": "riPER",
+            "example": "He has just repaired the broken fence."
           },
           {
-            "word": "Aid",
-            "uz": "yordam"
+            "word": "lately",
+            "uz": "yaqinda, so'nggi paytlarda",
+            "pron": "LEYTli",
+            "example": "Have you read any good books lately?"
           },
           {
-            "word": "Appropriate",
-            "uz": "mos / to'g'ri"
+            "word": "recently",
+            "uz": "yaqinda, oxirgi vaqtda",
+            "pron": "RIIsently",
+            "example": "She has recently moved to a new apartment."
           },
           {
-            "word": "Approximate",
-            "uz": "taxminiy"
+            "word": "ever",
+            "uz": "hech qachon (savol)",
+            "pron": "Ever",
+            "example": "Have you ever been to London?"
           },
           {
-            "word": "Cease",
-            "uz": "to'xtatmoq"
+            "word": "never",
+            "uz": "hech qachon (inkor)",
+            "pron": "NEVer",
+            "example": "He has never eaten sushi before."
           },
           {
-            "word": "Decline",
-            "uz": "pasaymoq"
+            "word": "already",
+            "uz": "allaqachon",
+            "pron": "awlREDi",
+            "example": "She has already finished her homework."
           },
           {
-            "word": "Emphasize",
-            "uz": "ta'kidlamoq"
+            "word": "yet",
+            "uz": "hali (inkor/savol)",
+            "pron": "YET",
+            "example": "Have you called the doctor yet?"
           },
           {
-            "word": "Enable",
-            "uz": "imkon bermoq"
+            "word": "just",
+            "uz": "hozirgina",
+            "pron": "JUST",
+            "example": "They have just arrived at the airport."
           },
           {
-            "word": "Foundation",
-            "uz": "asos"
+            "word": "since",
+            "uz": "dan beri",
+            "pron": "SINS",
+            "example": "She has lived here since 2020."
           },
           {
-            "word": "Function",
-            "uz": "vazifa / ishlamoq"
+            "word": "for",
+            "uz": "davomida",
+            "pron": "FOR",
+            "example": "He has worked here for ten years."
           },
           {
-            "word": "Generate",
-            "uz": "hosil qilmoq"
+            "word": "experience",
+            "uz": "tajriba, boshdan kechirmoq",
+            "pron": "ekSPIRiens",
+            "example": "She has experienced many difficulties in life."
           },
           {
-            "word": "Initial",
-            "uz": "boshlang'ich"
+            "word": "award",
+            "uz": "mukofot",
+            "pron": "eWORD",
+            "example": "He has won three awards this year."
+          },
+          {
+            "word": "resign",
+            "uz": "iste'fo bermoq",
+            "pron": "riZAYN",
+            "example": "The manager has resigned from his position."
+          },
+          {
+            "word": "promote",
+            "uz": "ko'tarmoq, lavozimini oshirmoq",
+            "pron": "pruMOHT",
+            "example": "She has been promoted to team leader."
+          },
+          {
+            "word": "retire",
+            "uz": "pensiyaga chiqmoq",
+            "pron": "riTAYR",
+            "example": "He has retired after 30 years of work."
+          },
+          {
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "She has confirmed the meeting for tomorrow."
+          },
+          {
+            "word": "cancel",
+            "uz": "bekor qilmoq",
+            "pron": "KENsl",
+            "example": "They have cancelled the flight due to bad weather."
           }
         ]
       },
@@ -13299,164 +14835,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 5",
         "words": [
           {
-            "word": "Accomplish",
-            "uz": "muvaffaqiyatga erishmoq"
+            "word": "predict",
+            "uz": "bashorat qilmoq",
+            "pron": "priDIKT",
+            "example": "Scientists predict that temperatures will rise."
           },
           {
-            "word": "Adapt",
-            "uz": "moslashmoq"
+            "word": "forecast",
+            "uz": "ob-havo ma'lumoti, bashorat",
+            "pron": "FORkest",
+            "example": "The forecast says it will snow tomorrow."
           },
           {
-            "word": "Advise",
-            "uz": "maslahat bermoq"
+            "word": "threaten",
+            "uz": "tahdid qilmoq",
+            "pron": "THREDn",
+            "example": "Dark clouds threaten to bring rain tonight."
           },
           {
-            "word": "Fall down",
-            "uz": "yiqilmoq"
+            "word": "promise",
+            "uz": "va'da bermoq",
+            "pron": "PRAMis",
+            "example": "I promise I will call you later."
           },
           {
-            "word": "Appear",
-            "uz": "ko'rinmoq"
+            "word": "warn",
+            "uz": "ogohlantirmoq",
+            "pron": "WORN",
+            "example": "She warned us that the road would be dangerous."
           },
           {
-            "word": "Out of",
-            "uz": "…dan"
+            "word": "intend",
+            "uz": "niyat qilmoq, mo'ljallamoq",
+            "pron": "inTEND",
+            "example": "We are going to visit my grandmother next Sunday."
           },
           {
-            "word": "Argue",
-            "uz": "bahslashmoq"
+            "word": "arrange",
+            "uz": "tashkil qilmoq, joy qilmoq",
+            "pron": "eREYNJ",
+            "example": "She has arranged a meeting for next Friday."
           },
           {
-            "word": "Arrive",
-            "uz": "yetib kelmoq"
+            "word": "postpone",
+            "uz": "kechiktirmoq",
+            "pron": "pohsTOHN",
+            "example": "They are going to postpone the match until next week."
           },
           {
-            "word": "Believe",
-            "uz": "ishonmoq"
+            "word": "launch",
+            "uz": "ishga tushirmoq",
+            "pron": "LAAWNCH",
+            "example": "The company is going to launch a new product next month."
           },
           {
-            "word": "Playground",
-            "uz": "o'yin maydonchasi"
+            "word": "expand",
+            "uz": "kengaytirmoq",
+            "pron": "eksPEND",
+            "example": "They plan to expand their business next year."
           },
           {
-            "word": "Care",
-            "uz": "g'amxo'rlik qilmoq"
+            "word": "invest",
+            "uz": "sarmoya kiritmoq",
+            "pron": "inVEST",
+            "example": "She is going to invest in a new business."
           },
           {
-            "word": "Carry",
-            "uz": "ko'tarmoq / olib yurmoq"
+            "word": "hire",
+            "uz": "yollashmoq",
+            "pron": "HAYR",
+            "example": "The company will hire more workers next month."
           },
           {
-            "word": "Test",
-            "uz": "tekshirmoq"
+            "word": "apply",
+            "uz": "ariza bermoq, murojaat qilmoq",
+            "pron": "ePLAY",
+            "example": "He is going to apply for a new job soon."
           },
           {
-            "word": "Select",
-            "uz": "tanlamoq"
+            "word": "resign",
+            "uz": "iste'fo bermoq",
+            "pron": "riZAYN",
+            "example": "She will resign if conditions don't improve."
           },
           {
-            "word": "Collect",
-            "uz": "yig'moq"
+            "word": "graduate",
+            "uz": "bitirmoq, diplom olmoq",
+            "pron": "GREJuayt",
+            "example": "He is going to graduate from university next summer."
           },
           {
-            "word": "Proceed",
-            "uz": "davom ettirmoq"
+            "word": "enroll",
+            "uz": "ro'yxatga kirmoq",
+            "pron": "inROHL",
+            "example": "She is going to enroll in a language course."
           },
           {
-            "word": "Access",
-            "uz": "kirmoq"
+            "word": "deadline",
+            "uz": "muddat, oxirgi sana",
+            "pron": "DEDlayn",
+            "example": "We will finish the project before the deadline."
           },
           {
-            "word": "Cost",
-            "uz": "narx turmoq"
+            "word": "destination",
+            "uz": "manzil, mo'ljal",
+            "pron": "destiNEYshn",
+            "example": "Their destination is Tokyo next spring."
           },
           {
-            "word": "Deliver",
-            "uz": "yetkazib bermoq"
+            "word": "reservation",
+            "uz": "bron qilish",
+            "pron": "rezerVEYshn",
+            "example": "I will make a reservation at the restaurant tonight."
           },
           {
-            "word": "Discover",
-            "uz": "kashf qilmoq"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "She will confirm the booking tomorrow morning."
           },
           {
-            "word": "Discuss",
-            "uz": "muhokama qilmoq"
+            "word": "depart",
+            "uz": "jo'nab ketmoq",
+            "pron": "diPART",
+            "example": "The train will depart in ten minutes."
           },
           {
-            "word": "Assess",
-            "uz": "baholamoq"
+            "word": "arrive",
+            "uz": "yetib kelmoq",
+            "pron": "eRAYV",
+            "example": "They are going to arrive at six o'clock."
           },
           {
-            "word": "Drop",
-            "uz": "tushirib yubormoq"
+            "word": "transfer",
+            "uz": "o'tkazmoq, ko'chirmoq",
+            "pron": "TRENSfer",
+            "example": "He is transferring to another school next term."
           },
           {
-            "word": "Earn",
-            "uz": "pul topmoq"
+            "word": "accomplish",
+            "uz": "bajarmoq",
+            "pron": "eKAMplish",
+            "example": "She will accomplish her goal by next year."
           },
           {
-            "word": "Enter",
-            "uz": "kirmoq"
+            "word": "challenge",
+            "uz": "qiyinchilik, sinoq",
+            "pron": "CHELinj",
+            "example": "The new job will be a challenge for him."
           },
           {
-            "word": "Trouble",
-            "uz": "qiyinchilik"
+            "word": "opportunity",
+            "uz": "imkoniyat",
+            "pron": "apperTYUUniti",
+            "example": "This trip will give us a great opportunity."
           },
           {
-            "word": "Fail",
-            "uz": "muvaffaqiyatsiz bo'lmoq"
+            "word": "recycle",
+            "uz": "qayta ishlashmoq",
+            "pron": "riSAYkl",
+            "example": "The city will recycle more waste next year."
           },
           {
-            "word": "Successful",
-            "uz": "muvaffaqiyatli"
+            "word": "reduce",
+            "uz": "kamaytirmoq",
+            "pron": "riDYUUS",
+            "example": "We will reduce pollution in the future."
           },
           {
-            "word": "Term",
-            "uz": "o'quv choragi"
+            "word": "celebrate",
+            "uz": "nishonlamoq",
+            "pron": "SELebrayt",
+            "example": "They are going to celebrate New Year in Paris."
           },
           {
-            "word": "Warning",
-            "uz": "ogohlantirish"
-          },
-          {
-            "word": "Gain",
-            "uz": "qo'lga kiritmoq"
-          },
-          {
-            "word": "Guess",
-            "uz": "taxmin qilmoq"
-          },
-          {
-            "word": "Handle",
-            "uz": "boshqarmoq / hal qilmoq"
-          },
-          {
-            "word": "Dry-cleaner",
-            "uz": "tozalab quritgich"
-          },
-          {
-            "word": "Severe",
-            "uz": "jiddiy"
-          },
-          {
-            "word": "Turn on",
-            "uz": "yoqmoq"
-          },
-          {
-            "word": "Prediction",
-            "uz": "taxmin / faraz"
-          },
-          {
-            "word": "Pollution",
-            "uz": "ifloslanish"
-          },
-          {
-            "word": "Soon",
-            "uz": "tez orada"
-          },
-          {
-            "word": "Disappear",
-            "uz": "yo'qolmoq"
+            "word": "volunteer",
+            "uz": "ko'ngilli ishlashmoq",
+            "pron": "valenTIR",
+            "example": "She will volunteer at the animal shelter this weekend."
           }
         ]
       },
@@ -13465,164 +15021,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 6",
         "words": [
           {
-            "word": "Outcome",
-            "uz": "natija"
+            "word": "relative",
+            "uz": "qarindosh; nisbiy",
+            "pron": "RELetiv",
+            "example": "She is the person who helped me most."
           },
           {
-            "word": "Awareness",
-            "uz": "xabardorlik"
+            "word": "identify",
+            "uz": "aniqlashmoq, belgilamoq",
+            "pron": "ayDENtifay",
+            "example": "Can you identify the man who stole your bag?"
           },
           {
-            "word": "Efficient",
-            "uz": "samarali"
+            "word": "clause",
+            "uz": "gap bo'lagi (grammatika)",
+            "pron": "KLAWZ",
+            "example": "The book that I bought is very interesting."
           },
           {
-            "word": "Gradually",
-            "uz": "asta-sekin"
+            "word": "define",
+            "uz": "ta'riflashmoq",
+            "pron": "diFAYN",
+            "example": "A baker is someone who makes bread."
           },
           {
-            "word": "Overcome",
-            "uz": "yengib o'tmoq"
+            "word": "portrait",
+            "uz": "portret, surat",
+            "pron": "PORtret",
+            "example": "That is the artist whose portrait won the prize."
           },
           {
-            "word": "Possibility",
-            "uz": "imkoniyat"
+            "word": "exhibit",
+            "uz": "ko'rgazma, namoyish qilmoq",
+            "pron": "igZIBit",
+            "example": "The gallery where the exhibit was held closed down."
           },
           {
-            "word": "Significant",
-            "uz": "muhim / sezilarli"
+            "word": "manuscript",
+            "uz": "qo'lyozma",
+            "pron": "MEnyuskript",
+            "example": "The book whose manuscript was lost is now found."
           },
           {
-            "word": "Apparently",
-            "uz": "ko'rinishidan"
+            "word": "celebrity",
+            "uz": "mashhur kishi",
+            "pron": "seLEBriti",
+            "example": "She is the celebrity who appeared on the news."
           },
           {
-            "word": "Enhance",
-            "uz": "yaxshilamoq"
+            "word": "candidate",
+            "uz": "nomzod",
+            "pron": "KENdidayt",
+            "example": "He is the candidate who won the election."
           },
           {
-            "word": "Requirement",
-            "uz": "talab"
+            "word": "recommend",
+            "uz": "tavsiya qilmoq",
+            "pron": "rekkuMEND",
+            "example": "He is the doctor who recommended this medicine."
           },
           {
-            "word": "Essential",
-            "uz": "zarur"
+            "word": "organize",
+            "uz": "tashkil qilmoq",
+            "pron": "ORgenayZ",
+            "example": "She is the person who organized the event."
           },
           {
-            "word": "Naturally",
-            "uz": "tabiiy ravishda"
+            "word": "witness",
+            "uz": "guvoh",
+            "pron": "WITnes",
+            "example": "He is the witness whose statement was important."
           },
           {
-            "word": "Determine",
-            "uz": "aniqlamoq"
+            "word": "suspect",
+            "uz": "shubhali kishi",
+            "pron": "SUSspekt",
+            "example": "That is the suspect whom police caught yesterday."
           },
           {
-            "word": "Behavior",
-            "uz": "xulq-atvor"
+            "word": "neighborhood",
+            "uz": "mahalla, atrofdagi joy",
+            "pron": "NEYberhud",
+            "example": "This is the neighborhood where I grew up."
           },
           {
-            "word": "Complex",
-            "uz": "murakkab"
+            "word": "era",
+            "uz": "davr, asr",
+            "pron": "IRa",
+            "example": "That was the era when computers were invented."
           },
           {
-            "word": "Frequently",
-            "uz": "tez-tez"
+            "word": "occasion",
+            "uz": "vaziyat, holat, mavsum",
+            "pron": "eKEYZHen",
+            "example": "That was the occasion when I met my best friend."
           },
           {
-            "word": "Establish",
-            "uz": "tashkil qilmoq"
+            "word": "tradition",
+            "uz": "an'ana, urf",
+            "pron": "treDISHen",
+            "example": "This is the festival during which people wear costumes."
           },
           {
-            "word": "Environment",
-            "uz": "atrof-muhit"
+            "word": "institution",
+            "uz": "muassasa",
+            "pron": "inStiTYUUshen",
+            "example": "That is the institution whose scientists won the award."
           },
           {
-            "word": "Relevant",
-            "uz": "mos / dolzarb"
+            "word": "contribution",
+            "uz": "hissa, yordam",
+            "pron": "kantriBYUUshen",
+            "example": "He is the person whose contribution saved the company."
           },
           {
-            "word": "Clearly",
-            "uz": "aniq ravishda"
+            "word": "phenomenon",
+            "uz": "hodisa, fenomen",
+            "pron": "fiNAWminen",
+            "example": "That is the reason why the phenomenon occurs."
           },
           {
-            "word": "Maintain",
-            "uz": "saqlab qolmoq"
+            "word": "region",
+            "uz": "hudud, mintaqa",
+            "pron": "RIIjen",
+            "example": "She comes from the region where olive trees grow."
           },
           {
-            "word": "Advantage",
-            "uz": "ustunlik"
+            "word": "habitat",
+            "uz": "yashash joyi (hayvon)",
+            "pron": "HEBiTET",
+            "example": "That is the forest where rare animals live."
           },
           {
-            "word": "Obvious",
-            "uz": "aniq"
+            "word": "outcome",
+            "uz": "natija",
+            "pron": "AWTkum",
+            "example": "This is the method that produced the best outcome."
           },
           {
-            "word": "Eventually",
-            "uz": "oxir-oqibat"
+            "word": "remarkable",
+            "uz": "ajoyib, e'tiborli",
+            "pron": "riMARKebl",
+            "example": "She is the student whose results were remarkable."
           },
           {
-            "word": "Respond",
-            "uz": "javob bermoq"
+            "word": "influential",
+            "uz": "ta'sirli, nufuzli",
+            "pron": "influ-ENshl",
+            "example": "He is the leader whose ideas were very influential."
           },
           {
-            "word": "Situation",
-            "uz": "vaziyat"
+            "word": "accomplish",
+            "uz": "bajarmoq",
+            "pron": "eKAMplish",
+            "example": "She is the engineer who accomplished the impossible."
           },
           {
-            "word": "Serious",
-            "uz": "jiddiy"
+            "word": "protest",
+            "uz": "norozilik, e'tiroz",
+            "pron": "PROHtest",
+            "example": "That was the march where thousands protested."
           },
           {
-            "word": "Rarely",
-            "uz": "kamdan-kam"
+            "word": "poverty",
+            "uz": "qashshoqlik",
+            "pron": "PAWverti",
+            "example": "This is the area where poverty is most visible."
           },
           {
-            "word": "Encourage",
-            "uz": "rag'batlantirmoq"
+            "word": "dispute",
+            "uz": "bahs, mojaro",
+            "pron": "diSPYUUT",
+            "example": "He is the judge who resolved the long dispute."
           },
           {
-            "word": "Impact",
-            "uz": "ta'sir"
-          },
-          {
-            "word": "Positive",
-            "uz": "ijobiy"
-          },
-          {
-            "word": "Directly",
-            "uz": "to'g'ridan-to'g'ri"
-          },
-          {
-            "word": "Prevent",
-            "uz": "oldini olmoq"
-          },
-          {
-            "word": "Challenge",
-            "uz": "muammo"
-          },
-          {
-            "word": "Negative",
-            "uz": "salbiy"
-          },
-          {
-            "word": "Immediately",
-            "uz": "darhol"
-          },
-          {
-            "word": "Improve",
-            "uz": "yaxshilamoq"
-          },
-          {
-            "word": "Result",
-            "uz": "natija"
-          },
-          {
-            "word": "Practical",
-            "uz": "amaliy"
-          },
-          {
-            "word": "Generally",
-            "uz": "odatda"
+            "word": "invention",
+            "uz": "ixtiro",
+            "pron": "inVENshn",
+            "example": "That is the lab where many inventions were made."
           }
         ]
       },
@@ -13631,164 +15207,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 7",
         "words": [
           {
-            "word": "Affect",
-            "uz": "ta'sir qilmoq"
+            "word": "rehearse",
+            "uz": "mashq qilmoq (sahna)",
+            "pron": "riHERS",
+            "example": "She has been rehearsing for the concert all week."
           },
           {
-            "word": "Approach",
-            "uz": "yondashuv"
+            "word": "negotiate",
+            "uz": "muzokaralar olib bormoq",
+            "pron": "niGOHshieyt",
+            "example": "They have been negotiating a deal for months."
           },
           {
-            "word": "Available",
-            "uz": "mavjud"
+            "word": "commute",
+            "uz": "ishga qatnashmoq",
+            "pron": "kuMYUUT",
+            "example": "He has been commuting by bike since March."
           },
           {
-            "word": "Briefly",
-            "uz": "qisqacha"
+            "word": "renovate",
+            "uz": "ta'mirlamoq (bino)",
+            "pron": "RENovayt",
+            "example": "They have been renovating their house for six months."
           },
           {
-            "word": "Calculate",
-            "uz": "hisoblamoq"
+            "word": "construct",
+            "uz": "qurmoq",
+            "pron": "kunSTRUKT",
+            "example": "Workers have been constructing the bridge since January."
           },
           {
-            "word": "Certain",
-            "uz": "aniq / ma'lum"
+            "word": "supervise",
+            "uz": "nazorat qilmoq",
+            "pron": "SUUpervayz",
+            "example": "She has been supervising the team for two years."
           },
           {
-            "word": "Choice",
-            "uz": "tanlov"
+            "word": "accumulate",
+            "uz": "to'planmoq, yig'moq",
+            "pron": "eKYUUmyulayt",
+            "example": "He has been accumulating experience since college."
           },
           {
-            "word": "Common",
-            "uz": "umumiy / odatiy"
+            "word": "pursue",
+            "uz": "intilmoq, orqasidan bormoq",
+            "pron": "perSYUU",
+            "example": "She has been pursuing her dream for five years."
           },
           {
-            "word": "Complete",
-            "uz": "tugatmoq / to'liq"
+            "word": "struggle",
+            "uz": "kurashmoq, qiynalib harakat qilmoq",
+            "pron": "STRUGl",
+            "example": "They have been struggling to pay rent recently."
           },
           {
-            "word": "Concerned",
-            "uz": "xavotirlangan"
+            "word": "protest",
+            "uz": "norozilik bildirmoq",
+            "pron": "PROHtest",
+            "example": "People have been protesting outside the office all morning."
           },
           {
-            "word": "Deliver",
-            "uz": "yetkazib bermoq"
+            "word": "campaign",
+            "uz": "kampaniya, harakat",
+            "pron": "kemPEYN",
+            "example": "She has been running a campaign for clean water."
           },
           {
-            "word": "Describe",
-            "uz": "tasvirlamoq"
+            "word": "debate",
+            "uz": "muhokama qilmoq",
+            "pron": "diBEYT",
+            "example": "Politicians have been debating the new law all week."
           },
           {
-            "word": "Despite",
-            "uz": "qaramay"
+            "word": "consult",
+            "uz": "maslahat so'ramoq",
+            "pron": "kunSULT",
+            "example": "She has been consulting a lawyer about this case."
           },
           {
-            "word": "Difference",
-            "uz": "farq"
+            "word": "investigate",
+            "uz": "tekshirmoq",
+            "pron": "inVEStigayt",
+            "example": "Journalists have been investigating the scandal for months."
           },
           {
-            "word": "Effort",
-            "uz": "harakat"
+            "word": "monitor",
+            "uz": "kuzatmoq",
+            "pron": "MAWniter",
+            "example": "Doctors have been monitoring his progress for weeks."
           },
           {
-            "word": "Entire",
-            "uz": "butun"
+            "word": "examine",
+            "uz": "tekshirmoq",
+            "pron": "igZEMin",
+            "example": "She has been examining the evidence all afternoon."
           },
           {
-            "word": "Especially",
-            "uz": "ayniqsa"
+            "word": "experiment",
+            "uz": "tajriba o'tkazmoq",
+            "pron": "ekSPERiment",
+            "example": "Scientists have been experimenting with new materials."
           },
           {
-            "word": "Evidence",
-            "uz": "dalil"
+            "word": "observe",
+            "uz": "kuzatmoq",
+            "pron": "obZERV",
+            "example": "He has been observing the birds since sunrise."
           },
           {
-            "word": "Exactly",
-            "uz": "aniq"
+            "word": "complain",
+            "uz": "shikoyat qilmoq",
+            "pron": "kumPLEYN",
+            "example": "She has been complaining about the noise all day."
           },
           {
-            "word": "Exist",
-            "uz": "mavjud bo'lmoq"
+            "word": "wait",
+            "uz": "kutmoq",
+            "pron": "WEYT",
+            "example": "They have been waiting for the bus for an hour."
           },
           {
-            "word": "Expect",
-            "uz": "kutmoq"
+            "word": "argue",
+            "uz": "tortishmoq",
+            "pron": "ARgyuu",
+            "example": "They have been arguing about money for weeks."
           },
           {
-            "word": "Fairly",
-            "uz": "ancha / yetarlicha"
+            "word": "cry",
+            "uz": "yig'lamoq",
+            "pron": "KRAY",
+            "example": "She has been crying since she heard the news."
           },
           {
-            "word": "Focus",
-            "uz": "diqqat qaratmoq"
+            "word": "run",
+            "uz": "yugurmoq; boshqarmoq",
+            "pron": "RUN",
+            "example": "He has been running a small business for years."
           },
           {
-            "word": "Force",
-            "uz": "kuch"
+            "word": "train",
+            "uz": "mashq qilmoq, o'rgatmoq",
+            "pron": "TREYN",
+            "example": "She has been training for the marathon for months."
           },
           {
-            "word": "Forward",
-            "uz": "oldinga"
+            "word": "travel",
+            "uz": "sayohat qilmoq",
+            "pron": "TREVl",
+            "example": "They have been traveling around Europe since summer."
           },
           {
-            "word": "Identify",
-            "uz": "aniqlamoq"
+            "word": "read",
+            "uz": "o'qimoq",
+            "pron": "RIID",
+            "example": "He has been reading that novel for three weeks."
           },
           {
-            "word": "Increase",
-            "uz": "oshirmoq"
+            "word": "study",
+            "uz": "o'qimoq (dars)",
+            "pron": "STUdi",
+            "example": "She has been studying English for two years."
           },
           {
-            "word": "Individual",
-            "uz": "individual / shaxs"
+            "word": "rain",
+            "uz": "yomg'ir yog'moq",
+            "pron": "REYN",
+            "example": "It has been raining since yesterday morning."
           },
           {
-            "word": "Influence",
-            "uz": "ta'sir"
+            "word": "grow",
+            "uz": "o'smoq",
+            "pron": "GROH",
+            "example": "The plant has been growing very fast lately."
           },
           {
-            "word": "Instead",
-            "uz": "o'rniga"
-          },
-          {
-            "word": "Knowledge",
-            "uz": "bilim"
-          },
-          {
-            "word": "Likely",
-            "uz": "ehtimol"
-          },
-          {
-            "word": "Measure",
-            "uz": "o'lchamoq"
-          },
-          {
-            "word": "Method",
-            "uz": "usul"
-          },
-          {
-            "word": "Nearly",
-            "uz": "deyarli"
-          },
-          {
-            "word": "Occur",
-            "uz": "sodir bo'lmoq"
-          },
-          {
-            "word": "Perhaps",
-            "uz": "balki"
-          },
-          {
-            "word": "Process",
-            "uz": "jarayon"
-          },
-          {
-            "word": "Require",
-            "uz": "talab qilmoq"
-          },
-          {
-            "word": "Similar",
-            "uz": "o'xshash"
+            "word": "live",
+            "uz": "yashashmoq",
+            "pron": "LIV",
+            "example": "She has been living in this city for ten years."
           }
         ]
       },
@@ -13797,156 +15393,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 8",
         "words": [
           {
-            "word": "Alleviate",
-            "uz": "yengillashtirmoq"
+            "word": "neither",
+            "uz": "ikkalasi ham emas",
+            "pron": "NIIder",
+            "example": "Neither of the students passed the test."
           },
           {
-            "word": "Allocate",
-            "uz": "taqsimlamoq"
+            "word": "both",
+            "uz": "ikkalasi ham",
+            "pron": "BOHTH",
+            "example": "Both sisters work at the same hospital."
           },
           {
-            "word": "Ambiguous",
-            "uz": "noaniq"
+            "word": "each",
+            "uz": "har biri",
+            "pron": "IICH",
+            "example": "Each student has their own book."
           },
           {
-            "word": "Insert",
-            "uz": "joylashtirmoq"
+            "word": "either",
+            "uz": "biri yoki ikkinchisi",
+            "pron": "IIder",
+            "example": "Either answer is correct."
           },
           {
-            "word": "Inspect",
-            "uz": "tekshirmoq"
+            "word": "none",
+            "uz": "hech biri",
+            "pron": "NUN",
+            "example": "None of the shops were open on Sunday."
           },
           {
-            "word": "Locate",
-            "uz": "joylashmoq / topmoq"
+            "word": "all",
+            "uz": "barchasi",
+            "pron": "AWL",
+            "example": "All the students passed the exam."
           },
           {
-            "word": "Logic",
-            "uz": "mantiq"
+            "word": "one another",
+            "uz": "bir-biriga",
+            "pron": "wun eNUDer",
+            "example": "They help one another every day."
           },
           {
-            "word": "Maintain",
-            "uz": "saqlamoq"
+            "word": "each other",
+            "uz": "bir-biriga",
+            "pron": "IICH UDer",
+            "example": "The twins always look at each other."
           },
           {
-            "word": "For instance",
-            "uz": "misol uchun"
+            "word": "mine",
+            "uz": "meniki",
+            "pron": "MAYN",
+            "example": "That coat is mine, not yours."
           },
           {
-            "word": "Arbitrary",
-            "uz": "tasodifiy"
+            "word": "yours",
+            "uz": "seniki, sizniki",
+            "pron": "YORZ",
+            "example": "Is this pen yours?"
           },
           {
-            "word": "Bias",
-            "uz": "tarafkashlik"
+            "word": "his",
+            "uz": "uniki (erkak)",
+            "pron": "HIZ",
+            "example": "The red car is his."
           },
           {
-            "word": "Coherent",
-            "uz": "izchil"
+            "word": "hers",
+            "uz": "uniki (ayol)",
+            "pron": "HERZ",
+            "example": "The blue bag is hers."
           },
           {
-            "word": "Compile",
-            "uz": "jamlamoq"
+            "word": "theirs",
+            "uz": "ularniki",
+            "pron": "THERZ",
+            "example": "That house on the hill is theirs."
           },
           {
-            "word": "Comprise",
-            "uz": "o'z ichiga olmoq"
+            "word": "ours",
+            "uz": "bizniki",
+            "pron": "AWRZ",
+            "example": "The big table in the corner is ours."
           },
           {
-            "word": "Conceive",
-            "uz": "tasavvur qilmoq"
+            "word": "property",
+            "uz": "mulk",
+            "pron": "PRAWperti",
+            "example": "This land is their property."
           },
           {
-            "word": "Judge",
-            "uz": "baholamoq"
+            "word": "behalf",
+            "uz": "nomidan",
+            "pron": "biHEF",
+            "example": "She signed the document on behalf of the team."
           },
           {
-            "word": "Knowledge",
-            "uz": "bilim"
+            "word": "mutual",
+            "uz": "o'zaro",
+            "pron": "MYUUchul",
+            "example": "They have a mutual friend who lives in London."
           },
           {
-            "word": "Label",
-            "uz": "belgi / yorliq"
+            "word": "individual",
+            "uz": "individual, shaxsiy",
+            "pron": "indiVIJul",
+            "example": "Each individual has their own responsibilities."
           },
           {
-            "word": "Constrain",
-            "uz": "cheklamoq"
+            "word": "colleague",
+            "uz": "hamkasb, hamxona",
+            "pron": "KAWliig",
+            "example": "Both colleagues worked on the project together."
           },
           {
-            "word": "Controversial",
-            "uz": "bahsli"
+            "word": "rival",
+            "uz": "raqib",
+            "pron": "RAYvl",
+            "example": "Neither rival wanted to give up first."
           },
           {
-            "word": "Convert",
-            "uz": "o'zgartirmoq"
+            "word": "twin",
+            "uz": "egizak",
+            "pron": "TWIN",
+            "example": "Both twins won prizes at school."
           },
           {
-            "word": "Crucial",
-            "uz": "juda muhim"
+            "word": "sibling",
+            "uz": "aka-uka yoki opa-singil",
+            "pron": "SIBling",
+            "example": "All my siblings live in the same city."
           },
           {
-            "word": "Cumulative",
-            "uz": "yig'ilib boruvchi"
+            "word": "ancestor",
+            "uz": "ajdod",
+            "pron": "ENsester",
+            "example": "All their ancestors came from the same village."
           },
           {
-            "word": "Deficient",
-            "uz": "yetishmaydigan"
+            "word": "generation",
+            "uz": "avlod",
+            "pron": "jeneREYshn",
+            "example": "Each generation faces its own challenges."
           },
           {
-            "word": "Dilemma",
-            "uz": "mushkul vaziyat"
+            "word": "majority",
+            "uz": "ko'pchilik",
+            "pron": "meJAWriti",
+            "example": "The majority of students agreed with the decision."
           },
           {
-            "word": "In order to",
-            "uz": "uchun"
+            "word": "minority",
+            "uz": "ozchilik",
+            "pron": "miNAWriti",
+            "example": "Only a minority of voters disagreed."
           },
           {
-            "word": "In case",
-            "uz": "mobodo"
+            "word": "crowd",
+            "uz": "olomon, to'p",
+            "pron": "KRAWD",
+            "example": "All of the crowd cheered when she won."
           },
           {
-            "word": "Eliminate",
-            "uz": "yo'q qilmoq"
+            "word": "participant",
+            "uz": "ishtirokchi",
+            "pron": "parTISipent",
+            "example": "Each participant received a certificate."
           },
           {
-            "word": "Empirical",
-            "uz": "tajribaga asoslangan"
+            "word": "nominee",
+            "uz": "nomzod",
+            "pron": "NAWmini",
+            "example": "Neither nominee was satisfied with the result."
           },
           {
-            "word": "Endure",
-            "uz": "chidamoq"
-          },
-          {
-            "word": "Enormous",
-            "uz": "juda katta"
-          },
-          {
-            "word": "Equate",
-            "uz": "tenglashtirmoq"
-          },
-          {
-            "word": "Erode",
-            "uz": "yemirilmoq"
-          },
-          {
-            "word": "Explicit",
-            "uz": "aniq ifodalangan"
-          },
-          {
-            "word": "Extract",
-            "uz": "ajratib olmoq"
-          },
-          {
-            "word": "Flawed",
-            "uz": "nuqsonli"
-          },
-          {
-            "word": "Fundamental",
-            "uz": "asosiy"
-          },
-          {
-            "word": "Hypothesis",
-            "uz": "gipoteza"
+            "word": "share",
+            "uz": "ulush, bo'lishmoq",
+            "pron": "SHER",
+            "example": "They share the rent between themselves."
           }
         ]
       },
@@ -13955,164 +15579,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 9",
         "words": [
           {
-            "word": "Absorb",
-            "uz": "singdirmoq / o'zlashtirmoq"
+            "word": "compulsory",
+            "uz": "majburiy",
+            "pron": "kumPULseri",
+            "example": "Wearing a helmet is compulsory when cycling."
           },
           {
-            "word": "Accurate",
-            "uz": "aniq"
+            "word": "obligation",
+            "uz": "majburiyat",
+            "pron": "abliGEYshn",
+            "example": "You have to follow the rules – it is an obligation."
           },
           {
-            "word": "Direct",
-            "uz": "to'g'ridan-to'g'ri"
+            "word": "permission",
+            "uz": "ruxsat",
+            "pron": "perMISHen",
+            "example": "Can I use your phone? I need permission."
           },
           {
-            "word": "Design",
-            "uz": "loyihalamoq"
+            "word": "ability",
+            "uz": "qobiliyat, bajarish imkoni",
+            "pron": "eBILiti",
+            "example": "She can speak three languages fluently."
           },
           {
-            "word": "Adaptable",
-            "uz": "moslashuvchan"
+            "word": "prohibition",
+            "uz": "taqiq",
+            "pron": "prohiBIshn",
+            "example": "You must not smoke here – it is a prohibition."
           },
           {
-            "word": "General",
-            "uz": "umumiy"
+            "word": "regulation",
+            "uz": "qoida, tartib",
+            "pron": "regyuLEYshn",
+            "example": "All staff must follow company regulations."
           },
           {
-            "word": "Additional",
-            "uz": "qo'shimcha"
+            "word": "compel",
+            "uz": "majburlashmoq",
+            "pron": "kumPEL",
+            "example": "The law compels drivers to wear seat belts."
           },
           {
-            "word": "Efficient",
-            "uz": "samarali"
+            "word": "enforce",
+            "uz": "kuchga kiritmoq, bajarmoq",
+            "pron": "enFORS",
+            "example": "Police enforce traffic laws strictly."
           },
           {
-            "word": "Adequately",
-            "uz": "yetarli darajada"
+            "word": "require",
+            "uz": "talab qilmoq",
+            "pron": "riKWAYR",
+            "example": "This job requires you to work on weekends."
           },
           {
-            "word": "Adopt",
-            "uz": "qabul qilmoq"
+            "word": "permit",
+            "uz": "ruxsat, ruxsat bermoq",
+            "pron": "PERmit",
+            "example": "You are not permitted to enter without a pass."
           },
           {
-            "word": "Advance",
-            "uz": "rivojlanmoq / oldinga siljimoq"
+            "word": "forbid",
+            "uz": "taqiqlashmoq",
+            "pron": "forBID",
+            "example": "Smoking is forbidden inside the building."
           },
           {
-            "word": "Advancement",
-            "uz": "rivojlanish"
+            "word": "qualify",
+            "uz": "malakaga ega bo'lmoq",
+            "pron": "KWALifay",
+            "example": "He could qualify if he trains harder."
           },
           {
-            "word": "Develop",
-            "uz": "rivojlanmoq"
+            "word": "manage",
+            "uz": "uddalashmoq; boshqarmoq",
+            "pron": "MEHnij",
+            "example": "She managed to solve the problem on her own."
           },
           {
-            "word": "Alert",
-            "uz": "hushyor"
+            "word": "capable",
+            "uz": "qodir, bajarishga layoqatli",
+            "pron": "KEYpebl",
+            "example": "He is capable of doing much better."
           },
           {
-            "word": "Allocate",
-            "uz": "taqsimlamoq"
+            "word": "limit",
+            "uz": "cheklashmoq; chek",
+            "pron": "LIMit",
+            "example": "Speed must be limited to 60 km per hour."
           },
           {
-            "word": "Alternative",
-            "uz": "muqobil"
+            "word": "responsibility",
+            "uz": "mas'uliyat",
+            "pron": "riSPANsiBILiti",
+            "example": "You must take responsibility for your actions."
           },
           {
-            "word": "Analyze",
-            "uz": "tahlil qilmoq"
+            "word": "urgent",
+            "uz": "zudlik bilan, shoshilinch",
+            "pron": "ERjent",
+            "example": "You must call the doctor – it is urgent."
           },
           {
-            "word": "Announce",
-            "uz": "e'lon qilmoq"
+            "word": "essential",
+            "uz": "zarur, muhim",
+            "pron": "esSENshl",
+            "example": "It is essential that you have a valid passport."
           },
           {
-            "word": "Anticipate",
-            "uz": "oldindan kutmoq"
+            "word": "strict",
+            "uz": "qat'iy",
+            "pron": "STRIKT",
+            "example": "The rules at school are very strict."
           },
           {
-            "word": "Anxiety",
-            "uz": "xavotir"
+            "word": "access",
+            "uz": "kirish imkoni, ruxsat",
+            "pron": "EKses",
+            "example": "Only doctors can access this room."
           },
           {
-            "word": "Appreciate",
-            "uz": "qadrlamoq"
+            "word": "duty",
+            "uz": "burch, vazifa",
+            "pron": "DYUUti",
+            "example": "It is your duty to help those in need."
           },
           {
-            "word": "Appropriate",
-            "uz": "mos"
+            "word": "exception",
+            "uz": "istisno",
+            "pron": "eksSEPshn",
+            "example": "Everyone must attend – there are no exceptions."
           },
           {
-            "word": "Approve",
-            "uz": "ma'qullamoq"
+            "word": "citizen",
+            "uz": "fuqaro",
+            "pron": "SITizen",
+            "example": "All citizens must pay their taxes on time."
           },
           {
-            "word": "Argumentative",
-            "uz": "bahsli"
+            "word": "passenger",
+            "uz": "yo'lovchi",
+            "pron": "PESenjir",
+            "example": "Passengers must fasten their seat belts."
           },
           {
-            "word": "Aspect",
-            "uz": "jihat"
+            "word": "employee",
+            "uz": "xodim, ishchi",
+            "pron": "emPLOYii",
+            "example": "Every employee must wear a name badge."
           },
           {
-            "word": "Endless",
-            "uz": "cheksiz"
+            "word": "candidate",
+            "uz": "nomzod, abituriyent",
+            "pron": "KENdidayt",
+            "example": "Candidates must arrive 30 minutes before the exam."
           },
           {
-            "word": "Forgetful",
-            "uz": "unutuvchan"
+            "word": "verdict",
+            "uz": "hukm, qaror",
+            "pron": "VERdikt",
+            "example": "The judge must deliver a fair verdict."
           },
           {
-            "word": "Assess",
-            "uz": "baholamoq"
+            "word": "resident",
+            "uz": "aholi, doimiy yashovchi",
+            "pron": "REZident",
+            "example": "Residents must not park in front of the gates."
           },
           {
-            "word": "Assignment",
-            "uz": "topshiriq"
+            "word": "participant",
+            "uz": "ishtirokchi",
+            "pron": "parTISipent",
+            "example": "All participants must register by Friday."
           },
           {
-            "word": "Eventually",
-            "uz": "oxir-oqibat"
-          },
-          {
-            "word": "Entirely",
-            "uz": "butunlay"
-          },
-          {
-            "word": "Assist",
-            "uz": "yordam bermoq"
-          },
-          {
-            "word": "Greatly",
-            "uz": "juda"
-          },
-          {
-            "word": "Assumption",
-            "uz": "taxmin"
-          },
-          {
-            "word": "Describe",
-            "uz": "tasvirlamoq"
-          },
-          {
-            "word": "Attempt",
-            "uz": "urinmoq"
-          },
-          {
-            "word": "Attend",
-            "uz": "qatnashmoq"
-          },
-          {
-            "word": "Attract",
-            "uz": "jalb qilmoq"
-          },
-          {
-            "word": "Attractive",
-            "uz": "jozibali"
-          },
-          {
-            "word": "Perfect",
-            "uz": "mukammal"
+            "word": "policy",
+            "uz": "qoida, siyosat",
+            "pron": "PAWlisi",
+            "example": "Company policy requires that you must inform HR."
           }
         ]
       },
@@ -14121,486 +15765,556 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 10",
         "words": [
           {
-            "word": "Perhaps",
-            "uz": "balki"
+            "word": "afford",
+            "uz": "imkoni bo'lmoq",
+            "pron": "eFFORD",
+            "example": "She can't afford to buy a new car."
           },
           {
-            "word": "Practice",
-            "uz": "mashq"
+            "word": "manage",
+            "uz": "uddalashmoq",
+            "pron": "MEHnij",
+            "example": "He managed to finish the report on time."
           },
           {
-            "word": "Actively",
-            "uz": "faol ravishda"
+            "word": "deserve",
+            "uz": "loyiq bo'lmoq",
+            "pron": "diZERV",
+            "example": "She deserves to win the competition."
           },
           {
-            "word": "Present",
-            "uz": "taqdim etmoq / hozirgi"
+            "word": "tend",
+            "uz": "moyil bo'lmoq",
+            "pron": "TEND",
+            "example": "He tends to forget things easily."
           },
           {
-            "word": "Protect",
-            "uz": "himoya qilmoq"
+            "word": "hesitate",
+            "uz": "ikkilanmoq",
+            "pron": "HEZiteyt",
+            "example": "Don't hesitate to ask if you need help."
           },
           {
-            "word": "Provide",
-            "uz": "ta'minlamoq"
+            "word": "refuse",
+            "uz": "rad etmoq",
+            "pron": "riFFYUUZ",
+            "example": "She refused to sign the contract."
           },
           {
-            "word": "Result",
-            "uz": "natija"
+            "word": "consider",
+            "uz": "ko'rib chiqmoq, o'ylamoq",
+            "pron": "kunSIder",
+            "example": "He is considering moving to another city."
           },
           {
-            "word": "Respect",
-            "uz": "hurmat"
+            "word": "avoid",
+            "uz": "qochmoq, oldini olmoq",
+            "pron": "eVOYD",
+            "example": "She avoids eating fast food."
           },
           {
-            "word": "Service",
-            "uz": "xizmat"
+            "word": "suggest",
+            "uz": "taklif qilmoq",
+            "pron": "seGJEST",
+            "example": "He suggested going to the park."
           },
           {
-            "word": "Support",
-            "uz": "qo'llab-quvvatlamoq"
+            "word": "admit",
+            "uz": "tan olmoq",
+            "pron": "edMIT",
+            "example": "She admitted making a mistake."
           },
           {
-            "word": "System",
-            "uz": "tizim"
+            "word": "deny",
+            "uz": "inkor qilmoq",
+            "pron": "diNAY",
+            "example": "He denied stealing the money."
           },
           {
-            "word": "Available",
-            "uz": "mavjud"
+            "word": "enjoy",
+            "uz": "zavqlanmoq",
+            "pron": "enJOY",
+            "example": "They enjoy spending time in nature."
           },
           {
-            "word": "Aware",
-            "uz": "xabardor"
+            "word": "risk",
+            "uz": "xavf solmoq",
+            "pron": "RISK",
+            "example": "He risked losing everything to start his business."
           },
           {
-            "word": "Awareness",
-            "uz": "xabardorlik"
+            "word": "miss",
+            "uz": "sog'inmoq; o'tkazib yubormoq",
+            "pron": "MIS",
+            "example": "She misses having breakfast with her family."
           },
           {
-            "word": "Balance",
-            "uz": "muvozanat"
+            "word": "fancy",
+            "uz": "xohlamoq, tasavvur qilmoq",
+            "pron": "FENsi",
+            "example": "Do you fancy going to the cinema tonight?"
           },
           {
-            "word": "Benefit",
-            "uz": "foyda"
+            "word": "involve",
+            "uz": "o'z ichiga olmoq",
+            "pron": "inVALV",
+            "example": "The plan involves travelling by train."
           },
           {
-            "word": "Brief",
-            "uz": "qisqa"
+            "word": "seem",
+            "uz": "ko'rinmoq",
+            "pron": "SIIM",
+            "example": "It seems to be a good idea."
           },
           {
-            "word": "Capable",
-            "uz": "qodir"
+            "word": "fail",
+            "uz": "erishmaslik; siqib chiqarmoq",
+            "pron": "FEYL",
+            "example": "He failed to pass the driving test."
           },
           {
-            "word": "Capacity",
-            "uz": "imkoniyat / sig'im"
+            "word": "pretend",
+            "uz": "ko'rinish qilmoq",
+            "pron": "priTEND",
+            "example": "She pretended to be ill to stay home."
           },
           {
-            "word": "Forward",
-            "uz": "oldinga"
+            "word": "enough",
+            "uz": "yetarli darajada",
+            "pron": "eNUF",
+            "example": "She is old enough to travel alone."
           },
           {
-            "word": "General",
-            "uz": "umumiy"
+            "word": "too",
+            "uz": "juda (ortiqcha)",
+            "pron": "TUU",
+            "example": "He was too tired to finish the work."
           },
           {
-            "word": "Greatly",
-            "uz": "juda"
+            "word": "purpose",
+            "uz": "maqsad",
+            "pron": "PERpes",
+            "example": "He came here with the purpose of learning English."
           },
           {
-            "word": "Improve",
-            "uz": "yaxshilamoq"
+            "word": "effort",
+            "uz": "harakat, sa'y",
+            "pron": "EFert",
+            "example": "It takes effort to learn a new language."
           },
           {
-            "word": "Careful",
-            "uz": "ehtiyotkor"
+            "word": "willingness",
+            "uz": "ixtiyoriylik, xohish",
+            "pron": "WILingness",
+            "example": "His willingness to help is admirable."
           },
           {
-            "word": "Carefully",
-            "uz": "ehtiyotkorlik bilan"
+            "word": "determination",
+            "uz": "qat'iyat",
+            "pron": "diTERmiNEYshn",
+            "example": "Her determination to succeed is strong."
           },
           {
-            "word": "Challenge",
-            "uz": "qiyinchilik"
+            "word": "approach",
+            "uz": "yaqinlashmoq; yondashuv",
+            "pron": "ePROHCH",
+            "example": "She decided to approach the problem differently."
           },
           {
-            "word": "Inherent",
-            "uz": "ichki xususiyatli"
+            "word": "option",
+            "uz": "variant, tanlov",
+            "pron": "AWPshn",
+            "example": "He has no option but to accept the offer."
           },
           {
-            "word": "Interpret",
-            "uz": "talqin qilmoq"
+            "word": "reasonable",
+            "uz": "oqilona, mantiqli",
+            "pron": "RIIZnebl",
+            "example": "It is reasonable to expect a good result."
           },
           {
-            "word": "Intrinsic",
-            "uz": "ichki / tabiiy"
+            "word": "experience",
+            "uz": "tajriba",
+            "pron": "ekSPIRiens",
+            "example": "He gained a lot of experience by travelling."
           },
           {
-            "word": "Justify",
-            "uz": "asoslamoq"
-          },
-          {
-            "word": "Legitimate",
-            "uz": "qonuniy / asosli"
-          },
-          {
-            "word": "Manipulate",
-            "uz": "boshqarmoq / manipulyatsiya"
-          },
-          {
-            "word": "Negligible",
-            "uz": "juda kichik / ahamiyatsiz"
-          },
-          {
-            "word": "Notion",
-            "uz": "tushuncha"
-          },
-          {
-            "word": "Obsolete",
-            "uz": "eskirgan"
-          },
-          {
-            "word": "Adjust to",
-            "uz": "moslashmoq"
-          },
-          {
-            "word": "Advantage",
-            "uz": "ustunlik"
-          },
-          {
-            "word": "Affordable",
-            "uz": "hamyonbop"
-          },
-          {
-            "word": "Boost",
-            "uz": "oshirmoq / kuchaytirmoq"
-          },
-          {
-            "word": "Brilliant",
-            "uz": "ajoyib"
+            "word": "ambitious",
+            "uz": "maqsadli, intiluvchi",
+            "pron": "emBISHus",
+            "example": "She is ambitious enough to become a manager."
           }
         ]
       },
       {
-        "id": "11,12",
-        "title": "Unit 11,12",
+        "id": "11",
+        "title": "Unit 11",
         "words": [
           {
-            "word": "Broad",
-            "uz": "keng"
+            "word": "realize",
+            "uz": "anglamoq, tushunmoq",
+            "pron": "RIIelayz",
+            "example": "She realized she had made a mistake."
           },
           {
-            "word": "Calm",
-            "uz": "sokin"
+            "word": "recall",
+            "uz": "eslamoq",
+            "pron": "riKAWL",
+            "example": "He couldn't recall where he had left his keys."
           },
           {
-            "word": "Capture",
-            "uz": "ushlamoq / aks ettirmoq"
+            "word": "confess",
+            "uz": "iqror bo'lmoq",
+            "pron": "kunFES",
+            "example": "She confessed that she had cheated on the test."
           },
           {
-            "word": "Careless",
-            "uz": "beparvo"
+            "word": "deny",
+            "uz": "inkor qilmoq",
+            "pron": "diNAY",
+            "example": "He denied that he had been there."
           },
           {
-            "word": "Cautious",
-            "uz": "ehtiyotkor"
+            "word": "admit",
+            "uz": "tan olmoq",
+            "pron": "edMIT",
+            "example": "She admitted she had already eaten."
           },
           {
-            "word": "Celebrate",
-            "uz": "nishonlamoq"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "He confirmed that she had already signed."
           },
           {
-            "word": "Challenging",
-            "uz": "qiyin"
+            "word": "suspect",
+            "uz": "gumon qilmoq",
+            "pron": "SUSspekt",
+            "example": "Police suspected he had been hiding for days."
           },
           {
-            "word": "Clarify",
-            "uz": "aniqlashtirmoq"
+            "word": "accuse",
+            "uz": "ayblamoq",
+            "pron": "eKYUUZ",
+            "example": "She accused him of lying, but he had told the truth."
           },
           {
-            "word": "Comfort",
-            "uz": "qulaylik"
+            "word": "assume",
+            "uz": "taxmin qilmoq",
+            "pron": "eSYUUM",
+            "example": "He assumed she had already left when he arrived."
           },
           {
-            "word": "Commitment",
-            "uz": "majburiyat"
+            "word": "exhausted",
+            "uz": "juda charchagan",
+            "pron": "igZAWSTid",
+            "example": "She was exhausted because she had been working all night."
           },
           {
-            "word": "Communicative",
-            "uz": "muloqotga ochiq"
+            "word": "delighted",
+            "uz": "xursand",
+            "pron": "diLAYTid",
+            "example": "He was delighted because he had passed the exam."
           },
           {
-            "word": "Compete",
-            "uz": "raqobatlashmoq"
+            "word": "devastated",
+            "uz": "vayron bo'lgan, holsizlangan",
+            "pron": "DEVestaytid",
+            "example": "She was devastated because she had lost her job."
           },
           {
-            "word": "Competitive",
-            "uz": "raqobatbardosh"
+            "word": "achieve",
+            "uz": "erishmoq",
+            "pron": "eCHIIV",
+            "example": "He felt proud because he had achieved his dream."
           },
           {
-            "word": "Complain",
-            "uz": "shikoyat qilmoq"
+            "word": "abandon",
+            "uz": "tashlab ketmoq",
+            "pron": "eBENden",
+            "example": "She had abandoned the project before he joined."
           },
           {
-            "word": "Complexity",
-            "uz": "murakkablik"
+            "word": "escape",
+            "uz": "qochmoq",
+            "pron": "esSKEYP",
+            "example": "The criminal had escaped before police arrived."
           },
           {
-            "word": "Complicated",
-            "uz": "murakkab"
+            "word": "collapse",
+            "uz": "qulamoq, yiqilmoq",
+            "pron": "kuLEPS",
+            "example": "She collapsed because she hadn't eaten all day."
           },
           {
-            "word": "Concentrated",
-            "uz": "jamlangan"
+            "word": "burst",
+            "uz": "portlashmoq",
+            "pron": "BERST",
+            "example": "The pipe had been leaking before it burst."
           },
           {
-            "word": "Confident",
-            "uz": "ishonchli"
+            "word": "repair",
+            "uz": "ta'mirlamoq",
+            "pron": "riPER",
+            "example": "He had been repairing the car when she called."
           },
           {
-            "word": "Confuse",
-            "uz": "adashtirmoq"
+            "word": "argue",
+            "uz": "bahslashmoq",
+            "pron": "ARgyuu",
+            "example": "They had been arguing before the teacher walked in."
           },
           {
-            "word": "Confusion",
-            "uz": "chalkashlik"
+            "word": "cry",
+            "uz": "yig'lamoq",
+            "pron": "KRAY",
+            "example": "She had been crying for hours when he found her."
           },
           {
-            "word": "Aim",
-            "uz": "maqsad"
+            "word": "wait",
+            "uz": "kutmoq",
+            "pron": "WEYT",
+            "example": "They had been waiting for two hours when the train arrived."
           },
           {
-            "word": "Allow for",
-            "uz": "hisobga olmoq"
+            "word": "rehearse",
+            "uz": "mashq qilmoq",
+            "pron": "riHERS",
+            "example": "She had been rehearsing the speech before she gave it."
           },
           {
-            "word": "Angry",
-            "uz": "jahli chiqqan"
+            "word": "investigate",
+            "uz": "tekshirmoq",
+            "pron": "inVEStigayt",
+            "example": "Police had been investigating the case for months."
           },
           {
-            "word": "Keep on",
-            "uz": "davom ettirmoq"
+            "word": "discuss",
+            "uz": "muhokama qilmoq",
+            "pron": "diSKUS",
+            "example": "They had been discussing the plan before the meeting."
           },
           {
-            "word": "Look after",
-            "uz": "qaramoq"
+            "word": "prepare",
+            "uz": "tayyorlamoq",
+            "pron": "priPER",
+            "example": "She had been preparing the dinner when he arrived."
           },
           {
-            "word": "Make sure",
-            "uz": "ishonch hosil qilmoq"
+            "word": "snow",
+            "uz": "qor yog'moq",
+            "pron": "SNOH",
+            "example": "It had been snowing for hours before it stopped."
           },
           {
-            "word": "Take part",
-            "uz": "qatnashmoq"
+            "word": "run",
+            "uz": "yugurmoq",
+            "pron": "RUN",
+            "example": "He had been running for an hour when he fell."
           },
           {
-            "word": "Annoy",
-            "uz": "asabiylashtirmoq"
+            "word": "study",
+            "uz": "o'qimoq",
+            "pron": "STUdi",
+            "example": "She had been studying English before she moved abroad."
           },
           {
-            "word": "Apart from",
-            "uz": "dan tashqari"
+            "word": "travel",
+            "uz": "sayohat qilmoq",
+            "pron": "TREVl",
+            "example": "They had been travelling for days when they arrived."
           },
           {
-            "word": "Appear to be",
-            "uz": "ko'rinmoq"
-          },
-          {
-            "word": "Arguably",
-            "uz": "ehtimol / bahsli tarzda"
-          },
-          {
-            "word": "Arrange",
-            "uz": "tartibga solmoq"
-          },
-          {
-            "word": "As a result",
-            "uz": "natijada"
-          },
-          {
-            "word": "At least",
-            "uz": "kamida"
-          },
-          {
-            "word": "Aware of",
-            "uz": "xabardor"
-          },
-          {
-            "word": "Back up",
-            "uz": "qo'llab-quvvatlamoq"
-          },
-          {
-            "word": "Barely",
-            "uz": "zo'rg'a"
-          },
-          {
-            "word": "Base on",
-            "uz": "asoslanmoq"
-          },
-          {
-            "word": "Be likely to",
-            "uz": "ehtimol bo'lmoq"
-          },
-          {
-            "word": "Benefit from",
-            "uz": "foyda ko'rmoq"
-          },
-          {
-            "word": "By chance",
-            "uz": "tasodifan"
-          },
-          {
-            "word": "Capable of",
-            "uz": "qodir"
-          },
-          {
-            "word": "Carry out",
-            "uz": "amalga oshirmoq"
-          },
-          {
-            "word": "Catch up",
-            "uz": "yetib olmoq"
-          },
-          {
-            "word": "Clearly",
-            "uz": "aniq"
-          },
-          {
-            "word": "Come across",
-            "uz": "duch kelmoq"
-          },
-          {
-            "word": "Deal with",
-            "uz": "shug'ullanmoq"
-          },
-          {
-            "word": "Depend on",
-            "uz": "bog'liq bo'lmoq"
-          },
-          {
-            "word": "Due to",
-            "uz": "sababli"
-          },
+            "word": "drive",
+            "uz": "haydashmoq",
+            "pron": "DRAYV",
+            "example": "He had been driving for six hours before he stopped."
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "title": "Unit 12",
+        "words": [
           {
-            "word": "Connective",
-            "uz": "bog'lovchi"
+            "word": "possibility",
+            "uz": "ehtimollik, imkon",
+            "pron": "PAWsiBILiti",
+            "example": "She may come to the party – there is a possibility."
           },
           {
-            "word": "Conscious",
-            "uz": "ongli"
+            "word": "probability",
+            "uz": "ehtimollik (yuqori)",
+            "pron": "PRAWbaBILiti",
+            "example": "It will probably rain this afternoon."
           },
           {
-            "word": "Figure out",
-            "uz": "tushunib yetmoq"
+            "word": "advice",
+            "uz": "maslahat",
+            "pron": "edVAYS",
+            "example": "You should see a doctor about that cough."
           },
           {
-            "word": "Get along",
-            "uz": "chiqishmoq"
+            "word": "suggestion",
+            "uz": "taklif",
+            "pron": "seGJESCHen",
+            "example": "Shall we go for a walk after dinner?"
           },
           {
-            "word": "Give up",
-            "uz": "taslim bo'lmoq"
+            "word": "uncertainty",
+            "uz": "noaniqlik",
+            "pron": "unSERTenti",
+            "example": "She might be late – we are not sure."
           },
           {
-            "word": "Consistent",
-            "uz": "izchil"
+            "word": "possibility",
+            "uz": "ehtimollik",
+            "pron": "PAWsiBILiti",
+            "example": "Could you help me carry this box?"
           },
           {
-            "word": "Convenience",
-            "uz": "qulaylik"
+            "word": "cautious",
+            "uz": "ehtiyotkor",
+            "pron": "KAWshes",
+            "example": "You ought to be more cautious when driving."
           },
           {
-            "word": "Convincing",
-            "uz": "ishonarli"
+            "word": "recommend",
+            "uz": "tavsiya qilmoq",
+            "pron": "rekkuMEND",
+            "example": "He recommended that she should rest for a week."
           },
           {
-            "word": "Creative",
-            "uz": "ijodiy"
+            "word": "duty",
+            "uz": "burch",
+            "pron": "DYUUti",
+            "example": "You should respect your parents – it is your duty."
           },
           {
-            "word": "Curious",
-            "uz": "qiziquvchan"
+            "word": "regret",
+            "uz": "afsuslanmoq",
+            "pron": "riGRET",
+            "example": "She regrets that she should have studied harder."
           },
           {
-            "word": "Damage",
-            "uz": "zarar"
+            "word": "critical",
+            "uz": "tanqidiy; muhim",
+            "pron": "KRITikl",
+            "example": "It is critical that you should act quickly."
           },
           {
-            "word": "Dangerous",
-            "uz": "xavfli"
+            "word": "urgent",
+            "uz": "shoshilinch",
+            "pron": "ERjent",
+            "example": "You should call him immediately – it is urgent."
           },
           {
-            "word": "Expose",
-            "uz": "ochib bermoq"
+            "word": "warn",
+            "uz": "ogohlantirmoq",
+            "pron": "WORN",
+            "example": "She warned him that it might be dangerous."
           },
           {
-            "word": "Decisive",
-            "uz": "qat'iy"
+            "word": "reasonable",
+            "uz": "oqilona",
+            "pron": "RIIZnebl",
+            "example": "It might be a reasonable idea to wait."
           },
           {
-            "word": "Deliberately",
-            "uz": "ataylab"
+            "word": "option",
+            "uz": "variant",
+            "pron": "AWPshn",
+            "example": "Could this be a better option for everyone?"
           },
           {
-            "word": "Delight",
-            "uz": "zavq"
+            "word": "assumption",
+            "uz": "taxmin",
+            "pron": "eSUMPshn",
+            "example": "He might have forgotten – that is my assumption."
           },
           {
-            "word": "Inform",
-            "uz": "xabar bermoq"
+            "word": "prediction",
+            "uz": "bashorat",
+            "pron": "priDIKshn",
+            "example": "Experts say it will be a cold winter."
           },
           {
-            "word": "Initial",
-            "uz": "boshlang'ich"
+            "word": "guarantee",
+            "uz": "kafolat",
+            "pron": "gerenTII",
+            "example": "I can't guarantee it, but she might succeed."
           },
           {
-            "word": "Innovate",
-            "uz": "yangilik kiritmoq"
+            "word": "appointment",
+            "uz": "uchrashuv",
+            "pron": "ePOYNTment",
+            "example": "She may cancel the appointment if she feels ill."
           },
           {
-            "word": "Delighted",
-            "uz": "xursand"
+            "word": "rumor",
+            "uz": "mish-mish, ovoza",
+            "pron": "RUUmer",
+            "example": "The rumor might not be true."
           },
           {
-            "word": "Demanding",
-            "uz": "talabchan"
+            "word": "clue",
+            "uz": "belgi, iz",
+            "pron": "KLUU",
+            "example": "That could be an important clue in the case."
           },
           {
-            "word": "Dependable",
-            "uz": "ishonchli"
+            "word": "evidence",
+            "uz": "dalil",
+            "pron": "EVidens",
+            "example": "This evidence might prove he is innocent."
           },
           {
-            "word": "Depress",
-            "uz": "tushkunlikka tushirmoq"
+            "word": "outcome",
+            "uz": "natija",
+            "pron": "AWTkum",
+            "example": "The outcome could be very different from what we expect."
           },
           {
-            "word": "Depression",
-            "uz": "tushkunlik"
+            "word": "consequence",
+            "uz": "oqibat",
+            "pron": "KANsikwens",
+            "example": "You ought to think about the consequences."
           },
           {
-            "word": "Determined",
-            "uz": "qat'iyatli"
+            "word": "alternative",
+            "uz": "muqobil",
+            "pron": "awlTERnetiv",
+            "example": "There might be a better alternative solution."
           },
           {
-            "word": "Afterward",
-            "uz": "keyinchalik"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "She might confirm the meeting tomorrow."
           },
           {
-            "word": "Even though",
-            "uz": "garchi"
+            "word": "negotiate",
+            "uz": "muzokaralar olib bormoq",
+            "pron": "niGOHshieyt",
+            "example": "They could negotiate a better deal."
           },
           {
-            "word": "Go on",
-            "uz": "davom etmoq"
+            "word": "resolve",
+            "uz": "hal qilmoq",
+            "pron": "riZALV",
+            "example": "This problem should be resolved by Friday."
           },
           {
-            "word": "In general",
-            "uz": "umuman olganda"
+            "word": "cooperate",
+            "uz": "hamkorlik qilmoq",
+            "pron": "kohOPereyt",
+            "example": "Everyone should cooperate to solve this."
           },
           {
-            "word": "In fact",
-            "uz": "aslida"
+            "word": "adjust",
+            "uz": "moslashmoq, o'rnatmoq",
+            "pron": "eJUST",
+            "example": "You ought to adjust your schedule to fit the team."
           }
         ]
       },
@@ -14609,172 +16323,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 13",
         "words": [
           {
-            "word": "Hoover",
-            "uz": "pilisos bilan tozalamoq"
+            "word": "construct",
+            "uz": "qurmoq",
+            "pron": "kunSTRUKT",
+            "example": "The bridge was constructed in 1998."
           },
           {
-            "word": "Rubbish",
-            "uz": "axlat"
+            "word": "manufacture",
+            "uz": "ishlab chiqarmoq",
+            "pron": "menyuFEKcher",
+            "example": "These cars are manufactured in Germany."
           },
           {
-            "word": "Take out",
-            "uz": "olib chiqish"
+            "word": "invent",
+            "uz": "ixtiro qilmoq",
+            "pron": "inVENT",
+            "example": "The telephone was invented by Alexander Bell."
           },
           {
-            "word": "Robbery",
-            "uz": "o'g'rilik"
+            "word": "discover",
+            "uz": "kashf qilmoq",
+            "pron": "diSKUver",
+            "example": "America was discovered in 1492."
           },
           {
-            "word": "Inform",
-            "uz": "xabardor qilmoq"
+            "word": "establish",
+            "uz": "tashkil etmoq",
+            "pron": "esTEBliSH",
+            "example": "The school was established over 100 years ago."
           },
           {
-            "word": "Repair",
-            "uz": "tuzatmoq"
+            "word": "publish",
+            "uz": "nashr qilmoq",
+            "pron": "PUBlish",
+            "example": "The report will be published next week."
           },
           {
-            "word": "Criminal",
-            "uz": "jinoyatchi"
+            "word": "translate",
+            "uz": "tarjima qilmoq",
+            "pron": "TRENSleyt",
+            "example": "The book has been translated into 30 languages."
           },
           {
-            "word": "Punish",
-            "uz": "jazolamoq"
+            "word": "award",
+            "uz": "mukofot bermoq",
+            "pron": "eWORD",
+            "example": "She was awarded a gold medal."
           },
           {
-            "word": "Crime",
-            "uz": "jinoyat"
+            "word": "sentence",
+            "uz": "hukm chiqarmoq; jumla",
+            "pron": "SENtens",
+            "example": "He was sentenced to five years in prison."
           },
           {
-            "word": "Pretty",
-            "uz": "anchagina"
+            "word": "arrest",
+            "uz": "hibsga olmoq",
+            "pron": "eREST",
+            "example": "The thief was arrested near the market."
           },
           {
-            "word": "Tablecloth",
-            "uz": "dasturxon"
+            "word": "release",
+            "uz": "ozod etmoq; chiqarmoq",
+            "pron": "riLIIS",
+            "example": "He was released from prison after three years."
           },
           {
-            "word": "Promote",
-            "uz": "kengaytirmoq"
+            "word": "investigate",
+            "uz": "tekshirmoq",
+            "pron": "inVEStigayt",
+            "example": "The incident is being investigated by police."
           },
           {
-            "word": "Senior",
-            "uz": "mavqeyi yuqori"
+            "word": "damage",
+            "uz": "zarar bermoq; zarar",
+            "pron": "DEMij",
+            "example": "The car was damaged in the accident."
           },
           {
-            "word": "Agent",
-            "uz": "vakil"
+            "word": "destroy",
+            "uz": "yo'q qilmoq, buzmoq",
+            "pron": "diSTROY",
+            "example": "Many houses were destroyed by the earthquake."
           },
           {
-            "word": "Omit",
-            "uz": "tushirib qoldirmoq"
+            "word": "repair",
+            "uz": "ta'mirlamoq",
+            "pron": "riPER",
+            "example": "The road is being repaired this week."
           },
           {
-            "word": "Silver",
-            "uz": "kumush"
+            "word": "install",
+            "uz": "o'rnatmoq",
+            "pron": "inSTAWL",
+            "example": "New cameras are being installed in the building."
           },
           {
-            "word": "Chase",
-            "uz": "quvlamoq"
+            "word": "broadcast",
+            "uz": "efirga uzatmoq",
+            "pron": "BRAWDkest",
+            "example": "The match will be broadcast live."
           },
           {
-            "word": "Obvious",
-            "uz": "ochiq-oydin"
+            "word": "announce",
+            "uz": "e'lon qilmoq",
+            "pron": "eNAWNS",
+            "example": "The results were announced yesterday."
           },
           {
-            "word": "Explorer",
-            "uz": "tadqiqotchi"
+            "word": "interview",
+            "uz": "suhbat o'tkazmoq",
+            "pron": "INtervyuu",
+            "example": "He was interviewed for the job last Friday."
           },
           {
-            "word": "Break",
-            "uz": "tanaffus"
+            "word": "promote",
+            "uz": "ko'tarmoq, lavozimini oshirmoq",
+            "pron": "pruMOHT",
+            "example": "She was promoted to director last month."
           },
           {
-            "word": "Decorate",
-            "uz": "bezatmoq"
+            "word": "hire",
+            "uz": "yollashmoq",
+            "pron": "HAYR",
+            "example": "Twenty new teachers were hired this year."
           },
           {
-            "word": "Sting",
-            "uz": "chaqmoq"
+            "word": "dismiss",
+            "uz": "ishdan bo'shatmoq",
+            "pron": "disMIS",
+            "example": "He was dismissed for being late too often."
           },
           {
-            "word": "Publish",
-            "uz": "nashr qilmoq"
+            "word": "blame",
+            "uz": "ayblamoq",
+            "pron": "BLEYM",
+            "example": "She was blamed for the accident unfairly."
           },
           {
-            "word": "International",
-            "uz": "xalqaro"
+            "word": "accuse",
+            "uz": "ayblamoq",
+            "pron": "eKYUUZ",
+            "example": "He was accused of stealing company funds."
           },
           {
-            "word": "Bomb",
-            "uz": "bomba"
+            "word": "charge",
+            "uz": "ayblov qo'ymoq; narx",
+            "pron": "CHARJ",
+            "example": "She was charged with speeding."
           },
           {
-            "word": "Soldier",
-            "uz": "askar"
+            "word": "convict",
+            "uz": "aybli deb topmoq",
+            "pron": "kunVIKT",
+            "example": "He was convicted by the jury."
           },
           {
-            "word": "Promise",
-            "uz": "va'da"
+            "word": "acquit",
+            "uz": "oqlamoq",
+            "pron": "eKWIT",
+            "example": "She was acquitted of all charges."
           },
           {
-            "word": "Offer",
-            "uz": "taklif qilmoq"
+            "word": "elect",
+            "uz": "saylashmoq",
+            "pron": "eLEKT",
+            "example": "She was elected as president of the club."
           },
           {
-            "word": "Sofa",
-            "uz": "divan"
+            "word": "admire",
+            "uz": "hayran bo'lmoq",
+            "pron": "edMAYR",
+            "example": "She is admired by all her students."
           },
           {
-            "word": "Saucepan",
-            "uz": "kastryulka"
-          },
-          {
-            "word": "Bunch",
-            "uz": "bog'"
-          },
-          {
-            "word": "Ought to",
-            "uz": "kerak"
-          },
-          {
-            "word": "Petrol",
-            "uz": "benzin"
-          },
-          {
-            "word": "Immediately",
-            "uz": "darhol"
-          },
-          {
-            "word": "Arrested",
-            "uz": "hibsga olingan"
-          },
-          {
-            "word": "Ancient",
-            "uz": "qadimiy"
-          },
-          {
-            "word": "Destroyed",
-            "uz": "vayron qilingan"
-          },
-          {
-            "word": "Eruption",
-            "uz": "otilib chiqish"
-          },
-          {
-            "word": "Buried",
-            "uz": "ko'milgan"
-          },
-          {
-            "word": "Uncovered",
-            "uz": "ochilgan"
-          },
-          {
-            "word": "Ruin",
-            "uz": "vayronagarchilik"
-          },
-          {
-            "word": "Chauffeur",
-            "uz": "haydovchi"
+            "word": "inspire",
+            "uz": "ilhomlantirmoq",
+            "pron": "inSPAYR",
+            "example": "He was inspired by his teacher to become a doctor."
           }
         ]
       },
@@ -14783,160 +16509,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 14",
         "words": [
           {
-            "word": "Exact",
-            "uz": "aniq"
+            "word": "claim",
+            "uz": "da'vo qilmoq",
+            "pron": "KLEYM",
+            "example": "She claimed that she had seen the accident."
           },
           {
-            "word": "Quotation",
-            "uz": "iqtibos"
+            "word": "admit",
+            "uz": "tan olmoq",
+            "pron": "edMIT",
+            "example": "He admitted that he had forgotten the meeting."
           },
           {
-            "word": "Introductory",
-            "uz": "kirish"
+            "word": "deny",
+            "uz": "inkor qilmoq",
+            "pron": "diNAY",
+            "example": "She denied that she had taken the money."
           },
           {
-            "word": "Quite",
-            "uz": "juda"
+            "word": "confess",
+            "uz": "iqror bo'lmoq",
+            "pron": "kunFES",
+            "example": "He confessed that he had lied to his teacher."
           },
           {
-            "word": "Difference",
-            "uz": "farq"
+            "word": "announce",
+            "uz": "e'lon qilmoq",
+            "pron": "eNAWNS",
+            "example": "She announced that the event had been cancelled."
           },
           {
-            "word": "Probably",
-            "uz": "ehtimol"
+            "word": "explain",
+            "uz": "tushuntirmoq",
+            "pron": "ekSPLEYN",
+            "example": "He explained that he had been stuck in traffic."
           },
           {
-            "word": "Truth",
-            "uz": "haqiqat"
+            "word": "warn",
+            "uz": "ogohlantirmoq",
+            "pron": "WORN",
+            "example": "She warned him that the road was dangerous."
           },
           {
-            "word": "According to",
-            "uz": "ga binoan"
+            "word": "promise",
+            "uz": "va'da bermoq",
+            "pron": "PRAMis",
+            "example": "He promised that he would call her later."
           },
           {
-            "word": "Order",
-            "uz": "buyurtma"
+            "word": "remind",
+            "uz": "eslatmoq",
+            "pron": "riMAYND",
+            "example": "She reminded him that the exam was the next day."
           },
           {
-            "word": "Previous",
-            "uz": "oldingi"
+            "word": "suggest",
+            "uz": "taklif qilmoq",
+            "pron": "seGJEST",
+            "example": "He suggested that they should take a taxi."
           },
           {
-            "word": "Circus",
-            "uz": "sirk"
+            "word": "recommend",
+            "uz": "tavsiya qilmoq",
+            "pron": "rekkuMEND",
+            "example": "She recommended that he should see a dentist."
           },
           {
-            "word": "Affirmative",
-            "uz": "ijobiy"
+            "word": "order",
+            "uz": "buyruq bermoq",
+            "pron": "AWRder",
+            "example": "The teacher ordered him to leave the room."
           },
           {
-            "word": "Auxiliary",
-            "uz": "yordamchi"
+            "word": "command",
+            "uz": "buyruq bermoq",
+            "pron": "kuMEND",
+            "example": "The captain commanded his soldiers to advance."
           },
           {
-            "word": "Damage",
-            "uz": "shikast yetmoq"
+            "word": "beg",
+            "uz": "yolvormoq",
+            "pron": "BEG",
+            "example": "She begged him not to leave."
           },
           {
-            "word": "Beg",
-            "uz": "yolvorish"
+            "word": "persuade",
+            "uz": "ko'ndirmoq, ishontirmoq",
+            "pron": "perSWEYD",
+            "example": "He persuaded her to try the new restaurant."
           },
           {
-            "word": "Forgive",
-            "uz": "kechirmoq"
+            "word": "accuse",
+            "uz": "ayblamoq",
+            "pron": "eKYUUZ",
+            "example": "She accused him of breaking her phone."
           },
           {
-            "word": "Be carefully",
-            "uz": "ehtiyotkorlik bilan"
+            "word": "blame",
+            "uz": "ayblamoq",
+            "pron": "BLEYM",
+            "example": "He blamed her for the mistake."
           },
           {
-            "word": "Pass",
-            "uz": "o'tmoq"
+            "word": "enquire",
+            "uz": "so'rashmoq",
+            "pron": "inKWAYR",
+            "example": "She enquired whether the shop was open."
           },
           {
-            "word": "Axe",
-            "uz": "bolta"
+            "word": "wonder",
+            "uz": "hayron qolmoq; qiziquv",
+            "pron": "WUNder",
+            "example": "He wondered if she had already left."
           },
           {
-            "word": "Refuse",
-            "uz": "rad etmoq"
+            "word": "complain",
+            "uz": "shikoyat qilmoq",
+            "pron": "kumPLEYN",
+            "example": "She complained that the food was cold."
           },
           {
-            "word": "Warn",
-            "uz": "ogohlantirish"
+            "word": "insist",
+            "uz": "qat'iy talab qilmoq",
+            "pron": "inSIST",
+            "example": "He insisted that he had paid the bill."
           },
           {
-            "word": "Suggest",
-            "uz": "taklif qilmoq"
+            "word": "agree",
+            "uz": "rozilashmoq",
+            "pron": "eGRII",
+            "example": "She agreed that it was a good idea."
           },
           {
-            "word": "Dangerous",
-            "uz": "xavfli"
+            "word": "disagree",
+            "uz": "kelishmaslik",
+            "pron": "disagRII",
+            "example": "He disagreed that the plan would work."
           },
           {
-            "word": "Direct",
-            "uz": "to'g'ridan-to'g'ri"
+            "word": "realize",
+            "uz": "anglamoq",
+            "pron": "RIIelayz",
+            "example": "She realized that she had lost her passport."
           },
           {
-            "word": "Following",
-            "uz": "keyingi"
+            "word": "report",
+            "uz": "xabar bermoq",
+            "pron": "riPORT",
+            "example": "The journalist reported that the fire had spread."
           },
           {
-            "word": "Separate",
-            "uz": "ajratmoq"
+            "word": "mention",
+            "uz": "aytib o'tmoq",
+            "pron": "MENshn",
+            "example": "He mentioned that he had been to France."
           },
           {
-            "word": "Falls",
-            "uz": "sharshara / yiqiladi"
+            "word": "reveal",
+            "uz": "oshkor qilmoq",
+            "pron": "riVIIL",
+            "example": "She revealed that she had been keeping a secret."
           },
           {
-            "word": "Below",
-            "uz": "pastda"
+            "word": "gossip",
+            "uz": "g'iybat qilmoq",
+            "pron": "GAWsip",
+            "example": "She gossiped that he had quit his job."
           },
           {
-            "word": "Tower",
-            "uz": "minora"
+            "word": "rumor",
+            "uz": "mish-mish",
+            "pron": "RUUmer",
+            "example": "He spread the rumor that the shop had closed."
           },
           {
-            "word": "Imperative",
-            "uz": "buyruq shakli"
-          },
-          {
-            "word": "Thirsty",
-            "uz": "chanqagan"
-          },
-          {
-            "word": "Seasick",
-            "uz": "dengiz kasali"
-          },
-          {
-            "word": "Pill",
-            "uz": "tabletka"
-          },
-          {
-            "word": "Unless",
-            "uz": "agar bo'lmasa"
-          },
-          {
-            "word": "Disappointed",
-            "uz": "xafa bo'lgan"
-          },
-          {
-            "word": "Behave",
-            "uz": "o'zini tutmoq"
-          },
-          {
-            "word": "Preparation",
-            "uz": "tayyorgarlik"
-          },
-          {
-            "word": "Upset",
-            "uz": "xafa / bezovta"
-          },
-          {
-            "word": "Return",
-            "uz": "qaytmoq"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "She confirmed that the meeting would be online."
           }
         ]
       },
@@ -14945,164 +16695,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 15",
         "words": [
           {
-            "word": "Cruise",
-            "uz": "dengiz sayohati"
+            "word": "condition",
+            "uz": "shart; holat",
+            "pron": "kunDISHen",
+            "example": "If the condition is met, we will start."
           },
           {
-            "word": "Conditionals",
-            "uz": "shart gaplar"
+            "word": "consequence",
+            "uz": "oqibat",
+            "pron": "KANsikwens",
+            "example": "If you study hard, the consequence will be success."
           },
           {
-            "word": "Express",
-            "uz": "ifodalamoq"
+            "word": "regret",
+            "uz": "afsuslanmoq",
+            "pron": "riGRET",
+            "example": "I wish I hadn't made that mistake."
           },
           {
-            "word": "Imaginary",
-            "uz": "xayoliy"
+            "word": "opportunity",
+            "uz": "imkoniyat",
+            "pron": "apperTYUUniti",
+            "example": "If I had the opportunity, I would travel the world."
           },
           {
-            "word": "Improbable",
-            "uz": "haqiqatga yaqin bo'lmagan"
+            "word": "unless",
+            "uz": "agar ... bo'lmasa",
+            "pron": "unLES",
+            "example": "Unless you hurry, we will miss the bus."
           },
           {
-            "word": "Complain",
-            "uz": "shikoyat qilmoq"
+            "word": "provided",
+            "uz": "sharti bilan",
+            "pron": "pruVAYDid",
+            "example": "I'll help you, provided that you help me too."
           },
           {
-            "word": "Candles",
-            "uz": "shamlar"
+            "word": "suppose",
+            "uz": "faraz qilmoq",
+            "pron": "suPOHZ",
+            "example": "Suppose you won the lottery – what would you do?"
           },
           {
-            "word": "Robbing",
-            "uz": "talash / o'g'irlik"
+            "word": "imagine",
+            "uz": "tasavvur qilmoq",
+            "pron": "iMEJin",
+            "example": "Imagine if you could fly – where would you go?"
           },
           {
-            "word": "Rude",
-            "uz": "qo'pol"
+            "word": "outcome",
+            "uz": "natija",
+            "pron": "AWTkum",
+            "example": "If we work together, the outcome will be better."
           },
           {
-            "word": "Burn",
-            "uz": "yonmoq"
+            "word": "guarantee",
+            "uz": "kafolat bermoq",
+            "pron": "gerenTII",
+            "example": "If you study every day, I guarantee you will improve."
           },
           {
-            "word": "Power cut",
-            "uz": "elektr uzilishi"
+            "word": "deserve",
+            "uz": "loyiq bo'lmoq",
+            "pron": "diZERV",
+            "example": "If she works hard, she deserves to get the job."
           },
           {
-            "word": "Stamps",
-            "uz": "markalar"
+            "word": "risk",
+            "uz": "xavf",
+            "pron": "RISK",
+            "example": "If you take a risk, you might gain a great reward."
           },
           {
-            "word": "Grade",
-            "uz": "baho"
+            "word": "escape",
+            "uz": "qochmoq, saqlanmoq",
+            "pron": "esSKEYP",
+            "example": "If we leave now, we could escape the traffic."
           },
           {
-            "word": "Prompt",
-            "uz": "tezkor"
+            "word": "warn",
+            "uz": "ogohlantirmoq",
+            "pron": "WORN",
+            "example": "I would warn him if I knew the danger."
           },
           {
-            "word": "Airline",
-            "uz": "aviakompaniya"
+            "word": "advise",
+            "uz": "maslahat bermoq",
+            "pron": "edVAYZ",
+            "example": "If I were you, I would advise her to rest."
           },
           {
-            "word": "Strike",
-            "uz": "ish tashlash"
+            "word": "achieve",
+            "uz": "erishmoq",
+            "pron": "eCHIIV",
+            "example": "If I had studied harder, I would have achieved my goal."
           },
           {
-            "word": "Delay",
-            "uz": "kechikish"
+            "word": "fail",
+            "uz": "muvaffaqiyatsizlikka uchrash",
+            "pron": "FEYL",
+            "example": "If she hadn't tried, she would have failed."
           },
           {
-            "word": "Promotion",
-            "uz": "lavozim ko'tarilishi"
+            "word": "wish",
+            "uz": "orzu qilmoq",
+            "pron": "WISH",
+            "example": "I wish I lived closer to my family."
           },
           {
-            "word": "Ladder",
-            "uz": "narvon"
+            "word": "dream",
+            "uz": "orzu qilmoq",
+            "pron": "DRIIM",
+            "example": "She wishes she could travel the world someday."
           },
           {
-            "word": "Climb",
-            "uz": "tirmashib chiqmoq"
+            "word": "possible",
+            "uz": "mumkin, ehtimol",
+            "pron": "PAWsibl",
+            "example": "If it were possible, I would change the past."
           },
           {
-            "word": "Naughty",
-            "uz": "sho'x"
+            "word": "imaginary",
+            "uz": "xayoliy",
+            "pron": "iMEJineri",
+            "example": "An imaginary world would be very different."
           },
           {
-            "word": "Escape",
-            "uz": "qochib ketish"
+            "word": "realistic",
+            "uz": "real, haqiqiy",
+            "pron": "rieliSTIK",
+            "example": "If the plan were realistic, we would start it."
           },
           {
-            "word": "Purse",
-            "uz": "hamyon"
+            "word": "desperate",
+            "uz": "umidsiz; keskin",
+            "pron": "DESperit",
+            "example": "He was so desperate that he wished time would stop."
           },
           {
-            "word": "Drop",
-            "uz": "tushirib yubormoq"
+            "word": "fortunate",
+            "uz": "baxtli, omadli",
+            "pron": "FORchunet",
+            "example": "If only I were more fortunate in life."
           },
           {
-            "word": "Knocked",
-            "uz": "taqqillatilgan"
+            "word": "poverty",
+            "uz": "qashshoqlik",
+            "pron": "PAWverti",
+            "example": "If people had more jobs, poverty would decrease."
           },
           {
-            "word": "Accident",
-            "uz": "baxtsiz hodisa"
+            "word": "conflict",
+            "uz": "mojaro, ziddiyat",
+            "pron": "KANflikt",
+            "example": "If both sides cooperated, the conflict would end."
           },
           {
-            "word": "Path",
-            "uz": "yo'lak"
+            "word": "solution",
+            "uz": "yechim",
+            "pron": "suLUUshn",
+            "example": "If we all tried, we could find a solution."
           },
           {
-            "word": "Regret",
-            "uz": "afsuslanmoq"
+            "word": "environment",
+            "uz": "muhit",
+            "pron": "enVAYernment",
+            "example": "If everyone recycled, the environment would be cleaner."
           },
           {
-            "word": "Singular",
-            "uz": "birlik"
+            "word": "peaceful",
+            "uz": "tinch",
+            "pron": "PIISful",
+            "example": "She wishes the world were more peaceful."
           },
           {
-            "word": "Sore",
-            "uz": "og'riqli"
-          },
-          {
-            "word": "Throat",
-            "uz": "tomoq"
-          },
-          {
-            "word": "Luggage",
-            "uz": "yuk / bagaj"
-          },
-          {
-            "word": "Pavement",
-            "uz": "yo'lak"
-          },
-          {
-            "word": "Trumpet",
-            "uz": "karnay"
-          },
-          {
-            "word": "Bank",
-            "uz": "bank / qirg'oq"
-          },
-          {
-            "word": "Guests",
-            "uz": "mehmonlar"
-          },
-          {
-            "word": "Polished",
-            "uz": "sayqallangan"
-          },
-          {
-            "word": "Lawn",
-            "uz": "maysazor"
-          },
-          {
-            "word": "Threw",
-            "uz": "otib yubordi"
-          },
-          {
-            "word": "Maid",
-            "uz": "xizmatkor ayol"
+            "word": "honest",
+            "uz": "halol, to'g'ri",
+            "pron": "AWNist",
+            "example": "If everyone were honest, trust would be easy."
           }
         ]
       },
@@ -15111,164 +16881,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 16",
         "words": [
           {
-            "word": "Baker",
-            "uz": "nonvoy"
+            "word": "gradual",
+            "uz": "sekin-asta, bosqichma-bosqich",
+            "pron": "GREjul",
+            "example": "The improvement was more gradual than expected."
           },
           {
-            "word": "Cathedral",
-            "uz": "ibodatxona (sobor)"
+            "word": "dramatic",
+            "uz": "dramatik, keskin",
+            "pron": "dreMETik",
+            "example": "The change was more dramatic than last year."
           },
           {
-            "word": "Rebuilding",
-            "uz": "qayta qurish"
+            "word": "significant",
+            "uz": "muhim, sezilarli",
+            "pron": "sigNIFikent",
+            "example": "She made a more significant contribution than her colleague."
           },
           {
-            "word": "Necklace",
-            "uz": "marjon"
+            "word": "efficient",
+            "uz": "samarali",
+            "pron": "eFISHent",
+            "example": "The new machine is far more efficient than the old one."
           },
           {
-            "word": "Thick",
-            "uz": "qalin"
+            "word": "reliable",
+            "uz": "ishonchli",
+            "pron": "riLAYebl",
+            "example": "This brand is more reliable than cheaper alternatives."
           },
           {
-            "word": "Elegant",
-            "uz": "nafis"
+            "word": "flexible",
+            "uz": "moslashuvchan",
+            "pron": "FLEKsibl",
+            "example": "She is far more flexible than her colleagues."
           },
           {
-            "word": "Ostrich",
-            "uz": "tuyaqush"
+            "word": "accurate",
+            "uz": "aniq, to'g'ri",
+            "pron": "EKyurit",
+            "example": "The new test is more accurate than before."
           },
           {
-            "word": "Responsibly",
-            "uz": "mas'uliyat bilan"
+            "word": "creative",
+            "uz": "ijodkor",
+            "pron": "kriEYtiv",
+            "example": "She is the most creative student in the class."
           },
           {
-            "word": "Satisfactorily",
-            "uz": "qoniqarli darajada"
+            "word": "ambitious",
+            "uz": "maqsadli",
+            "pron": "emBISHus",
+            "example": "He is far more ambitious than his brother."
           },
           {
-            "word": "Narrow",
-            "uz": "tor"
+            "word": "determined",
+            "uz": "qat'iy, irodali",
+            "pron": "diTERmind",
+            "example": "She is the most determined athlete I have ever seen."
           },
           {
-            "word": "Intelligent",
-            "uz": "aqlli"
+            "word": "patient",
+            "uz": "sabotli",
+            "pron": "PEYsHent",
+            "example": "She is much more patient than her husband."
           },
           {
-            "word": "Crashed",
-            "uz": "to'qnashgan"
+            "word": "aggressive",
+            "uz": "tajovuzkor",
+            "pron": "eGRESiv",
+            "example": "That dog is less aggressive than it looks."
           },
           {
-            "word": "Fluent",
-            "uz": "ravon"
+            "word": "careless",
+            "uz": "beparvo",
+            "pron": "KERles",
+            "example": "He is more careless than any other driver I know."
           },
           {
-            "word": "Careless",
-            "uz": "e'tiborsiz"
+            "word": "considerate",
+            "uz": "e'tiborli, mulohazali",
+            "pron": "kunSIDerit",
+            "example": "She is by far the most considerate person here."
           },
           {
-            "word": "Proud",
-            "uz": "mag'rur"
+            "word": "optimistic",
+            "uz": "optimistik",
+            "pron": "APtimisTIK",
+            "example": "She is more optimistic than most people about the future."
           },
           {
-            "word": "Organised",
-            "uz": "tartibli"
+            "word": "pessimistic",
+            "uz": "pessimistik",
+            "pron": "PESimisTIK",
+            "example": "He is far more pessimistic than his partner."
           },
           {
-            "word": "Cheerfully",
-            "uz": "shodon"
+            "word": "rapidly",
+            "uz": "tez, shiddat bilan",
+            "pron": "REPidli",
+            "example": "Technology is advancing more rapidly than ever."
           },
           {
-            "word": "Appointments",
-            "uz": "uchrashuvlar"
+            "word": "gradually",
+            "uz": "asta-sekin",
+            "pron": "GREJuli",
+            "example": "She improved more gradually than her classmates."
           },
           {
-            "word": "Gently",
-            "uz": "mayin"
+            "word": "extremely",
+            "uz": "juda, haddan tashqari",
+            "pron": "ekSTRIIMLi",
+            "example": "The weather was extremely hot last summer."
           },
           {
-            "word": "Horrible",
-            "uz": "dahshatli"
+            "word": "relatively",
+            "uz": "nisbatan",
+            "pron": "RELetiVli",
+            "example": "The exam was relatively easier than last year."
           },
           {
-            "word": "Strongly",
-            "uz": "kuchli"
+            "word": "somewhat",
+            "uz": "biroz, bir oz",
+            "pron": "SUMwat",
+            "example": "The results were somewhat better than expected."
           },
           {
-            "word": "Softly",
-            "uz": "yumshoq"
+            "word": "barely",
+            "uz": "zo'rg'a, qiyinchilik bilan",
+            "pron": "BERli",
+            "example": "He barely passed the exam with 51%."
           },
           {
-            "word": "Cheap",
-            "uz": "arzon"
+            "word": "comparison",
+            "uz": "taqqoslash",
+            "pron": "kumPERisen",
+            "example": "In comparison to last year, sales are much higher."
           },
           {
-            "word": "Crystal",
-            "uz": "billur"
+            "word": "distinction",
+            "uz": "farq, ajralib turish",
+            "pron": "diSTINKshn",
+            "example": "There is a clear distinction between the two products."
           },
           {
-            "word": "Candlestick",
-            "uz": "shamdon"
+            "word": "superior",
+            "uz": "ustun, yuqori darajali",
+            "pron": "suPIRier",
+            "example": "This model is clearly superior to the previous one."
           },
           {
-            "word": "Inherit",
-            "uz": "meros qilib olmoq"
+            "word": "inferior",
+            "uz": "past darajali, zaif",
+            "pron": "inFIRier",
+            "example": "The old system was inferior to the current one."
           },
           {
-            "word": "Oval",
-            "uz": "oval"
+            "word": "feature",
+            "uz": "xususiyat; ko'rsatmoq",
+            "pron": "FIIcher",
+            "example": "The new phone has far more features than older models."
           },
           {
-            "word": "Generous",
-            "uz": "saxiy"
+            "word": "standard",
+            "uz": "standart, me'yor",
+            "pron": "STENderd",
+            "example": "These products meet a much higher standard."
           },
           {
-            "word": "Fireplace",
-            "uz": "kamin"
+            "word": "performance",
+            "uz": "ish ko'rsatkich; tomosha",
+            "pron": "perFORmens",
+            "example": "Her performance was significantly better than last time."
           },
           {
-            "word": "Cottage",
-            "uz": "dala hovli"
-          },
-          {
-            "word": "Silk",
-            "uz": "ipak"
-          },
-          {
-            "word": "Square",
-            "uz": "maydon / kvadrat"
-          },
-          {
-            "word": "Thai",
-            "uz": "Tailandlik"
-          },
-          {
-            "word": "Postcard",
-            "uz": "otkritka"
-          },
-          {
-            "word": "Direction",
-            "uz": "yo'nalish"
-          },
-          {
-            "word": "Destroyed",
-            "uz": "vayron qilingan"
-          },
-          {
-            "word": "Hamlet",
-            "uz": "kichik qishloq"
-          },
-          {
-            "word": "Issue",
-            "uz": "muammo / nashr"
-          },
-          {
-            "word": "Convenient",
-            "uz": "qulay"
-          },
-          {
-            "word": "Comparisons",
-            "uz": "qiyoslashlar"
+            "word": "outcome",
+            "uz": "natija",
+            "pron": "AWTkum",
+            "example": "The outcome was far more positive than we predicted."
           }
         ]
       },
@@ -15277,164 +17067,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 17",
         "words": [
           {
-            "word": "Arrangements",
-            "uz": "kelishuvlar"
+            "word": "abstract",
+            "uz": "mavhum, abstrakt",
+            "pron": "EBstrekt",
+            "example": "Love is an abstract noun that is difficult to define."
           },
           {
-            "word": "Belongs",
-            "uz": "tegishli bo'lmoq"
+            "word": "concrete",
+            "uz": "aniq, moddiy",
+            "pron": "KANkriit",
+            "example": "A car is a concrete noun you can see and touch."
           },
           {
-            "word": "Exhausted",
-            "uz": "juda charchagan"
+            "word": "countable",
+            "uz": "sanaladigan",
+            "pron": "KAWNtebl",
+            "example": "An apple is a countable noun – you can say 'two apples'."
           },
           {
-            "word": "Strange",
-            "uz": "g'alati"
+            "word": "uncountable",
+            "uz": "sanalmaydigan",
+            "pron": "unKAWNtebl",
+            "example": "Water is an uncountable noun – you don't say 'a water'."
           },
           {
-            "word": "Scary",
-            "uz": "qo'rqinchli"
+            "word": "definite",
+            "uz": "aniq, ma'lum",
+            "pron": "DEFinit",
+            "example": "Use the definite article 'the' for specific things."
           },
           {
-            "word": "Fortune-tellers",
-            "uz": "folbinlar"
+            "word": "indefinite",
+            "uz": "noaniq",
+            "pron": "inDEFinit",
+            "example": "Use 'a' or 'an' before an indefinite noun."
           },
           {
-            "word": "Roller-coaster",
-            "uz": "attraksion"
+            "word": "plural",
+            "uz": "ko'plik",
+            "pron": "PLURel",
+            "example": "The plural of 'child' is 'children'."
           },
           {
-            "word": "Entrance",
-            "uz": "kirish"
+            "word": "singular",
+            "uz": "birlik",
+            "pron": "SINGyuler",
+            "example": "In the singular form, we say 'one book'."
           },
           {
-            "word": "Doughnut",
-            "uz": "ponchik"
+            "word": "collective",
+            "uz": "jamlovchi",
+            "pron": "kuLEKtiv",
+            "example": "A flock is a collective noun used for birds."
           },
           {
-            "word": "Funfair",
-            "uz": "ko'ngilochar bog'"
+            "word": "proper",
+            "uz": "xos ism",
+            "pron": "PRAWper",
+            "example": "London is a proper noun and is always capitalised."
           },
           {
-            "word": "Octopus",
-            "uz": "sakkizoyoq"
+            "word": "compound",
+            "uz": "murakkab",
+            "pron": "KAMpawnd",
+            "example": "Toothbrush is a compound noun made of two words."
           },
           {
-            "word": "Appropriate",
-            "uz": "munosib"
+            "word": "institution",
+            "uz": "muassasa",
+            "pron": "inStiTYUUshen",
+            "example": "The United Nations is an international institution."
           },
           {
-            "word": "Prison",
-            "uz": "qamoqxona"
+            "word": "profession",
+            "uz": "kasb, mutaxassislik",
+            "pron": "pruFESHen",
+            "example": "She chose the profession of medicine."
           },
           {
-            "word": "Possessive",
-            "uz": "egalik"
+            "word": "species",
+            "uz": "tur (biologiya)",
+            "pron": "SPIIsheez",
+            "example": "The whale is a species that lives in the ocean."
           },
           {
-            "word": "Continent",
-            "uz": "qit'a"
+            "word": "phenomenon",
+            "uz": "hodisa",
+            "pron": "fiNAWminen",
+            "example": "The northern lights are a natural phenomenon."
           },
           {
-            "word": "Jungle",
-            "uz": "jungli"
+            "word": "currency",
+            "uz": "valyuta, pul birligi",
+            "pron": "KERensi",
+            "example": "The dollar is the currency used in the USA."
           },
           {
-            "word": "Ranges",
-            "uz": "tog' tizmalari"
+            "word": "concept",
+            "uz": "tushuncha",
+            "pron": "KANsept",
+            "example": "Freedom is an important concept in modern society."
           },
           {
-            "word": "State",
-            "uz": "shtat / davlat"
+            "word": "majority",
+            "uz": "ko'pchilik",
+            "pron": "meJAWriti",
+            "example": "The majority of people prefer a warm climate."
           },
           {
-            "word": "Nationality",
-            "uz": "millat"
+            "word": "minority",
+            "uz": "ozchilik",
+            "pron": "miNAWriti",
+            "example": "A minority of students chose the history class."
           },
           {
-            "word": "Specific",
-            "uz": "aniq"
+            "word": "gender",
+            "uz": "jins (grammatika)",
+            "pron": "JENder",
+            "example": "In French, nouns have a grammatical gender."
           },
           {
-            "word": "Stamps",
-            "uz": "markalar"
+            "word": "exception",
+            "uz": "istisno",
+            "pron": "eksSEPshn",
+            "example": "The plural of 'ox' is an exception – 'oxen'."
           },
           {
-            "word": "Envelope",
-            "uz": "konvert"
+            "word": "suffix",
+            "uz": "qo'shimcha (grammatika)",
+            "pron": "SUFiks",
+            "example": "Adding '-ness' creates a noun suffix."
           },
           {
-            "word": "Typist",
-            "uz": "mashinkada yozuvchi"
+            "word": "prefix",
+            "uz": "old qo'shimcha",
+            "pron": "PRIIfiks",
+            "example": "The prefix 'un-' means 'not'."
           },
           {
-            "word": "Consonant",
-            "uz": "undosh"
+            "word": "abstract noun",
+            "uz": "mavhum ot",
+            "pron": "EBstrekt NAWN",
+            "example": "Happiness is an abstract noun."
           },
           {
-            "word": "Vowel",
-            "uz": "unli"
+            "word": "material",
+            "uz": "material, moddiy",
+            "pron": "meTIRiel",
+            "example": "Wood is a material noun used in furniture."
           },
           {
-            "word": "Instead",
-            "uz": "o'rniga"
+            "word": "quantity",
+            "uz": "miqdor",
+            "pron": "KWANtiti",
+            "example": "A large quantity of water was needed."
           },
           {
-            "word": "Scissors",
-            "uz": "qaychi"
+            "word": "category",
+            "uz": "toifa, kategoriya",
+            "pron": "KETegori",
+            "example": "Animals fall into many different categories."
           },
           {
-            "word": "Pour",
-            "uz": "quymoq"
+            "word": "reference",
+            "uz": "havola, manba",
+            "pron": "REFerens",
+            "example": "He made no reference to the problem."
           },
           {
-            "word": "Tight",
-            "uz": "tor"
+            "word": "element",
+            "uz": "unsur, element",
+            "pron": "ELement",
+            "example": "Fire is one of the four classical elements."
           },
           {
-            "word": "Earrings",
-            "uz": "isirg'a"
-          },
-          {
-            "word": "Bacon",
-            "uz": "bekon"
-          },
-          {
-            "word": "Mirages",
-            "uz": "sarob"
-          },
-          {
-            "word": "Myth",
-            "uz": "afsona"
-          },
-          {
-            "word": "Suffix",
-            "uz": "suffiks"
-          },
-          {
-            "word": "Hen",
-            "uz": "tovuq"
-          },
-          {
-            "word": "Cockerel",
-            "uz": "xo'roz"
-          },
-          {
-            "word": "Refer",
-            "uz": "murojaat qilmoq"
-          },
-          {
-            "word": "Optician",
-            "uz": "ko'z shifokori"
-          },
-          {
-            "word": "Woollen",
-            "uz": "junli"
-          },
-          {
-            "word": "Hourglass",
-            "uz": "qumsoat"
+            "word": "structure",
+            "uz": "tuzilma; qurilish",
+            "pron": "STRUKcher",
+            "example": "The structure of English sentences follows S-V-O order."
           }
         ]
       },
@@ -15443,168 +17253,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 18",
         "words": [
           {
-            "word": "Camping",
-            "uz": "lagerda dam olish"
+            "word": "quantity",
+            "uz": "miqdor",
+            "pron": "KWANtiti",
+            "example": "There is a large quantity of sugar in this cake."
           },
           {
-            "word": "Wreck",
-            "uz": "halokat"
+            "word": "supply",
+            "uz": "ta'minlashmoq; ta'minot",
+            "pron": "suPLAY",
+            "example": "The store has a good supply of fresh vegetables."
           },
           {
-            "word": "Terrible",
-            "uz": "dahshatli"
+            "word": "demand",
+            "uz": "talab qilmoq; talab",
+            "pron": "diMEND",
+            "example": "There is a lot of demand for English teachers."
           },
           {
-            "word": "Eventually",
-            "uz": "oxir-oqibat"
+            "word": "resource",
+            "uz": "manba, resurs",
+            "pron": "RIIsors",
+            "example": "There aren't many natural resources in the desert."
           },
           {
-            "word": "Voyage",
-            "uz": "dengiz sayohati"
+            "word": "poverty",
+            "uz": "qashshoqlik",
+            "pron": "PAWverti",
+            "example": "There is too much poverty in many parts of the world."
           },
           {
-            "word": "Unsinkable",
-            "uz": "cho'kmaydigan"
+            "word": "pollution",
+            "uz": "ifloslanish",
+            "pron": "puLUUshn",
+            "example": "There is a lot of pollution in big cities."
           },
           {
-            "word": "Passenger",
-            "uz": "yo'lovchi"
+            "word": "traffic",
+            "uz": "avtomobil harakati",
+            "pron": "TREFik",
+            "example": "There is too much traffic in the city center."
           },
           {
-            "word": "Proposal",
-            "uz": "taklif"
+            "word": "noise",
+            "uz": "shovqin",
+            "pron": "NOYZ",
+            "example": "There is so much noise that I can't concentrate."
           },
           {
-            "word": "Struck",
-            "uz": "urildi"
+            "word": "space",
+            "uz": "joy; fazo",
+            "pron": "SPEYS",
+            "example": "There isn't much space in this small apartment."
           },
           {
-            "word": "Almost",
-            "uz": "deyarli"
+            "word": "evidence",
+            "uz": "dalil",
+            "pron": "EVidens",
+            "example": "There is a lot of evidence that he is guilty."
           },
           {
-            "word": "Spare",
-            "uz": "ortiqcha"
+            "word": "progress",
+            "uz": "taraqqiyot, rivojlanish",
+            "pron": "PRAWgres",
+            "example": "She has made a lot of progress in her studies."
           },
           {
-            "word": "Reception",
-            "uz": "qabulxona"
+            "word": "effort",
+            "uz": "harakat, sa'y",
+            "pron": "EFert",
+            "example": "He puts a lot of effort into his work."
           },
           {
-            "word": "Spoonful",
-            "uz": "bir qoshiq"
+            "word": "damage",
+            "uz": "zarar",
+            "pron": "DEMij",
+            "example": "There is a lot of damage to the building after the flood."
           },
           {
-            "word": "Omit",
-            "uz": "tushirib qoldirmoq"
+            "word": "waste",
+            "uz": "isrof qilmoq; chiqindi",
+            "pron": "WEYST",
+            "example": "There is too much food waste in restaurants."
           },
           {
-            "word": "Affirmative",
-            "uz": "tasdiq"
+            "word": "knowledge",
+            "uz": "bilim",
+            "pron": "NAWlij",
+            "example": "She has a lot of knowledge about history."
           },
           {
-            "word": "Interrogative",
-            "uz": "so'roq"
+            "word": "experience",
+            "uz": "tajriba",
+            "pron": "ekSPIRiens",
+            "example": "He doesn't have much experience in teaching."
           },
           {
-            "word": "Prompt",
-            "uz": "tezkor"
+            "word": "equipment",
+            "uz": "uskuna, jihozlar",
+            "pron": "eKWIPment",
+            "example": "We don't have much equipment in the lab."
           },
           {
-            "word": "Licence",
-            "uz": "guvohnoma"
+            "word": "furniture",
+            "uz": "mebel",
+            "pron": "FERnicHer",
+            "example": "There isn't much furniture in the new apartment."
           },
           {
-            "word": "Thirsty",
-            "uz": "chanqagan"
+            "word": "luggage",
+            "uz": "bagaj",
+            "pron": "LUGij",
+            "example": "She has too much luggage for one flight."
           },
           {
-            "word": "Handsome",
-            "uz": "kelishgan"
+            "word": "cash",
+            "uz": "naqd pul",
+            "pron": "KESH",
+            "example": "I don't have much cash, only a credit card."
           },
           {
-            "word": "Cancelled",
-            "uz": "bekor qilingan"
+            "word": "advice",
+            "uz": "maslahat",
+            "pron": "edVAYS",
+            "example": "She gave me a lot of advice about the job interview."
           },
           {
-            "word": "Authors",
-            "uz": "mualliflar"
+            "word": "information",
+            "uz": "ma'lumot",
+            "pron": "inforMEYshn",
+            "example": "There is a lot of information on the internet."
           },
           {
-            "word": "Blouses",
-            "uz": "bluzkalar"
+            "word": "entertainment",
+            "uz": "ko'ngil ochish",
+            "pron": "enterTEYNment",
+            "example": "There isn't much entertainment in this village."
           },
           {
-            "word": "Dial",
-            "uz": "raqam termoq"
+            "word": "opportunity",
+            "uz": "imkoniyat",
+            "pron": "apperTYUUniti",
+            "example": "There are many opportunities for young people today."
           },
           {
-            "word": "Binoculars",
-            "uz": "durbin"
+            "word": "challenge",
+            "uz": "muammo, qiyinchilik",
+            "pron": "CHELinj",
+            "example": "There are many challenges in learning a new language."
           },
           {
-            "word": "Hardly",
-            "uz": "zo'rg'a"
+            "word": "solution",
+            "uz": "yechim",
+            "pron": "suLUUshn",
+            "example": "Are there any solutions to this problem?"
           },
           {
-            "word": "Puppy",
-            "uz": "kuchukcha"
+            "word": "option",
+            "uz": "variant, tanlov",
+            "pron": "AWPshn",
+            "example": "There aren't many options left for us."
           },
           {
-            "word": "Actually",
-            "uz": "aslida"
+            "word": "complaint",
+            "uz": "shikoyat",
+            "pron": "kumPLEYNT",
+            "example": "There were many complaints about the service."
           },
           {
-            "word": "Sweep",
-            "uz": "supurmoq"
+            "word": "benefit",
+            "uz": "foyda, afzallik",
+            "pron": "BENifit",
+            "example": "There are a lot of benefits to exercise."
           },
           {
-            "word": "Armstrong",
-            "uz": "Armstrong"
-          },
-          {
-            "word": "Sponge",
-            "uz": "shimgich"
-          },
-          {
-            "word": "Shell",
-            "uz": "chig'anoq"
-          },
-          {
-            "word": "Bucket",
-            "uz": "paqir"
-          },
-          {
-            "word": "Crayon",
-            "uz": "rangli qalam"
-          },
-          {
-            "word": "Greengrocer",
-            "uz": "sabzavot sotuvchi"
-          },
-          {
-            "word": "Ambulance",
-            "uz": "tez yordam"
-          },
-          {
-            "word": "Ceiling",
-            "uz": "shift"
-          },
-          {
-            "word": "Crawling",
-            "uz": "emaklash"
-          },
-          {
-            "word": "Recognise",
-            "uz": "tanimoq"
-          },
-          {
-            "word": "Ancient",
-            "uz": "qadimiy"
-          },
-          {
-            "word": "Presenter",
-            "uz": "boshlovchi"
+            "word": "risk",
+            "uz": "xavf",
+            "pron": "RISK",
+            "example": "There are some risks involved in this plan."
           }
         ]
       },
@@ -15613,164 +17439,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 19",
         "words": [
           {
-            "word": "Cruise",
-            "uz": "dengiz sayohati"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "She passed the exam, didn't she?"
           },
           {
-            "word": "Conditionals",
-            "uz": "shart gaplar"
+            "word": "doubt",
+            "uz": "shubha, shubhalanmoq",
+            "pron": "DAWT",
+            "example": "He isn't coming, is he? I have my doubts."
           },
           {
-            "word": "Imaginary",
-            "uz": "xayoliy"
+            "word": "clarify",
+            "uz": "aniqlashtirmoq",
+            "pron": "KLERifay",
+            "example": "Could you clarify what you mean by that?"
           },
           {
-            "word": "Promotion",
-            "uz": "lavozim ko'tarilishi"
+            "word": "assume",
+            "uz": "taxmin qilmoq",
+            "pron": "eSYUUM",
+            "example": "You have already eaten, haven't you?"
           },
           {
-            "word": "Ladder",
-            "uz": "narvon"
+            "word": "verify",
+            "uz": "tekshirmoq, tasdiqlamoq",
+            "pron": "VERifay",
+            "example": "He can speak French, can't he? Let me verify."
           },
           {
-            "word": "Accident",
-            "uz": "baxtsiz hodisa"
+            "word": "deny",
+            "uz": "inkor qilmoq",
+            "pron": "diNAY",
+            "example": "She didn't take it, did she?"
           },
           {
-            "word": "Regret",
-            "uz": "afsuslanmoq"
+            "word": "wonder",
+            "uz": "ajablanmoq; qiziquv",
+            "pron": "WUNder",
+            "example": "Do you know why she left so quickly?"
           },
           {
-            "word": "Luggage",
-            "uz": "yuk"
+            "word": "inquire",
+            "uz": "so'rashmoq",
+            "pron": "inKWAYR",
+            "example": "May I inquire where you are going?"
           },
           {
-            "word": "Pavement",
-            "uz": "yo'lak"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "They were late, weren't they?"
           },
           {
-            "word": "Exact",
-            "uz": "aniq"
+            "word": "agree",
+            "uz": "rozilashmoq",
+            "pron": "eGRII",
+            "example": "It's a beautiful day, isn't it? Do you agree?"
           },
           {
-            "word": "Difference",
-            "uz": "farq"
+            "word": "assert",
+            "uz": "ta'kidlamoq",
+            "pron": "eSERT",
+            "example": "He is the best player, isn't he? I can assert that."
           },
           {
-            "word": "According to",
-            "uz": "ga binoan"
+            "word": "disagree",
+            "uz": "rozi bo'lmaslik",
+            "pron": "disagRII",
+            "example": "You didn't enjoy the film, did you?"
           },
           {
-            "word": "Previous",
-            "uz": "oldingi"
+            "word": "protest",
+            "uz": "e'tiroz bildirmoq",
+            "pron": "PROHtest",
+            "example": "It's not fair, is it? She protested the decision."
           },
           {
-            "word": "Damage",
-            "uz": "shikast yetmoq"
+            "word": "suspect",
+            "uz": "gumon qilmoq",
+            "pron": "SUSspekt",
+            "example": "He hasn't told you the truth, has he?"
           },
           {
-            "word": "Refuse",
-            "uz": "rad etmoq"
+            "word": "expect",
+            "uz": "kutmoq",
+            "pron": "ekSPEKT",
+            "example": "They will arrive on time, won't they? I expect so."
           },
           {
-            "word": "Warn",
-            "uz": "ogohlantirish"
+            "word": "notice",
+            "uz": "e'tibor bermoq",
+            "pron": "NOHtis",
+            "example": "You noticed her leave, didn't you?"
           },
           {
-            "word": "Dangerous",
-            "uz": "xavfli"
+            "word": "recall",
+            "uz": "eslamoq",
+            "pron": "riKAWL",
+            "example": "We met before, didn't we? I can't quite recall."
           },
           {
-            "word": "Unless",
-            "uz": "agar bo'lmasa"
+            "word": "confirm",
+            "uz": "tasdiqlashmoq",
+            "pron": "kunFERM",
+            "example": "The meeting is at nine, isn't it?"
           },
           {
-            "word": "Disappointed",
-            "uz": "xafa bo'lgan"
+            "word": "emphasize",
+            "uz": "urg'u bermoq, ta'kidlamoq",
+            "pron": "EMfesayz",
+            "example": "He did win the race, didn't he? Let me emphasize that."
           },
           {
-            "word": "Alleviate",
-            "uz": "yengillashtirmoq"
+            "word": "obvious",
+            "uz": "aniq, ravshan",
+            "pron": "AWBvies",
+            "example": "It's obvious, isn't it? Everyone can see it."
           },
           {
-            "word": "Ambiguous",
-            "uz": "noaniq"
+            "word": "polite",
+            "uz": "odobli, muloyim",
+            "pron": "puLAYT",
+            "example": "Questions tags are a polite way to check information."
           },
           {
-            "word": "Maintain",
-            "uz": "saqlamoq"
+            "word": "formal",
+            "uz": "rasmiy",
+            "pron": "FORml",
+            "example": "In formal English, we avoid contractions in question tags."
           },
           {
-            "word": "Arbitrary",
-            "uz": "tasodifiy"
+            "word": "conversational",
+            "uz": "suhbatli",
+            "pron": "kunVERseyshnel",
+            "example": "Question tags are very common in conversational English."
           },
           {
-            "word": "Coherent",
-            "uz": "izchil"
+            "word": "intonation",
+            "uz": "intonatsiya",
+            "pron": "intoNEYshn",
+            "example": "Rising intonation in a tag means you are genuinely asking."
           },
           {
-            "word": "Crucial",
-            "uz": "juda muhim"
+            "word": "rhetorical",
+            "uz": "ritorik (javob kutilmagan)",
+            "pron": "riTAWrikl",
+            "example": "She is brilliant, isn't she? That was a rhetorical question."
           },
           {
-            "word": "Dilemma",
-            "uz": "mushkul vaziyat"
+            "word": "indirect",
+            "uz": "bilvosita, egri",
+            "pron": "indiREKT",
+            "example": "Could you tell me where the station is?"
           },
           {
-            "word": "Eliminate",
-            "uz": "yo'q qilmoq"
+            "word": "embedded",
+            "uz": "ichki (gap)",
+            "pron": "emBEDid",
+            "example": "Do you know when the train leaves?"
           },
           {
-            "word": "Emphasize",
-            "uz": "ta'kidlamoq"
+            "word": "statement",
+            "uz": "bayonot, gap",
+            "pron": "STEYTment",
+            "example": "He works here, doesn't he? That is a statement with a tag."
           },
           {
-            "word": "Enormous",
-            "uz": "juda katta"
+            "word": "negative",
+            "uz": "inkor, manfiy",
+            "pron": "NEGetiv",
+            "example": "She can't drive, can she? The main clause is negative."
           },
           {
-            "word": "Explicit",
-            "uz": "aniq ifodalangan"
-          },
-          {
-            "word": "Accurate",
-            "uz": "aniq"
-          },
-          {
-            "word": "Adaptable",
-            "uz": "moslashuvchan"
-          },
-          {
-            "word": "Efficient",
-            "uz": "samarali"
-          },
-          {
-            "word": "Anticipate",
-            "uz": "oldindan kutmoq"
-          },
-          {
-            "word": "Assessment",
-            "uz": "baholash"
-          },
-          {
-            "word": "Available",
-            "uz": "mavjud"
-          },
-          {
-            "word": "Awareness",
-            "uz": "xabardorlik"
-          },
-          {
-            "word": "Challenge",
-            "uz": "qiyinchilik"
-          },
-          {
-            "word": "Clarify",
-            "uz": "aniqlashtirmoq"
-          },
-          {
-            "word": "Commitment",
-            "uz": "majburiyat"
+            "word": "affirmative",
+            "uz": "tasdiq, ijobiy",
+            "pron": "eFERmetiv",
+            "example": "He speaks English well, doesn't he? The clause is affirmative."
           }
         ]
       },
@@ -15779,164 +17625,184 @@ export const VOCAB_PACKS_EXTRA = [
         "title": "Unit 20",
         "words": [
           {
-            "word": "Acquire",
-            "uz": "qo'lga kiritmoq"
+            "word": "despite",
+            "uz": "qaramay",
+            "pron": "diSPAYT",
+            "example": "Despite the rain, they went for a walk."
           },
           {
-            "word": "Achieve",
-            "uz": "erishmoq"
+            "word": "although",
+            "uz": "garchi, ammo",
+            "pron": "awlDOH",
+            "example": "Although she was tired, she finished her work."
           },
           {
-            "word": "Analyze",
-            "uz": "tahlil qilmoq"
+            "word": "however",
+            "uz": "biroq, ammo",
+            "pron": "hawEVer",
+            "example": "He worked hard; however, he didn't get a promotion."
           },
           {
-            "word": "Approach",
-            "uz": "yondashuv"
+            "word": "therefore",
+            "uz": "shuning uchun",
+            "pron": "THERfor",
+            "example": "She studied for weeks; therefore, she passed easily."
           },
           {
-            "word": "Assume",
-            "uz": "taxmin qilmoq"
+            "word": "furthermore",
+            "uz": "bundan tashqari",
+            "pron": "FERdermore",
+            "example": "The hotel is clean; furthermore, the staff is very kind."
           },
           {
-            "word": "Challenge",
-            "uz": "qiyinchilik"
+            "word": "moreover",
+            "uz": "bundan ham ko'proq",
+            "pron": "morOHver",
+            "example": "She is talented; moreover, she works extremely hard."
           },
           {
-            "word": "Contribute",
-            "uz": "hissa qo'shmoq"
+            "word": "nevertheless",
+            "uz": "shunga qaramay",
+            "pron": "nevertheLES",
+            "example": "It was raining; nevertheless, they continued."
           },
           {
-            "word": "Environment",
-            "uz": "atrof-muhit"
+            "word": "consequently",
+            "uz": "natijada",
+            "pron": "KANsikwentli",
+            "example": "He didn't study; consequently, he failed the test."
           },
           {
-            "word": "Opportunity",
-            "uz": "imkoniyat"
+            "word": "meanwhile",
+            "uz": "o'sha paytda, bir vaqtda",
+            "pron": "MIINwayL",
+            "example": "She cooked dinner; meanwhile, he set the table."
           },
           {
-            "word": "Interrupt",
-            "uz": "bezovta qilmoq"
+            "word": "whereas",
+            "uz": "holbuki",
+            "pron": "werEZ",
+            "example": "She is very outgoing, whereas her sister is shy."
           },
           {
-            "word": "Outcome",
-            "uz": "natija"
+            "word": "unless",
+            "uz": "agar ... bo'lmasa",
+            "pron": "unLES",
+            "example": "Unless you study, you will not pass."
           },
           {
-            "word": "Enhance",
-            "uz": "yaxshilamoq"
+            "word": "provided",
+            "uz": "sharti bilan",
+            "pron": "pruVAYDid",
+            "example": "I'll help, provided that you try your best."
           },
           {
-            "word": "Interpret",
-            "uz": "talqin qilmoq"
+            "word": "in spite of",
+            "uz": "qaramay",
+            "pron": "in SPAYT uv",
+            "example": "In spite of the cold, he went swimming."
           },
           {
-            "word": "Impact",
-            "uz": "ta'sir"
+            "word": "due to",
+            "uz": "sababli",
+            "pron": "DYUu tuu",
+            "example": "Due to bad weather, the match was cancelled."
           },
           {
-            "word": "Neglect",
-            "uz": "e'tiborsiz qoldirmoq"
+            "word": "owing to",
+            "uz": "sababli, tufayli",
+            "pron": "OHing tuu",
+            "example": "Owing to her effort, the project was a success."
           },
           {
-            "word": "Pursue",
-            "uz": "intilmoq"
+            "word": "as a result",
+            "uz": "natijada",
+            "pron": "ez e riZULT",
+            "example": "He trained every day; as a result, he won the race."
           },
           {
-            "word": "Strategy",
-            "uz": "strategiya"
+            "word": "in addition",
+            "uz": "bundan tashqari",
+            "pron": "in eDISHen",
+            "example": "She is a nurse; in addition, she teaches first aid."
           },
           {
-            "word": "Rely",
-            "uz": "tayanmoq"
+            "word": "on the other hand",
+            "uz": "boshqa tomondan",
+            "pron": "on tHe UDer HEND",
+            "example": "It's expensive; on the other hand, it's very durable."
           },
           {
-            "word": "Evidence",
-            "uz": "dalil"
+            "word": "in contrast",
+            "uz": "aksincha",
+            "pron": "in KANtrast",
+            "example": "In contrast to his brother, he is very quiet."
           },
           {
-            "word": "Evaluate",
-            "uz": "baholamoq"
+            "word": "as long as",
+            "uz": "... sharti bilan, modomiki",
+            "pron": "ez LAWNG ez",
+            "example": "I'll stay as long as you need me."
           },
           {
-            "word": "Attempt",
-            "uz": "urinmoq"
+            "word": "so that",
+            "uz": "... uchun (maqsad)",
+            "pron": "SOH thET",
+            "example": "She left early so that she could catch the bus."
           },
           {
-            "word": "Decision",
-            "uz": "qaror"
+            "word": "in order to",
+            "uz": "... uchun (maqsad)",
+            "pron": "in AWRder tuu",
+            "example": "He saved money in order to buy a laptop."
           },
           {
-            "word": "Responsible",
-            "uz": "mas'uliyatli"
+            "word": "by the time",
+            "uz": "... vaqtga qadar",
+            "pron": "bay the TAYM",
+            "example": "By the time she arrived, we had already left."
           },
           {
-            "word": "Eliminate",
-            "uz": "yo'q qilmoq"
+            "word": "no sooner",
+            "uz": "... cuanto",
+            "pron": "noh SUUner",
+            "example": "No sooner had she sat down than the phone rang."
           },
           {
-            "word": "Restrict",
-            "uz": "cheklamoq"
+            "word": "barely",
+            "uz": "zo'rg'a",
+            "pron": "BERli",
+            "example": "She had barely arrived when the meeting started."
           },
           {
-            "word": "Engage",
-            "uz": "jalb qilmoq"
+            "word": "throughout",
+            "uz": "davomida, butun mobaynida",
+            "pron": "THRUawt",
+            "example": "Throughout the year, she attended every class."
           },
           {
-            "word": "Obtain",
-            "uz": "qo'lga kiritmoq"
+            "word": "beyond",
+            "uz": "undan narida; tashqarida",
+            "pron": "beyAWND",
+            "example": "The park is just beyond the hill."
           },
           {
-            "word": "Preserve",
-            "uz": "saqlamoq"
+            "word": "within",
+            "uz": "ichida, doirasida",
+            "pron": "wiTHIN",
+            "example": "Please reply within two working days."
           },
           {
-            "word": "Shortage",
-            "uz": "yetishmovchilik"
+            "word": "regarding",
+            "uz": "haqida, bo'yicha",
+            "pron": "riGARding",
+            "example": "She sent an email regarding the meeting."
           },
           {
-            "word": "Emphasize",
-            "uz": "ta'kidlamoq"
-          },
-          {
-            "word": "Accomplish",
-            "uz": "muvaffaqiyatga erishmoq"
-          },
-          {
-            "word": "Adapt",
-            "uz": "moslashmoq"
-          },
-          {
-            "word": "Severe",
-            "uz": "jiddiy"
-          },
-          {
-            "word": "Prediction",
-            "uz": "taxmin"
-          },
-          {
-            "word": "Pollution",
-            "uz": "ifloslanish"
-          },
-          {
-            "word": "Awareness",
-            "uz": "xabardorlik"
-          },
-          {
-            "word": "Efficient",
-            "uz": "samarali"
-          },
-          {
-            "word": "Significant",
-            "uz": "muhim"
-          },
-          {
-            "word": "Essential",
-            "uz": "zarur"
-          },
-          {
-            "word": "Prevent",
-            "uz": "oldini olmoq"
+            "word": "apart from",
+            "uz": "dan tashqari",
+            "pron": "ePART from",
+            "example": "Apart from English, she speaks French and German."
           }
         ]
       }
