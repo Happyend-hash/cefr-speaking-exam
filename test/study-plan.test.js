@@ -133,3 +133,11 @@ test('reading (A2 and B1): 36 stories each, 3 a week, the same 10-question tests
   }
   assert.equal(storiesOf('B2').length, 0, 'B2 reading is a class mock (teacher %)');
 });
+
+test('the Kurs space (2026-12-06): off for everyone but the test profile until COURSE_SPACE_ALL=1', async () => {
+  const { courseSpaceOn } = await import('../services/StudyPlan.js');
+  assert.equal(await courseSpaceOn(null), false);
+  assert.equal(await courseSpaceOn(student({ accountEmail: '' })), false, 'no linked Gmail, no Kurs');
+  process.env.COURSE_SPACE_ALL = '1';
+  try { assert.equal(await courseSpaceOn(student({ accountEmail: '' })), true); } finally { delete process.env.COURSE_SPACE_ALL; }
+});

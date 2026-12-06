@@ -45,6 +45,17 @@ async function testProfileEmails() {
 }
 export const forgetTestProfiles = () => { testEmails = { at: 0, set: new Set() }; };
 
+/**
+ * The course students' own space ("Kurs", 2026-12-06, COURSE-DASHBOARD.md):
+ * Jamshid's test profile only until he rolls it out (COURSE_SPACE_ALL=1).
+ * Narrower than the study-plan pilot on purpose: pilot students keep today's site.
+ */
+export async function courseSpaceOn(student) {
+  if (!student) return false;
+  if (process.env.COURSE_SPACE_ALL === '1') return true;
+  return Boolean(student.accountEmail) && (await testProfileEmails()).has(student.accountEmail);
+}
+
 export async function isPilot(student) {
   if (!student) return false;
   if (process.env.STUDY_PLAN_ALL === '1' || student.studyPlan) return true;

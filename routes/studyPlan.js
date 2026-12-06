@@ -5,8 +5,8 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
-import { dayOf } from '../services/ParentPortal.js';
+import { isPilot, courseSpaceOn, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
 
@@ -21,6 +21,34 @@ router.get('/me', async (req, res, next) => {
     const student = await linkedCourseStudent(req.user.id);
     if (!student || !(await isPilot(student))) return res.json({ success: true, data: { pilot: false } });
     res.json({ success: true, data: await progress(student, { userId: req.user.id }) });
+  } catch (error) { next(error); }
+});
+
+/**
+ * The course student's own dashboard ("Kurs", 2026-12-06): the same picture
+ * the parents' page shows of the child — homework results, attendance,
+ * payment, vocabulary units, the level's monthly ranking (names, levels and
+ * percents only) — plus their study plan when they are in the pilot.
+ * GET /api/plan/course → { enabled: false } for everyone else.
+ */
+router.get('/course', async (req, res, next) => {
+  try {
+    const student = await linkedCourseStudent(req.user.id);
+    if (!student || !(await courseSpaceOn(student))) return res.json({ success: true, data: { enabled: false } });
+    const sameLevel = await CourseStudent.find({ active: true, removedAt: null, level: student.level }).select('name level active results');
+    const board = leaderboard(sameLevel, student.level, monthOf());
+    const me = String(student._id);
+    const { id, ...view } = dashboard(student);
+    res.json({
+      success: true,
+      data: {
+        enabled: true,
+        ...view,
+        vocab: vocabSummary(student, (await unitsPerLevel())[student.level], student.level, (await booksPerLevel())[student.level]),
+        leaderboard: { ...board, rows: board.rows.map(({ id: rowId, ...r }) => ({ ...r, self: rowId === me })) },
+        plan: (await isPilot(student)) ? await progress(student, { userId: req.user.id }) : null
+      }
+    });
   } catch (error) { next(error); }
 });
 

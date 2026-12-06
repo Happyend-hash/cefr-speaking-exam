@@ -330,7 +330,9 @@
     // Leaving the briefing by the nav rather than its own button would
     // otherwise leave the microphone open and the recording light on.
     stopMicCheck();
-    setState({ screen: 'dashboard', loading: true, error: '' });
+    // The Kurs space (2026-12-06): a course student whose space is Kurs lands there.
+    const kursFirst = store.get('kursHint') === '1' && currentSpace() === 'kurs' && state.user?.role === 'student';
+    setState({ screen: kursFirst ? 'kurs' : 'dashboard', loading: true, error: '' });
     loadUnread();
     try {
       const [exams, history, profile] = await Promise.all([
@@ -345,7 +347,9 @@
         // Prices for the "Narxlar va Premium" card.
         api('/payment/packages').then(d => { state.prices = d; }).catch(() => {}),
         // The study plan ("Mening rejam", 2026-12-01): pilot students only.
-        api('/plan/me').then(d => { state.plan = d; }).catch(() => {})
+        api('/plan/me').then(d => { state.plan = d; }).catch(() => {}),
+        // The Kurs space: only accounts the server turns it on for.
+        state.user?.role === 'student' ? loadCourse() : null
       ]);
       // Premium and the picture come with the profile: the avatar in the
       // top bar and the Profil tab both use them.
@@ -354,7 +358,10 @@
       // the server says now (e.g. verification switched off) and not from
       // whatever was true at sign-in.
       if (profile?.user) store.set('user', JSON.stringify(profile.user));
+      // Kurs or Imtihon home, now that we know whether this account has the Kurs space.
+      const home = state.screen === 'dashboard' && inKurs() ? 'kurs' : state.screen === 'kurs' && !inKurs() ? 'dashboard' : state.screen;
       setState({
+        screen: home,
         exams,
         history,
         stats: profile?.stats || null,
@@ -8549,7 +8556,7 @@
     else if (s === 'materials') { p.folder = mt.folder || null; p.section = mt.section || ''; }
     else if (s === 'dm') p.id = so.withId;
     else if (s === 'person') p.id = so.personId;
-    else if (s === 'plan') p.sec = state.planSec || 'vocab';
+    else if (s === 'plan' || s === 'kurs-hw') p.sec = state.planSec || 'vocab';
     else if (s === 'story') p.n = state.story?.n || null;
     else if (s === 'plan-speak') p.part = spk.part || null;
     else if (s === 'video') p.n = state.video?.n || null;
@@ -8557,7 +8564,7 @@
     return p;
   }
 
-  const navIsRoot = p => ['dashboard', 'social', 'rank', 'profile', 'writing'].includes(p.screen)
+  const navIsRoot = p => ['dashboard', 'social', 'rank', 'profile', 'writing', 'kurs', 'kurs-hw', 'kurs-res'].includes(p.screen)
     || (p.screen === 'materials' && !p.folder)
     || (p.screen === 'mocks' && p.folder === 'speaking')
     || (p.screen === 'speak' && !p.room);
@@ -8614,6 +8621,8 @@
     if (state.screen === 'writing-exam') saveWritingNow();
     switch (p.screen) {
       case 'dashboard': return loadDashboard();
+      case 'kurs': case 'kurs-res': return openKurs(p.screen);
+      case 'kurs-hw': return openKursHw(p.sec);
       case 'mocks': return go('mocks', { folder: p.folder || 'speaking' });
       case 'parts': return openParts(p.part);
       case 'result': return p.id ? openResult(p.id) : go('results');
@@ -8664,7 +8673,8 @@
     const prev = nav.stack.pop();
     if (prev) return navRestore(prev);
     // Nothing remembered (e.g. opened from a notification): Home first, then out.
-    if (state.screen !== 'dashboard') { nav.restoring = { screen: 'dashboard', until: Date.now() + 6000 }; loadDashboard(); }
+    if (inKurs() && state.screen !== 'kurs') { nav.restoring = { screen: 'kurs', until: Date.now() + 6000 }; return openKurs('kurs'); }
+    if (!inKurs() && state.screen !== 'dashboard') { nav.restoring = { screen: 'dashboard', until: Date.now() + 6000 }; loadDashboard(); }
   });
 
   /** The ← arrow at the top. */
@@ -8674,6 +8684,7 @@
     if (nav.stack.length) { try { history.back(); return; } catch { /* below */ } }
     const prev = nav.stack.pop();
     if (prev) return navRestore(prev);
+    if (inKurs()) { nav.restoring = { screen: 'kurs', until: Date.now() + 6000 }; return openKurs('kurs'); }
     nav.restoring = { screen: 'dashboard', until: Date.now() + 6000 };
     loadDashboard();
   }
@@ -8707,7 +8718,15 @@
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: ['profile', 'delete-account', 'results', 'result', 'writing-result', 'install', 'inbox', 'support', 'wall', 'my-results'] }
   ];
-  const currentTab = () => TABS.find(t => t.screens.includes(state.screen))?.id || '';
+  // The Kurs space (2026-12-06) has its own four places; Profil is shared.
+  const KTABS = [
+    { id: 'k-home', go: 'kurs', label: 'Asosiy', icon: 'home', screens: ['kurs'] },
+    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video'] },
+    { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res'] },
+    { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
+  ];
+  const activeTabs = () => (inKurs() ? KTABS : TABS);
+  const currentTab = () => activeTabs().find(t => t.screens.includes(state.screen))?.id || '';
   const isStudentShell = () => Boolean(state.user) && state.user.role !== 'admin';
 
   /**
@@ -8796,16 +8815,18 @@
     // answer, so canLeave() gates the whole set rather than some of it.
     const tab = currentTab();
     const links = canLeave()
-      ? TABS.map(t => `<button class="nav-link ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>${t.label}${t.id === 'friends' && so.unread.total ? `<span class="nav-dot">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</button>`).join('')
+      ? activeTabs().map(t => `<button class="nav-link ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>${t.label}${t.id === 'friends' && so.unread.total ? `<span class="nav-dot">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</button>`).join('')
       : '';
     const me = { name: pr.state?.name || state.user.firstName || '', premium: pr.state?.active, avatar: pr.state?.avatar };
 
-    const pageTitle = tab && tab !== 'home' ? TABS.find(t => t.id === tab).label : '';
+    const sw = spaceSwitch();
+    const pageTitle = !sw && tab && tab !== 'home' ? activeTabs().find(t => t.id === tab).label : '';
     const back = navShowsArrow();
-    return `<nav class="nav nav-student ${pageTitle ? 'has-title' : ''} ${back ? 'has-back' : ''}">
+    return `<nav class="nav nav-student ${pageTitle ? 'has-title' : ''} ${back ? 'has-back' : ''} ${sw ? 'has-switch' : ''}">
       ${back ? `<button class="nav-back" data-nav-back aria-label="Orqaga" title="Orqaga">${icon('left')}</button>` : ''}
       ${brandMarkup()}
       ${pageTitle ? `<span class="nav-title">${pageTitle}</span>` : ''}
+      ${sw}
       <div class="nav-links nav-desktop">${links}</div>
       <div class="nav-right">
         ${canLeave() ? themeSwitch() : ''}
@@ -8822,7 +8843,7 @@
   function tabBarMarkup() {
     if (!showTabs()) return '';
     const tab = currentTab();
-    return `<nav class="tabbar" aria-label="Asosiy menyu">${TABS.map(t => `
+    return `<nav class="tabbar ${activeTabs() === KTABS ? 'is-kurs' : ''}" aria-label="Asosiy menyu">${activeTabs().map(t => `
       <button class="tab ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>
         <span class="tab-icon">${icon(t.icon)}${t.id === 'friends' && so.unread.total ? `<span class="tab-badge">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</span><span class="tab-label">${t.label}</span>
       </button>`).join('')}</nav>`;
@@ -8879,7 +8900,10 @@
       plan: planScreen,
       story: storyScreen,
       'plan-speak': planSpeakScreen,
-      video: videoScreen
+      video: videoScreen,
+      kurs: kursScreen,
+      'kurs-hw': kursHwScreen,
+      'kurs-res': kursResScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -10620,6 +10644,294 @@
       ${state.user?.role === 'student' ? `<button class="prof-delete-link" data-go="delete-account">${DEL_UZ.link}</button>` : ''}`;
   }
 
+  // ------------------------------------------------------------ Kurs (course students' own space)
+  //
+  // 2026-12-06, COURSE-DASHBOARD.md: a course student opens on "Kurs" — their
+  // homework, results, attendance and payment, nothing else — and reaches the
+  // rest of the site (mocks, Klub, Do'stlar, Reyting) through the "Imtihon"
+  // switch at the top. Only accounts the server turns it on for see any of it
+  // (GET /api/plan/course → enabled: Jamshid's test profile until roll-out).
+
+  const KS_UZ = {
+    kurs: 'Kurs', imtihon: 'Imtihon', switchLabel: 'Bo‘lim',
+    hello: name => (name ? `Salom, ${name}` : 'Salom'),
+    today: 'Bugungi vazifalar', todayDone: 'Bugungi vazifalar bajarildi — barakalla!',
+    overall: 'Umumiy natija', month: m => `${m} o‘rtacha`, rank: 'Reyting', rankOf: (r, n) => `${r} / ${n}`,
+    sections: 'Bo‘limlar', all: 'Hammasi', attendance: m => `Davomat · ${m}`, noLessons: 'Bu oy hali dars belgilanmagan.',
+    counts: (p, l, a) => `<b>${p}</b> keldi · <b>${l}</b> kechikdi · <b>${a}</b> kelmadi`,
+    paid: m => `${m} to‘langan`, partial: m => `${m}: qisman to‘langan`, due: m => `${m} uchun to‘lov 10-gacha`, overdue: m => `${m} uchun to‘lov qilinmagan`,
+    hwTitle: 'Vazifalar', resTitle: 'Natijalar', homework: 'Uy vazifalari', byTeacher: 'ustoz kiritgan', noHomework: 'Bu oyda hali natija yo‘q.',
+    units: 'Lug‘at unitlari', unitsAvg: v => `o‘rtacha ${v}%`, repeat: list => `Qayta takrorlang: ${list}`,
+    payments: 'To‘lovlar', ranking: 'Daraja reytingi', you: 'siz',
+    noPlan: 'Vazifalar ro‘yxati tez orada shu yerda bo‘ladi. Hozircha ustozingiz bergan vazifalarni bajaring.',
+    skills: { vocabulary: 'Lug‘at', grammar: 'Grammar', listening: 'Listening', reading: 'Reading', speaking: 'Speaking', writing: 'Writing' },
+    weekdays: ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'],
+    attPrev: 'Oldingi oylar'
+  };
+  const KS_PASS = 80;   // one pass mark for every homework (2026-12-06)
+
+  // Red below 50%, yellow up to the pass mark, green from it — blending (Jamshid, 2026-12-06).
+  const KS_STOPS = [[0, [229, 72, 77]], [42, [229, 72, 77]], [55, [240, 140, 26]], [68, [240, 180, 0]], [80, [88, 184, 74]], [90, [34, 168, 97]], [100, [34, 168, 97]]];
+  function pctRgb(p) {
+    const v = Math.max(0, Math.min(100, Number(p) || 0));
+    for (let i = 0; i < KS_STOPS.length - 1; i += 1) {
+      const [a, ca] = KS_STOPS[i]; const [b, cb] = KS_STOPS[i + 1];
+      if (v >= a && v <= b) { const k = b > a ? (v - a) / (b - a) : 0; return ca.map((x, j) => Math.round(x + (cb[j] - x) * k)); }
+    }
+    return KS_STOPS[KS_STOPS.length - 1][1];
+  }
+  const pctColor = p => `rgb(${pctRgb(p).join(',')})`;
+  const pctTint = (p, a = 0.16) => `rgba(${pctRgb(p).join(',')},${a})`;
+  /** The same colour as text: darker on the day theme, lighter on the night one. */
+  const ksInk = p => (currentTheme() === 'night' ? `rgb(${pctRgb(p).map(x => Math.round(x + (255 - x) * 0.25)).join(',')})` : `rgb(${pctRgb(p).map(x => Math.round(x * 0.62)).join(',')})`);
+  const ksPct = p => (p === null || p === undefined ? '—' : `${Math.round(p)}%`);
+  /** A bar that fills along the red → green scale, so its end is the colour of its %. */
+  const ksBar = p => {
+    const v = Math.max(0, Math.min(100, Math.round(Number(p) || 0)));
+    return `<span class="ks-bar" role="img" aria-label="${v}%"><span style="width:${v}%;background-size:${v ? (10000 / v).toFixed(1) : 100}% 100%"></span></span>`;
+  };
+  const ksRing = (p, size = 86) => {
+    const r = 44, c = 2 * Math.PI * r, v = p === null || p === undefined ? 0 : Math.max(0, Math.min(100, p));
+    return `<svg class="ks-ring" width="${size}" height="${size}" viewBox="0 0 104 104" role="img" aria-label="${KS_UZ.overall}: ${ksPct(p)}">
+      <circle cx="52" cy="52" r="${r}" class="ks-ring-bg"/>${p === null || p === undefined ? '' : `<circle cx="52" cy="52" r="${r}" fill="none" stroke="${pctColor(v)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${((c * v) / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 52 52)"/>`}
+      <text x="52" y="59" text-anchor="middle" style="fill:${p === null || p === undefined ? 'var(--ink-faint)' : ksInk(v)}">${ksPct(p)}</text></svg>`;
+  };
+  const ksMonthName = m => { const [y, mo] = String(m || '').split('-').map(Number); return mo ? UZ_MONTHS_LOWER[mo - 1] : ''; };
+  const ksCap = t => (t ? t.charAt(0).toUpperCase() + t.slice(1) : t);
+
+  const courseOn = () => Boolean(state.course?.enabled) && isStudentShell();
+  const currentSpace = () => (store.get('space') === 'imtihon' ? 'imtihon' : 'kurs');
+  const inKurs = () => courseOn() && currentSpace() === 'kurs';
+  const KURS_SCREENS = ['kurs', 'kurs-hw', 'kurs-res'];
+  /** The fresher of the two copies of the plan (a finished story or video refreshes state.plan). */
+  const ksPlan = () => (state.plan?.pilot ? state.plan : state.course?.plan || null);
+
+  /** The switch at the top: dark "Kurs", gold "Imtihon". */
+  const spaceSwitch = () => (courseOn() && canLeave()
+    ? `<div class="ks-switch" role="tablist" aria-label="${KS_UZ.switchLabel}">
+        <button type="button" role="tab" aria-selected="${inKurs()}" class="${inKurs() ? 'is-on' : ''}" data-space="kurs">${KS_UZ.kurs}</button>
+        <button type="button" role="tab" aria-selected="${!inKurs()}" class="${inKurs() ? '' : 'is-on is-gold'}" data-space="imtihon">${KS_UZ.imtihon}</button>
+      </div>`
+    : '');
+
+  async function loadCourse() {
+    try {
+      const d = await api('/plan/course');
+      state.course = d;
+      store.set('kursHint', d?.enabled ? '1' : '0');
+      if (d?.plan) state.plan = d.plan;
+    } catch { /* keep what we had */ }
+  }
+
+  async function openKurs(screen = 'kurs', patch = {}) {
+    go(screen, patch);
+    await loadCourse();
+    if (!inKurs()) return loadDashboard();
+    if (KURS_SCREENS.includes(state.screen)) render();
+  }
+  const openKursHw = sec => openKurs('kurs-hw', { planSec: sec || state.planSec || 'vocab' });
+
+  function ksTasks(p) {
+    const list = p?.today || [];
+    const done = list.filter(t => t.done).length;
+    if (!list.length) return `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.today}</h2></div><p class="muted">${KS_UZ.todayDone}</p></section>`;
+    return `<section class="card ks-card ks-today">
+      <div class="ks-h"><h2>${KS_UZ.today}</h2><span>${done} / ${list.length}</span></div>
+      ${list.map((t, i) => `<div class="ks-task ${t.done ? 'is-done' : ''}">
+        <span class="ks-dot" aria-hidden="true">${t.done ? icon('check') : ''}</span>
+        <span class="ks-task-t"><small>${esc(plSecName(t.section))}</small><b>${esc(t.title)}</b>${t.sub ? `<span>${esc(t.sub)}</span>` : ''}</span>
+        ${t.done ? '' : t.action && t.cta ? `<button class="btn btn-sm ${i === list.findIndex(x => !x.done) ? '' : 'btn-soft'}" data-plan-task="${i}">${esc(t.cta)}</button>` : ''}
+      </div>`).join('')}
+    </section>`;
+  }
+
+  /** The six sections: from the plan when there is one, else the teacher's latest mark of each skill. */
+  function ksSections(c) {
+    const p = ksPlan();
+    const rows = p?.sections?.length
+      ? p.sections.map(s => ({ key: s.key, name: s.name, pct: s.pct, sub: s.now || (s.coming || []).join(', ') || (s.active ? PL_UZ.noMarks : PL_UZ.soon) }))
+      : (c.skills || []).map(k => ({ key: null, name: KS_UZ.skills[k] || k, pct: c.latest?.[k] ?? null, sub: c.latest?.[k] === null || c.latest?.[k] === undefined ? PL_UZ.noMarks : KS_UZ.byTeacher }));
+    return `<section class="ks-block">
+      <div class="ks-h"><h2>${KS_UZ.sections}</h2>${p ? `<button class="ks-link" data-go="kurs-hw">${KS_UZ.all}</button>` : ''}</div>
+      <div class="ks-secs">${rows.map(r => `<${r.key ? 'button' : 'div'} class="ks-sec" ${r.key ? `data-kurs-sec="${esc(r.key)}"` : ''}>
+          <span class="ks-sec-top"><b>${esc(r.name)}</b><b style="color:${r.pct === null || r.pct === undefined ? 'var(--ink-faint)' : ksInk(r.pct)}">${ksPct(r.pct)}</b></span>
+          ${ksBar(r.pct)}<small>${esc(r.sub || '')}</small></${r.key ? 'button' : 'div'}>`).join('')}</div>
+    </section>`;
+  }
+
+  function ksAttendanceStrip(a) {
+    const m = ksMonthName(a?.month);
+    if (!a?.lessons) return `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.attendance(m)}</h2></div><p class="muted">${KS_UZ.noLessons}</p></section>`;
+    return `<button class="card ks-card ks-att" data-go="kurs-res">
+      <div class="ks-h"><h2>${KS_UZ.attendance(m)}</h2><b style="color:${ksInk(a.percent)}">${ksPct(a.percent)}</b></div>
+      <div class="ks-att-dots" aria-hidden="true">${a.days.map(d => `<span class="is-${esc(d.status)}"></span>`).join('')}</div>
+      <p>${KS_UZ.counts(a.present, a.late, a.absent)}</p></button>`;
+  }
+
+  function ksPayLine(pay) {
+    if (!pay) return '';
+    const m = ksCap(ksMonthName(pay.month));
+    const [cls, text] = pay.status === 'paid' || pay.status === 'advance' ? ['is-ok', KS_UZ.paid(m)]
+      : pay.status === 'partial' ? ['is-mid', KS_UZ.partial(m)]
+        : pay.overdue ? ['is-bad', KS_UZ.overdue(m)] : ['is-mid', KS_UZ.due(m)];
+    return `<div class="card ks-pay ${cls}"><span class="ks-pay-ic">${cls === 'is-ok' ? icon('check') : icon('clock')}</span><span><b>${esc(text)}</b>${pay.fee ? `<small>${esc(String(pay.fee.toLocaleString('ru-RU')))} so‘m${pay.paid && pay.status !== 'paid' ? ` · to‘langan ${esc(pay.paid.toLocaleString('ru-RU'))}` : ''}</small>` : ''}</span></div>`;
+  }
+
+  function kursScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const p = ksPlan();
+    const name = state.user?.nickname || state.user?.firstName || String(c.name || '').split(' ')[0];
+    const now = new Date();
+    const today = `${ksCap(KS_UZ.weekdays[now.getDay()])}, ${now.getDate()}-${UZ_MONTHS_LOWER[now.getMonth()]}`;
+    const me = c.leaderboard?.rows?.find(r => r.self);
+    const ranked = (c.leaderboard?.rows || []).filter(r => r.rank).length;
+    const overall = p ? p.overall : c.month?.percent ?? null;
+    return `<div class="ks">
+      <section class="ks-hello">
+        <p>${esc(today)}</p>
+        <h1>${esc(KS_UZ.hello(name))}</h1>
+        <div class="ks-chips"><span class="ks-chip is-ind">${esc(c.level)}${p ? ` · ${esc(String(p.month))}-oy / ${esc(String(p.months))}` : ''}</span>
+          ${p && p.onPlan !== null && p.onPlan !== undefined ? `<span class="ks-chip ${p.onPlan ? 'is-ok' : 'is-bad'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>` : ''}</div>
+      </section>
+      <div class="ks-grid">
+        ${p ? ksTasks(p) : `<section class="card ks-card"><p class="muted">${KS_UZ.noPlan}</p></section>`}
+        <button class="card ks-card ks-overall" data-go="kurs-res">
+          ${ksRing(overall)}
+          <span class="ks-overall-t"><b>${KS_UZ.overall}</b>
+            <span class="ks-stats">
+              <span><small>${esc(ksCap(KS_UZ.month(ksMonthName(c.attendance?.month || new Date().toISOString().slice(0, 7)))))}</small><b style="color:${c.month?.percent === null || c.month?.percent === undefined ? 'inherit' : ksInk(c.month.percent)}">${ksPct(c.month?.percent)}</b></span>
+              <span class="is-gold"><small>${KS_UZ.rank}</small><b>${me?.rank ? KS_UZ.rankOf(me.rank, ranked) : '—'}</b></span>
+            </span></span>
+        </button>
+      </div>
+      ${ksSections(c)}
+      <div class="ks-grid">
+        ${ksAttendanceStrip(c.attendance)}
+        ${ksPayLine(c.payment)}
+      </div>
+    </div>`;
+  }
+
+  function kursHwScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const p = ksPlan();
+    if (!p?.pilot || !p.sections?.length) return `<div class="ks"><div class="ks-page-h"><h1>${KS_UZ.hwTitle}</h1></div><section class="card ks-card"><p class="muted">${KS_UZ.noPlan}</p></section></div>`;
+    const sec = p.sections.find(s => s.key === state.planSec) || p.sections[0];
+    return `<div class="ks">
+      <div class="ks-page-h"><h1>${KS_UZ.hwTitle}</h1><span>${esc(p.level)} · ${esc(String(p.month))}-oy</span></div>
+      <div class="ks-pills" role="tablist" aria-label="${KS_UZ.sections}">${p.sections.map(s => `<button role="tab" aria-selected="${s.key === sec.key}" class="${s.key === sec.key ? 'is-on' : ''}" data-kurs-sec="${esc(s.key)}">${esc(s.name)}</button>`).join('')}</div>
+      <section class="card ks-card ks-sec-head">
+        <div class="ks-h"><h2>${esc(sec.now || sec.name)}</h2><b style="color:${sec.pct === null || sec.pct === undefined ? 'var(--ink-faint)' : ksInk(sec.pct)}">${ksPct(sec.pct)}</b></div>
+        ${ksBar(sec.pct)}${plState(sec) ? `<div>${plState(sec)}</div>` : ''}
+      </section>
+      <div class="ks-plan">${planBody(p, sec)}</div>
+    </div>`;
+  }
+
+  /** The months that have a homework result, newest first (and this month always). */
+  function ksMonths(c) {
+    const set = new Set([c.attendance?.month || new Date().toISOString().slice(0, 7)]);
+    (c.results || []).forEach(r => set.add(String(r.date).slice(0, 7)));
+    return [...set].filter(Boolean).sort().reverse();
+  }
+
+  function kursResScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const months = ksMonths(c);
+    const month = months.includes(state.kursMonth) ? state.kursMonth : months[0];
+    const thisMonth = month === (c.attendance?.month || new Date().toISOString().slice(0, 7));
+    const inMonth = (c.results || []).filter(r => String(r.date).startsWith(month)).reverse();
+    const vals = inMonth.flatMap(r => (c.skills || []).map(k => r.skills?.[k])).filter(v => v !== null && v !== undefined);
+    const avg = vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
+    const me = c.leaderboard?.rows?.find(r => r.self);
+    const ranked = (c.leaderboard?.rows || []).filter(r => r.rank).length;
+    const att = thisMonth ? c.attendance : (c.attendanceHistory || []).find(h => h.month === month);
+    const dayName = d => { const dt = new Date(`${d}T12:00:00`); return `${dt.getDate()}-${UZ_MONTHS_LOWER[dt.getMonth()]}, ${KS_UZ.weekdays[dt.getDay()]}`; };
+
+    const hw = inMonth.length ? inMonth.map(r => {
+      const sk = (c.skills || []).filter(k => r.skills?.[k] !== null && r.skills?.[k] !== undefined);
+      const dayAvg = sk.length ? Math.round(sk.reduce((a, k) => a + r.skills[k], 0) / sk.length) : null;
+      return `<div class="ks-hw"><div class="ks-hw-top"><b>${esc(dayName(r.date))}</b><b style="color:${dayAvg === null ? 'inherit' : ksInk(dayAvg)}">${ksPct(dayAvg)}</b></div>
+        ${r.title || r.note ? `<small>${esc([r.title, r.note].filter(Boolean).join(' · '))}</small>` : ''}
+        <div class="ks-hw-chips">${sk.map(k => `<span style="color:${ksInk(r.skills[k])};border-color:${pctColor(r.skills[k])}">${esc(KS_UZ.skills[k] || k)} ${Math.round(r.skills[k])}</span>`).join('')}</div></div>`;
+    }).join('') : `<p class="muted">${KS_UZ.noHomework}</p>`;
+
+    // Books with results only (a book not started yet would be a wall of empty boxes).
+    const tracks = (c.vocab?.tracks || []).filter(t => t.list?.some(u => u.percent !== null));
+    const units = tracks.map(t => {
+      const weak = t.list.filter(u => u.percent !== null && u.percent < KS_PASS).map(u => `Unit ${u.unit}`);
+      return `<div class="ks-units-book">${tracks.length > 1 || t.book ? `<p class="ks-sub">${esc(t.book?.title || '')}${t.average !== null && t.average !== undefined ? ` · ${KS_UZ.unitsAvg(Math.round(t.average))}` : ''}</p>` : ''}
+        <div class="ks-units">${t.list.map(u => `<span class="ks-unit ${u.percent === null ? 'is-empty' : ''}" ${u.percent === null ? '' : `style="background:${pctTint(u.percent)};color:${ksInk(u.percent)}"`}>U${u.unit}<b>${u.percent === null ? '—' : Math.round(u.percent)}</b></span>`).join('')}</div>
+        ${weak.length ? `<p class="ks-weak">${esc(KS_UZ.repeat(weak.join(', ')))}</p>` : ''}</div>`;
+    }).join('');
+
+    let cal = '';
+    if (thisMonth && c.attendance?.lessons) {
+      const a = c.attendance; const [y, mo] = a.month.split('-').map(Number);
+      const days = new Date(y, mo, 0).getDate(); const lead = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
+      const marks = Object.fromEntries(a.days.map(d => [d.date, d.status]));
+      const cells = Array.from({ length: lead }, () => '<span></span>');
+      for (let d = 1; d <= days; d += 1) { const st = marks[`${a.month}-${String(d).padStart(2, '0')}`]; cells.push(`<span class="${st ? `is-${st}` : ''}">${d}</span>`); }
+      cal = `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.attendance(ksMonthName(a.month))}</h2><b style="color:${ksInk(a.percent)}">${ksPct(a.percent)}</b></div>
+        <div class="ks-cal">${['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map(d => `<i>${d}</i>`).join('')}${cells.join('')}</div>
+        <p class="ks-legend"><span class="is-present"></span>keldi <span class="is-late"></span>kechikdi <span class="is-absent"></span>kelmadi</p>
+        ${(c.attendanceHistory || []).length ? `<div class="ks-rows"><p class="ks-sub">${KS_UZ.attPrev}</p>${c.attendanceHistory.map(h => `<div><span>${esc(ksCap(ksMonthName(h.month)))}</span><b style="color:${ksInk(h.percent)}">${h.attended} / ${h.lessons} · ${ksPct(h.percent)}</b></div>`).join('')}</div>` : ''}
+      </section>`;
+    }
+
+    const money = n => `${Number(n || 0).toLocaleString('ru-RU')} so‘m`;
+    const payWord = st => ({ paid: '✓', advance: '✓', partial: 'qisman', due: 'to‘lanmagan', overdue: 'to‘lanmagan', upcoming: '—' }[st] || st);
+    const pays = [c.payment, ...(c.paymentHistory || [])].filter(Boolean);
+    const payCard = pays.length ? `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.payments}</h2></div>
+      <div class="ks-rows">${pays.map(x => `<div class="${x.status === 'paid' || x.status === 'advance' ? 'is-ok' : x.status === 'partial' ? 'is-mid' : 'is-bad'}"><span>${esc(ksCap(ksMonthName(x.month)))}</span><b>${x.paid ? money(x.paid) : ''} ${payWord(x.status)}</b></div>`).join('')}</div></section>` : '';
+
+    const board = (c.leaderboard?.rows || []).filter(r => r.rank);
+    const rankCard = board.length ? `<details class="card ks-card ks-board"><summary><span>${KS_UZ.ranking} · ${esc(c.level)}</span><b>${me?.rank ? `${me.rank}-o‘rin` : ''}</b></summary>
+      <ol>${board.map(r => `<li class="${r.self ? 'is-me' : ''}"><span>${r.rank}</span><span>${esc(r.name)}${r.self ? ` <small>(${KS_UZ.you})</small>` : ''}</span><b style="color:${ksInk(r.percent)}">${ksPct(r.percent)}</b></li>`).join('')}</ol></details>` : '';
+
+    return `<div class="ks">
+      <div class="ks-page-h"><h1>${KS_UZ.resTitle}</h1>
+        ${months.length > 1 ? `<label class="ks-month"><span class="sr-only">Oy</span><select data-kurs-month>${months.map(m => `<option value="${m}" ${m === month ? 'selected' : ''}>${esc(ksCap(ksMonthName(m)))} ${m.slice(0, 4)}</option>`).join('')}</select></label>` : `<span>${esc(ksCap(ksMonthName(month)))}</span>`}</div>
+      <div class="ks-stat3">
+        <span><small>O‘rtacha</small><b style="color:${avg === null ? 'inherit' : ksInk(avg)}">${ksPct(avg)}</b><small>${inMonth.length} ta vazifa</small></span>
+        <span class="is-gold"><small>${KS_UZ.rank} · ${esc(c.level)}</small><b>${thisMonth && me?.rank ? `${me.rank}-o‘rin` : '—'}</b><small>${thisMonth && ranked ? `${ranked} nafardan` : ''}</small></span>
+        <span><small>Davomat</small><b style="color:${att?.percent === null || att?.percent === undefined ? 'inherit' : ksInk(att.percent)}">${ksPct(att?.percent)}</b><small>${att?.lessons ? `${att.attended} / ${att.lessons} dars` : ''}</small></span>
+      </div>
+      <div class="ks-grid">
+        <section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.homework}</h2><span>${KS_UZ.byTeacher}</span></div><div class="ks-hws">${hw}</div></section>
+        <div class="ks-col">
+          ${units ? `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.units}</h2>${c.vocab?.overall?.average !== null && c.vocab?.overall?.average !== undefined ? `<b style="color:${ksInk(c.vocab.overall.average)}">${KS_UZ.unitsAvg(Math.round(c.vocab.overall.average))}</b>` : ''}</div>${units}</section>` : ''}
+          ${cal}
+          ${rankCard}
+          ${payCard}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  root.addEventListener('click', event => {
+    const sw = event.target.closest('[data-space]');
+    if (sw && root.contains(sw)) {
+      event.preventDefault();
+      store.set('space', sw.dataset.space === 'imtihon' ? 'imtihon' : 'kurs');
+      if (sw.dataset.space === 'imtihon') return loadDashboard();
+      return openKurs('kurs');
+    }
+    const sec = event.target.closest('[data-kurs-sec]');
+    if (sec && root.contains(sec)) {
+      event.preventDefault();
+      if (state.screen === 'kurs-hw') { state.planSec = sec.dataset.kursSec; return render(); }
+      return openKursHw(sec.dataset.kursSec);
+    }
+  });
+  root.addEventListener('change', event => {
+    const sel = event.target.closest('[data-kurs-month]');
+    if (sel && root.contains(sel)) setState({ kursMonth: sel.value });
+  });
+
   // ------------------------------------------------------------ study plan
   //
   // "Mening rejam" (2026-12-01, STUDY-PLAN.md): for students in the pilot, Home
@@ -10685,7 +10997,7 @@
 
   function planHome() {
     const p = state.plan;
-    if (!p?.pilot) return '';
+    if (!p?.pilot || courseOn()) return '';   // Kurs students have the plan in their Kurs space
     return `<section class="card pl-card">
       <div class="pl-head">
         <div><p class="pl-kicker">${esc(p.level)} · ${esc(PL_UZ.month(p.month, p.months))}</p><h2>${PL_UZ.title}</h2></div>
@@ -10701,6 +11013,7 @@
   }
 
   async function openPlan(sec = 'vocab') {
+    if (inKurs()) return openKursHw(sec);
     go('plan', { planSec: sec });
     try { state.plan = await api('/plan/me'); } catch (error) { state.error = error.message; }
     if (state.screen === 'plan') render();
@@ -10718,11 +11031,16 @@
         <div class="pl-page-pct"><b>${sec.pct === null || sec.pct === undefined ? '—' : `${sec.pct}%`}</b>${plState(sec)}</div>
       </section>
       <div class="pl-tabs" role="tablist">${(p.sections || []).map(s => `<button role="tab" aria-selected="${s.key === sec.key}" class="${s.key === sec.key ? 'is-on' : ''}" data-plan-sec="${esc(s.key)}" style="--sec:${plColor(s.key)}">${esc(s.name)}</button>`).join('')}</div>`;
+    return head + planBody(p, sec);
+  }
+
+  /** One section's homework: the vocabulary books, the stories, the videos, the speaking questions, the teacher's marks. Shared by "Rejam" and the Kurs space's Vazifalar. */
+  function planBody(p, sec) {
     const coming = (sec.coming || []).map(c => `<div class="pl-soon">${icon('lock')}<span><b>${esc(c)}</b><small>${PL_UZ.soon}</small></span></div>`).join('');
-    if (sec.key === 'vocab') return head + planVocab(p) + coming;
-    if (sec.key === 'reading' && p.reading?.stories?.length) return head + planReading(p) + coming;
+    if (sec.key === 'vocab') return planVocab(p) + coming;
+    if (sec.key === 'reading' && p.reading?.stories?.length) return planReading(p) + coming;
     const marks = sec.marks || [];
-    return `${head}
+    return `
       ${sec.key === 'speaking' && p.speaking?.tracks?.length ? planSpeaking(p) : ''}
       ${sec.key === 'listening' && p.listening?.videos?.length ? planListening(p) : ''}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
@@ -12561,7 +12879,8 @@
         // Leaving a writing mock mid-way keeps what was typed: the clock keeps
         // running on the server and the student can come back to it.
         if (state.screen === 'writing-exam') saveWritingNow();
-        if (target === 'dashboard') loadDashboard();
+        if (target === 'dashboard') { if (inKurs()) openKurs('kurs'); else loadDashboard(); }
+        else if (KURS_SCREENS.includes(target)) openKurs(target);
         else if (target === 'writing') loadWritingHome();
         else if (target === 'speak') openVoice();
         else if (target === 'tests') openTests(state.testsTab || 'speaking');
