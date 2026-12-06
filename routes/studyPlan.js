@@ -10,6 +10,7 @@ import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, bo
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { grammarUnitsOf, grammarItems, markGrammar, videoUrl } from '../services/GrammarUnits.js';
+import { kinoPartsOf, kinoItems, markLine, markPart, lineHint, lineWords, KINO_PASS } from '../services/Kino.js';
 import { GRAMMAR_PASS } from '../content/studyPlan.js';
 
 /**
@@ -199,6 +200,79 @@ router.post('/grammar/:n', async (req, res, next) => {
     res.json({
       success: true,
       data: { ...mark, passed: item.passed, best: item.best, pass: GRAMMAR_PASS, answers: item.passed ? unit.questions.map(q => q.options[q.answer]) : null }
+    });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ Kino: the level's film in parts
+
+/**
+ * Kino (2026-12-06): a part of the level's film — watch it, write its key
+ * lines from the sound, answer the plot questions; 80% opens the next part.
+ * The lines' words never leave the server until the part is passed (or the
+ * student opens one line's answer, which then counts as 0).
+ */
+async function kinoFor(req) {
+  const student = await linkedCourseStudent(req.user.id);
+  if (!student || !(await courseSpaceOn(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
+  const n = Number(req.params.n);
+  const parts = await kinoPartsOf(student.level);
+  const idx = parts.findIndex(p => p.n === n);
+  if (idx < 0) throw new APIError('Bu qism topilmadi', 404);
+  const item = kinoItems(student, parts)[idx];
+  if (item.state === 'locked') throw new APIError('Avval oldingi qismni 80% bilan topshiring', 400);
+  return { student, part: parts[idx], next: parts[idx + 1] || null, item, parts };
+}
+
+router.get('/kino/:n', async (req, res, next) => {
+  try {
+    const { part, next: nxt, item } = await kinoFor(req);
+    res.json({
+      success: true,
+      data: {
+        n: part.n, title: part.title || `${part.n}-qism`, video: videoUrl(part.video.key),
+        best: item.best, attempts: item.attempts.length, passed: item.passed, pass: KINO_PASS,
+        lines: part.lines.map((l, i) => ({ i, start: l.start, end: l.end, hint: lineHint(l.text), words: lineWords(l.text).length })),
+        questions: part.questions.map((q, i) => ({ i, q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) })),
+        next: nxt ? { n: nxt.n, title: nxt.title || `${nxt.n}-qism` } : null
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+/** One line, checked as the student goes: { text } → which words are right; { show: true } → the words (the line then counts 0). */
+router.post('/kino/:n/line/:i', async (req, res, next) => {
+  try {
+    const { part } = await kinoFor(req);
+    const line = part.lines[Number(req.params.i)];
+    if (!line) throw new APIError('Bu satr topilmadi', 404);
+    if (req.body?.show) return res.json({ success: true, data: { text: line.text } });
+    const correct = markLine(line.text, String(req.body?.text || '').slice(0, 400));
+    res.json({ success: true, data: { correct, done: correct.every(Boolean) } });
+  } catch (error) { next(error); }
+});
+
+/** The whole part: { lines: [...], shown: [i…], answers: [...] } → the mark; the teaser of the next part once passed. */
+router.post('/kino/:n', async (req, res, next) => {
+  try {
+    const { student, part, next: nxt, parts } = await kinoFor(req);
+    const body = req.body || {};
+    const mark = markPart(part, {
+      lines: Array.isArray(body.lines) ? body.lines.slice(0, part.lines.length).map(t => String(t || '').slice(0, 400)) : [],
+      shown: Array.isArray(body.shown) ? body.shown : [],
+      answers: Array.isArray(body.answers) ? body.answers.slice(0, part.questions.length) : []
+    });
+    student.planTests.push({ level: student.level, section: 'kino', item: part.n, percent: mark.percent, right: mark.right, total: mark.total, date: dayOf() });
+    await student.save();
+    const item = kinoItems(student, parts).find(x => x.n === part.n);
+    res.json({
+      success: true,
+      data: {
+        ...mark, passed: item.passed, best: item.best, pass: KINO_PASS,
+        lines: item.passed ? part.lines.map(l => l.text) : null,
+        answers: item.passed ? part.questions.map(q => q.options[q.answer]) : null,
+        teaser: item.passed && nxt ? { n: nxt.n, title: nxt.title || `${nxt.n}-qism`, video: videoUrl(nxt.video.key) } : null
+      }
     });
   } catch (error) { next(error); }
 });

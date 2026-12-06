@@ -1642,7 +1642,7 @@
    * by book (vocabulary units) or by part (speaking). A tile opens a side
    * panel with its details and actions (questions, remove/restore).
    */
-  const HW_SECS = [['vocab', 'Vocabulary'], ['grammar', 'Grammar'], ['listening', 'Listening'], ['reading', 'Reading'], ['speaking', 'Speaking'], ['writing', 'Writing']];
+  const HW_SECS = [['vocab', 'Vocabulary'], ['grammar', 'Grammar'], ['listening', 'Listening'], ['reading', 'Reading'], ['speaking', 'Speaking'], ['writing', 'Writing'], ['kino', 'Kino']];
 
   function splHwSection(c, sec) {
     const teacher = (marks, coming) => {
@@ -1717,6 +1717,21 @@
         groups, gramAdd: true, removed: gone.length
       };
     }
+    if (sec === 'kino') {
+      const parts = (c.kino?.parts || []);
+      const live = parts.filter(p => !p.removed), gone = parts.filter(p => p.removed);
+      const ready = live.filter(p => p.video && p.lines).length;
+      const tile = p => ({ key: `kino:${p.id}`, kind: 'kpart', tag: `Part ${p.n}`, title: p.title || `Part ${p.n}`, video: Boolean(p.video), removed: p.removed,
+        meta: `${p.video ? 'Video' : 'No video'} · ${plural(p.lines, 'line')} · ${plural(p.questions, 'question')}${p.tries ? ` · ${plural(p.students, 'student')}` : ''}`, item: p });
+      const groups = [];
+      for (let m = 0; m < Math.ceil(live.length / 12); m += 1) groups.push({ label: `Month ${m + 1}`, sub: `Parts ${live[m * 12].n}–${live[Math.min(live.length, m * 12 + 12) - 1].n}`, tiles: live.slice(m * 12, m * 12 + 12).map(tile) });
+      if (state.splHwRemoved && gone.length) groups.push({ label: 'Removed', sub: 'Hidden from students', tiles: gone.map(tile) });
+      return {
+        count: live.length ? `${ready} / ${live.length} parts ready` : 'No film yet',
+        meta: live.length ? 'The level’s film in parts · watch, write the lines, answer · 80% opens the next part · test profile only for now' : 'Upload the film’s script (JSON) and its part videos',
+        groups, kinoTools: true, removed: gone.length
+      };
+    }
     const g = { marks: c.writing.marks };
     return { count: teacherCount(g.marks, g.coming), meta: g.coming && !g.marks ? 'Not on the site yet' : 'Marked by the teacher', groups: teacher(g.marks, g.coming) };
   }
@@ -1740,6 +1755,21 @@
         ${x.removed ? `<button class="hw-btn" data-spl-restore="${t.kind}|${x.n}">Restore</button>`
           : `<button class="hw-btn is-danger" data-spl-remove="${t.kind}|${x.n}" data-title="${esc(x.title)}" data-tries="${x.tries || 0}">Remove from homework</button>`}
         ${viewing ? splViewBox(state.splView) : ''}`;
+    } else if (t.kind === 'kpart') {
+      const p = t.item;
+      const mb = p.video ? `${(p.video.size / 1048576).toFixed(p.video.size < 10485760 ? 1 : 0)} MB` : '';
+      rows = (p.removed ? row('Status', '<span class="hw-red">Removed</span>') : '') + row('Part', p.n) + row('Lines to write', p.lines) + row('Plot questions', p.questions)
+        + row('Pass mark', '80%') + row('Video', p.video ? `${esc(p.video.name)} · ${mb}` : '<span class="hw-red">none</span>')
+        + row('Results', p.tries ? `${plural(p.students, 'student')} · ${plural(p.tries, 'try', 'tries')}` : '—');
+      const det = state.kinoDetail?.id === p.id ? state.kinoDetail : null;
+      const fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+      actions = `${state.gramPlay === p.id && p.video ? `<video class="hw-video" src="${esc(p.video.url)}" controls playsinline preload="metadata"></video>` : p.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(p.id)}">Play part</button>` : ''}
+        ${det ? `<div class="hw-klines">${det.lines.map((l, i) => `<p><small>${i + 1} · ${fmt(l.start)}–${fmt(l.end)}</small> ${esc(l.text)}</p>`).join('') || '<p class="muted">No lines.</p>'}
+          ${det.questions.map((q, i) => `<p><small>Q${i + 1}</small> ${esc(q.q)} — <b>${esc(q.options[q.answer])}</b></p>`).join('')}</div>`
+          : `<button class="hw-btn" data-hw-kdetail="${esc(p.id)}">Show lines &amp; questions</button>`}
+        <label class="hw-btn" style="cursor:pointer">Replace video<input type="file" accept="video/mp4,.mp4,.mov" data-hw-kvideo="${p.n}" hidden></label>
+        ${p.removed ? `<button class="hw-btn" data-hw-krestore="${esc(p.id)}">Restore</button>`
+          : `<button class="hw-btn is-danger" data-hw-kremove="${esc(p.id)}" data-title="${esc(p.title || `Part ${p.n}`)}">Remove part</button>`}`;
     } else if (t.kind === 'gunit') {
       const u = t.item;
       const mb = u.video ? `${(u.video.size / 1048576).toFixed(u.video.size < 10485760 ? 1 : 0)} MB` : '';
@@ -1821,6 +1851,76 @@
       xhr.onerror = () => reject(new Error('The upload stopped — check the internet and try again.'));
       xhr.send(form);
     });
+  }
+
+  // Kino: one file upload with progress (XHR), used for each part video in turn.
+  function sendKinoVideo(level, n, file, onPct) {
+    const form = new FormData();
+    form.append('video', file);
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', `${API}/admin/study-plan/kino/${encodeURIComponent(level)}/${n}`);
+      if (state.token) xhr.setRequestHeader('Authorization', `Bearer ${state.token}`);
+      xhr.upload.onprogress = e => { if (e.lengthComputable) onPct(e.loaded / e.total); };
+      xhr.onload = () => {
+        let payload = {};
+        try { payload = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status === 401) { signOut(); return reject(new Error('Session expired — sign in again.')); }
+        if (xhr.status < 200 || xhr.status >= 300) return reject(new Error(payload.message || `Upload failed (${xhr.status})`));
+        resolve(payload.data);
+      };
+      xhr.onerror = () => reject(new Error('The upload stopped — check the internet and try again.'));
+      xhr.send(form);
+    });
+  }
+  const kinoPartNo = name => { const nums = String(name || '').replace(/\.[a-z0-9]+$/i, '').match(/\d+/g); const n = nums ? Number(nums[nums.length - 1]) : NaN; return n >= 1 && n <= 200 ? n : null; };
+
+  async function uploadKinoVideos(files) {
+    const level = state.splContent?.level || state.spl?.level;
+    const list = [...files].map(f => ({ f, n: kinoPartNo(f.name) })).sort((a, b) => (a.n || 0) - (b.n || 0));
+    const bad = list.filter(x => !x.n);
+    if (bad.length) return setState({ error: `No part number in: ${bad.map(x => x.f.name).join(', ')}. Name them like part-01.mp4 … part-36.mp4.` });
+    let content = null;
+    for (let i = 0; i < list.length; i += 1) {
+      const { f, n } = list[i];
+      const text = `Uploading part ${n} (${i + 1} of ${list.length}) · ${(f.size / 1048576).toFixed(1)} MB`;
+      setState({ kinoUp: { pct: Math.round((i / list.length) * 100), text } });
+      try {
+        content = await sendKinoVideo(level, n, f, frac => {
+          const pct = Math.round(((i + frac) / list.length) * 100);
+          if (pct !== state.kinoUp?.pct) setState({ kinoUp: { pct, text } });
+        });
+      } catch (error) { return setState({ kinoUp: null, error: `Part ${n}: ${error.message} — the parts before it are saved; choose the rest again.`, ...(content ? { splContent: content } : {}) }); }
+    }
+    setState({ kinoUp: null, splContent: content || state.splContent, notice: `${plural(list.length, 'part video')} uploaded.` });
+  }
+
+  function wireKino() {
+    const level = () => state.splContent?.level || state.spl?.level;
+    root.querySelector('[data-hw-kscript]')?.addEventListener('change', async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      let script;
+      try { script = JSON.parse(await f.text()); } catch { return setState({ error: 'That file is not a script (JSON).' }); }
+      if (script.level && script.level !== level()) { if (!confirm(`This script is for ${script.level}, but you are on ${level()}. Upload it to ${level()} anyway?`)) return; }
+      try { setState({ splContent: await api('/admin/study-plan/kino-script', { method: 'POST', body: { level: level(), parts: script.parts } }), notice: `Script saved: ${plural((script.parts || []).length, 'part')}.` }); }
+      catch (error) { setState({ error: error.message }); }
+    });
+    root.querySelector('[data-hw-kvideos]')?.addEventListener('change', e => { if (e.target.files?.length) uploadKinoVideos(e.target.files); });
+    root.querySelectorAll('[data-hw-kvideo]').forEach(el => el.addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (f) uploadKinoVideos([new File([f], `part-${el.dataset.hwKvideo}.mp4`, { type: f.type || 'video/mp4' })]);
+    }));
+    root.querySelectorAll('[data-hw-kdetail]').forEach(el => el.addEventListener('click', async () => {
+      try { setState({ kinoDetail: await api(`/admin/study-plan/kino/${el.dataset.hwKdetail}`) }); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-hw-kremove]').forEach(el => el.addEventListener('click', async () => {
+      if (!confirm(`Remove “${el.dataset.title}” from the film? Students' results are kept; Restore brings it back.`)) return;
+      try { setState({ splContent: await api(`/admin/study-plan/kino/${el.dataset.hwKremove}`, { method: 'DELETE' }), notice: 'Part removed.' }); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-hw-krestore]').forEach(el => el.addEventListener('click', async () => {
+      try { setState({ splContent: await api(`/admin/study-plan/kino/${el.dataset.hwKrestore}/restore`, { method: 'POST' }), notice: 'Restored.' }); } catch (error) { setState({ error: error.message }); }
+    }));
   }
 
   function wireGrammarUnits() {
@@ -1916,9 +2016,13 @@
             ${m.removed ? `<button class="hw-chip" data-hw-removed>${state.splHwRemoved ? 'Hide removed' : `Removed · ${m.removed}`}</button>` : ''}
             <button class="hw-chip" data-spl-content-reload>Refresh</button>
             ${m.add && !draft ? `<button class="hw-btn is-main" data-spl-new="${sec}">+ Add ${m.noun}</button>` : ''}
-            ${m.gramAdd && !draft ? '<button class="hw-btn is-main" data-hw-gnew>+ Add grammar unit</button>' : ''}</div>
+            ${m.gramAdd && !draft ? '<button class="hw-btn is-main" data-hw-gnew>+ Add grammar unit</button>' : ''}
+            ${m.kinoTools ? `<label class="hw-chip" style="cursor:pointer">Upload script (JSON)<input type="file" accept="application/json,.json" data-hw-kscript hidden></label>
+              <label class="hw-btn is-main" style="cursor:pointer">Upload part videos<input type="file" accept="video/mp4,.mp4,.mov" multiple data-hw-kvideos hidden></label>` : ''}</div>
         </div>
         ${draft ? `<div class="hw-draft">${draft}</div>` : ''}
+        ${sec === 'kino' && state.kinoUp ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.kinoUp.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.kinoUp.pct}%"></span></div>
+          <p class="muted" style="font-size:12.5px">${esc(state.kinoUp.text)}</p></div>` : ''}
         <div class="hw-body"><div class="hw-groups">${groups}</div>${splHwPanel(cur, c, sec)}</div>
       </section>
     </div>`;
@@ -1959,6 +2063,7 @@
 
   function wireSplContent() {
     wireGrammarUnits();
+    wireKino();
     const c = state.splContent;
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-spl-content]')?.addEventListener('click', () => setState({ splShowContent: !state.splShowContent }));

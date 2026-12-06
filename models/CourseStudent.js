@@ -158,7 +158,7 @@ const planMarkSchema = new mongoose.Schema({
 /** One attempt at a study-plan test the site marks itself (a reading story; later grammar and videos). */
 const planTestSchema = new mongoose.Schema({
   level: { type: String, enum: LEVELS, required: true },
-  section: { type: String, enum: ['grammar', 'listening', 'reading', 'speaking'], required: true },
+  section: { type: String, enum: ['grammar', 'listening', 'reading', 'speaking', 'kino'], required: true },
   item: { type: Number, required: true, min: 1 },   // the story / unit / video number; speaking: the question's place in its track
   percent: { type: Number, required: true, min: 0, max: 100 },
   right: { type: Number, default: 0 },

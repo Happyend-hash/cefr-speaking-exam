@@ -897,3 +897,8 @@ mark.tc-add { background: #dcfce7; color: #166534; border-radius: 3px; padding: 
 /* "Doing now" in the Online now list (2026-12-06) */
 .u-doing { display: block; font-weight: 700; color: var(--ink, #111827); margin-bottom: 2px; }
 .u-doing small { font-weight: 500; color: var(--ink-soft, #64748b); }
+
+.hw-c-kino { --c: #0369a1; --t: #e0f0fa; --k: #075985; }
+.hw-klines { max-height: 260px; overflow-y: auto; border: 1px solid #e3e6ef; border-radius: 10px; background: #fff; padding: 8px 10px; font-size: 13px; }
+.hw-klines p { margin: 0 0 6px; line-height: 1.4; }
+.hw-klines small { color: #6b7290; font-variant-numeric: tabular-nums; margin-right: 4px; }

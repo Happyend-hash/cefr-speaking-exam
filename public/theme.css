@@ -996,3 +996,32 @@ button.ks-sec:hover { border-color: var(--indigo-200); }
   .ks-switch button { padding: 7px 12px; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Kino (2026-12-06): the level's film in parts — the season map and the line-by-line writing. */
+.kn-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.kn-tile { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 12px; min-height: 76px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; position: relative; }
+button.kn-tile { cursor: pointer; }
+.kn-tile-n { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.kn-tile-t { font-weight: 700; font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kn-tile-r { position: absolute; top: 9px; right: 10px; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.kn-tile-r svg { width: 14px; height: 14px; display: block; }
+.kn-tile.is-passed { border-color: #9fd6b2; }
+.kn-tile.is-passed .kn-tile-r { color: #1f7a3f; }
+.kn-tile.is-open { border: 2px solid #0369a1; box-shadow: 0 0 0 4px rgba(3, 105, 161, .12); }
+.kn-tile.is-locked { opacity: .55; }
+.kn-lines { display: grid; gap: 10px; }
+.kn-line { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 0; display: grid; gap: 8px; background: var(--surface); }
+.kn-line.is-ok { border-color: #9fd6b2; }
+.kn-line legend { font-size: 12px; font-weight: 800; color: var(--ink-soft); padding: 0 4px; }
+.kn-line-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.kn-hint { margin-left: auto; font-weight: 800; letter-spacing: .18em; color: var(--ink-soft); }
+.kn-line-in { display: flex; gap: 6px; }
+.kn-line-in input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.kn-marked { margin: 0; font-weight: 700; }
+.kn-marked .is-ok { color: #1f7a3f; }
+.kn-marked .is-no { color: #b42318; text-decoration: underline wavy #d92d20; }
+.kn-answer { margin: 0; font-weight: 700; color: var(--ink); }
+.kn-ok { color: #1f7a3f; font-weight: 800; }
+.kn-note { color: var(--ink-soft); }
+.kn-show { justify-self: start; font-size: 13px; }
+.kn-teaser { display: grid; gap: 6px; margin-top: 10px; }

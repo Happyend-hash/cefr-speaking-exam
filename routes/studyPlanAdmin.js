@@ -3,6 +3,8 @@ import os from 'os';
 import multer from 'multer';
 import mongoose from 'mongoose';
 import GrammarUnit from '../models/GrammarUnit.js';
+import KinoPart from '../models/KinoPart.js';
+import { cleanLines, cleanQuestions as cleanKinoQuestions, cleanScript, forgetKino } from '../services/Kino.js';
 import { storeVideo, deleteVideo, isVideoFile, videoUrl, cleanGrammar, nextGrammarNumber, forgetGrammarUnits, MAX_GRAMMAR_VIDEO_BYTES } from '../services/GrammarUnits.js';
 import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
 import User from '../models/User.js';
@@ -132,7 +134,7 @@ async function triesBy(level) {
   const rows = await CourseStudent.aggregate([
     { $match: { 'planTests.0': { $exists: true } } },
     { $unwind: '$planTests' },
-    { $match: { 'planTests.level': level, 'planTests.section': { $in: ['reading', 'listening', 'grammar'] } } },
+    { $match: { 'planTests.level': level, 'planTests.section': { $in: ['reading', 'listening', 'grammar', 'kino'] } } },
     { $group: { _id: { s: '$planTests.section', n: '$planTests.item' }, tries: { $sum: 1 }, students: { $addToSet: '$_id' } } }
   ]);
   return new Map(rows.map(r => [`${r._id.s}:${r._id.n}`, { tries: r.tries, students: r.students.length }]));
@@ -142,6 +144,12 @@ const grammarRow = tries => u => ({
   id: String(u._id), n: u.n, title: u.title, removed: u.removed, questions: u.questions.length,
   video: u.video?.key ? { name: u.video.name, size: u.video.size, url: videoUrl(u.video.key) } : null,
   ...(tries.get(`grammar:${u.n}`) || { tries: 0, students: 0 })
+});
+
+const kinoRow = tries => p => ({
+  id: String(p._id), n: p.n, title: p.title, removed: p.removed, lines: p.lines.length, questions: p.questions.length,
+  video: p.video?.key ? { name: p.video.name, size: p.video.size, url: videoUrl(p.video.key) } : null,
+  ...(tries.get(`kino:${p.n}`) || { tries: 0, students: 0 })
 });
 
 async function contentOf(level) {
@@ -164,6 +172,7 @@ async function contentOf(level) {
   };
   const bank = await bankFor(level);
   const grammarUnits = await GrammarUnit.find({ level }).sort({ n: 1 }).lean();
+  const kinoParts = await KinoPart.find({ level }).sort({ n: 1 }).lean();
   return {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]),
     vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0), list: b.units.map(u => ({ n: u.n, title: u.title, words: u.words || 0 })) })),
@@ -177,7 +186,8 @@ async function contentOf(level) {
       })
     },
     grammar: { marks: plan.grammar?.marks || '', coming: plan.grammar?.coming || '', units: grammarUnits.map(grammarRow(tries)) },
-    writing: { marks: plan.writing?.marks || '' }
+    writing: { marks: plan.writing?.marks || '' },
+    kino: { parts: kinoParts.map(kinoRow(tries)) }
   };
 }
 
@@ -323,6 +333,71 @@ router.post('/grammar/:id/restore', async (req, res, next) => {
     const u = await grammarUnit(req.params.id);
     u.removed = false; await u.save(); forgetGrammarUnits();
     res.json({ success: true, data: await contentOf(u.level) });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ Kino: the level's film in parts (2026-12-06)
+
+const kinoPart = async id => {
+  if (!isId(id)) throw new APIError('Invalid id', 400);
+  const p = await KinoPart.findById(id);
+  if (!p) throw new APIError('Film part not found', 404);
+  return p;
+};
+
+/** One part with its lines and questions, for the panel. */
+router.get('/kino/:id', async (req, res, next) => {
+  try {
+    const p = await kinoPart(req.params.id);
+    res.json({ success: true, data: { id: String(p._id), level: p.level, n: p.n, title: p.title, removed: p.removed, lines: p.lines, questions: p.questions, video: p.video?.key ? { name: p.video.name, size: p.video.size, url: videoUrl(p.video.key) } : null } });
+  } catch (error) { next(error); }
+});
+
+/** The film's script for a level: { level, parts: [{ n, title, lines, questions }] } — creates or updates the parts' text, keeps their videos. */
+router.post('/kino-script', async (req, res, next) => {
+  try {
+    const level = levelOf(req.body?.level);
+    if (!level) throw new APIError('Choose a level', 400);
+    const parts = cleanScript(req.body);
+    for (const p of parts) {
+      await KinoPart.updateOne({ level, n: p.n }, { $set: { title: p.title, lines: p.lines, questions: p.questions, by: req.user?.email || '' } }, { upsert: true });
+    }
+    forgetKino();
+    res.json({ success: true, data: await contentOf(level) });
+  } catch (error) { next(error.statusCode && !(error instanceof APIError) ? new APIError(error.message, error.statusCode) : error); }
+});
+
+/** multipart: one part's video (MP4) and/or title, lines, questions (JSON). Creates the part when it is new. */
+router.put('/kino/:level/:n', withVideo(async (req, res) => {
+  const level = levelOf(req.params.level);
+  const n = Number(req.params.n);
+  if (!level) throw new APIError('Choose a level', 400);
+  if (!Number.isInteger(n) || n < 1 || n > 200) throw new APIError('A part number from 1 to 200', 400);
+  const p = (await KinoPart.findOne({ level, n })) || new KinoPart({ level, n });
+  if (req.body?.title !== undefined) p.title = String(req.body.title || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (req.body?.lines !== undefined) p.lines = cleanLines(req.body.lines);
+  if (req.body?.questions !== undefined) p.questions = cleanKinoQuestions(req.body.questions);
+  let old = null;
+  if (req.file) { old = p.video?.key; p.video = { key: await storeVideo(req.file.path), ...fileInfo(req.file) }; }
+  p.by = req.user?.email || '';
+  await p.save();
+  if (old) await deleteVideo(old);
+  forgetKino();
+  res.json({ success: true, data: await contentOf(level) });
+}));
+
+router.delete('/kino/:id', async (req, res, next) => {
+  try {
+    const p = await kinoPart(req.params.id);
+    p.removed = true; await p.save(); forgetKino();
+    res.json({ success: true, data: await contentOf(p.level) });
+  } catch (error) { next(error); }
+});
+router.post('/kino/:id/restore', async (req, res, next) => {
+  try {
+    const p = await kinoPart(req.params.id);
+    p.removed = false; await p.save(); forgetKino();
+    res.json({ success: true, data: await contentOf(p.level) });
   } catch (error) { next(error); }
 });
 

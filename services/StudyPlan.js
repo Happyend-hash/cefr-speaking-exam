@@ -3,6 +3,7 @@ import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
 import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
 import { grammarUnitsOf, grammarItems } from './GrammarUnits.js';
+import { kinoPartsOf, kinoItems, KINO_PASS } from './Kino.js';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
 import { VIDEOS_B2 } from '../content/videos/videosB2.js';
 import { VIDEOS_A2 } from '../content/videos/videosA2.js';
@@ -387,7 +388,19 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     grammarSection = { ...grammarSection, active: true, pct: both.length ? avg(both) : null, now: `Video darslar · ${grammar.filter(g => g.passed).length} / ${grammar.length} dars`, coming: [] };
   }
 
-  const byKey = { vocab: vocabSection, grammar: grammarSection, listening: listeningSection, reading: readingSection, writing: markSection('writing'), speaking: speakingSection };
+  // Kino (2026-12-06): the level's film in parts — writing from the sound. Test profile only (Kurs space), like grammar.
+  // It feeds the Writing section: parts tried so far (best attempt), averaged with the teacher's writing marks.
+  const kinoParts = await kinoPartsOf(level);
+  const kino = kinoParts.length && (await courseSpaceOn(student)) ? kinoItems(student, kinoParts) : [];
+  let writingSection = markSection('writing');
+  if (kino.length) {
+    const tried = kino.filter(k => k.attempts.length || k.teacher);
+    const kinoPct = tried.length ? avg(tried.map(k => (k.teacher ? Math.max(k.best ?? 0, KINO_PASS) : k.best ?? 0))) : null;
+    const both = [kinoPct, writingSection.pct].filter(v => v !== null);
+    writingSection = { ...writingSection, active: true, pct: both.length ? avg(both) : null, now: `Kino · ${kino.filter(k => k.passed).length} / ${kino.length} qism${writingSection.now ? ` · ${writingSection.now}` : ''}` };
+  }
+
+  const byKey = { vocab: vocabSection, grammar: grammarSection, listening: listeningSection, reading: readingSection, writing: writingSection, speaking: speakingSection };
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
@@ -422,6 +435,10 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'listening' && t.date === today && t.percent >= LISTENING_PASS)) {
     tasks.push({ section: 'listening', title: `Video ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
   }
+  const nextKino = kino.find(k => !k.passed);
+  if (nextKino?.state === 'open') {
+    tasks.push({ section: 'writing', title: `Kino ${nextKino.n}-qism: “${nextKino.title}”`, sub: `Ko‘ring va yozing · o‘tish uchun ${KINO_PASS}%${nextKino.attempts.length ? ` · eng yaxshi natija ${nextKino.best}%` : ''}`, action: { type: 'kino', n: nextKino.n }, cta: nextKino.attempts.length ? 'Qayta' : 'Ko‘rish' });
+  }
   const nextGrammar = grammar.find(g => !g.passed);
   if (nextGrammar?.state === 'open') {
     tasks.push({ section: 'grammar', title: `Grammar ${nextGrammar.n}: “${nextGrammar.title}”`, sub: `Video + 5 ta savol · o‘tish uchun 4 / 5${nextGrammar.attempts.length ? ` · eng yaxshi natija ${nextGrammar.best}%` : ''}`, action: { type: 'grammar', n: nextGrammar.n }, cta: nextGrammar.attempts.length ? 'Qayta' : 'Ko‘rish' });
@@ -442,6 +459,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
+    kino: { parts: kino, pass: KINO_PASS },
     speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
 }
 

@@ -1,0 +1,34 @@
+/** Kino (2026-12-06): the level's film in parts — write the lines from the sound, answer, 80% opens the next part. */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { markLine, markPart, lineHint, kinoItems, cleanScript, partNumberOf } from '../services/Kino.js';
+
+const part = n => ({ n, title: `Part ${n}`, lines: [{ start: 1, end: 3, text: 'Where are you going, Tom?' }, { start: 4, end: 6, text: "I'm going to the river." }], questions: [{ q: 'Where is Tom going?', options: ['River', 'School'], answer: 0 }] });
+
+test('lines are marked word by word; case, punctuation and curly quotes do not matter', () => {
+  assert.deepEqual(markLine('Where are you going, Tom?', 'where are u going tom'), [true, true, false, true, true]);
+  assert.deepEqual(markLine("I'm going to the river.", 'I’m going to the river'), [true, true, true, true, true]);
+  assert.equal(lineHint('Where are you going, Tom?'), 'W a y g T');
+});
+
+test('the part mark counts words and answers; an opened line counts 0', () => {
+  const all = markPart(part(1), { lines: ['Where are you going Tom', "I'm going to the river"], answers: [0] });
+  assert.equal(all.percent, 100);
+  const shown = markPart(part(1), { lines: ['Where are you going Tom', ''], shown: [1], answers: [0] });
+  assert.equal(shown.right, 6); assert.equal(shown.total, 11); assert.equal(shown.percent, 55);
+});
+
+test('80% opens the next part', () => {
+  const s = { level: 'A1', planTests: [{ level: 'A1', section: 'kino', item: 1, percent: 82 }], planPassed: [] };
+  assert.deepEqual(kinoItems(s, [part(1), part(2), part(3)]).map(x => x.state), ['passed', 'open', 'locked']);
+});
+
+test('script files are checked part by part; video names give the part number', () => {
+  const ok = cleanScript({ parts: [{ n: 1, title: ' The river ', lines: [{ start: 0, end: 2.5, text: 'Hi!' }], questions: [] }] });
+  assert.equal(ok[0].title, 'The river');
+  assert.throws(() => cleanScript({ parts: [{ n: 1, lines: [{ start: 3, end: 2, text: 'x' }] }] }), /Part 1: Line 1/);
+  assert.throws(() => cleanScript({ parts: [{ n: 2, lines: [] }, { n: 2, lines: [] }] }), /twice/);
+  assert.equal(partNumberOf('B1-kino-07.mp4'), 7);
+  assert.equal(partNumberOf('part 36.mov'), 36);
+  assert.equal(partNumberOf('film.mp4'), null);
+});

@@ -8496,6 +8496,7 @@
     if (s === 'story') return state.story ? `Reading story ${state.story.n}: ${state.story.title}` : 'Reading a story';
     if (s === 'video') return state.video ? `Listening video ${state.video.n}: ${state.video.title}` : 'Listening video';
     if (s === 'grammar-unit') return state.gram ? `Grammar lesson ${state.gram.n}: ${state.gram.title}` : 'Grammar lesson';
+    if (s === 'kino-part') return state.kino ? `Kino part ${state.kino.n}: ${state.kino.title}` : 'Kino';
     if (s === 'plan-speak') return `Speaking homework${spk.part ? ` · Part ${spk.part}` : ''}`;
     if (s === 'materials') return `Materials${mt.folder ? ` · ${mt.folder}` : ''}`;
     return DOING_NAMES[s] || '';
@@ -8620,6 +8621,7 @@
     else if (s === 'plan-speak') p.part = spk.part || null;
     else if (s === 'video') p.n = state.video?.n || null;
     else if (s === 'grammar-unit') p.n = state.gram?.n || null;
+    else if (s === 'kino-part') p.n = state.kino?.n || null;
     p.key = JSON.stringify(p);
     return p;
   }
@@ -8699,6 +8701,7 @@
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
+      case 'kino-part': return p.n ? openKino(p.n) : openPlan('writing');
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8772,7 +8775,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8782,7 +8785,7 @@
   // The Kurs space (2026-12-06) has its own four places; Profil is shared.
   const KTABS = [
     { id: 'k-home', go: 'kurs', label: 'Asosiy', icon: 'home', screens: ['kurs'] },
-    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit'] },
+    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part'] },
     { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
   ];
@@ -8963,6 +8966,7 @@
       'plan-speak': planSpeakScreen,
       video: videoScreen,
       'grammar-unit': grammarUnitScreen,
+      'kino-part': kinoScreen,
       kurs: kursScreen,
       'kurs-hw': kursHwScreen,
       'kurs-res': kursResScreen
@@ -9116,6 +9120,7 @@
     tests: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+    play: '<path d="M7 5v14l11-7z"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
     flag: '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/>',
@@ -11106,6 +11111,7 @@
       ${sec.key === 'speaking' && p.speaking?.tracks?.length ? planSpeaking(p) : ''}
       ${sec.key === 'listening' && p.listening?.videos?.length ? planListening(p) : ''}
       ${sec.key === 'grammar' && p.grammar?.units?.length ? planGrammar(p) : ''}
+      ${sec.key === 'writing' && p.kino?.parts?.length ? planKino(p) : ''}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
         <p class="muted" style="margin-bottom:10px">${PL_UZ.teacherMarks}</p>
         ${marks.length ? `<div class="pl-marks">${marks.map(m => `<div class="pl-mark"><span><b>${esc(m.label || sec.name)}</b><small>${esc(m.date.split('-').reverse().join('.'))}${m.note ? ` · ${esc(m.note)}` : ''}</small></span><b class="${m.percent >= 80 ? 'is-good' : m.percent >= 60 ? 'is-mid' : 'is-low'}">${m.percent === 0 ? 'qilinmadi' : `${m.percent}%`}</b></div>`).join('')}</div>` : `<p class="muted">${PL_UZ.noMarks}</p>`}
@@ -11254,6 +11260,7 @@
     if (t.action.type === 'speaking') return openSpeak(t.action.part);
     if (t.action.type === 'video') return openVideo(t.action.n);
     if (t.action.type === 'grammar') return openGrammar(t.action.n);
+    if (t.action.type === 'kino') return openKino(t.action.n);
   });
 
   // ------------------------------------------------ listening: short videos (2026-12-03)
@@ -11441,6 +11448,168 @@
     if (!el || !root.contains(el)) return;
     event.preventDefault();
     openGrammar(Number(el.dataset.planGrammar || el.dataset.grammarRetry));
+  });
+
+  // ------------------------------------------------ Kino: the level's film in parts (2026-12-06)
+  //
+  // The teacher's own animated film, cut into parts (36 for a 3-month level). Watch a part,
+  // write its key lines from the sound (a line can be replayed, also slowly), answer the plot
+  // questions; 80% opens the next part and plays the first seconds of it as a teaser.
+
+  const KN_UZ = {
+    rule: 'Qismni boshidan oxirigacha ko‘ring. Keyin har bir satrni tinglab, eshitganingizni yozing va savollarga javob bering. 80% va undan yuqori bo‘lsa, keyingi qism ochiladi.',
+    listen: 'Tinglash', slow: 'Sekin', check: 'Tekshirish', show: 'Javobni ko‘rish', finish: 'Yakunlash', checking: 'Tekshirilmoqda…',
+    shownNote: 'Javob ko‘rildi — bu satr 0 deb hisoblanadi', next: 'Keyingi qism', parts: 'Kino qismlari', teaser: 'Keyingi qismda…'
+  };
+  const kn = { stopAt: null, teaserStop: null };
+
+  function planKino(p) {
+    const k = p.kino;
+    const tiles = k.parts.map(x => {
+      const can = x.state !== 'locked';
+      const right = x.passed ? `${x.best ?? k.pass}%` : x.best !== null ? `${x.best}%` : x.state === 'locked' ? icon('lock') : '';
+      return `<${can ? 'button' : 'div'} class="kn-tile is-${x.passed ? 'passed' : x.attempts.length ? 'retake' : x.state}" ${can ? `data-plan-kino="${x.n}"` : ''}>
+        <span class="kn-tile-n">${x.n}</span><span class="kn-tile-t">${esc(x.title)}</span><span class="kn-tile-r">${right}</span></${can ? 'button' : 'div'}>`;
+    }).join('');
+    return `<section class="card pl-block"><div class="pl-h"><h2>Kino · ${k.parts.filter(x => x.passed).length} / ${k.parts.length} qism</h2></div>
+      <p class="pl-rule" style="margin:0 0 10px">${KN_UZ.rule}</p>
+      <div class="kn-tiles">${tiles}</div></section>`;
+  }
+
+  async function openKino(n) {
+    go('kino-part', { kino: null, kinoTyped: {}, kinoLine: {}, kinoShown: {}, kinoAns: {}, kinoResult: null });
+    try { setState({ kino: await api(`/plan/kino/${n}`) }); }
+    catch (error) { setState({ error: error.message, screen: 'plan', planSec: 'writing' }); }
+  }
+
+  function kinoScreen() {
+    const v = state.kino;
+    if (!v) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const res = state.kinoResult;
+    const typed = state.kinoTyped || {}, lineRes = state.kinoLine || {}, shown = state.kinoShown || {}, ans = state.kinoAns || {};
+    const lines = v.lines.map(l => {
+      const r = lineRes[l.i];
+      const answer = shown[l.i] || (res?.lines ? res.lines[l.i] : null);
+      const words = String(typed[l.i] || '').trim().split(/\s+/).filter(Boolean);
+      const marked = r && !answer ? `<p class="kn-marked">${words.map((w, j) => `<span class="${r.correct[j] ? 'is-ok' : 'is-no'}">${esc(w)}</span>`).join(' ')}${words.length < r.correct.length ? ` <span class="is-no">${'_ '.repeat(r.correct.length - words.length).trim()}</span>` : ''}</p>` : '';
+      const status = shown[l.i] ? `<small class="kn-note">${KN_UZ.shownNote}</small>` : r?.done ? '<small class="kn-ok">✓ To‘g‘ri</small>' : r ? `<small class="kn-note">${r.correct.filter(Boolean).length} / ${r.correct.length} so‘z to‘g‘ri</small>` : '';
+      return `<fieldset class="kn-line ${r?.done ? 'is-ok' : shown[l.i] ? 'is-shown' : ''}">
+        <legend>${l.i + 1}-satr · ${l.words} so‘z</legend>
+        <div class="kn-line-top">
+          <button type="button" class="btn btn-sm" data-kino-play="${l.i}">${icon('play')} ${KN_UZ.listen}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-kino-play="${l.i}" data-slow="1">${KN_UZ.slow}</button>
+          <span class="kn-hint" aria-label="Birinchi harflar">${esc(l.hint)}</span>
+        </div>
+        ${answer ? `<p class="kn-answer">${esc(answer)}</p>` : `<div class="kn-line-in">
+          <input id="kn-in-${l.i}" data-keep data-kino-line="${l.i}" value="${esc(typed[l.i] || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${l.i + 1}-satrni yozing" ${res || r?.done ? 'disabled' : ''}>
+          ${res || r?.done ? '' : `<button type="button" class="btn btn-sm" data-kino-check="${l.i}">${KN_UZ.check}</button>`}
+        </div>`}
+        ${marked}${status}
+        ${res || r?.done || shown[l.i] ? '' : `<button type="button" class="btn btn-ghost btn-sm kn-show" data-kino-show="${l.i}">${KN_UZ.show}</button>`}
+      </fieldset>`;
+    }).join('');
+    const qs = v.questions.map(q => {
+      const mark = res ? (res.questions[q.i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '';
+      const right = res?.answers ? `<small class="st-right">To‘g‘ri javob: <b>${esc(res.answers[q.i])}</b></small>` : '';
+      return `<fieldset class="st-q ${res ? (res.questions[q.i] ? 'is-ok' : 'is-no') : ''}"><legend>${q.i + 1}. ${esc(q.q)} ${mark}</legend>
+        <div class="st-opts">${q.options.map(o => `<label class="st-opt"><input type="radio" name="kq${q.i}" value="${o.id}" ${String(ans[q.i]) === String(o.id) ? 'checked' : ''} ${res ? 'disabled' : ''}><span>${esc(o.text)}</span></label>`).join('')}</div>${right}</fieldset>`;
+    }).join('');
+    const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
+        <b>${res.percent}%</b>
+        <span>${res.passed ? `Barakalla! ${v.n}-qism o‘tildi. So‘zlar: ${res.words.right} / ${res.words.total}.` : `O‘tish uchun ${res.pass}% kerak. So‘zlar: ${res.words.right} / ${res.words.total}. Satrlarni yana tinglab, qayta urinib ko‘ring.`}</span>
+        ${res.teaser ? `<div class="kn-teaser"><small>${KN_UZ.teaser}</small><b>${res.teaser.n}-qism: ${esc(res.teaser.title)}</b>
+          <div class="vd-frame" id="kn-teaser" data-persist="kt-${res.teaser.n}"><video id="kino-teaser" src="${esc(res.teaser.video)}" playsinline preload="auto" muted></video></div></div>` : ''}
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${res.teaser ? `<button class="btn" data-plan-kino="${res.teaser.n}">${KN_UZ.next} →</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" data-plan-kino="${v.n}">Qayta urinish</button>`}
+          <button class="btn btn-ghost" data-plan-sec="writing">${KN_UZ.parts}</button>
+        </div></section>` : '';
+    return `<button class="crumb" data-plan-sec="writing">${icon('left')} ${KN_UZ.parts}</button>
+      ${result}
+      <article class="st vd">
+        <p class="pl-kicker" style="color:#0369a1">Kino · ${v.n}-qism${v.best !== null && v.best !== undefined ? ` · eng yaxshi natija ${v.best}%` : ''}</p>
+        <h1>${esc(v.title)}</h1>
+        <div class="vd-frame" id="kn-frame" data-persist="kv-${v.n}"><video id="kino-video" src="${esc(v.video)}" controls playsinline preload="metadata" title="${esc(v.title)}"></video></div>
+        <p class="muted vd-src">${KN_UZ.rule}</p>
+      </article>
+      <section class="st-test kn-lines"><h2>Eshitganingizni yozing · ${v.lines.length} satr</h2>${lines}</section>
+      ${v.questions.length ? `<section class="st-test"><h2>Voqealar · ${v.questions.length} ta savol</h2>${qs}</section>` : ''}
+      ${res ? '' : `<button class="btn btn-block" data-kino-finish ${state.kinoBusy ? 'disabled' : ''}>${state.kinoBusy ? KN_UZ.checking : KN_UZ.finish}</button>`}`;
+  }
+
+  // Play one line of the part: from its start to its end, then pause (also slowly).
+  root.addEventListener('timeupdate', event => {
+    const el = event.target;
+    if (el.id === 'kino-video' && kn.stopAt !== null && el.currentTime >= kn.stopAt) { el.pause(); kn.stopAt = null; }
+    if (el.id === 'kino-teaser' && el.currentTime >= 6) { el.pause(); }
+  }, true);
+
+  root.addEventListener('input', event => {
+    const i = event.target.dataset?.kinoLine;
+    if (i !== undefined && state.screen === 'kino-part') state.kinoTyped = { ...(state.kinoTyped || {}), [i]: event.target.value };
+  });
+  root.addEventListener('change', event => {
+    const m = event.target.name?.match(/^kq(\d+)$/);
+    if (m && state.screen === 'kino-part') state.kinoAns = { ...(state.kinoAns || {}), [m[1]]: event.target.value };
+  });
+  root.addEventListener('keydown', event => {
+    const i = event.target.dataset?.kinoLine;
+    if (i !== undefined && event.key === 'Enter') { event.preventDefault(); root.querySelector(`[data-kino-check="${i}"]`)?.click(); }
+  });
+
+  root.addEventListener('click', async event => {
+    const el = event.target.closest('[data-plan-kino], [data-kino-play], [data-kino-check], [data-kino-show], [data-kino-finish]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.dataset.planKino) return openKino(Number(el.dataset.planKino));
+    const v = state.kino;
+    if (!v) return;
+    if (el.dataset.kinoPlay !== undefined) {
+      const l = v.lines[Number(el.dataset.kinoPlay)];
+      const video = document.getElementById('kino-video');
+      if (!l || !video) return;
+      video.playbackRate = el.dataset.slow ? 0.7 : 1;
+      kn.stopAt = l.end + 0.15;
+      video.currentTime = Math.max(0, l.start - 0.1);
+      video.play().catch(() => {});
+      return;
+    }
+    if (el.dataset.kinoCheck !== undefined) {
+      const i = Number(el.dataset.kinoCheck);
+      const text = state.kinoTyped?.[i] || '';
+      if (!text.trim()) return document.getElementById(`kn-in-${i}`)?.focus();
+      try {
+        const r = await api(`/plan/kino/${v.n}/line/${i}`, { method: 'POST', body: { text } });
+        setState({ kinoLine: { ...(state.kinoLine || {}), [i]: r }, error: '' });
+        if (r.done) root.querySelector(`#kn-in-${i + 1}`)?.focus();
+      } catch (error) { setState({ error: error.message }); }
+      return;
+    }
+    if (el.dataset.kinoShow !== undefined) {
+      const i = Number(el.dataset.kinoShow);
+      if (!confirm('Javobni ko‘rsangiz, bu satr 0 deb hisoblanadi. Ko‘rasizmi?')) return;
+      try {
+        const r = await api(`/plan/kino/${v.n}/line/${i}`, { method: 'POST', body: { show: true } });
+        setState({ kinoShown: { ...(state.kinoShown || {}), [i]: r.text } });
+      } catch (error) { setState({ error: error.message }); }
+      return;
+    }
+    if (el.dataset.kinoFinish !== undefined) {
+      if (state.kinoBusy) return;
+      const missing = v.questions.filter(q => state.kinoAns?.[q.i] === undefined).length;
+      if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });
+      setState({ kinoBusy: true, error: '' });
+      try {
+        const res = await api(`/plan/kino/${v.n}`, {
+          method: 'POST',
+          body: { lines: v.lines.map(l => state.kinoTyped?.[l.i] || ''), shown: Object.keys(state.kinoShown || {}).map(Number), answers: v.questions.map(q => Number(state.kinoAns?.[q.i])) }
+        });
+        setState({ kinoBusy: false, kinoResult: res, kino: { ...v, best: res.best } });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => { const t = document.getElementById('kino-teaser'); if (t) { t.muted = false; t.play().catch(() => { t.muted = true; t.play().catch(() => {}); }); } }, 600);
+        api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
+      } catch (error) { setState({ kinoBusy: false, error: error.message }); }
+    }
   });
 
   // ------------------------------------------------ speaking practice (2026-12-02)
