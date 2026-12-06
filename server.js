@@ -93,7 +93,7 @@ import materialRoutes, { fileRouter as materialFileRoutes, adminRouter as materi
 import { startStorySweep } from './services/Social.js';
 import { publicRouter as wallRoutes, studentRouter as wallStudentRoutes, adminRouter as wallAdminRoutes } from './routes/wall.js';
 import { router as shareRoutes, publicRouter as sharePublicRoutes } from './routes/share.js';
-import { noteGuest } from './services/UsageStats.js';
+import { noteGuest, noteDoing } from './services/UsageStats.js';
 import { resumeStuckMarking } from './routes/exam.js';
 import { retryAll, RETRY_EVERY_MS } from './services/MarkingRetry.js';
 import PronunciationService from './services/PronunciationService.js';
@@ -356,6 +356,12 @@ app.use('/api/share', authenticate, requireVerifiedEmail, shareRoutes);
 // says so once a day, with a random id it made up (nothing personal).
 app.post('/api/visit', (req, res) => {
   noteGuest(req.body?.v);
+  res.status(204).end();
+});
+
+// "Doing now" for the teacher's Online now list: which part of the site a signed-in student has open.
+app.post('/api/activity', authenticate, rateLimit({ windowMs: 60 * 1000, max: 40, standardHeaders: true, legacyHeaders: false, keyGenerator: req => `doing:${req.user?.id}` }), (req, res) => {
+  if (req.user?.role !== 'admin') noteDoing(req.user?.id, req.body?.label);
   res.status(204).end();
 });
 

@@ -8461,8 +8461,67 @@
    * lists marked data-keep-scroll keep their place, or stay at the bottom if
    * they were already there.
    */
+  // ------------------------------------------------ "Doing now" for the teacher (2026-12-06)
+  //
+  // Which part of the site is open — a short label, never what the student types or
+  // says — so the Admin panel's "Online now" list can show it. Sent when it changes
+  // (at most every 3 s) and once a minute while the tab is visible.
+
+  const doingNow = { last: '', sentAt: 0, timer: null };
+  const DOING_NAMES = {
+    dashboard: 'Home', mocks: 'Choosing a mock', parts: 'Part practice', results: 'My results', topup: 'Payment page',
+    writing: 'Writing · home', 'writing-check': 'Writing check', 'writing-result': 'Looking at a writing result',
+    result: 'Looking at a speaking result', submitted: 'Speaking mock · submitted, waiting for the result',
+    rank: 'Ranking', profile: 'Profile', eh: 'English Hub page', duel: 'Word duel', inbox: 'Inbox', support: 'Support chat',
+    install: 'Installing the app', social: 'Friends', dm: 'Private messages', person: 'Looking at a profile', wall: 'Reviews wall',
+    shared: 'A shared result', 'my-results': 'My results', news: 'News', materials: 'Materials', 'delete-account': 'Delete account page',
+    kurs: 'Kurs · home', 'kurs-res': 'Kurs · results', 'plan-speak': 'Speaking homework'
+  };
+  const PLAN_SEC_NAMES = { vocab: 'vocabulary', grammar: 'grammar', listening: 'listening', reading: 'reading', writing: 'writing', speaking: 'speaking' };
+
+  function doingLabel() {
+    const s = state.screen;
+    if (s === 'exam') {
+      const q = currentQuestion();
+      const kind = state.mode === 'mock' ? 'Speaking mock' : 'Speaking practice';
+      return state.exam ? `${kind} · ${state.exam.title}${q ? ` · Part ${q.part} · question ${state.qIndex + 1} of ${state.questions.length}` : ''}` : `${kind} · starting`;
+    }
+    if (s === 'briefing') return `Getting ready for ${state.exam?.title || 'a mock'}`;
+    if (s === 'writing-exam') return `Writing mock${wr.test?.title ? ` · ${wr.test.title}` : ''}${wr.active ? ` · ${(WR_PARTS.find(p => p.key === wr.active) || {}).name || wr.active}` : ''}`;
+    if (s === 'mocks') return `Choosing a mock · ${state.folder || 'speaking'}`;
+    if (s === 'parts') return `Part practice${state.partsPart ? ` · Part ${state.partsPart}` : ''}`;
+    if (s === 'vr') return `Vocabulary race${vr.packTitle ? ` · ${vr.packTitle}` : ''}${VR_RUN.has(vr.phase) ? ' · playing' : vr.phase === 'mist-book' ? ' · Xatolarim' : ''}`;
+    if (s === 'speak') return ch.tab === 'chat' && ch.view === 'room' && ch.room ? 'Speaking club · in a chat room' : `Speaking club${ch.tab ? ` · ${ch.tab}` : ''}`;
+    if (s === 'plan' || s === 'kurs-hw') return `Homework · ${PLAN_SEC_NAMES[state.planSec] || 'vocabulary'}`;
+    if (s === 'story') return state.story ? `Reading story ${state.story.n}: ${state.story.title}` : 'Reading a story';
+    if (s === 'video') return state.video ? `Listening video ${state.video.n}: ${state.video.title}` : 'Listening video';
+    if (s === 'grammar-unit') return state.gram ? `Grammar lesson ${state.gram.n}: ${state.gram.title}` : 'Grammar lesson';
+    if (s === 'plan-speak') return `Speaking homework${spk.part ? ` · Part ${spk.part}` : ''}`;
+    if (s === 'materials') return `Materials${mt.folder ? ` · ${mt.folder}` : ''}`;
+    return DOING_NAMES[s] || '';
+  }
+
+  function sendDoing(force = false) {
+    if (!state.token || document.hidden) return;
+    let label = '';
+    try { label = doingLabel(); } catch { return; }
+    if (!label) return;
+    const now = Date.now();
+    if (!force && label === doingNow.last && now - doingNow.sentAt < 60_000) return;
+    if (!force && now - doingNow.sentAt < 3000) {
+      clearTimeout(doingNow.timer);
+      doingNow.timer = setTimeout(() => sendDoing(), 3000 - (now - doingNow.sentAt));
+      return;
+    }
+    doingNow.last = label; doingNow.sentAt = now;
+    fetch(`${API}/activity`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${state.token}` }, body: JSON.stringify({ label }) }).catch(() => {});
+  }
+  setInterval(() => sendDoing(), 60_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sendDoing(true); });
+
   function render() {
     navTrack();
+    sendDoing();
     const kept = [...root.querySelectorAll('[data-keep][id]')].map(el => ({
       id: el.id,
       value: el.value,

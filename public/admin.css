@@ -893,3 +893,7 @@ mark.tc-add { background: #dcfce7; color: #166534; border-radius: 3px; padding: 
 .hw-video { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 16 / 9; }
 .hw-progress { height: 8px; border-radius: 999px; background: #eceef5; overflow: hidden; margin-top: 12px; }
 .hw-progress span { display: block; height: 100%; background: var(--indigo-600, #4f46e5); transition: width .2s; }
+
+/* "Doing now" in the Online now list (2026-12-06) */
+.u-doing { display: block; font-weight: 700; color: var(--ink, #111827); margin-bottom: 2px; }
+.u-doing small { font-weight: 500; color: var(--ink-soft, #64748b); }

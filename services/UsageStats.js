@@ -30,6 +30,7 @@ export const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n *
 
 const seen = new Set();          // "day|hour|key" already written
 const lastSeen = new Map();      // userId -> ms, for "online now"
+const doing = new Map();         // userId -> { label, since, at }: the part of the site they are on ("Doing now")
 
 function forgetOld(now) {
   // At most a few thousand entries a day; drop everything not from this hour.
@@ -37,6 +38,9 @@ function forgetOld(now) {
   if (seen.size > 5000) for (const k of seen) if (!k.startsWith(prefix)) seen.delete(k);
   if (lastSeen.size > 2000) {
     for (const [id, at] of lastSeen) if (now - at > ONLINE_WINDOW_MS) lastSeen.delete(id);
+  }
+  if (doing.size > 2000) {
+    for (const [id, d] of doing) if (now - d.at > ONLINE_WINDOW_MS) doing.delete(id);
   }
 }
 
@@ -78,6 +82,25 @@ export function noteGuest(visitorId, now = Date.now()) {
   if (typeof visitorId !== 'string' || !/^[a-zA-Z0-9-]{8,40}$/.test(visitorId)) return false;
   const id = visitorId;
   note(`g:${id}`, 'guest', null, now).catch(() => {});
+  return true;
+}
+
+/**
+ * "Doing now" (2026-12-06): the student's page says which part of the site it
+ * shows — a short label such as "Speaking mock · Mock 12 · Part 2", never what
+ * they type or say. Kept in memory only, like "online now".
+ */
+export function cleanDoing(label) {
+  return String(label ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+}
+export function noteDoing(userId, label, now = Date.now()) {
+  if (!userId) return false;
+  const id = String(userId);
+  const text = cleanDoing(label);
+  if (!text) return false;
+  const prev = doing.get(id);
+  doing.set(id, { label: text, since: prev && prev.label === text ? prev.since : now, at: now });
+  lastSeen.set(id, now);
   return true;
 }
 
@@ -218,7 +241,12 @@ export async function usageList(kind, { day = dayOf(), now = Date.now() } = {}) 
     const byId = await users(live.map(([id]) => id));
     return {
       title: 'Online now',
-      rows: live.filter(([id]) => byId.has(id)).map(([id, at]) => ({ ...person(byId.get(id)), detail: `last active ${hhmm(at)}`, at: new Date(at) }))
+      note: 'Updates every 10 seconds. "Doing now" is the part of the site open on their screen — never what they type or say.',
+      rows: live.filter(([id]) => byId.has(id)).map(([id, at]) => {
+        const d = doing.get(id);
+        const fresh = d && now - d.at <= ONLINE_WINDOW_MS;
+        return { ...person(byId.get(id)), doing: fresh ? d.label : '', since: fresh ? hhmm(d.since) : '', detail: `last active ${hhmm(at)}`, at: new Date(at) };
+      })
     };
   }
 
@@ -297,6 +325,6 @@ export async function usageList(kind, { day = dayOf(), now = Date.now() } = {}) 
   throw Object.assign(new Error('Unknown list'), { statusCode: 400 });
 }
 
-export const _test = { seen, lastSeen, reset() { seen.clear(); lastSeen.clear(); estimateCache = { at: 0, key: '', days: {} }; } };
+export const _test = { seen, lastSeen, doing, reset() { seen.clear(); lastSeen.clear(); doing.clear(); estimateCache = { at: 0, key: '', days: {} }; } };
 
 export default { noteUser, noteGuest, onlineNow, usageReport, usageList, dayOf, hourOf };

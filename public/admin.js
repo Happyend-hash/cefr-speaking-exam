@@ -4643,15 +4643,27 @@
       ${l.busy ? '<span class="spinner"></span>' : l.error ? `<p class="u-err">${esc(l.error)}</p>`
         : rows.length ? `${d.note ? `<p class="muted" style="font-size:13px;margin:0 0 8px">${esc(d.note)}</p>` : ''}<ol class="u-people">${rows.map(r => `<li>
             <span class="u-who"><strong>${esc(r.name)}</strong>${r.email && r.email !== r.name ? `<span class="u-mail">${esc(r.email)}</span>` : ''}${r.role && r.role !== 'student' ? `<span class="tag">${esc(r.role)}</span>` : ''}</span>
-            <span class="u-detail">${esc(r.detail || '')}</span>
+            <span class="u-detail">${r.doing !== undefined ? `<span class="u-doing">${r.doing ? `${esc(r.doing)}${r.since ? ` <small>since ${esc(r.since)}</small>` : ''}` : '<span class="muted">—</span>'}</span>` : ''}${esc(r.detail || '')}</span>
             <span class="u-acts">${r.link ? `<a class="btn btn-ghost btn-sm" href="${esc(r.link)}" target="_blank" rel="noopener">Open</a>` : ''}${r.email && r.role === 'student' ? `<button type="button" class="btn btn-ghost btn-sm" data-u-msg="${esc(r.id)}" data-name="${esc(r.name)}" data-email="${esc(r.email)}">✉</button>` : ''}</span>
           </li>`).join('')}</ol>`
         : '<p class="muted">Nobody yet.</p>'}
     </div>`;
   }
 
+  // The Online now list refreshes itself every 10 s while it is open ("Doing now").
+  let onlineTimer = null;
+  function watchOnline() {
+    clearInterval(onlineTimer);
+    onlineTimer = setInterval(async () => {
+      if (state.uList?.kind !== 'online' || !document.getElementById('usage-card')) { clearInterval(onlineTimer); onlineTimer = null; return; }
+      if (document.hidden) return;
+      try { const data = await api('/admin/usage/list?kind=online'); if (state.uList?.kind === 'online') { state.uList = { kind: 'online', day: null, data }; if (state.usage) state.usage.onlineNow = data.rows.length; refreshUsageCard(); } } catch { /* next time */ }
+    }, 10_000);
+  }
+
   async function openUsageList(kind, day = null) {
     if (state.uList?.kind === kind && (state.uList?.day || null) === day) { state.uList = null; return refreshUsageCard(); }
+    if (kind === 'online') watchOnline();
     if (kind === 'week') { state.uList = { kind }; return refreshUsageCard(); }
     state.uList = { kind, day, busy: true };
     refreshUsageCard();
