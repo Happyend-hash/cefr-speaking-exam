@@ -1906,7 +1906,7 @@
       let script;
       try { script = JSON.parse(await f.text()); } catch { return setState({ error: 'That file is not a script (JSON).' }); }
       if (script.level && script.level !== level()) { if (!confirm(`This script is for ${script.level}, but you are on ${level()}. Upload it to ${level()} anyway?`)) return; }
-      try { setState({ splContent: await api('/admin/study-plan/kino-script', { method: 'POST', body: { level: level(), parts: script.parts } }), notice: `Script saved: ${plural((script.parts || []).length, 'part')}.` }); }
+      try { setState({ splContent: await api('/admin/study-plan/kino-script', { method: 'POST', body: { level: level(), youtube: script.youtube || '', parts: script.parts } }), notice: `Script saved: ${plural((script.parts || []).length, 'part')}.` }); }
       catch (error) { setState({ error: error.message }); }
     });
     root.querySelector('[data-hw-kvideos]')?.addEventListener('change', e => { if (e.target.files?.length) uploadKinoVideos(e.target.files); });
