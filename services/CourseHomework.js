@@ -22,15 +22,20 @@ export const GENERAL_WORDS_PER_UNIT = 10;
  * and error to push their results up. Now:
  *  - a unit is submitted once; a unit that already has a result is closed
  *    (the teacher can delete a result in the panel to let them retake it);
- *  - the whole-book test opens only when every unit of the book has a result,
- *    can be taken once every GENERAL_EVERY_DAYS days, and only raises units.
+ *  - the whole-book test can be taken once every GENERAL_EVERY_DAYS days and
+ *    only raises units.
+ * All units at once (Jamshid, 2026-12-07: "let students submit all vocabulary
+ * units at once, without making them submit one by one"): the whole-book test
+ * is open for everyone before the units are done too, as it was for the test
+ * account since 2026-12-03 — it fills the units without a result and only
+ * raises the others.
  */
 export const GENERAL_EVERY_DAYS = 7;
 
 const addDaysTo = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 
 /** Where a book stands: units without a result, and when the whole-book test is next open. */
-export function bookStatus(student, book, firstBook, today = dayOf(), { anytime = false } = {}) {
+export function bookStatus(student, book, firstBook, today = dayOf()) {
   const missing = book.units.filter(u => currentUnitPercent(student, { unit: u.n, book: book.key, firstBook }) === null).map(u => u.n);
   const lastOnline = (student.vocabTests || [])
     .filter(t => t.level === student.level && t.via === 'online' && (t.book || firstBook || null) === book.key)
@@ -38,9 +43,8 @@ export function bookStatus(student, book, firstBook, today = dayOf(), { anytime 
   const nextDay = lastOnline ? addDaysTo(lastOnline, GENERAL_EVERY_DAYS) : null;
   return {
     missing,
-    // After every unit, once a week. Test account only (2026-12-03, `anytime`): open
-    // before all units are done too — it fills the empty units and only raises the others.
-    generalOpen: (anytime || missing.length === 0) && (!nextDay || today >= nextDay),
+    // Once a week; open before all units are done too — it fills the empty units and only raises the others.
+    generalOpen: !nextDay || today >= nextDay,
     generalNextDay: nextDay && today < nextDay ? nextDay : null
   };
 }
@@ -79,7 +83,7 @@ export async function homeworkView(student, userId = null) {
   const summary = vocabSummary(student, 0, student.level, list);
   const books = list.map((book, i) => {
     const t = summary.tracks[i];
-    const st = bookStatus(student, book, list[0].key, dayOf(), { anytime: pilot });
+    const st = bookStatus(student, book, list[0].key, dayOf());
     return {
       key: book.key,
       title: book.title,
@@ -115,8 +119,7 @@ export async function homeworkPlan(student, unit, bookKey = null, userId = null)
   if (!book) throw new Error('Bu kitob sizning darajangizda yo‘q');
   const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: list[0].key, bookTitle: book.title, pilot };
   if (unit === 'general') {
-    const st = bookStatus(student, book, list[0].key, dayOf(), { anytime: pilot });
-    if (!pilot && st.missing.length) throw new Error(`Umumiy test barcha unitlar topshirilgandan keyin ochiladi — yana ${st.missing.length} ta unit qoldi`);
+    const st = bookStatus(student, book, list[0].key, dayOf());
     if (!st.generalOpen) throw new Error(`Umumiy testni haftada bir marta topshirish mumkin — keyingisi ${uzDate(st.generalNextDay)} dan`);
     return {
       packKey: book.key, unitIds: book.units.map(u => u.id), perUnit: book.generalPerUnit || GENERAL_WORDS_PER_UNIT,

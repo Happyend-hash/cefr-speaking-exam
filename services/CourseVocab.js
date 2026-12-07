@@ -11,8 +11,9 @@ import mongoose from 'mongoose';
  * general test on the same day replaces the first.
  *
  * Online homework (Jamshid, 2026-12-01; see CourseHomework.js): each unit is
- * submitted once; the whole-book test opens when every unit has a result, can
- * be taken once a week, and only raises unit results (onlyRaise).
+ * submitted once; the whole-book test (open before the units are done too since
+ * 2026-12-07, so all units can be submitted at once) can be taken once a week,
+ * fills units without a result and only raises the others (onlyRaise).
  */
 
 /**
