@@ -10,6 +10,7 @@ import mongoose from 'mongoose';
  * `n` never changes, because students' results are stored by it.
  */
 const lineSchema = new mongoose.Schema({
+  id: { type: String, default: '' },          // stays the same when the line is edited: students' finished lines are kept by it
   start: { type: Number, required: true, min: 0 },
   end: { type: Number, required: true, min: 0 },
   text: { type: String, required: true, maxlength: 240 }

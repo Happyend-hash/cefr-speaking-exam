@@ -35,9 +35,11 @@ export function markLine(target, typed) {
  * The whole part: `lines[i]` what was typed for line i, `shown` the lines whose
  * answer the student opened (they count as 0), `answers[q]` the chosen option.
  */
-export function markPart(part, { lines = [], shown = [], answers = [] } = {}) {
+export function markPart(part, { lines = [], shown = [], answers = [], done = new Set() } = {}) {
   const hidden = new Set((shown || []).map(Number));
-  const perLine = part.lines.map((l, i) => (hidden.has(i) ? lineWords(l.text).map(() => false) : markLine(l.text, lines[i])));
+  // A line written correctly before (done for good) counts in full; one whose answer was opened counts 0.
+  const perLine = part.lines.map((l, i) => (l.id && done.has(l.id) ? lineWords(l.text).map(() => true)
+    : hidden.has(i) ? lineWords(l.text).map(() => false) : markLine(l.text, lines[i])));
   const words = perLine.flat();
   const qs = part.questions.map((q, i) => Number(answers[i]) === q.answer);
   const right = words.filter(Boolean).length + qs.filter(Boolean).length;
@@ -80,6 +82,11 @@ export function kinoItems(student, parts) {
 
 const num = v => (Number.isFinite(Number(v)) ? Math.round(Number(v) * 100) / 100 : NaN);
 
+const lineId = () => Math.random().toString(36).slice(2, 10).padEnd(8, '0');
+
+/** The ids of a part's lines this student has written correctly (done for good). */
+export const kinoDoneIds = (student, level, n) => new Set((student.kinoDone || []).filter(d => d.level === level && d.n === n).map(d => d.id));
+
 export function cleanLines(lines) {
   if (typeof lines === 'string') { try { lines = JSON.parse(lines); } catch { throw fail('The lines could not be read'); } }
   if (!Array.isArray(lines)) throw fail('Lines must be a list');
@@ -88,7 +95,8 @@ export function cleanLines(lines) {
     const text = String(l?.text || '').replace(/\s+/g, ' ').trim().slice(0, 240);
     if (!text) throw fail(`Line ${i + 1}: no words`);
     if (!(start >= 0) || !(end > start)) throw fail(`Line ${i + 1}: the end time must be after the start time`);
-    return { start, end, text };
+    const id = /^[a-z0-9]{6,16}$/.test(String(l?.id || '')) ? String(l.id) : lineId();
+    return { id, start, end, text };
   });
 }
 

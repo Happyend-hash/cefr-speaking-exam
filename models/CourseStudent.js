@@ -245,6 +245,8 @@ const courseStudentSchema = new mongoose.Schema({
   planMarks: [planMarkSchema],
   planPassed: [planPassedSchema],
   planTests: [planTestSchema],
+  // Kino (2026-12-07): the film sentences a student has written correctly — done for good, never asked again.
+  kinoDone: [new mongoose.Schema({ level: { type: String, required: true }, n: { type: Number, required: true }, id: { type: String, required: true }, at: { type: Date, default: Date.now } }, { _id: false })],
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 }, { timestamps: true });
 

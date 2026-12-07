@@ -1030,7 +1030,14 @@ button.kn-tile { cursor: pointer; }
 .kp-w.is-no { color: #ff9b8f; border-bottom-color: #ff6b5b; text-decoration: underline wavy #ff6b5b; text-underline-offset: 6px; }
 .kp-sub.is-ok .kp-w { color: #7ee2a0; border-bottom-color: transparent; }
 .kp-answer { color: #ffe08a; }
-.kp-ghost { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; border: 0; padding: 0; cursor: text; caret-color: transparent; }
+.kp-ghost { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; font-size: 16px; border: 0; padding: 0; caret-color: transparent; pointer-events: none; }
+.kp-w { cursor: text; border-radius: 4px; }
+.kp-w.is-sel { background: rgba(56,189,248,.45); }
+.kp-pass { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; background: linear-gradient(transparent, rgba(0,0,0,.5) 45%); color: #fff; font-size: clamp(16px, 3.2vw, 26px); font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,.9); pointer-events: none; }
+.kp-pass[hidden] { display: none; }
+.kp-pass-t { color: #c9f5d8; }
+.kp-pass button { pointer-events: auto; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.4); color: #fff; font: inherit; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; text-shadow: none; }
+.kp-pass button:hover, .kp-pass button:focus-visible { background: rgba(255,255,255,.2); }
 .kp-tools, .kp-cont { position: relative; z-index: 1; }
 .kp-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: 20px; }
 .kp-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #0b1020; color: #fff; }
@@ -1038,7 +1045,9 @@ button.kn-tile { cursor: pointer; }
 .kp-btn svg { width: 16px; height: 16px; }
 .kp-track { position: relative; flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
 .kp-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: #38bdf8; }
-.kp-track i { position: absolute; top: -3px; width: 3px; height: 12px; margin-left: -1px; border-radius: 2px; background: rgba(255,255,255,.7); }
+.kp-mark { position: absolute; top: -5px; width: 6px; height: 16px; margin-left: -3px; padding: 0; border: 0; border-radius: 3px; background: rgba(255,255,255,.75); cursor: pointer; }
+.kp-mark.is-done { background: #4ade80; }
+.kp-mark:hover, .kp-mark:focus-visible { transform: scaleY(1.3); outline: none; box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
 .kp-count { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .kp.is-full { position: fixed; inset: 0; z-index: 9999; border-radius: 0; display: flex; flex-direction: column; justify-content: center; }
 .kp.is-full .kp-stage { max-height: calc(100vh - 52px); width: 100%; }

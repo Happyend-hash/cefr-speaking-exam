@@ -2022,7 +2022,7 @@
         if (bad >= 0) { msg(`Sentence ${bad + 1}: write its words and make it end after it starts.`); return; }
         b.disabled = true; msg('Saving…');
         try {
-          const body = { title: ed.title, lines: ed.lines.map(x => ({ start: x.start, end: x.end, text: String(x.text).trim() })) };
+          const body = { title: ed.title, lines: ed.lines.map(x => ({ id: x.id || undefined, start: x.start, end: x.end, text: String(x.text).trim() })) };
           if (yt) Object.assign(body, { start: ed.start, end: ed.end });
           state.splContent = await api(`/admin/study-plan/kino/${encodeURIComponent(ed.level)}/${ed.n}`, { method: 'PUT', body });
           ed.lines.sort((a, b2) => a.start - b2.start); drawRows();
@@ -2061,7 +2061,7 @@
     root.querySelectorAll('[data-hw-kedit]').forEach(el => el.addEventListener('click', async () => {
       try {
         const d = await api(`/admin/study-plan/kino/${el.dataset.hwKedit}`);
-        setState({ kinoEdit: { ...d, lines: d.lines.map(l => ({ start: l.start, end: l.end, text: l.text })), dirty: false }, gramPlay: null });
+        setState({ kinoEdit: { ...d, lines: d.lines.map(l => ({ id: l.id || '', start: l.start, end: l.end, text: l.text })), dirty: false }, gramPlay: null });
         document.getElementById('kino-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
       } catch (error) { setState({ error: error.message }); }
     }));

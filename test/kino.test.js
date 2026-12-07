@@ -1,7 +1,7 @@
 /** Kino (2026-12-06): the level's film in parts — write the lines from the sound, answer, 80% opens the next part. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { markLine, markPart, lineHint, kinoItems, cleanScript, partNumberOf } from '../services/Kino.js';
+import { markLine, markPart, lineHint, kinoItems, cleanScript, cleanLines, partNumberOf, kinoDoneIds } from '../services/Kino.js';
 
 const part = n => ({ n, title: `Part ${n}`, lines: [{ start: 1, end: 3, text: 'Where are you going, Tom?' }, { start: 4, end: 6, text: "I'm going to the river." }], questions: [{ q: 'Where is Tom going?', options: ['River', 'School'], answer: 0 }] });
 
@@ -42,4 +42,22 @@ test('a part can be a stretch of a YouTube film; its lines must lie inside it', 
   assert.deepEqual([p.youtube, p.start, p.end], ['8CDcFMyhDSo', 10, 60]);
   assert.throws(() => cleanScript({ youtube: '8CDcFMyhDSo', parts: [{ n: 1, start: 10, end: 60, lines: [{ start: 80, end: 82, text: 'Late.' }] }] }), /inside the part/);
   assert.throws(() => cleanScript({ youtube: '8CDcFMyhDSo', parts: [{ n: 1, lines: [] }] }), /start and an end/);
+});
+
+test('lines keep their ids (so edits keep what students finished); a line without one gets one', () => {
+  const [a, b] = cleanLines([{ id: 'abc12345', start: 1, end: 2, text: 'Hi.' }, { id: 'bad id!', start: 3, end: 4, text: 'Bye.' }]);
+  assert.equal(a.id, 'abc12345');
+  assert.match(b.id, /^[a-z0-9]{8}$/);
+});
+
+test('a sentence written correctly before counts in full, even when it is not typed again', () => {
+  const p = part(1);
+  p.lines = p.lines.map((l, i) => ({ ...l, id: `line000${i}` }));
+  const student = { kinoDone: [{ level: 'B1', n: 1, id: 'line0001' }, { level: 'B1', n: 2, id: 'line0000' }] };
+  const done = kinoDoneIds(student, 'B1', 1);
+  assert.deepEqual([...done], ['line0001']);
+  const r = markPart(p, { lines: ['Where are you going Tom', ''], answers: [0], done });
+  assert.equal(r.percent, 100);
+  const shownButDone = markPart(p, { lines: ['Where are you going Tom', ''], shown: [1], answers: [0], done });
+  assert.equal(shownButDone.percent, 100);
 });

@@ -10,7 +10,7 @@ import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, bo
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { grammarUnitsOf, grammarItems, markGrammar, videoUrl } from '../services/GrammarUnits.js';
-import { kinoPartsOf, kinoItems, markLine, markPart, lineHint, lineWords, KINO_PASS } from '../services/Kino.js';
+import { kinoPartsOf, kinoItems, markLine, markPart, lineHint, lineWords, kinoDoneIds, KINO_PASS } from '../services/Kino.js';
 import { GRAMMAR_PASS } from '../content/studyPlan.js';
 
 /**
@@ -226,14 +226,16 @@ async function kinoFor(req) {
 
 router.get('/kino/:n', async (req, res, next) => {
   try {
-    const { part, next: nxt, item } = await kinoFor(req);
+    const { student, part, next: nxt, item } = await kinoFor(req);
+    const done = kinoDoneIds(student, student.level, part.n);
     res.json({
       success: true,
       data: {
         n: part.n, title: part.title || `${part.n}-qism`,
         ...(part.video?.key ? { video: videoUrl(part.video.key) } : { youtube: part.youtube, start: part.start, end: part.end }),
         best: item.best, attempts: item.attempts.length, passed: item.passed, pass: KINO_PASS,
-        lines: part.lines.map((l, i) => ({ i, start: l.start, end: l.end, hint: lineHint(l.text), words: lineWords(l.text).length })),
+        // A line written correctly before is done for good: its words come with it, to show as subtitles.
+        lines: part.lines.map((l, i) => ({ i, id: l.id || '', start: l.start, end: l.end, hint: lineHint(l.text), words: lineWords(l.text).length, ...(l.id && done.has(l.id) ? { done: true, text: l.text } : {}) })),
         questions: part.questions.map((q, i) => ({ i, q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) })),
         next: nxt ? { n: nxt.n, title: nxt.title || `${nxt.n}-qism` } : null
       }
@@ -244,12 +246,18 @@ router.get('/kino/:n', async (req, res, next) => {
 /** One line, checked as the student goes: { text } → which words are right; { show: true } → the words (the line then counts 0). */
 router.post('/kino/:n/line/:i', async (req, res, next) => {
   try {
-    const { part } = await kinoFor(req);
+    const { student, part } = await kinoFor(req);
     const line = part.lines[Number(req.params.i)];
     if (!line) throw new APIError('Bu satr topilmadi', 404);
     if (req.body?.show) return res.json({ success: true, data: { text: line.text } });
     const correct = markLine(line.text, String(req.body?.text || '').slice(0, 400));
-    res.json({ success: true, data: { correct, done: correct.every(Boolean) } });
+    const done = correct.every(Boolean);
+    // Written correctly once = done for good (kept by the line's id, so editing the film's lines keeps it).
+    if (done && line.id && !kinoDoneIds(student, student.level, part.n).has(line.id)) {
+      student.kinoDone.push({ level: student.level, n: part.n, id: line.id });
+      await student.save();
+    }
+    res.json({ success: true, data: { correct, done, ...(done ? { text: line.text } : {}) } });
   } catch (error) { next(error); }
 });
 
@@ -259,6 +267,7 @@ router.post('/kino/:n', async (req, res, next) => {
     const { student, part, next: nxt, parts } = await kinoFor(req);
     const body = req.body || {};
     const mark = markPart(part, {
+      done: kinoDoneIds(student, student.level, part.n),
       lines: Array.isArray(body.lines) ? body.lines.slice(0, part.lines.length).map(t => String(t || '').slice(0, 400)) : [],
       shown: Array.isArray(body.shown) ? body.shown : [],
       answers: Array.isArray(body.answers) ? body.answers.slice(0, part.questions.length) : []

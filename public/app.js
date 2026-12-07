@@ -11461,10 +11461,11 @@
   // of a YouTube film (YouTube's player steered by messages; no YouTube script on our page).
 
   const KN_UZ = {
-    rule: 'Video har bir gap oxirida to‘xtaydi: eshitganingizni yozing — so‘zlar videoning ustida chiqadi. To‘g‘ri bo‘lsa, kino davom etadi. ↺ gapni qayta (sekinroq ham) eshittiradi.',
+    rule: 'Video har bir gap oxirida to‘xtaydi: eshitganingizni yozing — so‘zlar videoning ustida chiqadi. To‘g‘ri bo‘lsa, kino davom etadi. Xato so‘zni bosib, faqat o‘shani tuzating. ↺ gapni qayta (sekinroq ham) eshittiradi. To‘g‘ri yozilgan gaplar saqlanadi: keyingi safar kino ularda to‘xtamaydi (✎ bosib, qayta yozish mumkin).',
     start: 'Boshlash', check: 'Tekshirish', show: 'Javob', finish: 'Yakunlash', checking: 'Tekshirilmoqda…',
     next: 'Keyingi qism', parts: 'Kino qismlari', teaser: 'Keyingi qismda…',
-    typeHere: 'Eshitganingizni yozing', ended: 'Qism tugadi', toQuestions: 'Savollarga o‘tish ↓', cont: 'Davom etish ▶'
+    typeHere: 'Eshitganingizni yozing', ended: 'Qism tugadi', toQuestions: 'Savollarga o‘tish ↓', cont: 'Davom etish ▶',
+    rewrite: 'Qayta yozish', watchAgain: 'Qayta ko‘rish ↺'
   };
 
   function planKino(p) {
@@ -11533,15 +11534,21 @@
     if (typeof info.playbackRate === 'number') yt.rate = info.playbackRate;
   });
 
-  // kp: the one player on the page. mode: idle → watch → type (stopped at a sentence) ⇄ replay → … → ended; teaser.
-  const kp = { el: null, key: '', v: null, idx: 0, mode: 'idle', stopAt: null, typed: '', flags: null, shown: null, tick: null, src: null };
+  // kp: the one player on the page. mode: idle → watch → type (stopped at a sentence) ⇄ replay → … → ended; paused; teaser.
+  // A sentence written correctly is done for good: the film plays through it, showing it as a subtitle with ✎ to write it again.
+  const kp = { el: null, key: '', v: null, cur: -1, stopLine: -1, mode: 'idle', stopAt: null, typed: '', flags: null, shown: null, tick: null, src: null, passive: -1 };
 
   function kpStop() { clearInterval(kp.tick); kp.tick = null; kp.el = null; kp.key = ''; }
+
+  const kpDone = i => Boolean(kp.v.lines[i]?.done || state.kinoLine?.[i]?.done);
+  const kpLeft = () => kp.v.lines.filter((l, i) => !kpDone(i) && !state.kinoShown?.[i]).length;
+  // The next sentence to write after time t (not done, answer not opened).
+  const kpNextFrom = t => kp.v.lines.findIndex((l, i) => !kpDone(i) && !state.kinoShown?.[i] && l.end > t + 0.05);
 
   function kpSource(v, el) {
     if (v.youtube) {
       return {
-        play() { ytCmd('playVideo'); yt.playing = true; },
+        play() { ytCmd('playVideo'); yt.playing = true; yt.at = performance.now(); },
         pause() { ytCmd('pauseVideo'); yt.playing = false; },
         seek(t) { ytCmd('seekTo', [Math.max(0, t), true]); yt.time = t; yt.at = performance.now(); },
         rate(r) { ytCmd('setPlaybackRate', [r]); yt.rate = r; },
@@ -11561,12 +11568,11 @@
     const v = state.kino;
     if (!el || !v) return;
     const key = el.dataset.persist;
-    if (kp.el === el && kp.key === key) { if (kp.mode === 'type') el.querySelector('.kp-ghost')?.focus({ preventScroll: true }); return; }
+    if (kp.el === el && kp.key === key) { if (kp.mode === 'type') kpFocus(); return; }
     kpStop();
-    Object.assign(kp, { el, key, v, idx: v.lines.findIndex(l => !(state.kinoLine?.[l.i]?.done || state.kinoShown?.[l.i])), mode: 'idle', stopAt: null, typed: '', flags: null, shown: null });
-    if (kp.idx < 0) kp.idx = v.lines.length;
+    Object.assign(kp, { el, key, v, cur: -1, stopLine: -1, mode: 'idle', stopAt: null, typed: '', flags: null, shown: null, passive: -1 });
     const ytSrc = v.youtube ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}?enablejsapi=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&start=${Math.floor(v.start)}&origin=${encodeURIComponent(location.origin)}` : '';
-    const span = (v.youtube ? v.end - v.start : 0);
+    const span = v.youtube ? v.end - v.start : 0;
     el.innerHTML = `<div class="kp-stage">
         ${v.youtube ? `<iframe src="${ytSrc}" title="${esc(v.title)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>` : `<video src="${esc(v.video)}" playsinline preload="auto"></video>`}
         <div class="kp-shield" aria-hidden="true"></div>
@@ -11579,14 +11585,15 @@
             <button type="button" data-kp="show" aria-label="Javobni ko‘rish">${KN_UZ.show}</button>
           </div>
           <div class="kp-words" aria-live="polite"></div>
-          <input class="kp-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${KN_UZ.typeHere}">
           <button type="button" class="kp-cont" data-kp="continue" hidden>${KN_UZ.cont}</button>
         </div>
-        <div class="kp-end" hidden><b>${KN_UZ.ended}</b><button type="button" class="btn btn-sm" data-kp="questions">${KN_UZ.toQuestions}</button></div>
+        <div class="kp-pass" hidden><span class="kp-pass-t"></span><button type="button" data-kp="rewrite" aria-label="Bu gapni qayta yozish">✎ ${KN_UZ.rewrite}</button></div>
+        <div class="kp-end" hidden><b>${KN_UZ.ended}</b><button type="button" class="btn btn-sm" data-kp="questions">${KN_UZ.toQuestions}</button><button type="button" class="btn btn-ghost btn-sm" data-kp="again">${KN_UZ.watchAgain}</button></div>
+        <input class="kp-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${KN_UZ.typeHere}">
       </div>
       <div class="kp-bar">
         <button type="button" class="kp-btn" data-kp="toggle" aria-label="Ijro / pauza">${icon('play')}</button>
-        <div class="kp-track" aria-hidden="true"><span class="kp-fill"></span>${v.lines.map(l => `<i style="left:${span ? (((l.end - v.start) / span) * 100).toFixed(2) : 0}%"></i>`).join('')}</div>
+        <div class="kp-track"><span class="kp-fill"></span>${v.lines.map((l, i) => `<button type="button" class="kp-mark" data-kp="mark" data-i="${i}" style="left:${span ? (((l.start - v.start) / span) * 100).toFixed(2) : 0}%" aria-label="${i + 1}-gap"></button>`).join('')}</div>
         <span class="kp-count">0 / ${v.lines.length}</span>
         <button type="button" class="kp-btn" data-kp="full" aria-label="To‘liq ekran">⤢</button>
       </div>`;
@@ -11594,33 +11601,62 @@
     if (v.youtube) el.querySelector('iframe').addEventListener('load', e => e.target.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'kino', channel: 'widget' }), YT_ORIGIN));
     else {
       const video = el.querySelector('video');
-      video.addEventListener('loadedmetadata', () => { const b = video.duration || 0; el.querySelectorAll('.kp-track i').forEach((m, j) => { m.style.left = `${b ? (v.lines[j].end / b) * 100 : 0}%`; }); });
+      video.addEventListener('loadedmetadata', () => { const b = video.duration || 0; el.querySelectorAll('.kp-mark').forEach((m, j) => { m.style.left = `${b ? (v.lines[j].start / b) * 100 : 0}%`; }); });
     }
     const ghost = el.querySelector('.kp-ghost');
-    ghost.addEventListener('input', () => { kp.typed = ghost.value; kp.flags = null; kpDrawWords(); if (/\s$/.test(ghost.value) && kpWordsTyped() >= kp.v.lines[kp.idx].words) kpCheck(); });
+    ghost.addEventListener('input', () => { kp.typed = ghost.value; kp.flags = null; kpDrawWords(); if (/\s$/.test(ghost.value) && ghost.selectionStart === ghost.value.length && kpWordsTyped() >= kp.v.lines[kp.cur].words) kpCheck(); });
     ghost.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kpCheck(); } });
+    ['keyup', 'select', 'click'].forEach(ev => ghost.addEventListener(ev, () => kpDrawWords()));
     el.addEventListener('click', e => {
+      const w = e.target.closest('.kp-w');
+      if (w && kp.mode === 'type') return kpPickWord(Number(w.dataset.w));
       const b = e.target.closest('[data-kp]');
       if (b) return kpAction(b.dataset.kp, b);
-      if (kp.mode === 'type' && e.target.closest('.kp-sub, .kp-shield')) ghost.focus();
+      if (kp.mode === 'type' && e.target.closest('.kp-sub, .kp-shield')) kpFocus();
+      return undefined;
     });
     kpCount();
     kp.tick = setInterval(kpTick, 80);
   }
 
+  const kpFocus = () => kp.el?.querySelector('.kp-ghost')?.focus({ preventScroll: true });
   const kpWordsTyped = () => kp.typed.trim().split(/\s+/).filter(Boolean).length;
   const kpEnd = () => (kp.v.youtube ? kp.v.end : Infinity);
+
+  // Where each typed word starts and ends in the text, to pick one word and type over it.
+  function kpWordRanges() {
+    const out = []; const re = /\S+/g; let m;
+    while ((m = re.exec(kp.typed))) out.push([m.index, m.index + m[0].length]);
+    return out;
+  }
+  function kpPickWord(j) {
+    const ghost = kp.el.querySelector('.kp-ghost');
+    const r = kpWordRanges();
+    kpFocus();
+    if (r[j]) ghost.setSelectionRange(r[j][0], r[j][1]);   // the whole word is selected: what you type now replaces it
+    else { const end = ghost.value.length; ghost.setSelectionRange(end, end); }
+    kpDrawWords();
+  }
 
   function kpTick() {
     if (!kp.el || !document.body.contains(kp.el)) return kpStop();
     const t = kp.src.time();
     if (kp.v.youtube) { const f = kp.el.querySelector('.kp-fill'); if (f) f.style.width = `${Math.min(100, Math.max(0, ((t - kp.v.start) / (kp.v.end - kp.v.start)) * 100)).toFixed(2)}%`; }
+    // While the film plays, a sentence done before shows as a subtitle (with ✎ to write it again).
+    const pass = kp.mode === 'watch' || kp.mode === 'teaser' || kp.mode === 'paused' ? kp.v.lines.findIndex((l, i) => kpDone(i) && t >= l.start && t <= l.end + 0.3) : -1;
+    if (pass !== kp.passive) {
+      kp.passive = pass;
+      const box = kp.el.querySelector('.kp-pass');
+      box.hidden = pass < 0;
+      if (pass >= 0) box.querySelector('.kp-pass-t').textContent = kp.v.lines[pass].text || state.kinoLine?.[pass]?.text || '';
+    }
     if (kp.stopAt !== null && t >= kp.stopAt) {
       kp.src.pause(); kp.stopAt = null;
-      if (kp.mode === 'watch') return kp.idx < kp.v.lines.length ? kpOpenLine() : kpEnded();
-      if (kp.mode === 'replay') { kp.mode = 'type'; kp.el.querySelector('.kp-ghost').focus({ preventScroll: true }); }
+      if (kp.mode === 'watch') return kp.stopLine >= 0 ? kpOpenLine(kp.stopLine) : kpEnded();
+      if (kp.mode === 'replay') { kp.mode = 'type'; kpFocus(); kpDrawWords(); }
       if (kp.mode === 'teaser') kp.mode = 'idle';
     }
+    return undefined;
   }
 
   function kpPlay(from, to, rate = 1, mode = 'watch') {
@@ -11634,74 +11670,86 @@
     kp.el.querySelector('[data-kp="toggle"]').innerHTML = mode === 'watch' ? '❚❚' : icon('play');
   }
 
-  function kpWatch() {
+  // Play on from here to the next sentence still to write (or to the end of the part).
+  function kpWatch(from = null) {
     kp.el.querySelector('.kp-sub').hidden = true;
-    const next = kp.v.lines[kp.idx];
-    kpPlay(null, next ? next.end + 0.1 : kpEnd(), 1, 'watch');
+    const t = from ?? kp.src.time();
+    const i = kpNextFrom(t);
+    kp.stopLine = i;
+    kpPlay(from, i >= 0 ? kp.v.lines[i].end + 0.1 : kpEnd(), 1, 'watch');
   }
 
-  function kpOpenLine() {
-    kp.mode = 'type';
+  function kpOpenLine(i) {
+    kp.mode = 'type'; kp.cur = i;
     kp.typed = ''; kp.flags = null; kp.shown = null;
+    kp.el.querySelector('.kp-pass').hidden = true; kp.passive = -1;
     const sub = kp.el.querySelector('.kp-sub');
     sub.hidden = false;
     sub.classList.remove('is-ok');
-    kp.el.querySelector('.kp-cont').hidden = true;
+    kp.el.querySelector('.kp-cont').hidden = !kpDone(i);   // writing a done sentence again: you may also just go on
     const ghost = kp.el.querySelector('.kp-ghost');
     ghost.value = ''; ghost.disabled = false;
     kp.el.querySelector('[data-kp="toggle"]').innerHTML = icon('play');
     kpDrawWords();
-    ghost.focus({ preventScroll: true });
+    kpFocus();
   }
 
   function kpDrawWords() {
-    const l = kp.v.lines[kp.idx];
-    const box = kp.el.querySelector('.kp-words');
+    const l = kp.v.lines[kp.cur];
+    const box = kp.el?.querySelector('.kp-words');
     if (!l || !box) return;
     if (kp.shown) { box.innerHTML = `<span class="kp-answer">${esc(kp.shown)}</span>`; return; }
-    // One slot per word of the sentence: typed words fill them; empty ones show a faint first letter and a line.
+    // One slot per word: typed words fill them; empty ones show a faint first letter. A word you tap is selected, to type over it.
+    const ghost = kp.el.querySelector('.kp-ghost');
     const hints = String(l.hint || '').split(' ');
-    const typed = kp.typed.trim() ? kp.typed.trim().split(/\s+/) : [];
-    const cur = Math.min(typed.length - (typed.length && !/\s$/.test(kp.typed) ? 1 : 0), l.words - 1);
+    const r = kpWordRanges();
+    const typed = r.map(([a, b]) => kp.typed.slice(a, b));
+    const caret = ghost.selectionStart ?? kp.typed.length, selEnd = ghost.selectionEnd ?? caret;
+    let cur = r.findIndex(([a, b]) => caret >= a && caret <= b);
+    if (cur < 0) cur = r.filter(([a]) => a < caret).length;
     const words = [];
     for (let j = 0; j < Math.max(l.words, typed.length); j += 1) {
       const w = typed[j] || '';
       const flag = kp.flags && w ? (kp.flags[j] ? 'is-ok' : 'is-no') : '';
-      words.push(`<span class="kp-w ${w ? 'is-typed' : ''} ${flag} ${j === cur && kp.mode !== 'replay' ? 'is-cur' : ''} ${j >= l.words ? 'is-no' : ''}">${w ? esc(w) : `<em>${esc(hints[j] || '')}</em>`}</span>`);
+      const sel = r[j] && selEnd > caret && caret <= r[j][0] && selEnd >= r[j][1] ? 'is-sel' : '';
+      words.push(`<span class="kp-w ${w ? 'is-typed' : ''} ${flag} ${sel} ${j === cur && kp.mode === 'type' ? 'is-cur' : ''} ${j >= l.words ? 'is-no' : ''}" data-w="${j}">${w ? esc(w) : `<em>${esc(hints[j] || '')}</em>`}</span>`);
     }
     box.innerHTML = words.join(' ');
   }
 
   async function kpCheck() {
     if (kp.mode !== 'type' && kp.mode !== 'replay') return;
-    const l = kp.v.lines[kp.idx];
+    const l = kp.v.lines[kp.cur];
     if (!l || !kp.typed.trim()) return;
     try {
       const r = await api(`/plan/kino/${kp.v.n}/line/${l.i}`, { method: 'POST', body: { text: kp.typed } });
       kp.flags = r.correct;
       state.kinoTyped = { ...(state.kinoTyped || {}), [l.i]: kp.typed };
-      state.kinoLine = { ...(state.kinoLine || {}), [l.i]: r };
+      if (r.done || !kpDone(l.i)) state.kinoLine = { ...(state.kinoLine || {}), [l.i]: r };
       kpDrawWords();
       if (r.done) {
+        if (r.text) l.text = r.text;
+        l.done = true;
         kp.el.querySelector('.kp-sub').classList.add('is-ok');
         kp.el.querySelector('.kp-ghost').disabled = true;
-        kp.idx += 1; kpCount();
-        setTimeout(() => { if (kp.el) kpWatch(); }, 900);
-      } else kp.el.querySelector('.kp-ghost').focus({ preventScroll: true });
+        kpCount();
+        const i = kp.cur;
+        setTimeout(() => { if (kp.el && kp.mode === 'type' && kp.cur === i) kpWatch(l.end + 0.05); }, 900);
+      } else kpFocus();
     } catch (error) { state.error = error.message; }
   }
 
   async function kpShow() {
-    const l = kp.v.lines[kp.idx];
+    const l = kp.v.lines[kp.cur];
     if (!l || !confirm('Javobni ko‘rsangiz, bu gap 0 deb hisoblanadi. Ko‘rasizmi?')) return;
     try {
       const r = await api(`/plan/kino/${kp.v.n}/line/${l.i}`, { method: 'POST', body: { show: true } });
       kp.shown = r.text;
-      state.kinoShown = { ...(state.kinoShown || {}), [l.i]: r.text };
+      if (!kpDone(l.i)) state.kinoShown = { ...(state.kinoShown || {}), [l.i]: r.text };
       kpDrawWords();
       kp.el.querySelector('.kp-ghost').disabled = true;
       kp.el.querySelector('.kp-cont').hidden = false;
-      kp.idx += 1; kpCount();
+      kpCount();
     } catch (error) { state.error = error.message; }
   }
 
@@ -11713,27 +11761,44 @@
   }
 
   function kpCount() {
-    const done = kp.v.lines.filter(l => state.kinoLine?.[l.i]?.done || state.kinoShown?.[l.i]).length;
+    const done = kp.v.lines.filter((l, i) => kpDone(i)).length;
     const c = kp.el?.querySelector('.kp-count'); if (c) c.textContent = `${done} / ${kp.v.lines.length}`;
+    kp.el?.querySelectorAll('.kp-mark').forEach(m => m.classList.toggle('is-done', kpDone(Number(m.dataset.i))));
   }
 
   function kpAction(what, b) {
     const v = kp.v;
-    if (what === 'start') return kpPlay(v.youtube ? v.start : 0, v.lines[kp.idx] ? v.lines[kp.idx].end + 0.1 : kpEnd(), 1, 'watch');
+    const begin = v.youtube ? v.start : 0;
+    if (what === 'start') return kpWatch(begin);
+    if (what === 'again') return kpWatch(begin);
     if (what === 'toggle') {
-      if (kp.mode === 'watch') { kp.src.pause(); kp.stopAt = null; kp.mode = 'paused'; b.innerHTML = icon('play'); return; }
-      if (kp.mode === 'paused' || kp.mode === 'idle') return kp.mode === 'idle' ? kpAction('start') : kpWatch();
+      if (kp.mode === 'watch') { kp.src.pause(); kp.stopAt = null; kp.mode = 'paused'; b.innerHTML = icon('play'); return undefined; }
+      if (kp.mode === 'idle') return kpWatch(begin);
+      if (kp.mode === 'paused' || kp.mode === 'ended') return kpWatch(kp.mode === 'ended' ? begin : null);
       if (kp.mode === 'type') return kpAction('replay', { dataset: { rate: '1' } });
       return undefined;
     }
     if (what === 'replay') {
-      const l = v.lines[kp.idx]; if (!l) return undefined;
+      const l = v.lines[kp.cur]; if (!l) return undefined;
       return kpPlay(l.start - 0.1, l.end + 0.15, Number(b.dataset.rate) || 1, 'replay');
     }
+    if (what === 'rewrite') {
+      // ✎ on a sentence done before: stop and write it again (it stays done whatever happens).
+      const i = kp.passive; if (i < 0) return undefined;
+      kp.src.pause(); kp.stopAt = null;
+      kp.src.seek(v.lines[i].end);
+      return kpOpenLine(i);
+    }
+    if (what === 'mark') {
+      // A mark on the bar: go to that sentence; one still to write stops there, one done plays on.
+      const i = Number(b.dataset.i);
+      if (kp.mode === 'type' && !kpDone(kp.cur)) return undefined;
+      return kpWatch(Math.max(begin, v.lines[i].start - 1.5));
+    }
     if (what === 'show') return kpShow();
-    if (what === 'continue') return kpWatch();
+    if (what === 'continue') return kpWatch(v.lines[kp.cur]?.end + 0.05);
     if (what === 'questions') return document.getElementById('kn-questions')?.scrollIntoView({ behavior: 'smooth' });
-    if (what === 'full') { kp.el.classList.toggle('is-full'); document.body.classList.toggle('kp-lock', kp.el.classList.contains('is-full')); if (kp.mode === 'type') kp.el.querySelector('.kp-ghost').focus({ preventScroll: true }); }
+    if (what === 'full') { kp.el.classList.toggle('is-full'); document.body.classList.toggle('kp-lock', kp.el.classList.contains('is-full')); if (kp.mode === 'type') kpFocus(); }
     return undefined;
   }
 
@@ -11749,7 +11814,7 @@
     if (el.dataset.planKino) return openKino(Number(el.dataset.planKino));
     const v = state.kino;
     if (!v || state.kinoBusy) return;
-    const left = v.lines.filter(l => !(state.kinoLine?.[l.i]?.done || state.kinoShown?.[l.i])).length;
+    const left = v.lines.filter(l => !(l.done || state.kinoLine?.[l.i]?.done || state.kinoShown?.[l.i])).length;
     if (left && !confirm(`${left} ta gap hali yozilmagan — ular 0 deb hisoblanadi. Yakunlaysizmi?`)) return;
     const missing = v.questions.filter(q => state.kinoAns?.[q.i] === undefined).length;
     if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });
