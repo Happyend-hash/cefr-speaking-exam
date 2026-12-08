@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, courseSpaceOn, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { isPilot, courseSpaceOn, isTestProfile, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -18,6 +18,34 @@ import { GRAMMAR_PASS } from '../content/studyPlan.js';
  * GET /api/plan/me → { pilot: false } for everyone not in the pilot.
  */
 const router = express.Router();
+
+/**
+ * The test profile's level switch (2026-12-08): GET → { level, real, levels }; POST { level } → look at
+ * that level (the real level, or '', goes back). Only for the teacher's linked test profile.
+ */
+const LEVEL_LIST = CourseStudent.schema.path('level').enumValues?.length ? CourseStudent.schema.path('level').enumValues : ['A1', 'A2', 'B1', 'B2', 'C1'];
+async function testProfileOf(req) {
+  const student = await linkedCourseStudent(req.user.id);
+  if (!student || !(await isTestProfile(student))) throw new APIError('Faqat test profil uchun', 403);
+  return student;
+}
+router.get('/test-level', async (req, res, next) => {
+  try {
+    const s = await testProfileOf(req);
+    res.json({ success: true, data: { level: s.level, real: s.$locals.realLevel || s.level, levels: LEVEL_LIST } });
+  } catch (error) { next(error); }
+});
+router.post('/test-level', async (req, res, next) => {
+  try {
+    const s = await testProfileOf(req);
+    const real = s.$locals.realLevel || s.level;
+    const want = String(req.body?.level || '');
+    if (want && !LEVEL_LIST.includes(want)) throw new APIError('Bunday daraja yo‘q', 400);
+    const testLevel = !want || want === real ? '' : want;
+    await CourseStudent.updateOne({ _id: s._id }, { $set: { testLevel } });
+    res.json({ success: true, data: { level: testLevel || real, real, levels: LEVEL_LIST } });
+  } catch (error) { next(error); }
+});
 
 router.get('/me', async (req, res, next) => {
   try {

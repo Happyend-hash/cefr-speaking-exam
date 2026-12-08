@@ -459,6 +459,11 @@ main[data-screen="dm"] { padding-top: 0; padding-bottom: 0; }
 .test-bar { position: sticky; top: 0; z-index: 90; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
   padding: 6px 12px; background: #f5c451; color: #1a1300; font-size: 13px; font-weight: 600; }
 .test-bar button { border: 0; border-radius: 999px; padding: 4px 12px; background: #1a1300; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.test-levels { display: inline-flex; align-items: center; gap: 4px; }
+.test-bar .test-levels button { padding: 3px 9px; background: rgba(26,19,0,.12); color: #1a1300; }
+.test-bar .test-levels button.is-on { background: #1a1300; color: #fff; }
+.test-bar .test-levels button small { font-size: 10px; margin-left: 1px; }
+.test-bar .test-levels button:disabled { opacity: .6; cursor: progress; }
 
 /* ==========================================================================
    Sayt yangiliklari — news on Home (2026-11-03)

@@ -8977,9 +8977,23 @@
 
   // The teacher's test profile (2026-11-03): a bar to go back to the teacher panel.
   const inTestMode = () => store.get('testMode') === '1' && Boolean(state.user) && state.user.role === 'student';
-  const testBar = () => (inTestMode()
-    ? `<div class="test-bar" role="status"><span>🧪 Test profil: <b>${esc(state.user.email || '')}</b></span><button type="button" data-test-back>Admin panelga qaytish →</button></div>`
-    : '');
+  // Any level (2026-12-08): the test profile can look at the site as A1, A2, B1… to check each level.
+  const tl = { data: null, loading: false, busy: false };
+  function testLevelLoad() {
+    if (tl.loading || tl.data) return;
+    tl.loading = true;
+    api('/plan/test-level').then(d => { tl.data = d; render(); }).catch(() => { tl.data = { levels: [] }; }).finally(() => { tl.loading = false; });
+  }
+  const testLevels = () => {
+    const d = tl.data;
+    if (!d?.levels?.length) return '';
+    return `<span class="test-levels" role="group" aria-label="Test darajasi">Daraja:${d.levels.map(l => `<button type="button" class="${l === d.level ? 'is-on' : ''}" aria-pressed="${l === d.level}" data-test-level="${l}" ${tl.busy ? 'disabled' : ''}>${l}${l === d.real ? '<small>*</small>' : ''}</button>`).join('')}</span>`;
+  };
+  const testBar = () => {
+    if (!inTestMode()) return '';
+    testLevelLoad();
+    return `<div class="test-bar" role="status"><span>🧪 Test profil: <b>${esc(state.user.email || '')}</b></span>${testLevels()}<button type="button" data-test-back>Admin panelga qaytish →</button></div>`;
+  };
 
   function leaveTestMode() {
     stopSocialStream();
@@ -8993,6 +9007,15 @@
   }
   root.addEventListener('click', event => {
     if (event.target.closest('[data-test-back]')) { event.preventDefault(); leaveTestMode(); }
+    const lv = event.target.closest('[data-test-level]');
+    if (lv && !tl.busy && lv.dataset.testLevel !== tl.data?.level) {
+      event.preventDefault();
+      tl.busy = true; render();
+      // The whole site reloads at the new level (plan, homework, Kino, grammar…).
+      api('/plan/test-level', { method: 'POST', body: { level: lv.dataset.testLevel } })
+        .then(() => location.reload())
+        .catch(error => { tl.busy = false; setState({ error: error.message }); });
+    }
   });
 
   function landingScreen() {

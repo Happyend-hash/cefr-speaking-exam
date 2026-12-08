@@ -47,6 +47,30 @@ async function testProfileEmails() {
 }
 export const forgetTestProfiles = () => { testEmails = { at: 0, set: new Set() }; };
 
+/** Is this course student the teacher's linked test profile? */
+export async function isTestProfile(student) {
+  return Boolean(student?.accountEmail) && (await testProfileEmails()).has(String(student.accountEmail).toLowerCase());
+}
+
+/**
+ * Any level for the test profile (Jamshid, 2026-12-08: "let my test account be in any level so that I can
+ * check each level"): the student site sees `testLevel` as the level. Only in memory — `level` is marked
+ * unmodified, so a save() of the student never writes it; the real level and the teacher's lists stay as
+ * they are. The real level is kept in `$locals.realLevel`.
+ */
+export async function applyTestLevel(student) {
+  if (!student?.testLevel || student.testLevel === student.level || !(await isTestProfile(student))) return student;
+  return showLevel(student, student.testLevel);
+}
+
+/** Show `level` as the student's level, in memory only (never saved). */
+export function showLevel(student, level) {
+  student.$locals.realLevel = student.$locals.realLevel || student.level;
+  student.level = level;
+  student.unmarkModified('level');
+  return student;
+}
+
 /**
  * The course students' own space ("Kurs", 2026-12-06, COURSE-DASHBOARD.md):
  * Jamshid's test profile only until he rolls it out (COURSE_SPACE_ALL=1).

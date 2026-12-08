@@ -2,7 +2,7 @@ import CourseStudent from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { booksPerLevel, vocabSummary, dayOf } from './ParentPortal.js';
 import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent } from './CourseVocab.js';
-import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit } from './StudyPlan.js';
+import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit, applyTestLevel } from './StudyPlan.js';
 import { VOCAB_GATE } from '../content/studyPlan.js';
 
 /**
@@ -66,7 +66,8 @@ export async function linkedCourseStudent(userId) {
   const user = await User.findById(userId).select('email').lean();
   const email = String(user?.email || '').trim().toLowerCase();
   if (!email) return null;
-  return CourseStudent.findOne({ accountEmail: email, removedAt: null, active: true });
+  // The test profile may be looking at another level (applyTestLevel).
+  return applyTestLevel(await CourseStudent.findOne({ accountEmail: email, removedAt: null, active: true }));
 }
 
 /**
@@ -143,7 +144,7 @@ export async function homeworkPlan(student, unit, bookKey = null, userId = null)
 
 /** Save a finished homework test on the course student (called by the quiz engine). */
 export async function saveHomeworkResult(homework) {
-  const student = await CourseStudent.findById(homework.courseStudentId);
+  const student = await applyTestLevel(await CourseStudent.findById(homework.courseStudentId));
   if (!student || student.removedAt) throw new Error('O‘quvchi topilmadi');
   // The level may have changed while the test was running: results belong to the level it was taken for.
   if (student.level !== homework.level) throw new Error('Darajangiz o‘zgargan — testni qaytadan boshlang');
