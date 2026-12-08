@@ -299,12 +299,12 @@ router.post('/grammar', withVideo(async (req, res) => {
   const level = levelOf(req.body?.level);
   if (!level) throw new APIError('Choose a level', 400);
   const fields = cleanGrammar(req.body);
-  if (!req.file) throw new APIError('Choose the video file', 400);
+  // The video can come later (2026-12-08): a unit without one stays hidden from students until Edit adds it.
   const n = await nextGrammarNumber(level);
-  const key = await storeVideo(req.file.path);
+  const key = req.file ? await storeVideo(req.file.path) : '';
   try {
-    await GrammarUnit.create({ level, n, ...fields, video: { key, ...fileInfo(req.file) }, by: req.user?.email || '' });
-  } catch (e) { await deleteVideo(key); throw e; }
+    await GrammarUnit.create({ level, n, ...fields, video: key ? { key, ...fileInfo(req.file) } : undefined, by: req.user?.email || '' });
+  } catch (e) { if (key) await deleteVideo(key); throw e; }
   forgetGrammarUnits();
   res.status(201).json({ success: true, data: await contentOf(level) });
 }));

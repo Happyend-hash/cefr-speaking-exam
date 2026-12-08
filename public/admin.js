@@ -1781,7 +1781,8 @@
         + row('Results', u.tries ? `${plural(u.students, 'student')} · ${plural(u.tries, 'try', 'tries')}` : '—');
       const playing = state.gramPlay === u.id && u.video;
       actions = `${playing ? `<video class="hw-video" src="${esc(u.video.url)}" controls playsinline preload="metadata"></video>` : u.video ? `<button class="hw-btn is-main" data-hw-gplay="${esc(u.id)}">Play video</button>` : ''}
-        <button class="hw-btn" data-hw-gedit="${esc(u.id)}">Edit unit · questions · video</button>
+        <button class="hw-btn ${u.video ? '' : 'is-main'}" data-hw-gedit="${esc(u.id)}">${u.video ? 'Edit unit · questions · video' : 'Add the video'}</button>
+        ${u.video ? '' : '<p class="muted" style="font-size:12.5px;margin:4px 0 0">Students don’t see this unit until it has a video.</p>'}
         ${u.removed ? `<button class="hw-btn" data-hw-grestore="${esc(u.id)}">Restore</button>`
           : `<button class="hw-btn is-danger" data-hw-gremove="${esc(u.id)}" data-title="${esc(u.title)}" data-tries="${u.tries || 0}">Remove from homework</button>`}`;
     } else if (t.kind === 'speak') {
@@ -2132,7 +2133,7 @@
     });
     root.querySelector('[data-gd-save]')?.addEventListener('click', async () => {
       if (!dr.title.trim()) return setState({ error: 'Write the unit title.' });
-      if (!dr.id && !dr.file) return setState({ error: 'Choose the video file.' });
+      if (!dr.id && !dr.file && !confirm('Add this unit without a video? Students see it only after you add the video (Edit).')) return;
       const bad = dr.questions.findIndex(q => !q.q.trim() || q.options.filter(o => o.trim()).length < 2 || !q.options[q.answer]?.trim());
       if (bad >= 0) return setState({ error: `Question ${bad + 1}: write it, give at least 2 options and tick the right one.` });
       setState({ gramUpload: { pct: 0 }, error: '' });
