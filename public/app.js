@@ -8979,10 +8979,16 @@
   const inTestMode = () => store.get('testMode') === '1' && Boolean(state.user) && state.user.role === 'student';
   // Any level (2026-12-08): the test profile can look at the site as A1, A2, B1… to check each level.
   const tl = { data: null, loading: false, busy: false };
+  // Asked once per tab for any signed-in student: the server answers only for the teacher's test profile
+  // (403 for everyone else, remembered for the session so other students ask once).
   function testLevelLoad() {
-    if (tl.loading || tl.data) return;
+    if (tl.loading || tl.data || !state.user || state.user.role !== 'student') return;
+    const seen = (() => { try { return sessionStorage.getItem('notTest'); } catch { return null; } })();
+    if (!inTestMode() && seen === state.user.email) { tl.data = { levels: [] }; return; }
     tl.loading = true;
-    api('/plan/test-level').then(d => { tl.data = d; render(); }).catch(() => { tl.data = { levels: [] }; }).finally(() => { tl.loading = false; });
+    api('/plan/test-level').then(d => { tl.data = d; render(); })
+      .catch(() => { tl.data = { levels: [] }; if (!inTestMode()) { try { sessionStorage.setItem('notTest', state.user.email); } catch { /* asks again next load */ } } })
+      .finally(() => { tl.loading = false; });
   }
   const testLevels = () => {
     const d = tl.data;
@@ -8990,9 +8996,10 @@
     return `<span class="test-levels" role="group" aria-label="Test darajasi">Daraja:${d.levels.map(l => `<button type="button" class="${l === d.level ? 'is-on' : ''}" aria-pressed="${l === d.level}" data-test-level="${l}" ${tl.busy ? 'disabled' : ''}>${l}${l === d.real ? '<small>*</small>' : ''}</button>`).join('')}</span>`;
   };
   const testBar = () => {
-    if (!inTestMode()) return '';
     testLevelLoad();
-    return `<div class="test-bar" role="status"><span>🧪 Test profil: <b>${esc(state.user.email || '')}</b></span>${testLevels()}<button type="button" data-test-back>Admin panelga qaytish →</button></div>`;
+    // Opened from the teacher panel (test mode), or signed in to the test profile directly: the level buttons show either way.
+    if (!inTestMode() && !tl.data?.levels?.length) return '';
+    return `<div class="test-bar" role="status"><span>🧪 Test profil: <b>${esc(state.user.email || '')}</b></span>${testLevels()}${inTestMode() ? '<button type="button" data-test-back>Admin panelga qaytish →</button>' : ''}</div>`;
   };
 
   function leaveTestMode() {
