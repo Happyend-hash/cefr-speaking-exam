@@ -1144,3 +1144,12 @@ body.kp-lock { overflow: hidden; }
   .ty-keys button { padding: 6px 9px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ty-caret { animation: none; } .ty-progress i { transition: none; } }
+/* keyboard sound picker (2026-12-08) */
+.ty-stage { position: relative; }
+.ty-sounds { position: absolute; right: 16px; bottom: 64px; z-index: 5; display: grid; gap: 4px; min-width: 230px; padding: 10px; border-radius: 14px; background: #24215c; border: 1px solid var(--ty-line); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.ty-sounds b { font-size: 12px; color: var(--ty-soft); padding: 2px 6px 4px; }
+.ty-sounds button { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 0; border-radius: 9px; padding: 8px 10px; background: transparent; color: var(--ty-ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.ty-sounds button:hover { background: rgba(255,255,255,.08); }
+.ty-sounds button.is-on { background: rgba(139,132,255,.3); font-weight: 700; }
+.ty-sounds small { color: var(--ty-soft); font-size: 11.5px; font-weight: 400; }
+@media (max-width: 560px) { .ty-sounds { left: 10px; right: 10px; bottom: 96px; } }

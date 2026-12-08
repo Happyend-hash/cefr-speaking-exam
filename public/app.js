@@ -11516,7 +11516,97 @@
   const TY_PRAISE = ['Yaxshi', 'Zo‘r', 'Ajoyib', 'Juda zo‘r', 'Mukammal'];
   const TY_RATES = [1, 0.8, 0.6];
 
-  const ty = { el: null, me: null, meLoading: false, view: 'levels', level: null, list: null, lesson: null, idx: 0, typed: [], cur: 0, marks: null, phase: 'type', runs: [], score: 0, combo: 0, mistakes: 0, start: 0, seconds: 0, tick: null, rate: 0, audio: new Map(), player: null, result: null, busy: false, msg: '' };
+  // Keyboard sounds (2026-12-08, Jamshid: "give the most likeable keyboard sound options; they can choose one
+  // or none, and change it mid practice"). Made in the browser with Web Audio (no sound files), so they
+  // cost nothing to load; the choice is remembered on this device.
+  const TY_SOUNDS = [
+    { id: 'thock', name: 'Yumshoq mexanik', note: 'chuqur «thock»' },
+    { id: 'clicky', name: 'Mexanik click', note: 'aniq, jarangdor' },
+    { id: 'typewriter', name: 'Yozuv mashinkasi', note: 'oxirida qo‘ng‘iroqcha' },
+    { id: 'pop', name: 'Pufakcha', note: 'yengil «pop»' },
+    { id: 'soft', name: 'Sokin', note: 'juda past' },
+    { id: 'off', name: 'Ovozsiz', note: '' }
+  ];
+  const tyKeyAudio = { ctx: null, noise: null };
+  function tySoundId() {
+    try { const v = localStorage.getItem('tySound'); return TY_SOUNDS.some(x => x.id === v) ? v : 'thock'; } catch { return 'thock'; }
+  }
+  function tySetSound(id) { try { localStorage.setItem('tySound', id); } catch { /* this tab only */ } ty.sound = id; }
+  function tyCtx() {
+    if (!tyKeyAudio.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      const ctx = new AC();
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.25), ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i += 1) d[i] = Math.random() * 2 - 1;
+      Object.assign(tyKeyAudio, { ctx, noise: buf });
+    }
+    if (tyKeyAudio.ctx.state === 'suspended') tyKeyAudio.ctx.resume().catch(() => {});
+    return tyKeyAudio.ctx;
+  }
+  // One short burst of filtered noise.
+  function tyBurst(ctx, t, { type = 'bandpass', freq = 2000, q = 1, gain = 0.3, decay = 0.03 }) {
+    const src = ctx.createBufferSource(); src.buffer = tyKeyAudio.noise;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    src.connect(f).connect(g).connect(ctx.destination); src.start(t); src.stop(t + decay + 0.02);
+  }
+  // One short tone (sine unless told), optionally gliding.
+  function tyTone(ctx, t, { freq = 200, to = null, gain = 0.2, decay = 0.05, type = 'sine' }) {
+    const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + decay);
+    const g = ctx.createGain(); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + decay + 0.02);
+  }
+  /** kind: key | space | back | enter */
+  function tyKeySound(kind = 'key', id = ty.sound || tySoundId()) {
+    if (id === 'off') return;
+    const ctx = tyCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.001;
+    const r = 0.92 + Math.random() * 0.16;            // every key a little different
+    const big = kind === 'space' || kind === 'enter';
+    if (id === 'thock') {
+      tyBurst(ctx, t, { type: 'lowpass', freq: (big ? 700 : 1100) * r, q: 0.7, gain: big ? 0.5 : 0.38, decay: big ? 0.07 : 0.045 });
+      tyTone(ctx, t, { freq: (big ? 95 : 150) * r, gain: big ? 0.28 : 0.18, decay: big ? 0.08 : 0.05 });
+      tyBurst(ctx, t + 0.045, { type: 'bandpass', freq: 1800 * r, q: 1.2, gain: 0.06, decay: 0.02 });
+    } else if (id === 'clicky') {
+      tyBurst(ctx, t, { type: 'highpass', freq: 3200 * r, q: 0.8, gain: big ? 0.32 : 0.26, decay: 0.012 });
+      tyBurst(ctx, t + 0.018, { type: 'bandpass', freq: 2400 * r, q: 2, gain: big ? 0.2 : 0.14, decay: 0.02 });
+      if (big) tyTone(ctx, t, { freq: 180, gain: 0.12, decay: 0.05 });
+    } else if (id === 'typewriter') {
+      tyBurst(ctx, t, { type: 'bandpass', freq: 2600 * r, q: 1.5, gain: 0.35, decay: 0.025 });
+      tyTone(ctx, t, { freq: 1900 * r, gain: 0.03, decay: 0.06, type: 'triangle' });
+      tyBurst(ctx, t + 0.03, { type: 'lowpass', freq: 600, q: 1, gain: big ? 0.3 : 0.15, decay: big ? 0.08 : 0.04 });
+      if (kind === 'enter') { tyTone(ctx, t + 0.05, { freq: 2637, gain: 0.12, decay: 0.7 }); tyTone(ctx, t + 0.05, { freq: 5274, gain: 0.04, decay: 0.5 }); }
+    } else if (id === 'pop') {
+      tyTone(ctx, t, { freq: (big ? 380 : 520) * r, to: (big ? 700 : 1050) * r, gain: 0.22, decay: big ? 0.09 : 0.06 });
+    } else if (id === 'soft') {
+      tyBurst(ctx, t, { type: 'lowpass', freq: 1600 * r, q: 0.5, gain: big ? 0.16 : 0.1, decay: 0.025 });
+    }
+    if (kind === 'back' && id !== 'pop') tyTone(ctx, t, { freq: 420 * r, to: 300, gain: 0.03, decay: 0.04 });
+  }
+  function tySoundPreview(id) {
+    ['key', 'key', 'key', 'space', 'key', 'key', 'enter'].forEach((k, i) => setTimeout(() => tyKeySound(k, id), i * 120));
+  }
+  const tySoundChip = () => {
+    const cur = TY_SOUNDS.find(x => x.id === (ty.sound || tySoundId()));
+    return `<button class="ty-chip" data-ty="sound" title="Klaviatura ovozi" aria-haspopup="true">${cur.id === 'off' ? '🔇' : '🔊'} ${esc(cur.name)}</button>`;
+  };
+  function tySoundMenu(open) {
+    const stage = ty.el?.querySelector('.ty-stage');
+    stage?.querySelector('.ty-sounds')?.remove();
+    if (!open || !stage) return;
+    const cur = ty.sound || tySoundId();
+    const menu = document.createElement('div');
+    menu.className = 'ty-sounds';
+    menu.setAttribute('role', 'menu');
+    menu.innerHTML = `<b>Klaviatura ovozi</b>${TY_SOUNDS.map(x => `<button role="menuitemradio" aria-checked="${x.id === cur}" class="${x.id === cur ? 'is-on' : ''}" data-ty-sound="${x.id}"><span>${x.id === 'off' ? '🔇' : '🔊'} ${esc(x.name)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ''}</button>`).join('')}`;
+    stage.appendChild(menu);
+  }
+
+  const ty = { sound: null, el: null, me: null, meLoading: false, view: 'levels', level: null, list: null, lesson: null, idx: 0, typed: [], cur: 0, marks: null, phase: 'type', runs: [], score: 0, combo: 0, mistakes: 0, start: 0, seconds: 0, tick: null, rate: 0, audio: new Map(), player: null, result: null, busy: false, msg: '' };
 
   function tyLoadMe(force = false) {
     if (!state.user || state.user.role === 'teacher' || ty.meLoading || (ty.me && !force)) return;
@@ -11638,7 +11728,7 @@
     if (ty.phase === 'result') {
       ty.el.innerHTML = `<div class="ty-stage">${top}<div class="ty-board">${tyResultView(s)}</div>
         <div class="ty-keys">
-          <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}
+          <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}${tySoundChip()}
           <button class="is-main" data-ty="next"><kbd>Enter</kbd> ${ty.idx + 1 < total ? 'Keyingi gap' : 'Darsni yakunlash'}</button>
           <button data-ty="again">⟲ Shu gapni qayta yozish</button>
         </div></div>`;
@@ -11660,7 +11750,7 @@
         <input class="ty-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Eshitgan so‘zingizni yozing">
       </div>
       <div class="ty-keys">
-        <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}
+        <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}${tySoundChip()}
         <button data-ty="hint">💡 So‘z yordami</button>
         <button class="is-main" data-ty="check"><kbd>Enter</kbd> Tekshirish</button>
         <button data-ty="show"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Javobni ko‘rish</button>
@@ -11677,6 +11767,8 @@
   function tyInput(e) {
     const s = tySentence();
     const v = e.target.value.slice(0, 40);
+    const before = ty.typed[ty.cur] || '';
+    tyKeySound(/\s/.test(v) ? 'space' : v.length < before.length ? 'back' : 'key');
     if (/\s/.test(v)) {
       const word = v.replace(/\s+/g, '');
       ty.typed[ty.cur] = word;
@@ -11701,8 +11793,8 @@
     e.stopPropagation();   // the page's own Enter handler (result card) must not see this key too
     if (e.key === 'Tab') { e.preventDefault(); return tySay(); }
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); return tyShow(); }
-    if (e.key === 'Enter') { e.preventDefault(); return tyCheck(); }
-    if (e.key === 'Backspace' && !e.target.value && ty.cur > 0) { e.preventDefault(); ty.cur -= 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
+    if (e.key === 'Enter') { e.preventDefault(); tyKeySound('enter'); return tyCheck(); }
+    if (e.key === 'Backspace' && !e.target.value && ty.cur > 0) { e.preventDefault(); tyKeySound('back'); ty.cur -= 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
     if (e.key === 'ArrowLeft' && e.target.selectionStart === 0 && ty.cur > 0) { e.preventDefault(); ty.cur -= 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
     if (e.key === 'ArrowRight' && e.target.selectionStart === e.target.value.length && ty.cur < tySentence().words.length - 1) { e.preventDefault(); ty.cur += 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
     return undefined;
@@ -11877,6 +11969,17 @@
   // ---- clicks
 
   function tyClick(e) {
+    const snd = e.target.closest('[data-ty-sound]');
+    if (snd) {
+      tySetSound(snd.dataset.tySound);
+      tySoundMenu(false);
+      const chip = ty.el.querySelector('[data-ty="sound"]');
+      if (chip) chip.outerHTML = tySoundChip();
+      tySoundPreview(ty.sound);
+      if (ty.view === 'play' && ty.phase === 'type') tyFocus();
+      return undefined;
+    }
+    if (!e.target.closest('.ty-sounds, [data-ty="sound"]')) tySoundMenu(false);
     const word = e.target.closest('[data-ty-word]');
     if (word && ty.phase === 'type') {
       ty.cur = Number(word.dataset.tyWord);
@@ -11899,6 +12002,7 @@
       return tyOpenLevel(ty.level);
     }
     if (a === 'replay') { tySay(); return ty.phase === 'type' ? tyFocus() : undefined; }
+    if (a === 'sound') { tySoundMenu(!ty.el.querySelector('.ty-sounds')); return undefined; }
     if (a === 'rate') { ty.rate = (ty.rate + 1) % TY_RATES.length; b.textContent = `${TY_RATES[ty.rate]}×`; tySay(); return ty.phase === 'type' ? tyFocus() : undefined; }
     if (a === 'hint') return tyHint();
     if (a === 'check') return tyCheck();
@@ -11912,7 +12016,7 @@
   // Enter / Tab on the result card (the hidden box is gone there).
   document.addEventListener('keydown', e => {
     if (state.screen !== 'typing' || ty.view !== 'play' || ty.phase !== 'result') return;
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tyNext(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tyKeySound(e.key === 'Enter' ? 'enter' : 'space'); tyNext(); }
     else if (e.key === 'Tab') { e.preventDefault(); tySay(); }
   });
 
