@@ -1812,7 +1812,7 @@
     return `<div class="spl-draft" id="gram-draft">
       <h4>${dr.id ? `Edit grammar unit ${dr.n}` : `New grammar unit · added at the end of the ${esc(c.level)} list`}</h4>
       <label class="spl-field">Title <input data-gd="title" value="${esc(dr.title)}" maxlength="120" placeholder="e.g. Plurals"></label>
-      <label class="spl-field">Video (MP4, up to 600 MB) <input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" data-gd-file></label>
+      <label class="spl-field">Video (MP4, up to 800 MB) <input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" data-gd-file></label>
       <p class="muted" style="font-size:12.5px;margin-top:4px">${chosen}</p>
       <p class="muted" style="font-size:12.5px">5 questions. Tick the right option; empty options are dropped and the site shuffles the rest. 4 of 5 passes.</p>
       ${qs}
@@ -2114,7 +2114,7 @@
     root.querySelector('#gram-draft [data-gd-file]')?.addEventListener('change', e => {
       const f = e.target.files?.[0] || null;
       if (f && !/\.(mp4|mov)$/i.test(f.name) && !/^video\/(mp4|quicktime)$/.test(f.type)) { setState({ error: 'Choose an MP4 video.' }); return; }
-      if (f && f.size > 600 * 1048576) { setState({ error: 'The video is too big: at most 600 MB.' }); return; }
+      if (f && f.size > 800 * 1048576) { setState({ error: 'The video is too big: at most 800 MB.' }); return; }
       dr.file = f; setState({});
     });
     root.querySelectorAll('#gram-draft [data-gd-q]').forEach(el => {

@@ -22,7 +22,7 @@ const { ObjectId } = mongoose.Types;
 const fail = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
 const isKey = k => /^[a-f0-9]{24}$/.test(String(k || ''));
 
-export const MAX_GRAMMAR_VIDEO_BYTES = 600 * 1024 * 1024;
+export const MAX_GRAMMAR_VIDEO_BYTES = 800 * 1024 * 1024;
 export const GRAMMAR_QUESTIONS = 5;
 const LINK_TTL_MS = 6 * 3600 * 1000;
 
