@@ -1,6 +1,6 @@
 import express from 'express';
 import multer from 'multer';
-import CourseStudent from '../models/CourseStudent.js';
+import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
 import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageService.js';
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
@@ -23,7 +23,7 @@ const router = express.Router();
  * The test profile's level switch (2026-12-08): GET → { level, real, levels }; POST { level } → look at
  * that level (the real level, or '', goes back). Only for the teacher's linked test profile.
  */
-const LEVEL_LIST = CourseStudent.schema.path('level').enumValues?.length ? CourseStudent.schema.path('level').enumValues : ['A1', 'A2', 'B1', 'B2', 'C1'];
+const LEVEL_LIST = LEVELS;   // every group, the teacher's own too (live list)
 async function testProfileOf(req) {
   const student = await linkedCourseStudent(req.user.id);
   if (!student || !(await isTestProfile(student))) throw new APIError('Faqat test profil uchun', 403);

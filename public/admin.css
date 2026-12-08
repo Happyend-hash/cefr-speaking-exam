@@ -929,3 +929,4 @@ mark.tc-add { background: #dcfce7; color: #166534; border-radius: 3px; padding: 
 .ke-t { width: 64px; text-align: center; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; padding: 5px 4px; border: 1px solid #d5d9e6; border-radius: 7px; }
 .ke-text { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #d5d9e6; border-radius: 7px; min-width: 0; }
 .ke-acts { display: inline-flex; gap: 4px; }
+.cs-groups-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }

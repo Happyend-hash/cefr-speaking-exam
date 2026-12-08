@@ -57,7 +57,8 @@ const uzDate = day => day.split('-').reverse().join('.');
  * everyone else.
  */
 async function booksFor(student) {
-  if (await isPilot(student)) return { pilot: true, list: planBooks(student.level) };
+  // A group with no study plan (the teacher's own, e.g. SAT) uses the teacher's books even for a pilot student.
+  if (await isPilot(student) && planBooks(student.level).length) return { pilot: true, list: planBooks(student.level) };
   return { pilot: false, list: (await booksPerLevel())[student.level] || [] };
 }
 

@@ -45,7 +45,10 @@ const shuffle = (list, random) => {
 const QUESTION_TYPES = [
   { key: 'en_uz', field: 'uz', promptField: 'word', kicker: "To'g'ri o'zbekcha ma'nosini tanlang" },
   { key: 'uz_en', field: 'word', promptField: 'uz', kicker: "Inglizcha so'zni tanlang" },
-  { key: 'syn', field: 'synonym', promptField: 'word', kicker: 'Eng yaqin sinonimni tanlang' }
+  { key: 'syn', field: 'synonym', promptField: 'word', kicker: 'Eng yaqin sinonimni tanlang' },
+  // SAT prep vocab (2026-12-08): packs with antonyms and English definitions get two more kinds of question.
+  { key: 'ant', field: 'antonym', promptField: 'word', kicker: "Antonimini (qarama-qarshi ma'noli so'zni) tanlang" },
+  { key: 'def', field: 'word', promptField: 'def', kicker: "Inglizcha ta'rifga mos so'zni tanlang" }
 ];
 
 export class VocabRaceHub {
@@ -136,7 +139,16 @@ export class VocabRaceHub {
     for (const u of pack.units) {
       if (!wanted.has(String(u.id))) continue;
       const words = perUnit ? shuffle(u.words, this.random).slice(0, perUnit) : u.words;
-      for (const w of words) out.push({ unitId: String(u.id), word: w.word, pos: w.pos, synonym: w.synonym, uz: toLatinUz(w.uz) });
+      for (const w of words) {
+        // A word with several synonyms / antonyms (SAT prep vocab): one of them, at random, is the answer this time.
+        const pick = list => (Array.isArray(list) && list.length ? list[Math.floor(this.random() * list.length)] : undefined);
+        out.push({
+          unitId: String(u.id), word: w.word, pos: w.pos, synonym: w.synonym || pick(w.synonyms), uz: toLatinUz(w.uz),
+          ...(w.antonyms ? { antonym: pick(w.antonyms), antonyms: w.antonyms } : {}),
+          ...(w.synonyms ? { synonyms: w.synonyms } : {}),
+          ...(w.def ? { def: w.def } : {})
+        });
+      }
     }
     return out;
   }
@@ -309,6 +321,10 @@ export class VocabRaceHub {
       const correctText = entry[type.field];
       const promptText = entry[type.promptField];
       const seen = new Set([correctText]);
+      // Never offer another right answer as a wrong one: a different synonym of this word for a synonym
+      // question, another antonym for an antonym question, or the word itself.
+      const alsoRight = new Set([...(type.key === 'syn' ? entry.synonyms || [] : []), ...(type.key === 'ant' ? entry.antonyms || [] : []), type.key === 'syn' || type.key === 'ant' ? entry.word : null]
+        .filter(Boolean).map(x => String(x).trim().toLowerCase()));
       const source = room.optionPool || room.pool;
       const sameUnit = shuffle(source.filter(e => e.unitId === entry.unitId && e.word !== entry.word), this.random);
       const others = shuffle(source.filter(e => e.unitId !== entry.unitId && e.word !== entry.word), this.random);
@@ -317,7 +333,7 @@ export class VocabRaceHub {
         for (const cand of src) {
           if (distractors.length >= 3) break;
           const val = cand[type.field];
-          if (!val || seen.has(val)) continue;
+          if (!val || seen.has(val) || alsoRight.has(String(val).trim().toLowerCase())) continue;
           // Two words with the same meaning (e.g. "on cloud nine" / "on top of
           // the world"): never offer the other one as a "wrong" answer.
           if (cand[type.promptField] && String(cand[type.promptField]).trim().toLowerCase() === String(promptText).trim().toLowerCase()) continue;

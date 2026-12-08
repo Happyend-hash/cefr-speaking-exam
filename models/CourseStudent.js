@@ -18,7 +18,15 @@ import mongoose from 'mongoose';
  * is served only to the teacher and to that child's parents.
  */
 
-export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+/** The CEFR groups every school has. */
+export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+/**
+ * Every group: the CEFR ones, then the teacher's own (2026-12-08, e.g. "SAT"), added in the Admin panel
+ * (models/CourseGroup.js, services/CourseGroups.js). One live list: the teacher's groups are pushed into
+ * this same array when they are loaded or added, so every module that imported it sees them.
+ */
+export const LEVELS = [...CEFR_LEVELS];
+const LEVEL_CHECK = { validator: v => LEVELS.includes(v), message: 'Unknown group: {VALUE}' };
 export const SKILLS = ['vocabulary', 'grammar', 'listening', 'reading', 'speaking', 'writing'];
 /** Attendance marks (Jamshid's choice): came, came late, missed. */
 export const ATTENDANCE = ['present', 'late', 'absent'];
@@ -29,7 +37,7 @@ const percent = { type: Number, min: 0, max: 100, default: null };
 const resultSchema = new mongoose.Schema({
   date: { type: Date, required: true },
   title: { type: String, trim: true, maxlength: 80, default: '' },
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   skills: {
     vocabulary: percent,
     grammar: percent,
@@ -74,7 +82,7 @@ const paymentSchema = new mongoose.Schema({
  * current results, while the earlier unit results stay in the history.
  */
 const vocabResultSchema = new mongoose.Schema({
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   // The book the unit belongs to (a pack key) when a level studies several
   // books (2026-10-24). Absent on results saved before: they belong to the
   // level's first book.
@@ -94,7 +102,7 @@ const vocabResultSchema = new mongoose.Schema({
 }, { _id: true, timestamps: true });
 
 const vocabTestSchema = new mongoose.Schema({
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   book: { type: String, default: undefined },         // the book whose units it tested (see vocabResultSchema)
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
   percent: { type: Number, required: true, min: 0, max: 100 },
@@ -117,7 +125,7 @@ const vocabTestSchema = new mongoose.Schema({
 const periodSchema = new mongoose.Schema({
   from: { type: String, required: true, match: /^\d{4}-\d{2}$/ },
   to: { type: String, default: null, match: /^\d{4}-\d{2}$/ },
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   fee: { type: Number, min: 0, default: null }
 });
 
@@ -146,7 +154,7 @@ const speakingSchema = new mongoose.Schema({
 
 /** A homework the teacher marked by hand in the study plan: a section, a %, a day. */
 const planMarkSchema = new mongoose.Schema({
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   section: { type: String, enum: ['vocab', 'grammar', 'listening', 'reading', 'writing', 'speaking'], required: true },
   label: { type: String, trim: true, maxlength: 80, default: '' },
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
@@ -157,7 +165,7 @@ const planMarkSchema = new mongoose.Schema({
 
 /** One attempt at a study-plan test the site marks itself (a reading story; later grammar and videos). */
 const planTestSchema = new mongoose.Schema({
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   section: { type: String, enum: ['grammar', 'listening', 'reading', 'speaking', 'kino'], required: true },
   item: { type: Number, required: true, min: 1 },   // the story / unit / video number; speaking: the question's place in its track
   percent: { type: Number, required: true, min: 0, max: 100 },
@@ -178,7 +186,7 @@ const planTestSchema = new mongoose.Schema({
 
 /** A unit the teacher marked as passed ("O'tdi deb belgilash"). */
 const planPassedSchema = new mongoose.Schema({
-  level: { type: String, enum: LEVELS, required: true },
+  level: { type: String, validate: LEVEL_CHECK, required: true },
   section: { type: String, required: true },
   book: { type: String, default: '' },
   unit: { type: Number, required: true },
@@ -189,7 +197,7 @@ const planPassedSchema = new mongoose.Schema({
 
 const courseStudentSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 80 },
-  level: { type: String, enum: LEVELS, default: 'A1' },
+  level: { type: String, validate: LEVEL_CHECK, default: 'A1' },
   /** Brothers and sisters share it. Empty on children added before families existed: their own id is used. */
   familyId: { type: mongoose.Schema.Types.ObjectId, index: true },
   /** The code the teacher gives the parents. Six digits; the same for the whole family. */
@@ -248,7 +256,7 @@ const courseStudentSchema = new mongoose.Schema({
   // Kino (2026-12-07): the film sentences a student has written correctly — done for good, never asked again.
   // The teacher's test profile only (2026-12-08): the level the student site shows, to check every level.
   // Empty = the real level. Never shown to the teacher's lists; results are kept per level as usual.
-  testLevel: { type: String, enum: [...LEVELS, ''], default: '' },
+  testLevel: { type: String, validate: { validator: v => v === '' || LEVELS.includes(v) }, default: '' },
   kinoDone: [new mongoose.Schema({ level: { type: String, required: true }, n: { type: Number, required: true }, id: { type: String, required: true }, at: { type: Date, default: Date.now } }, { _id: false })],
   createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 }, { timestamps: true });

@@ -3,6 +3,7 @@ import { VOCAB_RACE_UNITS_DESTINATION_B2 } from './vocabPackDestinationB2.js';
 import { VOCAB_PACKS_EXTRA } from './vocabPacksExtra.js';
 import { VOCAB_PACK_COLLOCATIONS_INTERMEDIATE } from './vocabPackCollocationsIntermediate.js';
 import { VOCAB_PACK_EVU_UPPER_INTERMEDIATE } from './vocabPackEVUUpperIntermediate.js';
+import { VOCAB_PACK_SAT } from './vocabPackSAT.js';
 
 /**
  * Every vocabulary source Word Sprint can race with. A teacher picks one
@@ -13,7 +14,8 @@ export const VOCAB_PACKS = [
   { key: 'destination-b2', title: 'Destination B2', units: VOCAB_RACE_UNITS_DESTINATION_B2.map(u => ({ id: String(u.num), title: u.title, words: u.words })) },
   ...VOCAB_PACKS_EXTRA,
   VOCAB_PACK_COLLOCATIONS_INTERMEDIATE,
-  VOCAB_PACK_EVU_UPPER_INTERMEDIATE
+  VOCAB_PACK_EVU_UPPER_INTERMEDIATE,
+  VOCAB_PACK_SAT
 ];
 
 export default VOCAB_PACKS;

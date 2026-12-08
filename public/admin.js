@@ -3634,6 +3634,7 @@
           <button class="btn btn-ghost btn-sm" data-cs-excel title="Download every student as an Excel file: summary, groups, payments, speaking mocks">${state.csExcelBusy ? 'Preparing…' : '⬇ Excel'}</button>
           <button class="btn btn-ghost btn-sm" data-cs-report title="Emails who has paid and who hasn't, by group">✉ Payment report</button>
           <button class="btn btn-ghost btn-sm ${state.csUnitsOpen ? 'is-on' : ''}" data-cs-unitsopen aria-expanded="${state.csUnitsOpen}">Units per level</button>
+          <button class="btn btn-ghost btn-sm" data-cs-newgroup title="Add a group besides A1–C1, e.g. SAT or IELTS">+ New group</button>
           <button class="btn btn-ghost btn-sm cs-codes-toggle ${state.csShowCodes ? 'is-on' : ''}" data-cs-codes aria-pressed="${state.csShowCodes}">${state.csShowCodes ? '🙈 Hide codes' : '👁 Show codes'}</button>
           <button class="btn btn-ghost btn-sm" data-action="cs-close">Close</button>
         </div>
@@ -3655,6 +3656,10 @@
         }).join('')}</div>
         <div><button class="btn btn-sm" type="submit">Save</button></div>
       </form>` : ''}
+      ${(data.customGroups || []).length ? `<div class="cs-groups-own"><span class="muted">Your groups:</span>${data.customGroups.map(g => {
+        const n = data.students.filter(s => s.level === g).length;
+        return `<span class="cs-book-chip"><span class="tag">${esc(g)}</span> <small>${n ? `${n} student${n === 1 ? '' : 's'}` : 'empty'}</small>${n ? '' : `<button type="button" data-cs-rmgroup="${esc(g)}" aria-label="Remove the group ${esc(g)}">×</button>`}</span>`;
+      }).join('')}</div>` : ''}
       ${addForm}
       ${tables || '<p class="muted" style="margin-top:12px">No students yet. Add the first one above.</p>'}`}
     </div>`;
@@ -4440,6 +4445,21 @@
     });
 
     // the payment email, on demand
+    // The teacher's own groups besides A1–C1 (2026-12-08).
+    root.querySelector('[data-cs-newgroup]')?.addEventListener('click', async () => {
+      const name = prompt('Name of the new group (e.g. SAT, IELTS, Kids 1):', '');
+      if (name === null || !name.trim()) return;
+      try {
+        const data = await api('/admin/course-students/groups', { method: 'POST', body: { name } });
+        setState({ cs: data, notice: `Group ${name.trim()} added. Choose it when you add or move a student, and give it books under “Units per level”.`, error: '' });
+      } catch (error) { setState({ error: error.message }); }
+    });
+    root.querySelectorAll('[data-cs-rmgroup]').forEach(el => el.addEventListener('click', async () => {
+      const g = el.dataset.csRmgroup;
+      if (!confirm(`Remove the group ${g}? It has no students.`)) return;
+      try { setState({ cs: await api(`/admin/course-students/groups/${encodeURIComponent(g)}`, { method: 'DELETE' }), notice: `Group ${g} removed.` }); }
+      catch (error) { setState({ error: error.message }); }
+    }));
     root.querySelector('[data-cs-report]')?.addEventListener('click', async () => {
       setState({ loading: true, error: '', notice: '' });
       try {

@@ -1,6 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import CourseStudent, { LEVELS, SKILLS, ATTENDANCE } from '../models/CourseStudent.js';
+import { addGroup, removeGroup, customGroups } from '../services/CourseGroups.js';
 import {
   newParentCode, readPhoto, dashboard, mergeDays, vocabSummary, unitsPerLevel, saveUnitsPerLevel, booksPerLevel, bookChoices, schoolYearOf, paidAhead, leaderboard, monthOf, dayOf, familyOf, attendanceSummary, paymentStatus, paymentHistory, joinedMonth
 } from '../services/ParentPortal.js';
@@ -128,6 +129,7 @@ async function overview() {
   const mistakes = new Map(users.filter(u => byUser.has(String(u._id))).map(u => [u.email, byUser.get(String(u._id))]));
   return {
     levels: LEVELS,
+    customGroups: customGroups(),
     skills: SKILLS,
     month,
     unitsPerLevel: units,
@@ -239,6 +241,20 @@ router.post('/:id/restore', async (req, res, next) => {
  * Add a child: name, level, optionally a photo, and optionally "same family
  * as" another child — then they share that child's parent code.
  */
+/** The teacher's own groups besides A1–C1 (2026-12-08): add one; remove one nobody is (or was) in. */
+router.post('/groups', async (req, res, next) => {
+  try {
+    await addGroup(req.body?.name, req.user?.email || '');
+    res.status(201).json({ success: true, data: await overview() });
+  } catch (error) { next(error.statusCode && !(error instanceof APIError) ? new APIError(error.message, error.statusCode) : error); }
+});
+router.delete('/groups/:name', async (req, res, next) => {
+  try {
+    await removeGroup(decodeURIComponent(req.params.name));
+    res.json({ success: true, data: await overview() });
+  } catch (error) { next(error.statusCode && !(error instanceof APIError) ? new APIError(error.message, error.statusCode) : error); }
+});
+
 router.post('/', async (req, res, next) => {
   try {
     const name = cleanName(req.body?.name);

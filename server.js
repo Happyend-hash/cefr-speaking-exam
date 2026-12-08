@@ -82,6 +82,7 @@ import { startPlanContentSync } from './services/PlanContent.js';
 import { ensureLoginCodes } from './services/StudentLogin.js';
 import studyPlanRoutes from './routes/studyPlan.js';
 import typingRoutes from './routes/typing.js';
+import { loadGroups } from './services/CourseGroups.js';
 import expertPackRoutes, { filesRouter as expertFilesRoutes } from './routes/expertPack.js';
 import messageRoutes from './routes/messages.js';
 import adminMessageRoutes from './routes/adminMessages.js';
@@ -267,6 +268,8 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 mongoose.connect(MONGODB_URI)
   .then(() => {
     console.log('✓ MongoDB connected successfully');
+    // The teacher's own groups (SAT, IELTS…) join A1–C1 in the live list.
+    loadGroups().catch(error => console.error('Course groups:', error.message));
 
     // Parent codes used to be unique per child; brothers and sisters now
     // share one. syncIndexes drops the old unique index and builds the new one.
