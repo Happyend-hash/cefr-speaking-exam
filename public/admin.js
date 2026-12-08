@@ -3658,7 +3658,7 @@
       </form>` : ''}
       ${(data.customGroups || []).length ? `<div class="cs-groups-own"><span class="muted">Your groups:</span>${data.customGroups.map(g => {
         const n = data.students.filter(s => s.level === g).length;
-        return `<span class="cs-book-chip"><span class="tag">${esc(g)}</span> <small>${n ? `${n} student${n === 1 ? '' : 's'}` : 'empty'}</small>${n ? '' : `<button type="button" data-cs-rmgroup="${esc(g)}" aria-label="Remove the group ${esc(g)}">×</button>`}</span>`;
+        return `<span class="cs-book-chip"><span class="tag">${esc(g)}</span> <small>${n ? `${n} student${n === 1 ? '' : 's'}` : 'empty'}</small><button type="button" data-cs-mvgroup="${esc(g)}" aria-label="Rename the group ${esc(g)}" title="Rename">✎</button>${n ? '' : `<button type="button" data-cs-rmgroup="${esc(g)}" aria-label="Remove the group ${esc(g)}">×</button>`}</span>`;
       }).join('')}</div>` : ''}
       ${addForm}
       ${tables || '<p class="muted" style="margin-top:12px">No students yet. Add the first one above.</p>'}`}
@@ -4454,6 +4454,16 @@
         setState({ cs: data, notice: `Group ${name.trim()} added. Choose it when you add or move a student, and give it books under “Units per level”.`, error: '' });
       } catch (error) { setState({ error: error.message }); }
     });
+    root.querySelectorAll('[data-cs-mvgroup]').forEach(el => el.addEventListener('click', async () => {
+      const g = el.dataset.csMvgroup;
+      const name = prompt(`New name for the group ${g}:`, g);
+      if (name === null || !name.trim() || name.trim() === g) return;
+      try {
+        const data = await api(`/admin/course-students/groups/${encodeURIComponent(g)}`, { method: 'PUT', body: { name } });
+        state.csGroups.delete(g); state.csBooksDraft = null;
+        setState({ cs: data, notice: `Group ${g} is now ${name.trim()} — its students, results and books moved with it.`, error: '' });
+      } catch (error) { setState({ error: error.message }); }
+    }));
     root.querySelectorAll('[data-cs-rmgroup]').forEach(el => el.addEventListener('click', async () => {
       const g = el.dataset.csRmgroup;
       if (!confirm(`Remove the group ${g}? It has no students.`)) return;

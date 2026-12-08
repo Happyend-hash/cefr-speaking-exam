@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import CourseGroup from '../models/CourseGroup.js';
 import CourseStudent, { LEVELS, CEFR_LEVELS } from '../models/CourseStudent.js';
+import CourseSetting from '../models/CourseSetting.js';
+import { booksPerLevel } from './ParentPortal.js';
 
 /**
  * The teacher's own groups (Jamshid, 2026-12-08: "there are now only A1–C1 groups, I want to add new groups").
@@ -52,4 +54,49 @@ export async function removeGroup(value) {
   await loadGroups();
 }
 
-export default { loadGroups, addGroup, removeGroup, customGroups, cleanGroupName };
+// Every `level` / `testLevel` field anywhere in a student's record (results, vocabulary, periods, plan tests…).
+export function renameIn(value, from, to) {
+  let changed = false;
+  const walk = v => {
+    if (Array.isArray(v)) { v.forEach(walk); return; }
+    if (!v || typeof v !== 'object' || v instanceof Date || v._bsontype || Buffer.isBuffer(v)) return;
+    for (const k of Object.keys(v)) {
+      if ((k === 'level' || k === 'testLevel') && v[k] === from) { v[k] = to; changed = true; } else walk(v[k]);
+    }
+  };
+  walk(value);
+  return changed;
+}
+
+/**
+ * Rename one of the teacher's groups (Jamshid, 2026-12-08: "let me change the name of the groups"): the group,
+ * every student's records that name it (now and in the past), and its books / units in the course settings.
+ * A1–C1 keep their names: the study plan, stories, videos, grammar units and Kino are made for them.
+ */
+export async function renameGroup(fromValue, toValue) {
+  const from = String(fromValue || '');
+  if (CEFR_LEVELS.includes(from)) throw fail('A1–C1 keep their names (the study plan and lessons are made for them)');
+  if (!customGroups().includes(from)) throw fail('No such group', 404);
+  const to = cleanGroupName(toValue);
+  if (to === from) return to;
+  if (LEVELS.some(l => l !== from && l.toLowerCase() === to.toLowerCase())) throw fail(`There is already a group called ${to}`);
+  await CourseGroup.updateOne({ name: from }, { $set: { name: to } });
+  const students = await CourseStudent.find({}).lean();
+  let moved = 0;
+  for (const doc of students) {
+    if (!renameIn(doc, from, to)) continue;
+    await CourseStudent.collection.replaceOne({ _id: doc._id }, doc);
+    moved += 1;
+  }
+  const rename = {};
+  const settings = await CourseSetting.findOne({ key: 'course' }).lean();
+  for (const field of ['levelBooks', 'booksPerLevel', 'unitsPerLevel']) {
+    if (settings?.[field] && Object.prototype.hasOwnProperty.call(settings[field], from)) rename[`${field}.${from}`] = `${field}.${to}`;
+  }
+  if (Object.keys(rename).length) await CourseSetting.updateOne({ key: 'course' }, { $rename: rename });
+  await loadGroups();
+  await booksPerLevel({ fresh: true });
+  return { name: to, students: moved };
+}
+
+export default { loadGroups, addGroup, removeGroup, renameGroup, customGroups, cleanGroupName };

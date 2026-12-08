@@ -1,7 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import CourseStudent, { LEVELS, SKILLS, ATTENDANCE } from '../models/CourseStudent.js';
-import { addGroup, removeGroup, customGroups } from '../services/CourseGroups.js';
+import { addGroup, removeGroup, renameGroup, customGroups } from '../services/CourseGroups.js';
 import {
   newParentCode, readPhoto, dashboard, mergeDays, vocabSummary, unitsPerLevel, saveUnitsPerLevel, booksPerLevel, bookChoices, schoolYearOf, paidAhead, leaderboard, monthOf, dayOf, familyOf, attendanceSummary, paymentStatus, paymentHistory, joinedMonth
 } from '../services/ParentPortal.js';
@@ -246,6 +246,12 @@ router.post('/groups', async (req, res, next) => {
   try {
     await addGroup(req.body?.name, req.user?.email || '');
     res.status(201).json({ success: true, data: await overview() });
+  } catch (error) { next(error.statusCode && !(error instanceof APIError) ? new APIError(error.message, error.statusCode) : error); }
+});
+router.put('/groups/:name', async (req, res, next) => {
+  try {
+    await renameGroup(decodeURIComponent(req.params.name), req.body?.name);
+    res.json({ success: true, data: await overview() });
   } catch (error) { next(error.statusCode && !(error instanceof APIError) ? new APIError(error.message, error.statusCode) : error); }
 });
 router.delete('/groups/:name', async (req, res, next) => {
