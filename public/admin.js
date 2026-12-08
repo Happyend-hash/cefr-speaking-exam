@@ -1926,7 +1926,7 @@
     const yt = Boolean(ed.youtube);
     box.innerHTML = `
       <div class="ke-head">
-        <b>Part ${ed.n}</b>
+        <b>Part ${ed.n}${yt ? ` · ${keFmt(ed.start)}–${keFmt(ed.end)} of the film` : ''} · ${ed.lines.length} sentence${ed.lines.length === 1 ? '' : 's'}</b>
         <label>Title <input id="ke-title" value="${esc(ed.title || '')}" maxlength="120"></label>
         ${yt ? `<label>Part from <input id="ke-pstart" class="ke-t" value="${keFmt(ed.start)}"></label><label>to <input id="ke-pend" class="ke-t" value="${keFmt(ed.end)}"></label>` : ''}
         <span class="ke-spacer"></span>
@@ -1937,7 +1937,7 @@
       <div class="ke-body">
         <div class="ke-player">
           <div class="ke-stage">${yt
-            ? `<iframe src="${KE_YT}/embed/${encodeURIComponent(ed.youtube)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&start=${Math.floor(ed.start || 0)}&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+            ? `<iframe src="${KE_YT}/embed/${encodeURIComponent(ed.youtube)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&start=${Math.floor(ed.start || 0)}&end=${Math.ceil(ed.end || 0)}&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
             : `<video src="${esc(ed.video?.url || '')}" controls playsinline preload="auto"></video>`}</div>
           <div class="ke-ctrl">
             <button type="button" data-ke="play" class="hw-btn">▶ / ❚❚</button>
@@ -2037,9 +2037,25 @@
       const t = P.time();
       box.querySelector('.ke-now').textContent = keFmt(t);
       if (ke.stopAt !== null && t >= ke.stopAt) { P.pause(); ke.stopAt = null; }
+      // Only this part of the film: playing past its end stops there; scrubbing before its start goes back to it.
+      if (yt && P.playing() && ed.end > ed.start) {
+        if (t > ed.end + 0.3) { P.pause(); P.seek(ed.end); }
+        else if (t < ed.start - 1) P.seek(ed.start);
+      }
       const cur = ed.lines.findIndex(x => t >= x.start && t <= x.end);
       rowsBox.querySelectorAll('.ke-row').forEach(r => r.classList.toggle('is-now', Number(r.dataset.i) === cur));
     }, 80);
+  }
+
+  /** Open one part in the editor — only that part's sentences and its stretch of the film. */
+  async function openKinoEdit(id, extra = {}) {
+    if (state.kinoEdit?.dirty && state.kinoEdit.id !== id && !confirm(`Part ${state.kinoEdit.n} has changes that are not saved. Open the other part without saving them?`)) return;
+    try {
+      const d = await api(`/admin/study-plan/kino/${id}`);
+      clearInterval(ke.tick); ke.stopAt = null;
+      setState({ ...extra, kinoEdit: { ...d, lines: d.lines.map(l => ({ id: l.id || '', start: l.start, end: l.end, text: l.text })), dirty: false }, splHwSel: `kino:${id}`, gramPlay: null });
+      document.getElementById('kino-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } catch (error) { setState({ error: error.message }); }
   }
 
   function wireKino() {
@@ -2058,13 +2074,7 @@
       const f = e.target.files?.[0];
       if (f) uploadKinoVideos([new File([f], `part-${el.dataset.hwKvideo}.mp4`, { type: f.type || 'video/mp4' })]);
     }));
-    root.querySelectorAll('[data-hw-kedit]').forEach(el => el.addEventListener('click', async () => {
-      try {
-        const d = await api(`/admin/study-plan/kino/${el.dataset.hwKedit}`);
-        setState({ kinoEdit: { ...d, lines: d.lines.map(l => ({ id: l.id || '', start: l.start, end: l.end, text: l.text })), dirty: false }, gramPlay: null });
-        document.getElementById('kino-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      } catch (error) { setState({ error: error.message }); }
-    }));
+    root.querySelectorAll('[data-hw-kedit]').forEach(el => el.addEventListener('click', () => openKinoEdit(el.dataset.hwKedit)));
     mountKinoEditor();
     root.querySelectorAll('[data-hw-kdetail]').forEach(el => el.addEventListener('click', async () => {
       try { setState({ kinoDetail: await api(`/admin/study-plan/kino/${el.dataset.hwKdetail}`) }); } catch (error) { setState({ error: error.message }); }
@@ -2225,7 +2235,12 @@
     root.querySelector('[data-spl-content]')?.addEventListener('click', () => setState({ splShowContent: !state.splShowContent }));
     root.querySelectorAll('[data-spl-content-reload]').forEach(el => el.addEventListener('click', () => splContentLoad()));
     root.querySelectorAll('[data-hw-sec]').forEach(el => el.addEventListener('click', () => setState({ splHwSec: el.dataset.hwSec, splHwSel: null, splHwMonth: 0, splView: null, gramPlay: null, gramDraft: state.gramUpload ? state.gramDraft : null })));
-    root.querySelectorAll('[data-hw-sel]').forEach(el => el.addEventListener('click', () => setState({ splHwSel: el.dataset.hwSel, gramPlay: null })));
+    root.querySelectorAll('[data-hw-sel]').forEach(el => el.addEventListener('click', () => {
+      // Kino: with the editor open, picking another part opens that part in it (it used to stay on the part opened first).
+      const k = el.dataset.hwSel.match(/^kino:(.+)$/);
+      if (k && state.kinoEdit && state.kinoEdit.id !== k[1]) return openKinoEdit(k[1]);
+      return setState({ splHwSel: el.dataset.hwSel, gramPlay: null });
+    }));
     root.querySelectorAll('[data-hw-month]').forEach(el => el.addEventListener('click', () => setState({ splHwMonth: Number(el.dataset.hwMonth) || 0, splHwSel: null })));
     root.querySelector('[data-hw-removed]')?.addEventListener('click', () => setState({ splHwRemoved: !state.splHwRemoved }));
     root.querySelectorAll('[data-spl-view]').forEach(el => el.addEventListener('click', async () => {

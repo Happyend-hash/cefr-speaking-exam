@@ -84,8 +84,11 @@ const num = v => (Number.isFinite(Number(v)) ? Math.round(Number(v) * 100) / 100
 
 const lineId = () => Math.random().toString(36).slice(2, 10).padEnd(8, '0');
 
-/** The ids of a part's lines this student has written correctly (done for good). */
-export const kinoDoneIds = (student, level, n) => new Set((student.kinoDone || []).filter(d => d.level === level && d.n === n).map(d => d.id));
+/**
+ * The ids of the lines this student has written correctly at a level (done for good). By id only, not by
+ * part number: a sentence stays done when the film is cut into parts again (2026-12-08). `n` is kept for callers.
+ */
+export const kinoDoneIds = (student, level, n) => new Set((student.kinoDone || []).filter(d => d.level === level).map(d => d.id));
 
 export function cleanLines(lines) {
   if (typeof lines === 'string') { try { lines = JSON.parse(lines); } catch { throw fail('The lines could not be read'); } }

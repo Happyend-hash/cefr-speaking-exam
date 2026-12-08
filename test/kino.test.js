@@ -53,7 +53,8 @@ test('lines keep their ids (so edits keep what students finished); a line withou
 test('a sentence written correctly before counts in full, even when it is not typed again', () => {
   const p = part(1);
   p.lines = p.lines.map((l, i) => ({ ...l, id: `line000${i}` }));
-  const student = { kinoDone: [{ level: 'B1', n: 1, id: 'line0001' }, { level: 'B1', n: 2, id: 'line0000' }] };
+  // By id at the level, whatever part it was in (the film can be cut into parts again); not other levels.
+  const student = { kinoDone: [{ level: 'B1', n: 3, id: 'line0001' }, { level: 'A2', n: 1, id: 'line0000' }] };
   const done = kinoDoneIds(student, 'B1', 1);
   assert.deepEqual([...done], ['line0001']);
   const r = markPart(p, { lines: ['Where are you going Tom', ''], answers: [0], done });
