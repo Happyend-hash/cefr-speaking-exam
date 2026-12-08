@@ -1,0 +1,103 @@
+import express from 'express';
+import User from '../models/User.js';
+import TypingProgress from '../models/TypingProgress.js';
+import { APIError } from '../middleware/errorHandler.js';
+import { isTestEmail } from '../services/StudyPlan.js';
+import { TYPING_LEVELS, typingLevel, lessonList, levelSummary, sentencePoints } from '../services/Typing.js';
+import { sentenceAudio, ttsEngine } from '../services/TypingAudio.js';
+
+/**
+ * "Eshit va yoz" (Listen & Type). Only for the teacher's test profile until Jamshid opens it
+ * (TYPING_ALL=1 opens it to every student).
+ */
+const router = express.Router();
+
+async function allowed(req) {
+  if (process.env.TYPING_ALL === '1') return true;
+  const u = await User.findById(req.user.id).select('email role').lean();
+  return Boolean(u) && (u.role === 'admin' || await isTestEmail(u.email));
+}
+const guard = handler => async (req, res, next) => {
+  try {
+    if (!(await allowed(req))) throw new APIError('Bu o‘yin hali siz uchun ochilmagan', 403);
+    await handler(req, res);
+  } catch (error) { next(error); }
+};
+const rowsOf = userId => TypingProgress.find({ user: userId }).lean();
+const lessonOf = (level, n) => {
+  const data = typingLevel(level);
+  const lesson = data?.lessons.find(l => l.n === Number(n));
+  if (!lesson) throw new APIError('Bu dars topilmadi', 404);
+  return lesson;
+};
+
+router.get('/me', async (req, res, next) => {
+  try {
+    if (!(await allowed(req))) return res.json({ success: true, data: { allowed: false } });
+    res.json({ success: true, data: { allowed: true, voice: Boolean(ttsEngine()), ...levelSummary(await rowsOf(req.user.id)) } });
+  } catch (error) { next(error); }
+});
+
+router.get('/level/:level', guard(async (req, res) => {
+  const level = String(req.params.level);
+  if (!TYPING_LEVELS.includes(level)) throw new APIError('Bunday daraja yo‘q', 404);
+  const rows = await rowsOf(req.user.id);
+  res.json({ success: true, data: { level, lessons: lessonList(level, rows), ...levelSummary(rows) } });
+}));
+
+router.get('/level/:level/:n', guard(async (req, res) => {
+  const level = String(req.params.level);
+  const list = lessonList(level, await rowsOf(req.user.id));
+  const item = list.find(l => l.n === Number(req.params.n));
+  if (!item) throw new APIError('Bu dars topilmadi', 404);
+  if (!item.open) throw new APIError('Avval oldingi darsni tugating', 400);
+  const lesson = lessonOf(level, item.n);
+  res.json({ success: true, data: { level, n: item.n, title: item.title, en: item.en, best: item.best, done: item.done, last: item.n === list.length, sentences: lesson.sentences } });
+}));
+
+/**
+ * A finished run: for each sentence whether it was right at the first check, and whether a hint or
+ * the answer was used. The score is worked out here (100 a sentence right at once, +20 for each in a row).
+ */
+router.post('/level/:level/:n/finish', guard(async (req, res) => {
+  const level = String(req.params.level);
+  const lesson = lessonOf(level, req.params.n);
+  const runs = Array.isArray(req.body?.sentences) ? req.body.sentences.slice(0, lesson.sentences.length) : [];
+  if (runs.length !== lesson.sentences.length) throw new APIError('Darsning hamma gaplarini tugating', 400);
+  let score = 0, combo = 0, bestStreak = 0, firstTry = 0;
+  for (const r of runs) {
+    const clean = Boolean(r?.firstTry) && !r?.hint && !r?.shown;
+    combo = clean ? combo + 1 : 0;
+    bestStreak = Math.max(bestStreak, combo);
+    if (clean) firstTry += 1;
+    score += sentencePoints({ firstTry: clean, combo });
+  }
+  const seconds = Math.max(0, Math.min(6 * 3600, Math.round(Number(req.body?.seconds) || 0)));
+  const old = await TypingProgress.findOne({ user: req.user.id, level, lesson: lesson.n });
+  const better = !old || score >= (old.best || 0);
+  const row = await TypingProgress.findOneAndUpdate(
+    { user: req.user.id, level, lesson: lesson.n },
+    {
+      $set: { last: score, ...(better ? { best: score, bestStreak, firstTry, seconds } : {}), total: lesson.sentences.length, ...(old?.doneAt ? {} : { doneAt: new Date() }) },
+      $inc: { plays: 1 }
+    },
+    { upsert: true, new: true }
+  ).lean();
+  const rows = await rowsOf(req.user.id);
+  const summary = levelSummary(rows);
+  const levelDone = summary.levels.find(l => l.level === level);
+  res.json({ success: true, data: { score, best: row.best, bestStreak, firstTry, total: lesson.sentences.length, newBest: better && Boolean(old), levelFinished: levelDone.finished, reached: summary.reached, levels: summary.levels } });
+}));
+
+/** One sentence read aloud (mp3). 204 when no voice service is set: the page then uses the browser's voice. */
+router.get('/audio/:level/:n/:i', guard(async (req, res) => {
+  const lesson = lessonOf(String(req.params.level), req.params.n);
+  const s = lesson.sentences[Number(req.params.i)];
+  if (!s) throw new APIError('Bu gap topilmadi', 404);
+  let mp3 = null;
+  try { mp3 = await sentenceAudio(s.text); } catch (e) { console.warn('[typing] voice failed:', e.message); }
+  if (!mp3) return res.status(204).end();
+  res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=86400' }).send(mp3);
+}));
+
+export default router;

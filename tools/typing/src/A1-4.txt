@@ -1,0 +1,189 @@
+## 28 | Yo'l so'rash | Asking the way
+[V Excuse/v] [O me/pn] , [Q where/q] [V is/v] [S the/d bank/n] ?
+[V Go/v] [A straight/adv on/adv] .
+[V Turn/v] [A left/adv] [P at/p the/d corner/n] .
+[V Turn/v] [A right/adv] [P at/p the/d traffic/n lights/n] .
+[S It/pn] [V is/v] [P on/p your/d left/n] .
+[S The/d museum/n] [V is/v] [C not/neg far/adv] .
+[V Is/v] [S it/pn] [C near/adj] [A here/adv] ?
+[V Cross/v] [O the/d road/n] [A here/adv] .
+[S The/d hotel/n] [V is/v] [P at/p the/d end/n of/p the/d street/n] .
+[Q How/q] [V do/aux] [S I/pn] [V get/v] [P to/p the/d station/n] ?
+[V Take/v] [O the/d second/num street/n] [P on/p the/d right/n] .
+[S It/pn] [V is/v] [C five/num minutes/n] [P from/p here/adv] .
+[V Walk/v] [P past/p the/d park/n] .
+[S The/d shop/n] [V is/v] [P on/p the/d corner/n] .
+[S I/pn] [V am/v] [C lost/adj] .
+[V Can/m] [S you/pn] [V show/v] [O me/pn] [P on/p the/d map/n] ?
+[V Go/v] [P along/p this/d road/n] .
+[S The/d bus/n station/n] [V is/v] [P over/p there/adv] .
+[V Follow/v] [O me/pn] , [X please/adv] .
+[X Thank/v you/pn] [P for/p your/d help/n] .
+## 29 | Mehmonxonada | At the hotel
+[S I/pn] [V have/v] [O a/d room/n] [P for/p two/num nights/n] .
+[S My/d name/n] [V is/v] [C Karimov/pr] .
+[Q What/q] [V is/v] [S your/d room/n number/n] ?
+[S Your/d room/n] [V is/v] [P on/p the/d second/num floor/n] .
+[A Here/adv] [V is/v] [S your/d key/n] .
+[S Breakfast/n] [V is/v] [P from/p seven/num] [P to/p ten/num] .
+[V Is/v] [S there/ex] [S a/d lift/n] ?
+[S The/d room/n] [V is/v] [C clean/adj] [X and/c] [C quiet/adj] .
+[S There/ex] [V is/v] [S no/d hot/adj water/n] .
+[V Can/m] [S I/pn] [V have/v] [O another/d towel/n] ?
+[S The/d Wi-Fi/n password/n] [V is/v] [P on/p the/d card/n] .
+[S I/pn] [V would/m like/v] [O a/d room/n] [P with/p a/d view/n] .
+[S The/d bed/n] [V is/v] [C very/adv comfortable/adj] .
+[Q What/q time/n] [V is/v] [S checkout/n] ?
+[S It/pn] [V is/v] [P at/p twelve/num] .
+[V Can/m] [S you/pn] [V call/v] [O a/d taxi/n] [P for/p me/pn] ?
+[S The/d hotel/n] [V has/v] [O a/d small/adj pool/n] .
+[S We/pn] [V need/v] [O a/d family/n room/n] .
+[S My/d room/n] [V is/v] [C too/adv hot/adj] .
+[S The/d staff/n] [V are/v] [C very/adv helpful/adj] .
+## 30 | Kecha | Yesterday
+[S I/pn] [V was/v] [P at/p home/n] [A yesterday/adv] .
+[S We/pn] [V were/v] [P at/p the/d park/n] .
+[S It/pn] [V was/v] [C cold/adj] [A last/adj night/n] .
+[S She/pn] [V was/v] [C ill/adj] [A yesterday/adv] .
+[Q Where/q] [V were/v] [S you/pn] [A yesterday/adv] ?
+[S I/pn] [V was/v] [P at/p school/n] .
+[S The/d film/n] [V was/v] [C very/adv good/adj] .
+[S They/pn] [V were/v] [C tired/adj] [P after/p the/d game/n] .
+[V Was/v] [S he/pn] [P at/p work/n] ?
+[X No/i] , [S he/pn] [V was/v not/neg] .
+[S The/d shop/n] [V was/v] [C closed/adj] .
+[S My/d grandparents/n] [V were/v] [A here/adv] [A last/adj week/n] .
+[S The/d test/n] [V was/v] [C easy/adj] .
+[S We/pn] [V were/v] [C happy/adj] [A yesterday/adv] .
+[S It/pn] [V was/v] [C my/d first/num day/n] [P at/p school/n] .
+[S The/d weather/n] [V was/v] [C bad/adj] .
+[S I/pn] [V was/v] [C late/adj] [P for/p the/d bus/n] .
+[V Were/v] [S they/pn] [P in/p class/n] ?
+[S The/d soup/n] [V was/v] [C cold/adj] .
+[S She/pn] [V was/v] [C ten/num] [A last/adj year/n] .
+## 31 | Dam olish kunlari | Last weekend
+[S I/pn] [V visited/v] [O my/d grandmother/n] .
+[S We/pn] [V played/v] [O football/n] [P in/p the/d park/n] .
+[S She/pn] [V watched/v] [O a/d film/n] .
+[S He/pn] [V cleaned/v] [O his/d room/n] .
+[S I/pn] [V cooked/v] [O dinner/n] [P for/p my/d family/n] .
+[S We/pn] [V went/v] [P to/p the/d zoo/n] .
+[S They/pn] [V had/v] [O a/d picnic/n] .
+[S I/pn] [V read/v] [O a/d good/adj book/n] .
+[Q What/q] [V did/aux] [S you/pn] [V do/v] [A last/adj weekend/n] ?
+[S I/pn] [V stayed/v] [P at/p home/n] .
+[S She/pn] [V did/aux not/neg go/v] [A out/adv] .
+[S We/pn] [V ate/v] [O pizza/n] .
+[S My/d dad/n] [V washed/v] [O the/d car/n] .
+[S I/pn] [V met/v] [O my/d friends/n] .
+[V Did/aux] [S you/pn] [V have/v] [O a/d nice/adj weekend/n] ?
+[X Yes/i] , [S I/pn] [V did/aux] .
+[S We/pn] [V walked/v] [P by/p the/d river/n] .
+[S He/pn] [V slept/v] [A late/adv] [P on/p Sunday/pr] .
+[S They/pn] [V bought/v] [O new/adj shoes/n] .
+[S I/pn] [V helped/v] [O my/d mum/n] [P in/p the/d garden/n] .
+## 32 | Ta'til | My holiday
+[S We/pn] [V went/v] [P to/p Bukhara/pr] [A last/adj summer/n] .
+[S We/pn] [V travelled/v] [P by/p train/n] .
+[S The/d hotel/n] [V was/v] [C very/adv nice/adj] .
+[S I/pn] [V saw/v] [O old/adj buildings/n] .
+[S We/pn] [V took/v] [O many/adj photos/n] .
+[S The/d food/n] [V was/v] [C delicious/adj] .
+[S I/pn] [V swam/v] [P in/p the/d sea/n] .
+[S It/pn] [V was/v] [C very/adv hot/adj] .
+[Q Where/q] [V did/aux] [S you/pn] [V go/v] ?
+[S We/pn] [V stayed/v] [P for/p a/d week/n] .
+[S My/d brother/n] [V bought/v] [O a/d hat/n] .
+[S We/pn] [V visited/v] [O a/d museum/n] .
+[S I/pn] [V sent/v] [O a/d postcard/n] [P to/p my/d friend/n] .
+[S The/d trip/n] [V was/v] [C long/adj] .
+[V Did/aux] [S you/pn] [V like/v] [O it/pn] ?
+[X Yes/i] , [S I/pn] [V loved/v] [O it/pn] .
+[S We/pn] [V came/v] [A back/adv] [P on/p Sunday/pr] .
+[S I/pn] [V met/v] [O new/adj friends/n] [A there/adv] .
+[S We/pn] [V had/v] [O a/d great/adj time/n] .
+[S I/pn] [V want/v] [V to/to go/v] [A again/adv] .
+## 33 | Rejalar | Plans
+[S I/pn] [V am/aux going/v to/to visit/v] [O my/d aunt/n] .
+[S We/pn] [V are/aux going/v to/to play/v] [O tennis/n] .
+[S She/pn] [V is/aux going/v to/to buy/v] [O a/d new/adj phone/n] .
+[Q What/q] [V are/aux] [S you/pn] [V going/v to/to do/v] [A tomorrow/adv] ?
+[S I/pn] [V am/aux going/v to/to study/v] .
+[S It/pn] [V is/aux going/v to/to rain/v] .
+[S They/pn] [V are/aux going/v to/to watch/v] [O the/d match/n] .
+[S He/pn] [V is/aux going/v to/to learn/v] [O English/pr] .
+[S We/pn] [V are/aux going/v to/to have/v] [O a/d party/n] .
+[V Are/aux] [S you/pn] [V going/v to/to come/v] ?
+[S I/pn] [V am/aux not/neg going/v to/to eat/v] [O meat/n] .
+[S My/d sister/n] [V is/aux going/v to/to be/v] [C a/d teacher/n] .
+[S We/pn] [V are/aux going/v to/to travel/v] [P in/p July/pr] .
+[S I/pn] [V am/aux going/v to/to clean/v] [O my/d room/n] .
+[S He/pn] [V is/aux going/v to/to call/v] [O you/pn] .
+[S They/pn] [V are/aux going/v to/to move/v] [P to/p a/d new/adj house/n] .
+[S I/pn] [V am/aux going/v to/to read/v] [O this/d book/n] .
+[S She/pn] [V is/aux going/v to/to cook/v] [O plov/n] .
+[S We/pn] [V are/aux going/v to/to visit/v] [O Samarkand/pr] .
+[S I/pn] [V am/aux going/v to/to sleep/v] [A early/adv] [A tonight/adv] .
+## 34 | Taqqoslash | Comparing things
+[S My/d brother/n] [V is/v] [C taller/adj] [P than/c me/pn] .
+[S A/d car/n] [V is/v] [C faster/adj] [P than/c a/d bike/n] .
+[S This/d book/n] [V is/v] [C cheaper/adj] .
+[S Summer/n] [V is/v] [C hotter/adj] [P than/c spring/n] .
+[S My/d bag/n] [V is/v] [C bigger/adj] [P than/c yours/pn] .
+[S English/pr] [V is/v] [C easier/adj] [P than/c maths/n] .
+[S She/pn] [V is/v] [C older/adj] [P than/c her/d sister/n] .
+[S This/pn] [V is/v] [C the/d best/adj café/n] [P in/p town/n] .
+[S He/pn] [V is/v] [C the/d tallest/adj] [P in/p our/d class/n] .
+[S Today/n] [V is/v] [C colder/adj] [P than/c yesterday/adv] .
+[S My/d room/n] [V is/v] [C smaller/adj] [P than/c your/d room/n] .
+[S Tashkent/pr] [V is/v] [C bigger/adj] [P than/c Andijan/pr] .
+[S This/d phone/n] [V is/v] [C more/adv expensive/adj] .
+[S Cats/n] [V are/v] [C quieter/adj] [P than/c dogs/n] .
+[Q Who/q] [V is/v] [C the/d youngest/adj] [P in/p your/d family/n] ?
+[S Elephants/n] [V are/v] [C the/d biggest/adj animals/n] .
+[S My/d test/n] [V was/v] [C better/adj] [A this/d time/n] .
+[S Your/d house/n] [V is/v] [C nearer/adj] [P to/p school/n] .
+[S Mount/pr Everest/pr] [V is/v] [C the/d highest/adj mountain/n] .
+[S This/pn] [V is/v] [C the/d worst/adj day/n] [P of/p my/d life/n] !
+## 35 | Qoidalar | Rules
+[S You/pn] [V must/m wear/v] [O a/d uniform/n] .
+[S You/pn] [V must/m not/neg run/v] [P in/p the/d corridor/n] .
+[S We/pn] [V must/m be/v] [C quiet/adj] [P in/p the/d library/n] .
+[S You/pn] [V can/m not/neg eat/v] [P in/p class/n] .
+[S Students/n] [V must/m do/v] [O their/d homework/n] .
+[V Do/aux not/neg use/v] [O your/d phone/n] [A here/adv] .
+[S You/pn] [V must/m stop/v] [P at/p the/d red/adj light/n] .
+[S You/pn] [V can/m park/v] [A here/adv] [P after/p six/num] .
+[V Can/m] [S I/pn] [V go/v] [A out/adv] , [X please/adv] ?
+[S You/pn] [V must/m not/neg be/v] [C late/adj] .
+[V Wash/v] [O your/d hands/n] [A before/c you/pn eat/v] .
+[S We/pn] [V must/m listen/v] [P to/p the/d teacher/n] .
+[S You/pn] [V can/m not/neg swim/v] [A here/adv] .
+[V Be/v] [C kind/adj] [P to/p animals/n] .
+[S Children/n] [V must/m not/neg play/v] [P with/p fire/n] .
+[S You/pn] [V must/m have/v] [O a/d ticket/n] .
+[V Can/m] [S we/pn] [V open/v] [O the/d window/n] ?
+[S Visitors/n] [V must/m not/neg touch/v] [O the/d paintings/n] .
+[V Turn/v off/prt] [O the/d lights/n] .
+[S You/pn] [V must/m always/adv tell/v] [O the/d truth/n] .
+## 36 | Takrorlash | Review
+[S My/d name/n] [V is/v] [C Aziza/pr] [X and/c] [S I/pn] [V am/v] [C twelve/num] .
+[S There/ex] [V is/v] [S a/d small/adj garden/n] [P behind/p our/d house/n] .
+[S I/pn] [V usually/adv walk/v] [P to/p school/n] [P with/p my/d sister/n] .
+[S She/pn] [V can/m speak/v] [O English/pr] [X and/c] [O Russian/pr] .
+[S We/pn] [V are/aux having/v] [O lunch/n] [A now/adv] .
+[S He/pn] [V has/v got/v] [O a/d brother/n] [X and/c] [O two/num sisters/n] .
+[S It/pn] [V was/v] [C sunny/adj] [A yesterday/adv] .
+[S We/pn] [V played/v] [O games/n] [P after/p dinner/n] .
+[S I/pn] [V am/aux going/v to/to visit/v] [O my/d cousin/n] [A tomorrow/adv] .
+[S My/d father/n] [V does/aux not/neg like/v] [O cold/adj weather/n] .
+[Q How/q much/adj] [V are/v] [S these/d shoes/n] ?
+[Q Where/q] [V did/aux] [S you/pn] [V go/v] [A last/adj summer/n] ?
+[S This/d film/n] [V is/v] [C better/adj] [P than/c that/d one/pn] .
+[S You/pn] [V must/m not/neg talk/v] [P during/p the/d test/n] .
+[S Our/d teacher/n] [V gives/v] [O us/pn] [O homework/n] [A every/d day/n] .
+[S I/pn] [V would/m like/v] [O some/d water/n] , [X please/adv] .
+[V Turn/v] [A left/adv] [X and/c] [V go/v] [A straight/adv on/adv] .
+[S The/d children/n] [V are/aux playing/v] [P in/p the/d snow/n] .
+[S My/d mother/n] [V cooked/v] [O plov/n] [P for/p my/d birthday/n] .
+[S I/pn] [V love/v] [O learning/n] [O English/pr] !

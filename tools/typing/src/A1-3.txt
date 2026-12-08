@@ -1,0 +1,189 @@
+## 19 | Tana va sog'liq | Body and health
+[S I/pn] [V have/v got/v] [O a/d headache/n] .
+[S My/d leg/n] [V hurts/v] .
+[S She/pn] [V has/v got/v] [O long/adj hair/n] .
+[S He/pn] [V has/v got/v] [O blue/adj eyes/n] .
+[S I/pn] [V am/v] [C ill/adj] [A today/adv] .
+[V Go/v] [P to/p the/d doctor/n] .
+[S My/d tooth/n] [V hurts/v] [A a/d lot/n] .
+[S We/pn] [V have/v] [O two/num hands/n] .
+[V Wash/v] [O your/d hands/n] [P before/p dinner/n] .
+[S I/pn] [V feel/v] [C tired/adj] .
+[S He/pn] [V has/v] [O a/d cold/n] .
+[V Drink/v] [O some/d hot/adj tea/n] .
+[S My/d baby/n sister/n] [V has/v] [O small/adj feet/n] .
+[Q What/q] [V is/v] [S the/d matter/n] ?
+[S I/pn] [V have/v] [O a/d stomach/n ache/n] .
+[S Fruit/n] [V is/v] [C good/adj] [P for/p your/d health/n] .
+[V Sleep/v] [A well/adv] [A tonight/adv] .
+[S She/pn] [V is/v] [C better/adj] [A now/adv] .
+[S I/pn] [V brush/v] [O my/d teeth/n] [A twice/adv] [A a/d day/n] .
+[V Do/aux not/neg touch/v] [O your/d eyes/n] .
+## 20 | Kasblar | Jobs
+[S My/d mother/n] [V is/v] [C a/d nurse/n] .
+[S He/pn] [V is/v] [C a/d pilot/n] .
+[Q What/q] [V does/aux] [S your/d father/n] [V do/v] ?
+[S He/pn] [V is/v] [C an/d engineer/n] .
+[S A/d teacher/n] [V works/v] [P in/p a/d school/n] .
+[S A/d farmer/n] [V works/v] [P on/p a/d farm/n] .
+[S The/d cook/n] [V makes/v] [O food/n] [P in/p a/d restaurant/n] .
+[S I/pn] [V want/v] [V to/to be/v] [C a/d doctor/n] .
+[S She/pn] [V works/v] [P in/p a/d bank/n] .
+[S Police/n officers/n] [V help/v] [O people/n] .
+[S My/d uncle/n] [V is/v] [C a/d builder/n] .
+[S The/d shop/n assistant/n] [V is/v] [C very/adv kind/adj] .
+[S He/pn] [V drives/v] [O a/d bus/n] [P in/p the/d city/n] .
+[S Doctors/n] [V work/v] [P in/p hospitals/n] .
+[S My/d aunt/n] [V is/v] [C a/d dentist/n] .
+[S He/pn] [V works/v] [P from/p nine/num] [P to/p five/num] .
+[S She/pn] [V is/v] [C a/d good/adj singer/n] .
+[S The/d waiter/n] [V brings/v] [O the/d menu/n] .
+[S I/pn] [V do/aux not/neg like/v] [O my/d job/n] .
+[S A/d vet/n] [V helps/v] [O sick/adj animals/n] .
+## 21 | Maktab fanlari | School subjects
+[S My/d favourite/adj subject/n] [V is/v] [C maths/n] .
+[S I/pn] [V like/v] [O history/n] .
+[S We/pn] [V have/v] [O science/n] [P on/p Monday/pr] .
+[S Art/n] [V is/v] [C easy/adj] [P for/p me/pn] .
+[S Maths/n] [V is/v] [C difficult/adj] .
+[S Our/d English/pr teacher/n] [V is/v] [C funny/adj] .
+[S I/pn] [V am/v] [C good/adj] [P at/p music/n] .
+[S He/pn] [V is/v] [C bad/adj] [P at/p sport/n] .
+[S We/pn] [V learn/v] [O geography/n] [P at/p school/n] .
+[Q What/q] [V is/v] [S your/d favourite/adj lesson/n] ?
+[S I/pn] [V have/v] [O six/num lessons/n] [A today/adv] .
+[S Biology/n] [V is/v] [C interesting/adj] .
+[S We/pn] [V read/v] [O stories/n] [P in/p literature/n] .
+[S The/d computer/n lesson/n] [V is/v] [P after/p lunch/n] .
+[S I/pn] [V do/aux not/neg like/v] [O chemistry/n] .
+[S She/pn] [V gets/v] [O good/adj marks/n] [P in/p English/pr] .
+[S We/pn] [V play/v] [O games/n] [P in/p PE/pr] .
+[S The/d test/n] [V is/v] [C tomorrow/adv] .
+[S I/pn] [V study/v] [O English/pr] [A every/d day/n] .
+[S Our/d school/n] [V has/v] [O a/d big/adj library/n] .
+## 22 | Do'stlar | Friends
+[S My/d best/adj friend/n] [V is/v] [C Aziz/pr] .
+[S He/pn] [V is/v] [C tall/adj] [X and/c] [C thin/adj] .
+[S She/pn] [V is/v] [C short/adj] [X and/c] [C pretty/adj] .
+[S My/d friend/n] [V has/v got/v] [O curly/adj hair/n] .
+[S We/pn] [V sit/v] [P at/p the/d same/adj desk/n] .
+[S He/pn] [V is/v] [C very/adv clever/adj] .
+[S She/pn] [V is/v] [C always/adv happy/adj] .
+[S We/pn] [V play/v] [A together/adv] [P after/p school/n] .
+[S My/d friends/n] [V are/v] [C kind/adj] .
+[S Bobur/pr] [V lives/v] [P next/adv to/p me/pn] .
+[S She/pn] [V likes/v] [O the/d same/adj music/n] .
+[S He/pn] [V is/v] [C shy/adj] [X but/c] [C friendly/adj] .
+[S I/pn] [V call/v] [O my/d friend/n] [A every/d evening/n] .
+[S My/d friend/n] [V helps/v] [O me/pn] [P with/p maths/n] .
+[S We/pn] [V laugh/v] [A a/d lot/n] .
+[S She/pn] [V has/v got/v] [O a/d nice/adj smile/n] .
+[S Our/d friends/n] [V come/v] [P to/p our/d house/n] .
+[S He/pn] [V is/v] [C never/adv late/adj] .
+[S A/d good/adj friend/n] [V listens/v] .
+[S I/pn] [V have/v] [O many/adj friends/n] [P at/p school/n] .
+## 23 | Kafeda | At the café
+[S I/pn] [V would/m like/v] [O a/d cup/n of/p tea/n] , [X please/adv] .
+[V Can/m] [S I/pn] [V have/v] [O the/d menu/n] , [X please/adv] ?
+[Q What/q] [V would/m] [S you/pn] [V like/v] ?
+[S I/pn] [V would/m like/v] [O a/d sandwich/n] .
+[V Do/aux] [S you/pn] [V want/v] [O sugar/n] ?
+[X No/i] , [X thank/v you/pn] .
+[S The/d coffee/n] [V is/v] [C too/adv hot/adj] .
+[X Two/num orange/n juices/n] , [X please/adv] .
+[S This/d table/n] [V is/v] [C free/adj] .
+[V Can/m] [S we/pn] [V sit/v] [A here/adv] ?
+[S The/d soup/n] [V is/v] [C very/adv good/adj] .
+[S I/pn] [V would/m like/v] [O some/d cake/n] .
+[Q How/q much/adj] [V is/v] [S a/d coffee/n] ?
+[X The/d bill/n] , [X please/adv] .
+[A Here/adv] [S you/pn] [V are/v] .
+[S Our/d food/n] [V is/v] [C ready/adj] .
+[S I/pn] [V do/aux not/neg eat/v] [O meat/n] .
+[V Do/aux] [S you/pn] [V have/v] [O any/d fish/n] ?
+[S This/d café/n] [V is/v] [C nice/adj] [X and/c] [C quiet/adj] .
+[S We/pn] [V come/v] [A here/adv] [A every/d Friday/pr] .
+## 24 | Telefonda | On the phone
+[X Hello/i] , [S this/pn] [V is/v] [C Dilnoza/pr] .
+[V Can/m] [S I/pn] [V speak/v] [P to/p Rustam/pr] ?
+[V Wait/v] [O a/d moment/n] , [X please/adv] .
+[S He/pn] [V is/v] [C not/neg here/adv] .
+[V Can/m] [S you/pn] [V call/v] [A later/adv] ?
+[S I/pn] [V can/m not/neg hear/v] [O you/pn] .
+[V Please/adv speak/v] [A slowly/adv] .
+[Q What/q] [V is/v] [S your/d phone/n number/n] ?
+[S My/d phone/n] [V is/v] [C off/adv] .
+[S I/pn] [V will/m call/v] [O you/pn] [A tomorrow/adv] .
+[X Sorry/adj] , [X wrong/adj number/n] .
+[Q Who/q] [V is/aux speaking/v] ?
+[S My/d battery/n] [V is/v] [C low/adj] .
+[V Send/v] [O me/pn] [O a/d message/n] .
+[S I/pn] [V got/v] [O your/d message/n] .
+[S She/pn] [V is/v] [P on/p the/d phone/n] [A now/adv] .
+[V Call/v] [O me/pn] [P after/p school/n] .
+[X Thanks/n] [P for/p calling/n] .
+[V Can/m] [S you/pn] [V hear/v] [O me/pn] [A now/adv] ?
+[X Bye/i] , [V talk/v] [P to/p you/pn] [A soon/adv] .
+## 25 | Hozir nima qilyapsiz? | What are you doing?
+[S I/pn] [V am/aux reading/v] [O a/d book/n] .
+[S She/pn] [V is/aux cooking/v] [O dinner/n] .
+[S They/pn] [V are/aux playing/v] [O football/n] .
+[Q What/q] [V are/aux] [S you/pn] [V doing/v] ?
+[S I/pn] [V am/aux doing/v] [O my/d homework/n] .
+[S He/pn] [V is/aux sleeping/v] [A now/adv] .
+[S We/pn] [V are/aux watching/v] [O a/d film/n] .
+[S The/d baby/n] [V is/aux crying/v] .
+[S It/pn] [V is/aux snowing/v] [A outside/adv] .
+[V Are/aux] [S you/pn] [V listening/v] [P to/p me/pn] ?
+[S I/pn] [V am/aux not/neg watching/v] [O TV/n] .
+[S Dad/n] [V is/aux washing/v] [O the/d car/n] .
+[S My/d sister/n] [V is/aux talking/v] [P on/p the/d phone/n] .
+[S The/d children/n] [V are/aux running/v] [P in/p the/d park/n] .
+[V Look/v] ! [S The/d cat/n] [V is/aux eating/v] [O my/d sandwich/n] .
+[S We/pn] [V are/aux waiting/v] [P for/p the/d bus/n] .
+[V Is/aux] [S she/pn] [V working/v] [A today/adv] ?
+[S Mum/n] [V is/aux making/v] [O tea/n] .
+[S He/pn] [V is/aux not/neg wearing/v] [O a/d coat/n] .
+[S I/pn] [V am/aux sitting/v] [P in/p the/d garden/n] .
+## 26 | Fasllar | Seasons
+[S There/ex] [V are/v] [S four/num seasons/n] .
+[S Spring/n] [V comes/v] [P after/p winter/n] .
+[P In/p summer/n] [S we/pn] [V go/v] [P to/p the/d sea/n] .
+[S Leaves/n] [V fall/v] [P in/p autumn/n] .
+[S Winter/n] [V is/v] [C cold/adj] [X and/c] [C snowy/adj] .
+[S Flowers/n] [V grow/v] [P in/p spring/n] .
+[S I/pn] [V like/v] [O autumn/n] [A best/adv] .
+[S The/d days/n] [V are/v] [C long/adj] [P in/p summer/n] .
+[S We/pn] [V make/v] [O a/d snowman/n] [P in/p winter/n] .
+[S It/pn] [V rains/v] [A a/d lot/n] [P in/p autumn/n] .
+[Q Which/q season/n] [V do/aux] [S you/pn] [V like/v] ?
+[S Summer/n] [V is/v] [C very/adv hot/adj] [A here/adv] .
+[S Navruz/pr] [V is/v] [P in/p spring/n] .
+[S The/d trees/n] [V are/v] [C green/adj] [A again/adv] .
+[S School/n] [V starts/v] [P in/p September/pr] .
+[S We/pn] [V eat/v] [O melons/n] [P in/p summer/n] .
+[S Winter/n holidays/n] [V are/v] [C short/adj] .
+[S The/d nights/n] [V are/v] [C long/adj] [P in/p winter/n] .
+[S Birds/n] [V come/v] [A back/adv] [P in/p spring/n] .
+[S Every/d season/n] [V is/v] [C beautiful/adj] .
+## 27 | Tug'ilgan kun | Birthdays
+[S My/d birthday/n] [V is/v] [P in/p May/pr] .
+[Q When/q] [V is/v] [S your/d birthday/n] ?
+[S It/pn] [V is/v] [P on/p the/d tenth/num] [P of/p June/pr] .
+[X Happy/adj birthday/n] !
+[S This/d present/n] [V is/v] [P for/p you/pn] .
+[S I/pn] [V am/v] [C eleven/num] [A today/adv] .
+[S We/pn] [V have/v] [O a/d party/n] [A tonight/adv] .
+[S Mum/n] [V makes/v] [O a/d big/adj cake/n] .
+[S There/ex] [V are/v] [S ten/num candles/n] [P on/p the/d cake/n] .
+[V Make/v] [O a/d wish/n] !
+[S My/d friends/n] [V sing/v] [O a/d song/n] .
+[S I/pn] [V open/v] [O my/d presents/n] .
+[X Thank/v you/pn] [P for/p the/d lovely/adj gift/n] .
+[S Her/d birthday/n] [V is/v] [P in/p winter/n] .
+[S We/pn] [V play/v] [O games/n] [P at/p the/d party/n] .
+[S The/d party/n] [V starts/v] [P at/p four/num] .
+[V Come/v] [P to/p my/d party/n] , [X please/adv] .
+[S I/pn] [V got/v] [O a/d new/adj bike/n] .
+[S We/pn] [V eat/v] [O cake/n] [X and/c] [O fruit/n] .
+[S Birthdays/n] [V are/v] [C fun/adj] .

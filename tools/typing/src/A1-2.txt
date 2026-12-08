@@ -1,0 +1,189 @@
+## 10 | Kiyimlar | Clothes
+[S I/pn] [V am/aux wearing/v] [O a/d blue/adj shirt/n] .
+[S Her/d shoes/n] [V are/v] [C new/adj] .
+[S It/pn] [V is/v] [C cold/adj] , [V put/v on/prt] [O your/d coat/n] .
+[S He/pn] [V has/v got/v] [O a/d black/adj hat/n] .
+[S These/d jeans/n] [V are/v] [C too/adv big/adj] .
+[S I/pn] [V like/v] [O your/d jacket/n] .
+[S My/d socks/n] [V are/v] [C white/adj] .
+[S She/pn] [V wears/v] [O a/d dress/n] [P on/p Fridays/pr] .
+[Q Where/q] [V are/v] [S my/d gloves/n] ?
+[S They/pn] [V are/v] [P on/p the/d chair/n] .
+[V Take/v off/prt] [O your/d shoes/n] , [X please/adv] .
+[S This/d T-shirt/n] [V is/v] [C cheap/adj] .
+[S I/pn] [V need/v] [O a/d new/adj bag/n] .
+[S My/d school/n uniform/n] [V is/v] [C grey/adj] .
+[S He/pn] [V never/adv wears/v] [O a/d tie/n] .
+[S Her/d skirt/n] [V is/v] [C long/adj] .
+[S I/pn] [V want/v] [O red/adj trainers/n] .
+[S That/d scarf/n] [V is/v] [C very/adv warm/adj] .
+[V Is/v] [S this/d sweater/n] [C yours/pn] ?
+[S My/d dad/n] [V wears/v] [O glasses/n] .
+## 11 | Ob-havo | The weather
+[S It/pn] [V is/v] [C sunny/adj] [A today/adv] .
+[S It/pn] [V is/v] [C very/adv hot/adj] [P in/p summer/n] .
+[S It/pn] [V is/aux raining/v] [A now/adv] .
+[Q What/q] [V is/v] [S the/d weather/n] [C like/p] ?
+[S It/pn] [V is/v] [C cold/adj] [X and/c] [C windy/adj] .
+[S It/pn] [V snows/v] [P in/p winter/n] .
+[S The/d sky/n] [V is/v] [C grey/adj] .
+[S I/pn] [V like/v] [O warm/adj days/n] .
+[V Take/v] [O your/d umbrella/n] .
+[S It/pn] [V is/v] [C cloudy/adj] [P in/p the/d morning/n] .
+[S The/d sun/n] [V is/v] [C very/adv bright/adj] .
+[S It/pn] [V is/v] [C nice/adj] [A outside/adv] .
+[S Spring/n] [V is/v] [C warm/adj] [P in/p Tashkent/pr] .
+[V Is/v] [S it/pn] [C cold/adj] [A today/adv] ?
+[X No/i] , [S it/pn] [V is/v] [C warm/adj] .
+[S I/pn] [V do/aux not/neg like/v] [O the/d rain/n] .
+[S We/pn] [V play/v] [P in/p the/d snow/n] .
+[S The/d wind/n] [V is/v] [C strong/adj] [A today/adv] .
+[S It/pn] [V is/v] [C foggy/adj] [A this/d morning/n] .
+[S Summer/n] [V is/v] [C my/d favourite/adj season/n] .
+## 12 | Shahar | My town
+[S There/ex] [V is/v] [S a/d park/n] [P near/p my/d house/n] .
+[S The/d bank/n] [V is/v] [P next/adv to/p the/d shop/n] .
+[Q Where/q] [V is/v] [S the/d station/n] ?
+[S It/pn] [V is/v] [P in/p the/d town/n centre/n] .
+[S The/d school/n] [V is/v] [P opposite/p the/d hospital/n] .
+[S There/ex] [V are/v] [S many/adj shops/n] [P in/p my/d street/n] .
+[V Is/v] [S there/ex] [S a/d cinema/n] [A here/adv] ?
+[X Yes/i] , [S there/ex] [V is/v] [S one/pn] [P near/p the/d park/n] .
+[S The/d library/n] [V is/v] [P behind/p the/d school/n] .
+[S My/d town/n] [V is/v] [C small/adj] [X but/c] [C beautiful/adj] .
+[S The/d market/n] [V is/v] [C very/adv busy/adj] .
+[S There/ex] [V is/v] [S a/d big/adj mosque/n] [P in/p the/d square/n] .
+[S The/d post/n office/n] [V is/v] [P on/p this/d street/n] .
+[S I/pn] [V live/v] [P near/p the/d river/n] .
+[S Our/d town/n] [V has/v] [O a/d new/adj museum/n] .
+[S The/d bus/n stop/n] [V is/v] [P in/p front/n of/p the/d bank/n] .
+[S There/ex] [V is/v] [S not/neg a/d zoo/n] [P in/p my/d town/n] .
+[S The/d café/n] [V is/v] [P between/p the/d bank/n and/c the/d shop/n] .
+[S The/d streets/n] [V are/v] [C clean/adj] .
+[S I/pn] [V love/v] [O my/d town/n] .
+## 13 | Transport | Getting around
+[S I/pn] [V go/v] [P to/p work/n] [P by/p car/n] .
+[S She/pn] [V takes/v] [O the/d bus/n] .
+[S We/pn] [V go/v] [P to/p school/n] [P on/p foot/n] .
+[S The/d train/n] [V is/v] [C very/adv fast/adj] .
+[Q Where/q] [V is/v] [S the/d train/n] ?
+[S The/d bus/n] [V is/v] [C late/adj] [A today/adv] .
+[S My/d father/n] [V drives/v] [O a/d taxi/n] .
+[S He/pn] [V rides/v] [O a/d bike/n] [P to/p school/n] .
+[V Take/v] [O the/d metro/n] , [S it/pn] [V is/v] [C quick/adj] .
+[S The/d plane/n] [V is/v] [P in/p the/d sky/n] .
+[Q How/q] [V do/aux] [S you/pn] [V go/v] [P to/p school/n] ?
+[S I/pn] [V walk/v] .
+[S The/d station/n] [V is/v] [P in/p the/d town/n] .
+[S We/pn] [V wait/v] [P for/p the/d bus/n] .
+[S This/d car/n] [V is/v] [C new/adj] .
+[S The/d metro/n] [V is/v] [C cheap/adj] .
+[V Get/v on/prt] [O the/d bus/n] , [X please/adv] .
+[V Get/v off/prt] [P at/p the/d next/adj stop/n] .
+[S My/d uncle/n] [V has/v] [O a/d red/adj car/n] .
+[S Trains/n] [V are/v] [C safe/adj] .
+## 14 | Do'konda | At the shop
+[Q How/q much/adj] [V is/v] [S this/d shirt/n] ?
+[S It/pn] [V is/v] [C ten/num dollars/n] .
+[S I/pn] [V would/m like/v] [O this/d one/pn] , [X please/adv] .
+[V Can/m] [S I/pn] [V help/v] [O you/pn] ?
+[X Yes/i] , [S I/pn] [V am/aux looking/v] [P for/p a/d hat/n] .
+[Q How/q much/adj] [V are/v] [S the/d apples/n] ?
+[S They/pn] [V are/v] [C very/adv cheap/adj] .
+[S That/d bag/n] [V is/v] [C too/adv expensive/adj] .
+[V Do/aux] [S you/pn] [V have/v] [O a/d smaller/adj size/n] ?
+[V Can/m] [S I/pn] [V try/v] [O it/pn] [A on/prt] ?
+[S The/d shop/n] [V opens/v] [P at/p nine/num] .
+[S I/pn] [V want/v] [O two/num kilos/n] [P of/p potatoes/n] .
+[A Here/adv] [V is/v] [S your/d change/n] .
+[X Thank/v you/pn] [A very/adv much/adv] .
+[S We/pn] [V need/v] [O milk/n] [X and/c] [O bread/n] .
+[S This/d shop/n] [V sells/v] [O shoes/n] .
+[S The/d supermarket/n] [V is/v] [C big/adj] .
+[V Can/m] [S I/pn] [V pay/v] [P by/p card/n] ?
+[X Sorry/adj] , [S we/pn] [V only/adv take/v] [O cash/n] .
+[S I/pn] [V will/m take/v] [O it/pn] .
+## 15 | Vaqt | Telling the time
+[Q What/q time/n] [V is/v] [S it/pn] ?
+[S It/pn] [V is/v] [C three/num o'clock/adv] .
+[S It/pn] [V is/v] [C half/n past/p seven/num] .
+[S The/d lesson/n] [V starts/v] [P at/p nine/num] .
+[S The/d film/n] [V ends/v] [P at/p ten/num] .
+[S I/pn] [V wake/v up/prt] [P at/p six/num] .
+[S It/pn] [V is/v] [C quarter/n past/p two/num] .
+[S It/pn] [V is/v] [C late/adj] , [V go/v] [P to/p bed/n] .
+[Q What/q time/n] [V does/aux] [S the/d shop/n] [V close/v] ?
+[S It/pn] [V closes/v] [P at/p eight/num] .
+[S I/pn] [V have/v] [O five/num minutes/n] .
+[S We/pn] [V are/v] [C early/adj] .
+[S He/pn] [V is/v] [A always/adv] [C late/adj] .
+[S The/d train/n] [V leaves/v] [P at/p noon/n] .
+[S My/d watch/n] [V is/v] [C slow/adj] .
+[S Lunch/n] [V is/v] [P at/p one/num o'clock/adv] .
+[V Be/v] [C quick/adj] , [S we/pn] [V are/v] [C late/adj] !
+[S It/pn] [V is/v] [C ten/num to/p six/num] .
+[S I/pn] [V sleep/v] [P for/p eight/num hours/n] .
+[S Time/n] [V is/v] [C money/n] .
+## 16 | Hafta kunlari | Days of the week
+[S Today/n] [V is/v] [C Monday/pr] .
+[S I/pn] [V have/v] [O English/pr] [P on/p Tuesday/pr] .
+[S We/pn] [V do/aux not/neg go/v] [P to/p school/n] [P on/p Sunday/pr] .
+[Q What/q day/n] [V is/v] [S it/pn] [A today/adv] ?
+[S It/pn] [V is/v] [C Friday/pr] .
+[S I/pn] [V play/v] [O football/n] [P on/p Saturdays/pr] .
+[S My/d birthday/n] [V is/v] [P on/p Wednesday/pr] .
+[S The/d weekend/n] [V is/v] [C Saturday/pr and/c Sunday/pr] .
+[S Thursday/pr] [V is/v] [C a/d busy/adj day/n] .
+[S We/pn] [V visit/v] [O Grandma/n] [P on/p Sundays/pr] .
+[S There/ex] [V are/v] [S seven/num days/n] [P in/p a/d week/n] .
+[S I/pn] [V like/v] [O Fridays/pr] .
+[S The/d shop/n] [V is/v] [C closed/adj] [P on/p Monday/pr] .
+[S She/pn] [V goes/v] [P to/p the/d gym/n] [P on/p Tuesdays/pr] .
+[S Tomorrow/n] [V is/v] [C a/d holiday/n] .
+[S Yesterday/n] [V was/v] [C Sunday/pr] .
+[S We/pn] [V have/v] [O a/d test/n] [P on/p Thursday/pr] .
+[S I/pn] [V rest/v] [P at/p the/d weekend/n] .
+[A Every/d Monday/pr] [S I/pn] [V clean/v] [O my/d room/n] .
+[V See/v] [O you/pn] [P on/p Saturday/pr] !
+## 17 | Sevimli mashg'ulotlar | Free time
+[S I/pn] [V like/v] [O reading/n] .
+[S She/pn] [V likes/v] [O dancing/n] .
+[S We/pn] [V love/v] [O music/n] .
+[S He/pn] [V plays/v] [O the/d guitar/n] .
+[S I/pn] [V do/aux not/neg like/v] [O cooking/n] .
+[S My/d sister/n] [V draws/v] [O pictures/n] .
+[S They/pn] [V watch/v] [O films/n] [P at/p the/d weekend/n] .
+[Q What/q] [V do/aux] [S you/pn] [V do/v] [P in/p your/d free/adj time/n] ?
+[S I/pn] [V play/v] [O computer/n games/n] .
+[S My/d brother/n] [V collects/v] [O stamps/n] .
+[S I/pn] [V listen/v] [P to/p music/n] [A every/d day/n] .
+[S She/pn] [V sings/v] [A very/adv well/adv] .
+[V Do/aux] [S you/pn] [V like/v] [O swimming/n] ?
+[X Yes/i] , [S I/pn] [V do/aux] .
+[S We/pn] [V go/v] [P to/p the/d park/n] [P on/p Sundays/pr] .
+[S He/pn] [V reads/v] [O comics/n] .
+[S I/pn] [V take/v] [O photos/n] [P with/p my/d phone/n] .
+[S Painting/n] [V is/v] [C fun/adj] .
+[S My/d mum/n] [V likes/v] [O gardening/n] .
+[S I/pn] [V play/v] [O chess/n] [P with/p my/d grandfather/n] .
+## 18 | Sport | Sport
+[S I/pn] [V can/m swim/v] .
+[S She/pn] [V can/m run/v] [A very/adv fast/adv] .
+[S He/pn] [V can/m not/neg ride/v] [O a/d horse/n] .
+[V Can/m] [S you/pn] [V play/v] [O tennis/n] ?
+[X No/i] , [S I/pn] [V can't/m+neg] .
+[S We/pn] [V play/v] [O football/n] [P after/p school/n] .
+[S My/d brother/n] [V plays/v] [O basketball/n] .
+[S Football/n] [V is/v] [C my/d favourite/adj sport/n] .
+[S They/pn] [V go/v] [O swimming/n] [P on/p Fridays/pr] .
+[S Our/d team/n] [V is/v] [C very/adv good/adj] .
+[S I/pn] [V do/v] [O karate/n] .
+[S She/pn] [V goes/v] [O running/n] [A every/d morning/n] .
+[S The/d match/n] [V starts/v] [P at/p five/num] .
+[S He/pn] [V can/m jump/v] [A high/adv] .
+[V Kick/v] [O the/d ball/n] !
+[S We/pn] [V won/v] [O the/d game/n] .
+[S Sport/n] [V is/v] [C good/adj] [P for/p you/pn] .
+[S My/d father/n] [V watches/v] [O boxing/n] [P on/p TV/n] .
+[V Can/m] [S your/d sister/n] [V skate/v] ?
+[S I/pn] [V can/m play/v] [O volleyball/n] [A well/adv] .

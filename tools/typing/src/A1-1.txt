@@ -1,0 +1,189 @@
+## 1 | Salomlashish | Hello!
+[X Hello/i] .
+[X Good/adj morning/n] !
+[S I/pn] [V am/v] [C Ali/pr] .
+[S My/d name/n] [V is/v] [C Laylo/pr] .
+[Q What/q] [V is/v] [S your/d name/n] ?
+[X Nice/adj] [V to/to meet/v] [O you/pn] .
+[S I/pn] [V am/v] [C a/d student/n] .
+[S She/pn] [V is/v] [C my/d teacher/n] .
+[X How/q] [V are/v] [S you/pn] ?
+[S I/pn] [V am/v] [C fine/adj] , [X thank/v you/pn] .
+[V Are/v] [S you/pn] [C new/adj] [A here/adv] ?
+[X Yes/i] , [S I/pn] [V am/v] .
+[S This/pn] [V is/v] [C my/d friend/n Sardor/pr] .
+[S He/pn] [V is/v] [P from/p Tashkent/pr] .
+[Q Where/q] [V are/v] [S you/pn] [P from/p] ?
+[S I/pn] [V am/v] [P from/p Samarkand/pr] .
+[X Good/adj night/n] , [X Mum/n] .
+[X See/v you/pn tomorrow/adv] !
+[S We/pn] [V are/v] [P in/p the/d same/adj class/n] .
+[X Goodbye/i] , [X everyone/pn] !
+## 2 | Mening oilam | My family
+[S This/pn] [V is/v] [C my/d family/n] .
+[S My/d father/n] [V is/v] [C a/d doctor/n] .
+[S My/d mother/n] [V is/v] [C very/adv kind/adj] .
+[S I/pn] [V have/v] [O two/num brothers/n] .
+[S My/d sister/n] [V is/v] [C ten/num] .
+[S Her/d name/n] [V is/v] [C Malika/pr] .
+[S My/d grandmother/n] [V lives/v] [P with/p us/pn] .
+[S My/d grandfather/n] [V is/v] [C old/adj] [X but/c] [C strong/adj] .
+[S We/pn] [V are/v] [C a/d big/adj family/n] .
+[V Have/v] [S you/pn] [O any/d brothers/n] ?
+[X No/i] , [S I/pn] [V have/v] [O one/num sister/n] .
+[S My/d uncle/n] [V is/v] [C a/d driver/n] .
+[S My/d aunt/n] [V has/v] [O three/num children/n] .
+[S They/pn] [V are/v] [C my/d cousins/n] .
+[S My/d parents/n] [V are/v] [P at/p work/n] .
+[S Our/d house/n] [V is/v] [C small/adj] .
+[S My/d baby/n brother/n] [V is/v] [C very/adv funny/adj] .
+[S I/pn] [V love/v] [O my/d family/n] .
+[Q Who/q] [V is/v] [S that/d man/n] ?
+[S He/pn] [V is/v] [C my/d father's/n brother/n] .
+## 3 | Raqamlar va yosh | Numbers and age
+[Q How/q old/adj] [V are/v] [S you/pn] ?
+[S I/pn] [V am/v] [C twelve/num] .
+[S My/d brother/n] [V is/v] [C fifteen/num years/n old/adj] .
+[S I/pn] [V have/v] [O five/num pencils/n] .
+[S There/ex] [V are/v] [S twenty/num students/n] [P in/p my/d class/n] .
+[Q How/q many/adj books/n] [V do/aux] [S you/pn] [V have/v] ?
+[S I/pn] [V have/v] [O eight/num books/n] .
+[S Two/num and/c three/num] [V is/v] [C five/num] .
+[S My/d phone/n number/n] [V is/v] [C new/adj] .
+[S The/d bus/n] [V is/v] [C number/n seven/num] .
+[S My/d father/n] [V is/v] [C forty/num] .
+[S My/d grandmother/n] [V is/v] [C seventy/num] .
+[S Our/d flat/n] [V is/v] [P on/p the/d fourth/num floor/n] .
+[S I/pn] [V am/v] [P in/p class/n six/num] .
+[S The/d box/n] [V has/v] [O ten/num eggs/n] .
+[Q How/q old/adj] [V is/v] [S your/d sister/n] ?
+[S She/pn] [V is/v] [C nine/num] .
+[S We/pn] [V have/v] [O three/num cats/n] .
+[S One/num hundred/num] [V is/v] [C a/d big/adj number/n] .
+[V Count/v] [P from/p one/num] [P to/p ten/num] .
+## 4 | Ranglar va narsalar | Colours and things
+[S This/pn] [V is/v] [C a/d red/adj apple/n] .
+[S That/pn] [V is/v] [C a/d blue/adj car/n] .
+[S My/d bag/n] [V is/v] [C black/adj] .
+[Q What/q colour/n] [V is/v] [S your/d pen/n] ?
+[S It/pn] [V is/v] [C green/adj] .
+[S These/pn] [V are/v] [C my/d keys/n] .
+[S Those/d books/n] [V are/v] [C yellow/adj] .
+[S I/pn] [V like/v] [O the/d white/adj cup/n] .
+[S Her/d dress/n] [V is/v] [C pink/adj] .
+[S The/d sky/n] [V is/v] [C blue/adj] [A today/adv] .
+[V Is/v] [S this/pn] [C your/d umbrella/n] ?
+[X Yes/i] , [S it/pn] [V is/v] .
+[S My/d favourite/adj colour/n] [V is/v] [C orange/adj] .
+[S The/d table/n] [V is/v] [C brown/adj] .
+[S I/pn] [V have/v] [O a/d new/adj watch/n] .
+[S This/d box/n] [V is/v] [C very/adv heavy/adj] .
+[S The/d grass/n] [V is/v] [C green/adj] .
+[S That/d chair/n] [V is/v] [C old/adj] .
+[Q Whose/q phone/n] [V is/v] [S this/pn] ?
+[S It/pn] [V is/v] [C Kamola's/pr phone/n] .
+## 5 | Sinfxona | In the classroom
+[S There/ex] [V is/v] [S a/d board/n] [P on/p the/d wall/n] .
+[S There/ex] [V are/v] [S ten/num desks/n] [P in/p the/d room/n] .
+[V Open/v] [O your/d books/n] , [X please/adv] .
+[V Close/v] [O the/d door/n] , [X please/adv] .
+[V Sit/v down/prt] , [X please/adv] .
+[V Listen/v] [P to/p the/d teacher/n] .
+[S I/pn] [V do/aux not/neg understand/v] .
+[V Can/m] [S you/pn] [V repeat/v] [O that/pn] ?
+[Q How/q] [V do/aux] [S you/pn] [V spell/v] [O it/pn] ?
+[S The/d teacher/n] [V is/v] [P at/p the/d board/n] .
+[S My/d pencil/n] [V is/v] [P under/p the/d desk/n] .
+[V Is/v] [S there/ex] [S a/d computer/n] [P in/p your/d class/n] ?
+[S There/ex] [V are/v] [S two/num windows/n] [P in/p our/d classroom/n] .
+[V Write/v] [O your/d name/n] [A here/adv] .
+[V Do/aux not/neg talk/v] [P in/p class/n] .
+[S We/pn] [V have/v] [O English/n] [A today/adv] .
+[V Work/v] [P with/p a/d partner/n] .
+[V Look/v] [P at/p the/d picture/n] .
+[S Our/d classroom/n] [V is/v] [C clean/adj] .
+[V Raise/v] [O your/d hand/n] , [X please/adv] .
+## 6 | Mening uyim | My home
+[S I/pn] [V live/v] [P in/p a/d flat/n] .
+[S Our/d flat/n] [V has/v] [O three/num rooms/n] .
+[S The/d kitchen/n] [V is/v] [C small/adj] .
+[S My/d bedroom/n] [V is/v] [C blue/adj] .
+[S There/ex] [V is/v] [S a/d bed/n] [P near/p the/d window/n] .
+[S The/d sofa/n] [V is/v] [P in/p the/d living/adj room/n] .
+[S We/pn] [V eat/v] [P in/p the/d kitchen/n] .
+[S The/d bathroom/n] [V is/v] [P next/adv to/p my/d room/n] .
+[V Is/v] [S there/ex] [S a/d garden/n] ?
+[X Yes/i] , [S there/ex] [V is/v] .
+[S My/d books/n] [V are/v] [P on/p the/d shelf/n] .
+[S The/d lamp/n] [V is/v] [P on/p the/d table/n] .
+[S Our/d house/n] [V has/v] [O a/d big/adj door/n] .
+[S My/d cat/n] [V sleeps/v] [P on/p the/d sofa/n] .
+[S I/pn] [V like/v] [O my/d room/n] .
+[S The/d TV/n] [V is/v] [P in/p the/d corner/n] .
+[Q Where/q] [V is/v] [S the/d bathroom/n] ?
+[S It/pn] [V is/v] [A upstairs/adv] .
+[S Our/d windows/n] [V are/v] [C big/adj] .
+[S Home/n] [V is/v] [C the/d best/adj place/n] .
+## 7 | Mening kunim | My day
+[S I/pn] [V get/v up/prt] [P at/p seven/num] .
+[S I/pn] [V wash/v] [O my/d face/n] .
+[S I/pn] [V have/v] [O breakfast/n] [P with/p my/d family/n] .
+[S I/pn] [V go/v] [P to/p school/n] [P by/p bus/n] .
+[S School/n] [V starts/v] [P at/p eight/num] .
+[S I/pn] [V have/v] [O lunch/n] [P at/p one/num] .
+[S I/pn] [V do/v] [O my/d homework/n] [P in/p the/d evening/n] .
+[S My/d mother/n] [V cooks/v] [O dinner/n] .
+[S We/pn] [V watch/v] [O TV/n] [A together/adv] .
+[S I/pn] [V go/v] [P to/p bed/n] [P at/p ten/num] .
+[S He/pn] [V gets/v up/prt] [A early/adv] .
+[S She/pn] [V walks/v] [P to/p work/n] .
+[S My/d father/n] [V drinks/v] [O tea/n] [P in/p the/d morning/n] .
+[Q What/q time/n] [V do/aux] [S you/pn] [V get/v up/prt] ?
+[S I/pn] [V do/aux not/neg watch/v] [O TV/n] [P in/p the/d morning/n] .
+[V Does/aux] [S she/pn] [V go/v] [P to/p school/n] ?
+[X Yes/i] , [S she/pn] [V does/aux] .
+[S We/pn] [V play/v] [P after/p school/n] .
+[S I/pn] [A always/adv] [V brush/v] [O my/d teeth/n] .
+[S I/pn] [A usually/adv] [V read/v] [P before/p bed/n] .
+## 8 | Ovqat va ichimlik | Food and drink
+[S I/pn] [V like/v] [O apples/n] .
+[S I/pn] [V do/aux not/neg like/v] [O fish/n] .
+[S She/pn] [V eats/v] [O bread/n] [P for/p breakfast/n] .
+[S We/pn] [V drink/v] [O green/adj tea/n] .
+[V Do/aux] [S you/pn] [V like/v] [O rice/n] ?
+[X Yes/i] , [S I/pn] [V love/v] [O it/pn] .
+[S My/d favourite/adj food/n] [V is/v] [C plov/n] .
+[S This/d soup/n] [V is/v] [C hot/adj] .
+[S The/d cake/n] [V is/v] [C very/adv sweet/adj] .
+[S I/pn] [V want/v] [O some/d water/n] .
+[S There/ex] [V is/v] [S milk/n] [P in/p the/d fridge/n] .
+[S He/pn] [V does/aux not/neg drink/v] [O coffee/n] .
+[S We/pn] [V have/v] [O eggs/n] [P for/p breakfast/n] .
+[S The/d bananas/n] [V are/v] [C yellow/adj] .
+[S I/pn] [V am/v] [C hungry/adj] .
+[V Are/v] [S you/pn] [C thirsty/adj] ?
+[S My/d brother/n] [V likes/v] [O ice/n cream/n] .
+[S Mum/n] [V makes/v] [O good/adj salad/n] .
+[S We/pn] [V eat/v] [O dinner/n] [P at/p seven/num] .
+[S This/d orange/n] [V is/v] [C delicious/adj] .
+## 9 | Hayvonlar | Animals
+[S I/pn] [V have/v got/v] [O a/d dog/n] .
+[S My/d dog/n] [V is/v] [C big/adj] [X and/c] [C friendly/adj] .
+[S She/pn] [V has/v got/v] [O a/d cat/n] .
+[S The/d cat/n] [V has/v got/v] [O green/adj eyes/n] .
+[V Have/v] [S you/pn] [V got/v] [O a/d pet/n] ?
+[X No/i] , [S I/pn] [V have/v not/neg] .
+[S Birds/n] [V can/m fly/v] .
+[S Fish/n] [V live/v] [P in/p water/n] .
+[S An/d elephant/n] [V is/v] [C very/adv big/adj] .
+[S A/d mouse/n] [V is/v] [C small/adj] .
+[S Horses/n] [V run/v] [A fast/adv] .
+[S The/d monkey/n] [V likes/v] [O bananas/n] .
+[S Cows/n] [V give/v] [O us/pn] [O milk/n] .
+[S My/d rabbit/n] [V eats/v] [O carrots/n] .
+[S Lions/n] [V live/v] [P in/p Africa/pr] .
+[S The/d bird/n] [V is/v] [P in/p the/d tree/n] .
+[S A/d giraffe/n] [V has/v got/v] [O a/d long/adj neck/n] .
+[S Dogs/n] [V can/m swim/v] .
+[S I/pn] [V am/v] [C afraid/adj] [P of/p snakes/n] .
+[S My/d favourite/adj animal/n] [V is/v] [C the/d panda/n] .

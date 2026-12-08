@@ -1,0 +1,70 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+/**
+ * "Eshit va yoz" (Listen & Type, 2026-12-08, Jamshid): students pick a level; each level has
+ * 36 lessons of 20 sentences. A sentence is read aloud, the first letters show as hints and the
+ * student types each word in its own blank; then the sentence is shown word by word with its
+ * pronunciation, word type and sentence part. Finishing all lessons of a level reaches it.
+ * Content: content/typing/<LEVEL>.json, made from hand-written sources by typing/build.py.
+ */
+
+export const TYPING_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'typing');
+const cache = new Map();
+
+/** A level's lessons, or null when it has no content yet. */
+export function typingLevel(level) {
+  if (!TYPING_LEVELS.includes(level)) return null;
+  if (!cache.has(level)) {
+    const file = path.join(DIR, `${level}.json`);
+    cache.set(level, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
+  }
+  return cache.get(level);
+}
+
+/** A word as it is compared: lower case, no punctuation, no apostrophes (dont = don't). */
+export const typingWord = w => String(w ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9\s-]/g, '').replace(/-/g, '').trim();
+
+/** Each typed word right or not, against the sentence's words. */
+export function markTyped(sentence, typed = []) {
+  return sentence.words.map((w, i) => typingWord(typed[i]) === typingWord(w.w) && typingWord(w.w) !== '');
+}
+
+/** Points for a sentence: 100 when right at the first check; the combo adds 20 for each sentence in a row after the first. */
+export function sentencePoints({ firstTry, combo }) {
+  if (!firstTry) return 0;
+  return 100 + Math.max(0, combo - 1) * 20;
+}
+
+/** Lessons of a level with the student's progress; a lesson opens when the one before it is done. */
+export function lessonList(level, rows = []) {
+  const data = typingLevel(level);
+  if (!data) return [];
+  const by = new Map(rows.filter(r => r.level === level).map(r => [r.lesson, r]));
+  let prevDone = true;
+  return data.lessons.map(l => {
+    const r = by.get(l.n);
+    const done = Boolean(r?.doneAt);
+    const item = { n: l.n, title: l.title, en: l.en, sentences: l.sentences.length, done, best: r?.best || 0, open: done || prevDone };
+    prevDone = done;
+    return item;
+  });
+}
+
+/** Every level: how many lessons are done, and the highest level the student has finished. */
+export function levelSummary(rows = []) {
+  const levels = TYPING_LEVELS.map(level => {
+    const data = typingLevel(level);
+    const total = data ? data.lessons.length : 0;
+    const done = rows.filter(r => r.level === level && r.doneAt).length;
+    const score = rows.filter(r => r.level === level).reduce((a, r) => a + (r.best || 0), 0);
+    return { level, ready: Boolean(data), total, done, score, finished: total > 0 && done >= total };
+  });
+  const reached = [...levels].reverse().find(l => l.finished)?.level || null;
+  return { levels, reached };
+}
+
+export default { TYPING_LEVELS, typingLevel, typingWord, markTyped, sentencePoints, lessonList, levelSummary };

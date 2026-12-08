@@ -7100,7 +7100,10 @@
     const vrButton = staff
       ? `<button class="btn" data-gm="vr">${GM_UZ.vrHostBtn}</button>`
       : `<button class="btn" data-gm="vr">${GM_UZ.vrJoinTile}</button>`;
+    tyLoadMe();
+    const typingCard = ty.me?.allowed ? card('is-green', 'pen', 'Eshit va yoz', 'Gapni tinglang va so‘zma-so‘z yozing: har bir darajada 36 dars, 720 gap. Barcha darslarni tugatsangiz, shu darajaga erishasiz.', null, `<button class="btn" data-ty-open="1">Boshlash</button>`) : '';
     return `
+      ${typingCard}
       ${card('is-indigo', 'flag', GM_UZ.vrTitle, GM_UZ.vrBody, 'vocab-race', vrButton)}
       ${card('is-indigo', 'search', GM_UZ.ehTitle, GM_UZ.ehBody, 'error-hunter', `<button class="btn" data-gm="eh">${GM_UZ.play}</button>`)}
       ${card('is-gold', 'target', GM_UZ.duelTitle, GM_UZ.duelBody, 'duel', `<button class="btn" data-gm="duel">${GM_UZ.findOpponent}</button>`)}
@@ -8433,6 +8436,7 @@
       vrJoinRoom(form.querySelector('input'));
     }));
     root.querySelectorAll('[data-gm-open]').forEach(el => el.addEventListener('click', () => openVoice('games')));
+    root.querySelectorAll('[data-ty-open]').forEach(el => el.addEventListener('click', () => openTyping()));
     root.querySelectorAll('[data-home-wr]').forEach(el => el.addEventListener('click', () => openWritingResult(el.dataset.homeWr)));
     root.querySelectorAll('[data-tb]').forEach(el => el.addEventListener('click', () => tabooAction(el.dataset.tb)));
     root.querySelectorAll('[data-rank-games]').forEach(el => el.addEventListener('click', () => { rk.tab = 'games'; openRank(); }));
@@ -8495,6 +8499,7 @@
     if (s === 'video') return state.video ? `Listening video ${state.video.n}: ${state.video.title}` : 'Listening video';
     if (s === 'grammar-unit') return state.gram ? `Grammar lesson ${state.gram.n}: ${state.gram.title}` : 'Grammar lesson';
     if (s === 'kino-part') return state.kino ? `Kino part ${state.kino.n}: ${state.kino.title}` : 'Kino';
+    if (s === 'typing') return `Listen & Type${ty.level ? ` · ${ty.level}` : ''}${ty.view === 'play' && ty.lesson ? ` · lesson ${ty.lesson.n}` : ''}`;
     if (s === 'plan-speak') return `Speaking homework${spk.part ? ` · Part ${spk.part}` : ''}`;
     if (s === 'materials') return `Materials${mt.folder ? ` · ${mt.folder}` : ''}`;
     return DOING_NAMES[s] || '';
@@ -8567,6 +8572,7 @@
     wire();
     fillAds();
     if (state.screen === 'kino-part') kinoMount();
+    if (state.screen === 'typing') tyMount();
   }
 
   /** Signed in, but still required to enter the code emailed at sign-up. */
@@ -8701,6 +8707,7 @@
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
       case 'kino-part': return p.n ? openKino(p.n) : openPlan('writing');
+      case 'typing': return openTyping();
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8776,7 +8783,7 @@
   const TABS = [
     { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
-    { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel'] },
+    { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: ['profile', 'delete-account', 'results', 'result', 'writing-result', 'install', 'inbox', 'support', 'wall', 'my-results'] }
@@ -8966,6 +8973,7 @@
       video: videoScreen,
       'grammar-unit': grammarUnitScreen,
       'kino-part': kinoScreen,
+      typing: typingScreen,
       kurs: kursScreen,
       'kurs-hw': kursHwScreen,
       'kurs-res': kursResScreen
@@ -11478,6 +11486,436 @@
     event.preventDefault();
     openGrammar(Number(el.dataset.planGrammar || el.dataset.grammarRetry));
   });
+
+  // ---------------- Eshit va yoz: listen & type (2026-12-08)
+  //
+  // Jamshid: students choose a level (36 lessons × 20 sentences); a clear AI voice reads each
+  // sentence, the first letters show as hints, and the student types each word in its own blank
+  // (Space = next word, the last Space or Enter checks; punctuation is optional). A right sentence
+  // shows its words with pronunciation, word type and sentence part. 100 points a sentence right at
+  // once, +20 for each one in a row. Finishing every lesson of a level reaches that level.
+  // The whole game draws into one persisted node (#ty), so a redraw of the page never touches it.
+
+  const TY_ROLE = {
+    S: ['Ega', 'Subject', 'r-s'], V: ['Kesim', 'Verb', 'r-v'], O: ['To‘ldiruvchi', 'Object', 'r-o'],
+    C: ['Kesim qismi', 'Complement', 'r-c'], A: ['Hol', 'Adverbial', 'r-a'], P: ['Predlogli birikma', 'Prepositional phrase', 'r-p'],
+    Q: ['So‘roq so‘zi', 'Question word', 'r-q'], X: ['Boshqa', 'Other', 'r-x']
+  };
+  const TY_POS = {
+    n: ['noun', 'ot', 'p-n'], pr: ['name', 'atoqli ot', 'p-n'], pn: ['pronoun', 'olmosh', 'p-pn'], v: ['verb', 'fe’l', 'p-v'],
+    aux: ['auxiliary verb', 'yordamchi fe’l', 'p-aux'], m: ['modal verb', 'modal fe’l', 'p-aux'], adj: ['adjective', 'sifat', 'p-adj'],
+    adv: ['adverb', 'ravish', 'p-adv'], p: ['preposition', 'predlog', 'p-p'], d: ['determiner', 'aniqlovchi', 'p-d'],
+    c: ['conjunction', 'bog‘lovchi', 'p-c'], num: ['number', 'son', 'p-num'], q: ['question word', 'so‘roq so‘zi', 'p-q'],
+    neg: ['negative', 'inkor', 'p-neg'], to: ['to (infinitive)', 'yuklama', 'p-to'], i: ['interjection', 'undov', 'p-i'],
+    prt: ['particle', 'ko‘makchi', 'p-p'], ex: ['there', 'there', 'p-d']
+  };
+  const tyPosLabel = pos => pos.split('+').map(p => (TY_POS[p] || [p])[0]).join(' + ');
+  const tyPosUz = pos => pos.split('+').map(p => (TY_POS[p] || [, p])[1]).join(' + ');
+  const tyPosClass = pos => (TY_POS[pos.split('+')[0]] || [, , 'p-x'])[2];
+  const tyNorm = w => String(w ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, '').replace(/-/g, '').trim();
+  const TY_PRAISE = ['Yaxshi', 'Zo‘r', 'Ajoyib', 'Juda zo‘r', 'Mukammal'];
+  const TY_RATES = [1, 0.8, 0.6];
+
+  const ty = { el: null, me: null, meLoading: false, view: 'levels', level: null, list: null, lesson: null, idx: 0, typed: [], cur: 0, marks: null, phase: 'type', runs: [], score: 0, combo: 0, mistakes: 0, start: 0, seconds: 0, tick: null, rate: 0, audio: new Map(), player: null, result: null, busy: false, msg: '' };
+
+  function tyLoadMe(force = false) {
+    if (!state.user || state.user.role === 'teacher' || ty.meLoading || (ty.me && !force)) return;
+    ty.meLoading = true;
+    api('/typing/me').then(d => { ty.me = d; if (state.screen === 'speak' || state.screen === 'typing') render(); })
+      .catch(() => { ty.me = { allowed: false }; }).finally(() => { ty.meLoading = false; });
+  }
+
+  function openTyping(level = null) {
+    tyStopAudio();
+    clearInterval(ty.tick);
+    Object.assign(ty, { view: level ? 'lessons' : 'levels', level, list: null, lesson: null, result: null, msg: '' });
+    go('typing');
+    tyLoadMe(true);
+    if (level) tyOpenLevel(level);
+  }
+
+  const typingScreen = () => `<div id="ty" class="ty" data-persist="ty"></div>`;
+
+  function tyMount() {
+    const el = document.getElementById('ty');
+    if (!el) return;
+    if (ty.el !== el) {
+      ty.el = el;
+      el.addEventListener('click', tyClick);
+      tyDraw();
+    }
+    if (ty.view === 'play' && ty.phase === 'type') tyFocus();
+  }
+
+  const tyFocus = () => ty.el?.querySelector('.ty-ghost')?.focus({ preventScroll: true });
+
+  function tyDraw() {
+    if (!ty.el) return;
+    if (ty.view === 'levels') ty.el.innerHTML = tyLevelsView();
+    else if (ty.view === 'lessons') ty.el.innerHTML = tyLessonsView();
+    else if (ty.view === 'summary') ty.el.innerHTML = tySummaryView();
+    else tyPlayDraw();
+  }
+
+  // ---- levels and lessons
+
+  function tyLevelsView() {
+    const me = ty.me;
+    if (!me) return '<div class="center-note"><span class="spinner"></span></div>';
+    if (!me.allowed) return `<section class="card"><p>${esc('Bu o‘yin hali siz uchun ochilmagan.')}</p></section>`;
+    const cards = me.levels.map(l => `<button class="ty-level ${l.ready ? '' : 'is-soon'} ${l.finished ? 'is-done' : ''}" ${l.ready ? `data-ty-level="${l.level}"` : 'disabled'}>
+        <span class="ty-level-name">${l.level}</span>
+        <span class="ty-level-meta">${l.ready ? `${l.total} dars · ${l.total * 20} gap` : 'Tez orada'}</span>
+        ${l.ready ? `<span class="ty-bar"><i style="width:${l.total ? Math.round((l.done / l.total) * 100) : 0}%"></i></span><span class="ty-level-meta">${l.done} / ${l.total} dars${l.finished ? ' · ✓ tugatildi' : ''}</span>` : ''}
+      </button>`).join('');
+    return `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>
+      <header class="ty-head"><h1>Eshit va yoz</h1>
+        <p class="muted">Gapni tinglang va har bir so‘zni yozing. Bosh harflar yordam beradi. Darajani tanlang — barcha darslarni tugatsangiz, shu darajaga erishasiz.</p>
+        ${me.reached ? `<p class="ty-reached">🏅 Sizning darajangiz: <b>${me.reached}</b></p>` : ''}</header>
+      <div class="ty-levels">${cards}</div>`;
+  }
+
+  async function tyOpenLevel(level) {
+    Object.assign(ty, { view: 'lessons', level, list: null });
+    tyDraw();
+    try { const d = await api(`/typing/level/${level}`); ty.list = d.lessons; ty.me = { ...(ty.me || {}), allowed: true, levels: d.levels, reached: d.reached }; }
+    catch (error) { ty.msg = error.message; }
+    tyDraw();
+  }
+
+  function tyLessonsView() {
+    const lv = ty.me?.levels?.find(l => l.level === ty.level);
+    const tiles = (ty.list || []).map(l => `<button class="ty-lesson ${l.done ? 'is-done' : l.open ? 'is-open' : 'is-locked'}" ${l.open ? `data-ty-lesson="${l.n}"` : 'disabled'}>
+        <span class="ty-lesson-n">${l.n}</span>
+        <span class="ty-lesson-t">${esc(l.title)}<small>${esc(l.en)}</small></span>
+        <span class="ty-lesson-r">${l.done ? `✓ ${l.best}` : l.open ? '▶' : icon('lock')}</span>
+      </button>`).join('');
+    return `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>
+      <header class="ty-head"><h1>${esc(ty.level)} · Eshit va yoz</h1>
+        <p class="muted">${lv ? `${lv.done} / ${lv.total} dars tugatildi` : ''}${ty.msg ? ` · ${esc(ty.msg)}` : ''}</p></header>
+      ${ty.list ? `<div class="ty-lessons">${tiles}</div>` : '<div class="center-note"><span class="spinner"></span></div>'}`;
+  }
+
+  // ---- playing a lesson
+
+  async function tyOpenLesson(n) {
+    ty.msg = '';
+    try {
+      const d = await api(`/typing/level/${ty.level}/${n}`);
+      Object.assign(ty, { view: 'play', lesson: d, idx: 0, runs: [], score: 0, combo: 0, mistakes: 0, start: Date.now(), seconds: 0, result: null });
+      clearInterval(ty.tick);
+      ty.tick = setInterval(tyTick, 1000);
+      tyStartSentence();
+    } catch (error) { ty.msg = error.message; tyDraw(); }
+  }
+
+  const tySentence = () => ty.lesson?.sentences[ty.idx];
+
+  function tyStartSentence() {
+    const s = tySentence();
+    Object.assign(ty, { typed: s.words.map(() => ''), cur: 0, marks: null, phase: 'type', run: { firstTry: true, hint: false, shown: false, checks: 0 } });
+    tyDraw();
+    tySay();
+    tyPrefetch(ty.idx + 1);
+  }
+
+  function tyTick() {
+    if (!ty.el || !document.body.contains(ty.el) || ty.view !== 'play') { if (ty.view !== 'play') clearInterval(ty.tick); return; }
+    const t = ty.el.querySelector('.ty-time');
+    if (t) { const s = Math.round((Date.now() - ty.start) / 1000); t.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+  }
+
+  function tyPlayDraw() {
+    const L = ty.lesson, s = tySentence();
+    const total = L.sentences.length;
+    const top = `<div class="ty-top">
+        <button class="ty-back" data-ty="lessons">${icon('left')} Darslar</button>
+        <span class="ty-title">${esc(L.title)} <small>${ty.idx + 1} / ${total}</small></span>
+        <span class="ty-stats"><span title="Mashq vaqti">⏱ <b class="ty-time">00:00</b></span><span title="Ball">★ <b>${ty.score}</b></span>${ty.combo > 1 ? `<span class="ty-combo">⚡ ${ty.combo}</span>` : ''}</span>
+      </div>
+      <div class="ty-progress"><i style="width:${Math.round(((ty.idx + (ty.phase === 'result' ? 1 : 0)) / total) * 100)}%"></i></div>`;
+    const speed = `<button class="ty-chip" data-ty="rate" title="Tezlik">${TY_RATES[ty.rate]}×</button>`;
+    if (ty.phase === 'result') {
+      ty.el.innerHTML = `<div class="ty-stage">${top}<div class="ty-board">${tyResultView(s)}</div>
+        <div class="ty-keys">
+          <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}
+          <button class="is-main" data-ty="next"><kbd>Enter</kbd> ${ty.idx + 1 < total ? 'Keyingi gap' : 'Darsni yakunlash'}</button>
+          <button data-ty="again">⟲ Shu gapni qayta yozish</button>
+        </div></div>`;
+      if (document.activeElement && ty.el.contains(document.activeElement)) document.activeElement.blur();
+      return;
+    }
+    const initials = s.words.map((w, i) => `<span class="ty-ini ${i === ty.cur ? 'is-cur' : ''}">${esc(w.w[0])}${esc(w.after || '').replace(/,/g, '')}</span>`).join('');
+    const blanks = s.words.map((w, i) => {
+      const m = ty.marks ? (ty.marks[i] ? 'is-ok' : 'is-no') : '';
+      const width = Math.max(3, Math.min(14, w.w.length + 1));
+      return `<span class="ty-blank ${i === ty.cur ? 'is-cur' : ''} ${m}" data-ty-word="${i}" style="min-width:${width}ch">${esc(ty.typed[i])}${i === ty.cur ? '<i class="ty-caret"></i>' : ''}</span>${/[?!.]/.test(w.after || '') && i === s.words.length - 1 ? `<span class="ty-punct">${esc((w.after || '').replace(/[,;:]/g, ''))}</span>` : ''}`;
+    }).join('');
+    ty.el.innerHTML = `<div class="ty-stage">${top}
+      <div class="ty-board">
+        <div class="ty-initials" aria-label="Bosh harflar">${initials}</div>
+        <p class="ty-help">Bosh harflar yordamida eshitganingizni yozing.</p>
+        <div class="ty-blanks">${blanks}</div>
+        <p class="ty-note ${ty.marks ? 'is-warn' : ''}">${ty.marks ? 'Qizil so‘zlarni tuzating — qolganlari saqlanadi.' : 'Probel — keyingi so‘z. Oxirgi so‘zdan keyin Probel yoki Enter — tekshirish. Tinish belgilari shart emas.'}</p>
+        <input class="ty-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Eshitgan so‘zingizni yozing">
+      </div>
+      <div class="ty-keys">
+        <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}
+        <button data-ty="hint">💡 So‘z yordami</button>
+        <button class="is-main" data-ty="check"><kbd>Enter</kbd> Tekshirish</button>
+        <button data-ty="show"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Javobni ko‘rish</button>
+      </div></div>`;
+    tyTick();
+    const ghost = ty.el.querySelector('.ty-ghost');
+    ghost.value = ty.typed[ty.cur];
+    ghost.addEventListener('input', tyInput);
+    ghost.addEventListener('keydown', tyKey);
+    tyFocus();
+  }
+
+  // The hidden box holds the word being typed; a space in it moves to the next blank (works with phone keyboards too).
+  function tyInput(e) {
+    const s = tySentence();
+    const v = e.target.value.slice(0, 40);
+    if (/\s/.test(v)) {
+      const word = v.replace(/\s+/g, '');
+      ty.typed[ty.cur] = word;
+      if (ty.marks) ty.marks[ty.cur] = null;
+      if (!word) { e.target.value = ''; return tyDrawBlanks(); }
+      if (ty.cur < s.words.length - 1) {
+        ty.cur += 1;
+        e.target.value = ty.typed[ty.cur];
+        if (ty.marks && ty.marks[ty.cur] === false) e.target.select();
+        return tyDrawBlanks();
+      }
+      e.target.value = word;
+      tyDrawBlanks();
+      return tyCheck();
+    }
+    ty.typed[ty.cur] = v;
+    if (ty.marks) ty.marks[ty.cur] = null;
+    return tyDrawBlanks();
+  }
+
+  function tyKey(e) {
+    e.stopPropagation();   // the page's own Enter handler (result card) must not see this key too
+    if (e.key === 'Tab') { e.preventDefault(); return tySay(); }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); return tyShow(); }
+    if (e.key === 'Enter') { e.preventDefault(); return tyCheck(); }
+    if (e.key === 'Backspace' && !e.target.value && ty.cur > 0) { e.preventDefault(); ty.cur -= 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
+    if (e.key === 'ArrowLeft' && e.target.selectionStart === 0 && ty.cur > 0) { e.preventDefault(); ty.cur -= 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
+    if (e.key === 'ArrowRight' && e.target.selectionStart === e.target.value.length && ty.cur < tySentence().words.length - 1) { e.preventDefault(); ty.cur += 1; e.target.value = ty.typed[ty.cur]; return tyDrawBlanks(); }
+    return undefined;
+  }
+
+  // Only the blanks and initials change while typing.
+  function tyDrawBlanks() {
+    ty.el.querySelectorAll('.ty-blank').forEach((b, i) => {
+      b.className = `ty-blank ${i === ty.cur ? 'is-cur' : ''} ${ty.marks && ty.marks[i] !== null && ty.marks[i] !== undefined ? (ty.marks[i] ? 'is-ok' : 'is-no') : ''}`;
+      b.innerHTML = `${esc(ty.typed[i])}${i === ty.cur ? '<i class="ty-caret"></i>' : ''}`;
+    });
+    ty.el.querySelectorAll('.ty-ini').forEach((x, i) => x.classList.toggle('is-cur', i === ty.cur));
+    if (ty.marks && ty.marks.every(m => m === null || m)) { const n = ty.el.querySelector('.ty-note'); if (n) n.classList.remove('is-warn'); }
+  }
+
+  function tyCheck() {
+    const s = tySentence();
+    if (ty.phase !== 'type') return;
+    const empty = ty.typed.findIndex(t => !tyNorm(t));
+    if (empty >= 0) { ty.cur = empty; const g = ty.el.querySelector('.ty-ghost'); g.value = ty.typed[empty]; tyDrawBlanks(); tyFocus(); return; }
+    ty.run.checks += 1;
+    const marks = s.words.map((w, i) => tyNorm(ty.typed[i]) === tyNorm(w.w));
+    if (marks.every(Boolean)) return tyDone();
+    ty.run.firstTry = false;
+    ty.mistakes += 1;
+    ty.combo = 0;
+    ty.marks = marks;
+    ty.cur = marks.findIndex(m => !m);
+    tyPlayDraw();
+    const g = ty.el.querySelector('.ty-ghost');
+    g.value = ty.typed[ty.cur];
+    g.select();
+  }
+
+  function tyDone() {
+    const clean = ty.run.firstTry && !ty.run.hint && !ty.run.shown;
+    ty.combo = clean ? ty.combo + 1 : 0;
+    const points = clean ? 100 + Math.max(0, ty.combo - 1) * 20 : 0;
+    ty.score += points;
+    ty.runs[ty.idx] = { firstTry: ty.run.firstTry, hint: ty.run.hint, shown: ty.run.shown };
+    ty.result = { points, combo: ty.combo, clean };
+    ty.phase = 'result';
+    tyPlayDraw();
+  }
+
+  function tyShow() {
+    const s = tySentence();
+    if (ty.phase !== 'type') return;
+    ty.run.shown = true; ty.run.firstTry = false;
+    ty.typed = s.words.map(w => w.w);
+    tyDone();
+  }
+
+  function tyHint() {
+    const s = tySentence();
+    if (ty.phase !== 'type') return;
+    ty.run.hint = true;
+    // One more letter of the word being typed (after the part already right).
+    const want = s.words[ty.cur].w.replace(/[^\w'’-]/g, '');
+    const have = (ty.typed[ty.cur] || '').toLowerCase();
+    let k = 0;
+    while (k < have.length && k < want.length && have[k] === want[k].toLowerCase()) k += 1;
+    ty.typed[ty.cur] = want.slice(0, Math.min(want.length, k + 1));
+    if (ty.marks) ty.marks[ty.cur] = null;
+    const g = ty.el.querySelector('.ty-ghost');
+    g.value = ty.typed[ty.cur];
+    tyDrawBlanks();
+    tyFocus();
+  }
+
+  function tyResultView(s) {
+    const r = ty.result;
+    const head = r.clean
+      ? `<div class="ty-praise">${TY_PRAISE[Math.min(TY_PRAISE.length - 1, r.combo - 1)]} · ${r.combo}</div><div class="ty-points">+${r.points} ball${r.combo > 1 ? ` · Kombo bonusi +${(r.combo - 1) * 20}` : ''}</div>`
+      : `<div class="ty-praise is-soft">${ty.run.shown ? 'Javob' : 'To‘g‘ri'}</div><div class="ty-points">${ty.run.shown ? 'Javobni ko‘rdingiz — bu gap uchun ball yo‘q' : ty.run.hint ? 'Yordam bilan — bu gap uchun ball yo‘q' : 'Ikkinchi urinishda — bu gap uchun ball yo‘q'}</div>`;
+    const chunks = s.chunks.map(c => {
+      const [uz, en, cls] = TY_ROLE[c.role] || TY_ROLE.X;
+      const words = s.words.slice(c.from, c.to + 1).map(w => `<span class="ty-w">
+          <small class="ty-ipa">${w.ipa ? `/${esc(w.ipa)}/` : '&nbsp;'}</small>
+          <b>${esc(w.w)}${esc((w.after || '').replace(/,/g, ','))}</b>
+          <i class="ty-pos-line ${tyPosClass(w.pos)}"></i>
+          <small class="ty-pos" title="${esc(tyPosUz(w.pos))}">${esc(tyPosLabel(w.pos))}</small>
+        </span>`).join('');
+      return `<div class="ty-chunk ${cls}"><span class="ty-role" title="${esc(en)}">${esc(uz)}</span><div class="ty-chunk-words">${words}</div></div>`;
+    }).join('');
+    return `${head}<div class="ty-chunks">${chunks}</div>`;
+  }
+
+  function tyNext() {
+    if (ty.idx + 1 < ty.lesson.sentences.length) { ty.idx += 1; return tyStartSentence(); }
+    return tyFinish();
+  }
+
+  async function tyFinish() {
+    clearInterval(ty.tick);
+    ty.seconds = Math.round((Date.now() - ty.start) / 1000);
+    ty.view = 'summary'; ty.summary = null; ty.msg = '';
+    tyDraw();
+    try {
+      ty.summary = await api(`/typing/level/${ty.level}/${ty.lesson.n}/finish`, { method: 'POST', body: { sentences: ty.runs, seconds: ty.seconds } });
+      ty.me = { ...(ty.me || {}), allowed: true, levels: ty.summary.levels, reached: ty.summary.reached };
+      ty.list = null;
+    } catch (error) { ty.msg = error.message; }
+    tyDraw();
+  }
+
+  function tySummaryView() {
+    const d = ty.summary, L = ty.lesson;
+    if (!d) return ty.msg ? `<section class="card"><p>${esc(ty.msg)}</p><button class="btn" data-ty="retry-finish">Qayta yuborish</button></section>` : '<div class="center-note"><span class="spinner"></span></div>';
+    const mm = `${Math.floor(ty.seconds / 60)}:${String(ty.seconds % 60).padStart(2, '0')}`;
+    const hints = ty.runs.filter(r => r.hint || r.shown).length;
+    return `<div class="ty-stage ty-sum">
+      ${d.levelFinished ? `<div class="ty-levelup">🏅 Tabriklaymiz! Siz <b>${esc(ty.level)}</b> darajasini tugatdingiz.</div>` : ''}
+      <h1>${L.n}-dars tugadi</h1><p class="muted">${esc(L.title)} · ${esc(L.en)}</p>
+      <div class="ty-sum-grid">
+        <div><b>${d.score}</b><small>Ball${d.newBest ? ' · yangi rekord!' : ''}</small></div>
+        <div><b>${d.firstTry} / ${d.total}</b><small>Birinchi urinishda</small></div>
+        <div><b>⚡ ${d.bestStreak}</b><small>Eng uzun seriya</small></div>
+        <div><b>${mm}</b><small>Vaqt</small></div>
+        <div><b>${ty.mistakes}</b><small>Xato tekshiruvlar</small></div>
+        <div><b>${hints}</b><small>Yordam / javob</small></div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+        ${L.last ? '' : `<button class="btn" data-ty-lesson="${L.n + 1}">Keyingi dars →</button>`}
+        <button class="btn btn-ghost" data-ty-lesson="${L.n}">Darsni qayta o‘tish</button>
+        <button class="btn btn-ghost" data-ty="lessons">Darslar</button>
+      </div></div>`;
+  }
+
+  // ---- the voice: the server's AI voice (mp3, kept), or the browser's own voice
+
+  function tyStopAudio() {
+    try { ty.player?.pause(); } catch { /* none */ }
+    try { window.speechSynthesis?.cancel(); } catch { /* none */ }
+  }
+
+  async function tyFetchAudio(i) {
+    const key = `${ty.level}/${ty.lesson.n}/${i}`;
+    if (ty.audio.has(key)) return ty.audio.get(key);
+    const p = fetch(`${API}/typing/audio/${key}`, { headers: state.token ? { Authorization: `Bearer ${state.token}` } : {} })
+      .then(async r => (r.status === 200 ? URL.createObjectURL(await r.blob()) : null)).catch(() => null);
+    ty.audio.set(key, p);
+    const url = await p;
+    if (!url) ty.audio.delete(key);
+    return url;
+  }
+  function tyPrefetch(i) { if (ty.lesson && i < ty.lesson.sentences.length) tyFetchAudio(i); }
+
+  async function tySay() {
+    const s = tySentence();
+    if (!s) return;
+    tyStopAudio();
+    const rate = TY_RATES[ty.rate];
+    const url = await tyFetchAudio(ty.idx);
+    if (url) {
+      ty.player = ty.player || new Audio();
+      ty.player.src = url;
+      ty.player.playbackRate = rate;
+      ty.player.preservesPitch = true;
+      ty.player.play().catch(() => {});
+      return;
+    }
+    try {
+      const u = new SpeechSynthesisUtterance(s.text);
+      u.lang = 'en-US'; u.rate = rate * 0.95;
+      const v = speechSynthesis.getVoices().find(x => /en(-|_)(US|GB)/i.test(x.lang) && /Google|Natural|Samantha|Aria|Jenny/i.test(x.name)) || speechSynthesis.getVoices().find(x => /^en/i.test(x.lang));
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch { /* no voice at all */ }
+  }
+
+  // ---- clicks
+
+  function tyClick(e) {
+    const word = e.target.closest('[data-ty-word]');
+    if (word && ty.phase === 'type') {
+      ty.cur = Number(word.dataset.tyWord);
+      const g = ty.el.querySelector('.ty-ghost'); g.value = ty.typed[ty.cur];
+      tyDrawBlanks(); tyFocus(); g.select();
+      return;
+    }
+    const lv = e.target.closest('[data-ty-level]');
+    if (lv) return tyOpenLevel(lv.dataset.tyLevel);
+    const ls = e.target.closest('[data-ty-lesson]');
+    if (ls) return tyOpenLesson(Number(ls.dataset.tyLesson));
+    const b = e.target.closest('[data-ty]');
+    if (!b) { if (ty.view === 'play' && ty.phase === 'type') tyFocus(); return undefined; }
+    const a = b.dataset.ty;
+    if (a === 'hub') { tyStopAudio(); return openVoice('games'); }
+    if (a === 'levels') { Object.assign(ty, { view: 'levels', level: null }); tyLoadMe(true); return tyDraw(); }
+    if (a === 'lessons') {
+      if (ty.view === 'play' && ty.runs.length && !confirm('Darsdan chiqasizmi? Bu darsdagi natija saqlanmaydi.')) return undefined;
+      tyStopAudio(); clearInterval(ty.tick);
+      return tyOpenLevel(ty.level);
+    }
+    if (a === 'replay') { tySay(); return ty.phase === 'type' ? tyFocus() : undefined; }
+    if (a === 'rate') { ty.rate = (ty.rate + 1) % TY_RATES.length; b.textContent = `${TY_RATES[ty.rate]}×`; tySay(); return ty.phase === 'type' ? tyFocus() : undefined; }
+    if (a === 'hint') return tyHint();
+    if (a === 'check') return tyCheck();
+    if (a === 'show') return tyShow();
+    if (a === 'next') return tyNext();
+    if (a === 'again') { tyStartSentence(); ty.run.firstTry = false; return undefined; }
+    if (a === 'retry-finish') return tyFinish();
+    return undefined;
+  }
+
+  // Enter / Tab on the result card (the hidden box is gone there).
+  document.addEventListener('keydown', e => {
+    if (state.screen !== 'typing' || ty.view !== 'play' || ty.phase !== 'result') return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tyNext(); }
+    else if (e.key === 'Tab') { e.preventDefault(); tySay(); }
+  });
+
 
   // ------------------------------------------------ Kino: the level's film in parts (2026-12-06)
   //

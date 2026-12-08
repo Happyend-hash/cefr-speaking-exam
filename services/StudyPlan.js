@@ -47,6 +47,11 @@ async function testProfileEmails() {
 }
 export const forgetTestProfiles = () => { testEmails = { at: 0, set: new Set() }; };
 
+/** Is this website account (by email) the teacher's linked test profile? */
+export async function isTestEmail(email) {
+  return Boolean(email) && (await testProfileEmails()).has(String(email).toLowerCase());
+}
+
 /** Is this course student the teacher's linked test profile? */
 export async function isTestProfile(student) {
   return Boolean(student?.accountEmail) && (await testProfileEmails()).has(String(student.accountEmail).toLowerCase());
