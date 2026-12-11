@@ -153,6 +153,7 @@ test('Lesley’s homework mode has its own instructions and the four homework to
   const names = hw.tools.flatMap(t => t.functionDeclarations || []).map(f => f.name).sort();
   assert.deepEqual(names, ['finish_homework_mock', 'list_homework_mocks', 'start_homework_mock', 'submit_answer']);
   assert.match(hw.systemInstruction.parts[0].text, /start_homework_mock/);
+  assert.match(hw.systemInstruction.parts[0].text, /questions and read its tasks in ENGLISH[\s\S]*EVERYTHING ELSE in UZBEK/, 'questions in English, all feedback in Uzbek (Jamshid)');
   const chat = setupMessage({ mode: 'chat' }).setup;
   assert.ok(!chat.tools.flatMap(t => t.functionDeclarations || []).some(f => f.name === 'submit_answer'));
 });

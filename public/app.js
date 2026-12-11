@@ -12689,7 +12689,7 @@
     list: 'Mocklar',
     state: { passed: 'o‘tdi', open: 'topshirish mumkin', locked: 'yopiq' },
     page: 'Sahifada yozib topshirish',
-    pageHint: 'Lesleysiz ham bo‘ladi: savollar ekranda chiqadi, javobingizni yozib yuborasiz — ball xuddi shunday hisoblanadi.',
+    pageHint: 'Lesley ishlamasa yoki 18 yoshga to‘lmagan bo‘lsangiz: savollar ekranda chiqadi, javobingizni yozib yuborasiz, ball va o‘zbekcha izoh ekranda chiqadi.',
     now: (name, done, total) => `${name} · ${done} / ${total} ta javob`,
     scoring: 'Baholanmoqda…',
     passed: (score, max) => `Mock o‘tdi! O‘rtacha ${score}/${max}.`,
@@ -13042,8 +13042,11 @@
     const turns = hw && ai.turns.length ? `<section class="card ai-log"><div class="ch-list cx-msgs ai-msgs" id="ai-log" data-keep-scroll>${ai.turns.filter(t => t.who !== 'pics').map(t => `<div class="cx-row ${t.who === 'you' ? 'is-mine' : ''}">
         ${t.who === 'ai' ? `<img class="ch-av ai-av-face" src="${esc(who.thumb)}" alt="">` : ''}<div class="cx-col"><div class="cx-bubble">${esc(t.text)}</div></div></div>`).join('')}</div></section>` : '';
 
+    // Jamshid (2026-12-11): mocks are submitted with Lesley. Recording on the page is offered only
+    // when she cannot be used: no 18+ tick, Gemini not set up or failing, or today's sessions used up.
+    const pageOk = !s?.available || !s.adult || hwLeft === 0 || Boolean(hw && ai.error) || Boolean(lhw.page);
     const row = m => {
-      const can = m.state !== 'locked' && !live && !busy;
+      const can = pageOk && m.state !== 'locked' && !live && !busy;
       const note = m.teacher ? LHW_UZ.teacher : LHW_UZ.state[m.state] || '';
       const right = m.best !== null && m.best !== undefined ? `${m.best}/${m.max}` : m.state === 'locked' ? icon('lock') : '';
       return `<div class="pl-unit is-${m.state === 'open' && m.attempts ? 'retake' : m.state}">
@@ -13063,7 +13066,7 @@
       ${lhwAttemptCard()}
       ${lhwResultCard()}
       ${turns}
-      <p class="muted" style="font-size:13px;padding:8px 4px 0">${icon('mic')} — ${esc(LHW_UZ.page)}. ${esc(LHW_UZ.pageHint)}</p>
+      ${pageOk ? `<p class="muted" style="font-size:13px;padding:8px 4px 0">${icon('mic')} — ${esc(LHW_UZ.page)}. ${esc(LHW_UZ.pageHint)}</p>` : ''}
       ${lists}
       ${spk.zoom ? `<div class="spk-zoom" data-spk-unzoom role="dialog" aria-label="Rasm"><img data-authsrc="${esc(spk.zoom)}" alt=""><span>Yopish uchun bosing</span></div>` : ''}`;
   }
