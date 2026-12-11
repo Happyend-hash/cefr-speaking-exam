@@ -28,6 +28,8 @@ export const VOICE = process.env.ASSISTANT_VOICE || 'Kore';
 /** Sessions per student per day: protects the free quota from one heavy user. */
 export const DAILY_SESSIONS = Number(process.env.ASSISTANT_DAILY_SESSIONS) || 5;            // free accounts (3 → 5 on 2026-11-06)
 export const PREMIUM_DAILY_SESSIONS = Number(process.env.ASSISTANT_PREMIUM_SESSIONS) || 15; // Premium (2026-11-03)
+/** Homework sessions with Lesley (A2 mocks) have their own daily count, so homework never uses up chat time. */
+export const HOMEWORK_DAILY_SESSIONS = Number(process.env.ASSISTANT_HOMEWORK_SESSIONS) || 8;
 export const WS_URL =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained';
 const TOKEN_URL = 'https://generativelanguage.googleapis.com/v1beta/auth_tokens';
@@ -199,9 +201,70 @@ export const TOOLS = [{
   ]
 }];
 
-/** The first message the browser sends on the WebSocket. */
-export function setupMessage({ character = DEFAULT_CHARACTER, studentName = '' } = {}) {
+// ------------------------------------------------- homework mode (A2 mocks)
+
+/**
+ * Homework mode (Jamshid, 2026-12-11): on the A2 speaking homework page Lesley
+ * waits for the student, who says which mock they are submitting. She asks only
+ * that mock's questions; every answer is recorded and scored by our server
+ * (services/LesleyMocks.js), never by her, and she passes the result on in
+ * Uzbek. 3 out of 5 opens the next mock.
+ */
+export const HOMEWORK_PROMPT = `You are checking a student's A2 SPEAKING HOMEWORK on English Hub, a website where Uzbek learners prepare for the CEFR Multilevel speaking exam. You talk with the student by voice.
+
+THE HOMEWORK: there are numbered mocks (Mock 1, Mock 2, ...). Each mock has a few short personal questions (CEFR Part 1.1, about 30 seconds each). The student submits one mock at a time. A mock passes when the average score of its answers is at least 3 out of 5; then the next mock opens. The website scores every answer; you do NOT score anything yourself.
+
+HOW YOU WORK:
+1. Greet the student briefly (English and Uzbek) and ask which mock they want to submit, e.g. "Mock 1". If they are not sure, call list_homework_mocks and suggest the next open mock.
+2. When they name a mock, call start_homework_mock with its number. If it answers with an error (for example the mock is locked because the previous one is not passed yet), explain it kindly in Uzbek and offer the mock they can do.
+3. Ask the returned questions EXACTLY as written, one at a time, in order, clearly and a little slowly. Do not ask any other question, do not add follow-up questions, and do not interrupt while the student is answering.
+4. As soon as the student has finished answering a question, call submit_answer with that question's number — call it straight away, before saying anything. If the student only says something like "repeat please" or "I don't understand", repeat the question instead (in simple English, and you may explain one word in Uzbek) and do not call submit_answer yet.
+5. submit_answer returns the website's score (0-5) and short feedback and a tip in Uzbek. Tell the student their score for that answer and the feedback in one or two short sentences in Uzbek (Latin script), then ask the next question. If it returns an error, explain it briefly in Uzbek and ask the same question again.
+6. After the last question has been scored, call finish_homework_mock. Tell the student their mock score (the average) in Uzbek.
+   - If passed (3 or more out of 5): praise them warmly and tell them the next mock is now open; ask whether they want to submit it now.
+   - If not passed: be kind and encouraging, say it is not passed yet, give the two most useful tips from the feedback, and suggest they prepare better (practise answering each question with 3-4 full sentences: answer, reason, example) and submit the mock again later.
+7. If the student asks to answer a question again, call submit_answer again for that question number after they answer it again; the new answer replaces the old one.
+
+RULES: Speak English when asking questions; give feedback and explanations in Uzbek (Latin script). Never invent scores or say a mock is passed unless finish_homework_mock says so. Keep every turn short. Stay on this homework; if the student wants to chat or practise other parts, tell them they can do that in "AI Ustoz" in the Klub section.
+RUDENESS: If the student swears or insults you, do not repeat their words; say "Let's keep it polite, please" (or "Iltimos, odobli gaplashaylik") and carry on with the homework. Never ask for personal information. You are an AI teacher, not the official examiner.`;
+
+export const HOMEWORK_TOOLS = [{
+  functionDeclarations: [
+    {
+      name: 'start_homework_mock',
+      description: "Start the student's speaking homework mock. Returns its questions, or an error if the mock does not exist or is still locked.",
+      parameters: {
+        type: 'OBJECT',
+        properties: { mock: { type: 'INTEGER', description: 'The mock number the student wants to submit, e.g. 1.' } },
+        required: ['mock']
+      }
+    },
+    {
+      name: 'submit_answer',
+      description: "Send the student's spoken answer to one question of the current mock to the website, which records and scores it. Call it as soon as the student finishes answering.",
+      parameters: {
+        type: 'OBJECT',
+        properties: { question: { type: 'INTEGER', description: 'The number of the question just answered: 1 for the first question of the mock, 2 for the second, and so on.' } },
+        required: ['question']
+      }
+    },
+    {
+      name: 'finish_homework_mock',
+      description: 'Finish the current mock after every question is answered. Returns the mock score (average out of 5), whether it passed and whether the next mock is open.',
+      parameters: { type: 'OBJECT', properties: {} }
+    },
+    {
+      name: 'list_homework_mocks',
+      description: "List the student's homework mocks: which are passed, which is open next, and which are locked.",
+      parameters: { type: 'OBJECT', properties: {} }
+    }
+  ]
+}];
+
+/** The first message the browser sends on the WebSocket. `mode` 'homework' = the A2 speaking homework. */
+export function setupMessage({ character = DEFAULT_CHARACTER, studentName = '', mode = 'chat' } = {}) {
   const c = CHARACTERS[character] || CHARACTERS[DEFAULT_CHARACTER];
+  const homework = mode === 'homework';
   return {
     setup: {
       model: LIVE_MODEL,
@@ -209,8 +272,8 @@ export function setupMessage({ character = DEFAULT_CHARACTER, studentName = '' }
         responseModalities: ['AUDIO'],
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: c.voice || VOICE } } }
       },
-      systemInstruction: { parts: [{ text: `${SYSTEM_PROMPT}\n\n${personaPrompt(character, studentName)}` }] },
-      tools: TOOLS,
+      systemInstruction: { parts: [{ text: `${homework ? HOMEWORK_PROMPT : SYSTEM_PROMPT}\n\n${personaPrompt(character, studentName)}` }] },
+      tools: homework ? HOMEWORK_TOOLS : TOOLS,
       inputAudioTranscription: {},
       outputAudioTranscription: {},
       // Longer than the 15-minute audio cap, by trimming the oldest context.

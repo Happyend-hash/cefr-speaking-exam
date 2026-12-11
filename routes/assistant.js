@@ -2,13 +2,16 @@ import express from 'express';
 import User from '../models/User.js';
 import {
   isConfigured, setupMessage, createSessionToken, questionsFor, listMocks,
-  DAILY_SESSIONS, PREMIUM_DAILY_SESSIONS, WS_URL, today,
+  DAILY_SESSIONS, PREMIUM_DAILY_SESSIONS, HOMEWORK_DAILY_SESSIONS, WS_URL, today,
   CHARACTERS,
   DEFAULT_CHARACTER,
   RUDE_WORDS
 } from '../services/SpeakingAssistant.js';
 import { isStaff } from '../services/Premium.js';
 import { APIError } from '../middleware/errorHandler.js';
+import { linkedCourseStudent } from '../services/CourseHomework.js';
+import { isPilot } from '../services/StudyPlan.js';
+import { usesLesley } from '../services/LesleyMocks.js';
 
 /**
  * AI Ustoz — the live voice speaking coach (services/SpeakingAssistant.js).
@@ -30,6 +33,10 @@ function usageToday(user) {
   const day = today();
   return user.assistantUsage?.day === day ? user.assistantUsage.sessions || 0 : 0;
 }
+/** Homework sessions with Lesley today (A2 mocks, 2026-12-11): counted apart from chats. */
+function homeworkToday(user) {
+  return user.assistantUsage?.day === today() ? user.assistantUsage.homework || 0 : 0;
+}
 
 router.get('/status', async (req, res, next) => {
   try {
@@ -44,7 +51,8 @@ router.get('/status', async (req, res, next) => {
         used,
         limit: isStaff(user) ? null : limitFor(user),
         left: isStaff(user) ? null : Math.max(0, limitFor(user) - used),
-        premium: isPremium(user), premiumLimit: PREMIUM_DAILY_SESSIONS
+        premium: isPremium(user), premiumLimit: PREMIUM_DAILY_SESSIONS,
+        homework: { used: homeworkToday(user), limit: isStaff(user) ? null : HOMEWORK_DAILY_SESSIONS, left: isStaff(user) ? null : Math.max(0, HOMEWORK_DAILY_SESSIONS - homeworkToday(user)) }
       }
     });
   } catch (error) {
@@ -71,7 +79,18 @@ router.post('/session', async (req, res, next) => {
     if (!user.assistantAdultAt) throw new APIError("Avval 18 yoshdan kattaligingizni tasdiqlang.", 403, 'age');
 
     const used = usageToday(user);
-    if (!isStaff(user) && used >= limitFor(user)) {
+    const homework = req.body?.mode === 'homework';
+    const hwUsed = homeworkToday(user);
+    if (homework) {
+      // Lesley checks A2 speaking homework: only for students whose study plan has her mocks.
+      const student = await linkedCourseStudent(user._id);
+      if (!student || !(await isPilot(student)) || !usesLesley(student.level)) {
+        throw new APIError('Lesley bilan speaking vazifasi hozircha faqat A2 o‘quv rejasi uchun', 403, 'no_homework');
+      }
+      if (!isStaff(user) && hwUsed >= HOMEWORK_DAILY_SESSIONS) {
+        throw new APIError(`Bugun Lesley bilan ${HOMEWORK_DAILY_SESSIONS} marta topshirdingiz. Ertaga davom eting yoki javoblarni sahifada yozib yuboring.`, 429, 'daily_limit');
+      }
+    } else if (!isStaff(user) && used >= limitFor(user)) {
       throw new APIError(isPremium(user)
         ? `Bugungi ${limitFor(user)} ta suhbat tugadi — ertaga yana gaplashamiz!`
         : `Bugungi ${limitFor(user)} ta bepul suhbat tugadi. Premium bilan kuniga ${PREMIUM_DAILY_SESSIONS} ta 👑`, 429, 'daily_limit');
@@ -85,16 +104,20 @@ router.post('/session', async (req, res, next) => {
       throw new APIError("AI Ustoz hozir band — birozdan keyin urinib ko'ring.", 503, 'gemini');
     }
 
-    await User.updateOne({ _id: user._id }, { $set: { assistantUsage: { day: today(), sessions: used + 1 } } });
+    await User.updateOne({ _id: user._id }, {
+      $set: { assistantUsage: { day: today(), sessions: used + (homework ? 0 : 1), homework: hwUsed + (homework ? 1 : 0) } }
+    });
     res.json({
       success: true,
       data: {
         url: `${WS_URL}?access_token=${encodeURIComponent(token)}`,
         setup: setupMessage({
           character: CHARACTERS[req.body?.character] ? req.body.character : DEFAULT_CHARACTER,
-          studentName: user.firstName
+          studentName: user.firstName,
+          mode: homework ? 'homework' : 'chat'
         }),
-        left: isStaff(user) ? null : Math.max(0, limitFor(user) - used - 1),
+        left: isStaff(user) ? null : homework ? Math.max(0, limitFor(user) - used) : Math.max(0, limitFor(user) - used - 1),
+        homeworkLeft: isStaff(user) ? null : Math.max(0, HOMEWORK_DAILY_SESSIONS - hwUsed - (homework ? 1 : 0)),
         rudeWords: RUDE_WORDS
       }
     });

@@ -84,7 +84,8 @@ const userSchema = new mongoose.Schema(
     assistantAdultAt: Date,
     assistantUsage: {
       day: String,
-      sessions: { type: Number, default: 0 }
+      sessions: { type: Number, default: 0 },
+      homework: { type: Number, default: 0 }   // Lesley checking A2 speaking homework (2026-12-11)
     },
 
     // Premium runs until this moment (services/Premium.js). Set from each

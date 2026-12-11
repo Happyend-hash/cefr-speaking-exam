@@ -184,6 +184,36 @@ const planTestSchema = new mongoose.Schema({
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ }
 }, { timestamps: true });
 
+/**
+ * A2 speaking homework with Lesley (2026-12-11, services/LesleyMocks.js): one
+ * attempt at one mock, with each recorded answer and its score. `by` is
+ * 'lesley' (the live AI teacher) or 'page' (recorded on the page without her).
+ */
+const lesleyAnswerSchema = new mongoose.Schema({
+  i: { type: Number, required: true, min: 1 },        // the question's place in the mock
+  key: { type: String, default: '' },                 // "<examId>:<taskNumber>"
+  band: { type: Number, required: true, min: 0 },
+  max: { type: Number, default: 5 },
+  transcript: { type: String, default: '', maxlength: 4000 },
+  feedback: { type: String, default: '', maxlength: 600 },
+  tip: { type: String, default: '', maxlength: 400 },
+  audioKey: { type: String, default: null },
+  seconds: { type: Number, default: null },
+  at: { type: Date, default: Date.now }
+}, { _id: false });
+const speakingMockSchema = new mongoose.Schema({
+  level: { type: String, validate: LEVEL_CHECK, required: true },
+  mock: { type: Number, required: true, min: 1 },
+  title: { type: String, default: '' },
+  by: { type: String, enum: ['lesley', 'page'], default: 'lesley' },
+  startedAt: { type: Date, default: Date.now },
+  finishedAt: { type: Date, default: null },
+  score: { type: Number, default: null },             // average band of the answers, out of 5
+  passed: { type: Boolean, default: false },
+  date: { type: String, default: null },              // Tashkent day it was finished
+  answers: [lesleyAnswerSchema]
+});
+
 /** A unit the teacher marked as passed ("O'tdi deb belgilash"). */
 const planPassedSchema = new mongoose.Schema({
   level: { type: String, validate: LEVEL_CHECK, required: true },
@@ -253,6 +283,8 @@ const courseStudentSchema = new mongoose.Schema({
   planMarks: [planMarkSchema],
   planPassed: [planPassedSchema],
   planTests: [planTestSchema],
+  // Lesley's speaking mocks (A2, 2026-12-11): every attempt, finished or not, with its answers.
+  speakingMocks: [speakingMockSchema],
   // Kino (2026-12-07): the film sentences a student has written correctly — done for good, never asked again.
   // The teacher's test profile only (2026-12-08): the level the student site shows, to check every level.
   // Empty = the real level. Never shown to the teacher's lists; results are kept per level as usual.

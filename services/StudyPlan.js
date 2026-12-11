@@ -14,6 +14,7 @@ import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './SpeakingBank.js';
+import { usesLesley, lesleyMocksFor, mockStates, mockPct, mocksDue, passes as mockPasses, MOCK_PASS, MOCK_MAX } from './LesleyMocks.js';
 import { mergeContent } from './PlanContent.js';
 
 /**
@@ -316,7 +317,13 @@ async function speakingTracks(level, bank) {
   try { return await bankFor(level); } catch (error) { console.warn('Speaking bank unavailable:', error.message); return []; }
 }
 
-export async function progress(student, { userId = null, now = Date.now(), bank = null } = {}) {
+/** Lesley's mocks for the level (A2), or none when the mocks cannot be read. */
+async function lesleyList(level, list) {
+  if (!usesLesley(level)) return [];
+  try { return await lesleyMocksFor(level, list); } catch (error) { console.warn('Lesley mocks unavailable:', error.message); return []; }
+}
+
+export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null } = {}) {
   const level = student.level;
   const plan = planOf(level);
   const today = dayOf(now);
@@ -405,6 +412,24 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     };
   }
 
+  // A2 speaking with Lesley (2026-12-11): 20 mocks spread over the level, best score of each due mock
+  // as % (not done = 0), averaged with the teacher's marks; the next mock opens at 3 out of 5.
+  // A caller that hands in its own bank (the tests) hands in Lesley's mocks too, or gets none.
+  const lesley = mockStates(student, await lesleyList(level, lesleyMocks ?? (bank ? [] : null)), now);
+  const lesleyDue = lesley.length ? mocksDue(lesley.length, day, months * PLAN_MONTH_DAYS) : 0;
+  if (lesley.length) {
+    const due = lesley.slice(0, lesleyDue);
+    const mocksPct = due.length ? avg(due.map(mockPct)) : null;
+    const behindMocks = due.filter(m => !m.passed).length;
+    const both = [mocksPct, speakingSection.pct].filter(v => v !== null);
+    speakingSection = {
+      ...speakingSection, active: true, pct: both.length ? avg(both) : null,
+      behind: behindMocks > 1 ? `${behindMocks} mock orqada` : '',
+      now: `Lesley bilan mocklar · ${lesley.filter(m => m.passed).length} / ${lesley.length}`,
+      coming: []
+    };
+  }
+
   // Grammar (2026-12-06): the teacher's uploaded video units with their tests — only where the Kurs space is on (test profile).
   // Not paced: units the student has tried count (best attempt), averaged with the teacher's marks.
   const grammarUnits = await grammarUnitsOf(level);
@@ -433,7 +458,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
-    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && speaking.length > 0) || (s.key === 'listening' && videos.length > 0);
+    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && (speaking.length > 0 || lesley.length > 0)) || (s.key === 'listening' && videos.length > 0);
     return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
   });
   const counted = sections.filter(s => s.pct !== null);
@@ -480,6 +505,12 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     const passedToday = t.items.filter(it => it.passedOn === today).length;
     if (passedToday) tasks.push({ section: 'speaking', title: `${t.name}: ${passedToday} ta savol`, sub: 'Bugun o‘tildi', action: null, cta: '', done: true });
   }
+  const nextMock = lesley.find(m => m.state === 'open' && !m.passed);
+  if (nextMock) {
+    tasks.push({ section: 'speaking', title: `Lesley bilan Mock ${nextMock.n}`, sub: `${nextMock.questions.length} ta savol · o‘tish uchun ${MOCK_PASS}/${MOCK_MAX}${nextMock.attempts ? ` · eng yaxshi ${nextMock.best}/${MOCK_MAX}` : ''}`, action: { type: 'speaking', part: 'lesley' }, cta: nextMock.attempts ? 'Qayta' : 'Topshirish' });
+  }
+  const mocksToday = lesley.filter(m => m.passedOn === today).length;
+  if (mocksToday) tasks.push({ section: 'speaking', title: `Lesley: ${mocksToday} ta mock`, sub: 'Bugun o‘tildi', action: null, cta: '', done: true });
   for (const r of (student.vocab || []).filter(r => r.level === level && r.via === 'online' && r.source === 'unit' && r.date === today)) {
     const b = vocab.find(x => x.key === r.book);
     tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
@@ -489,7 +520,8 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     listening: { videos: listening, pass: LISTENING_PASS },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
     kino: { parts: kino, pass: KINO_PASS },
-    speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })) } };
+    speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })),
+      lesley: lesley.length ? { pass: MOCK_PASS, max: MOCK_MAX, total: lesley.length, passed: lesley.filter(m => m.passed).length, due: lesleyDue, next: nextMock?.n ?? null } : null } };
 }
 
 /** What the student did in the last `days` days: vocabulary attempts and marked homework, newest first. */
@@ -515,6 +547,10 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
     }
     const story = t.section === 'reading' ? storiesOf(student.level).find(x => x.n === t.item) : null;
     out.push({ date: t.date, section: t.section, title: `${name[t.section]} · ${story ? `Hikoya ${t.item}: ${story.title}` : `${t.item}`}`, percent: t.percent, passed: t.percent >= READING_PASS, by: 'online' });
+  }
+  for (const a of student.speakingMocks || []) {
+    if (a.level !== student.level || !a.finishedAt || !a.date || a.date < from) continue;
+    out.push({ date: a.date, section: 'speaking', title: `${name.speaking} · Lesley Mock ${a.mock} · ${a.score}/${MOCK_MAX}`, percent: Math.round(((a.score || 0) / MOCK_MAX) * 100), passed: mockPasses(a.score), by: 'online' });
   }
   for (const m of student.planMarks || []) {
     if (m.level !== student.level || m.date < from) continue;

@@ -10,14 +10,15 @@ import { PASS } from '../content/studyPlan.js';
  * recording on the site and scored at once by a cheap model. A question
  * passes at 4 (out of 5; 6 for Part 3); the next one opens only then.
  *
- *   A2: Part 1.1 × 100      B1: Part 1.2 × 25, Part 2 × 10      B2: Part 2 × 15, Part 3 × 10
+ *   B1: Part 1.2 × 25, Part 2 × 10      B2: Part 2 × 15, Part 3 × 10
+ *   (A2 is checked by Lesley in 20 mocks since 2026-12-11: services/LesleyMocks.js)
  *
  * Each part is its own track. Lesson N of a track = mock N's questions of that
  * part, due on day N of the level.
  */
 
 export const BANK = {
-  A2: [{ part: '1.1', count: 100 }],
+  // A2 moved to Lesley's mocks on 2026-12-11 (services/LesleyMocks.js): 20 mocks checked by Lesley.
   B1: [{ part: '1.2', count: 25 }, { part: '2', count: 10 }],
   B2: [{ part: '2', count: 15 }, { part: '3', count: 10 }]
 };
@@ -33,7 +34,7 @@ const mockNumber = title => Number(String(title || '').match(/(\d+)/)?.[1] || 99
 
 let cache = { at: 0, mocks: null };
 /** Published speaking mocks with their questions flattened, in mock-number order (cached 5 minutes). */
-async function mocks() {
+export async function speakingMocks() {
   if (cache.mocks && Date.now() - cache.at < 300_000) return cache.mocks;
   const list = await Exam.find({ module: 'speaking', isPublished: true }).select('title sections').lean();
   const out = list
@@ -64,7 +65,7 @@ export const forgetMocks = () => { cache = { at: 0, mocks: null }; };
 export async function bankFor(level, list = null) {
   const config = BANK[level] || [];
   if (!config.length) return [];
-  const all = list || await mocks();
+  const all = list || await speakingMocks();
   return config.map(cfg => {
     const partKey = SECTION_PART_TO_KEY[cfg.part];
     const meta = speakingPart(partKey);
