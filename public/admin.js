@@ -2229,28 +2229,26 @@
     </div>`;
   }
 
-  /** A2 speaking with Lesley (2026-12-11): 20 mocks, 3 out of 5 opens the next; each finished attempt with its answers. */
+  /** Speaking with Lesley (2026-12-11): the level's mocks in order (A2 Part 1.1; B1 Part 1.2 then Part 2; B2 Part 2 then Part 3), 60% opens the next; each finished attempt with its answers. */
   function splLesley(p) {
     const L = p.speaking.lesley;
     const tries = p.lesleyMocks || [];
-    const best = new Map();
-    for (const a of tries) best.set(a.mock, Math.max(best.get(a.mock) ?? 0, a.score ?? 0));
-    const passedMocks = new Set((p.passed || []).filter(x => x.section === 'speaking' && String(x.book || '').startsWith('lesley:')).map(x => x.unit));
-    const chips = Array.from({ length: L.total }, (_, k) => k + 1).map(n => {
-      const b = best.has(n) ? best.get(n) : null;
-      const ok = passedMocks.has(n) || (b !== null && b >= L.pass);
-      return `<span class="spl-unit is-${ok ? 'passed' : b !== null ? 'retake' : n <= L.due ? 'open' : 'locked'}">M${n}${b === null ? '' : ` ${b}/${L.max}`}${passedMocks.has(n) ? ' (you)' : ''}${ok ? '' : ` <button class="link-btn" data-spl-pass-mock="${n}">pass</button>`}</span>`;
-    }).join('');
+    const parts = [...new Set((L.list || []).map(m => m.part))];
+    const chips = parts.map(part => `<div style="margin-top:8px"><b style="font-size:12.5px">Part ${esc(part)}</b>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${L.list.filter(m => m.part === part).map(m => {
+        const b = m.best;
+        return `<span class="spl-unit is-${m.passed ? 'passed' : b !== null ? 'retake' : m.n <= L.due ? 'open' : 'locked'}">M${m.mock}${b === null ? '' : ` ${b}/${m.max}`}${m.teacher ? ' (you)' : ''}${m.passed ? '' : ` <button class="link-btn" data-spl-pass-mock="${m.n}">pass</button>`}</span>`;
+      }).join('')}</div></div>`).join('');
     const rows = tries.map(a => `<details style="padding:8px 10px;border:1px solid var(--line, #e5e7eb);border-radius:10px;font-size:13.5px">
-        <summary class="row" style="gap:8px;align-items:center;flex-wrap:wrap;cursor:pointer"><b>Mock ${a.mock}</b><span class="muted">${esc(a.date || '')} · ${a.by === 'page' ? 'recorded on the page' : 'with Lesley'}</span><b style="color:${a.passed ? '#15803d' : '#b91c1c'}">${a.score}/${L.max}</b></summary>
+        <summary class="row" style="gap:8px;align-items:center;flex-wrap:wrap;cursor:pointer"><b>Part ${esc(a.part)} · Mock ${a.mock}</b><span class="muted">${esc(a.date || '')} · ${a.by === 'page' ? 'recorded on the page' : 'with Lesley'}</span><b style="color:${a.passed ? '#15803d' : '#b91c1c'}">${a.score}/${a.answers[0]?.max || L.max}</b></summary>
         ${a.answers.map(x => `<div style="margin-top:8px"><div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><b>Q${x.i}</b><b>${x.band}/${x.max}</b>
           ${x.audioKey ? (state.splAudio?.[x.audioKey] ? `<audio controls src="${state.splAudio[x.audioKey]}" style="height:32px"></audio>` : `<button class="btn btn-ghost btn-sm" data-spl-listen="${esc(x.audioKey)}">▶ Listen</button>`) : ''}</div>
           ${x.transcript ? `<div style="margin-top:4px;font-style:italic">“${esc(x.transcript)}”</div>` : ''}
           ${x.feedback ? `<div class="muted" style="margin-top:2px">${esc(x.feedback)}</div>` : ''}</div>`).join('')}
       </details>`).join('');
     return `<h4 style="margin-top:14px">Speaking with Lesley (mocks)</h4>
-      <p class="muted" style="font-size:12.5px">${L.passed} / ${L.total} mocks passed · ${L.due} due by today · a mock passes at an average of ${L.pass} out of ${L.max}; "pass" opens the next one.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${chips}</div>
+      <p class="muted" style="font-size:12.5px">${L.passed} / ${L.total} mocks passed · ${L.due} due by today · a mock passes at an average of ${L.pass} out of ${L.max} (Part 3: 3.6 of 6); "pass" opens the next one. Part 2 opens after every mock before it is passed.</p>
+      ${chips}
       ${rows ? `<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${rows}</div>` : '<p class="muted" style="font-size:13px">No mocks submitted yet.</p>'}`;
   }
 

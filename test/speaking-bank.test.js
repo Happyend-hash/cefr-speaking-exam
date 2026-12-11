@@ -21,10 +21,13 @@ const mock = (n, id) => ({
   ]
 });
 const MOCKS = [mock(1, 'e1'), mock(2, 'e2'), mock(3, 'e3')];
+// The bank's old settings (before Lesley took over every level on 2026-12-11), to test the engine.
+const OLD = { B1: [{ part: '1.2', count: 25 }, { part: '2', count: 10 }], B2: [{ part: '2', count: 15 }, { part: '3', count: 10 }] };
+const bank = level => bankFor(level, MOCKS, OLD[level] || []);
 
-test('A2 has no Part 1.1 bank any more (Lesley checks it in mocks, 2026-12-11); B1 Part 1.2 lessons follow the mocks in order', async () => {
-  assert.deepEqual(await bankFor('A2', MOCKS), []);
-  const [track] = await bankFor('B1', MOCKS);
+test('no level uses the bank any more (Lesley checks speaking in mocks, 2026-12-11); Part 1.2 lessons follow the mocks in order', async () => {
+  for (const level of ['A1', 'A2', 'B1', 'B2']) assert.deepEqual(await bankFor(level, MOCKS), []);
+  const [track] = await bank('B1');
   assert.equal(track.part, '1.2');
   assert.deepEqual(track.items.map(it => [it.key, it.lesson, it.text]), [
     ['e1:4', 1, 'M1 compare'], ['e2:4', 2, 'M2 compare'], ['e3:4', 3, 'M3 compare']
@@ -32,19 +35,19 @@ test('A2 has no Part 1.1 bank any more (Lesley checks it in mocks, 2026-12-11); 
   assert.equal(track.max, 5);
 });
 
-test('B1 has Part 1.2 (with the pictures) and Part 2; B2 has Part 2 and Part 3 (out of 6); A1 has none', async () => {
-  const b1 = await bankFor('B1', MOCKS);
+test('the old settings: Part 1.2 (with the pictures) and Part 2; Part 2 and Part 3 (out of 6)', async () => {
+  const b1 = await bank('B1');
   assert.deepEqual(b1.map(t => t.part), ['1.2', '2']);
   assert.equal(b1[0].items[0].images.length, 2);
   assert.equal(b1[1].items[0].topic, 'A trip');
-  const b2 = await bankFor('B2', MOCKS);
+  const b2 = await bank('B2');
   assert.deepEqual(b2.map(t => [t.part, t.max]), [['2', 5], ['3', 6]]);
   assert.deepEqual(b2[1].items[0].pros, ['rest']);
-  assert.deepEqual(await bankFor('A1', MOCKS), []);
+  assert.deepEqual(await bank('A1'), []);
 });
 
 test('the next question opens only after a pass (4); the next mock waits for its day', async () => {
-  const tracks = await bankFor('B1', MOCKS);
+  const tracks = await bank('B1');
   const st = { level: 'B1', planTests: [], planPassed: [] };
   let items = bankStates(st, tracks, 0)[0].items;
   assert.deepEqual(items.map(i => i.state), ['open', 'locked', 'locked']);
@@ -61,7 +64,7 @@ test('the next question opens only after a pass (4); the next mock waits for its
 });
 
 test('the speaking section: everything due so far, best band as %, averaged with the teacher’s marks', async () => {
-  const tracks = (await bankFor('B1', MOCKS)).slice(0, 1);
+  const tracks = (await bank('B1')).slice(0, 1);
   const st = { name: 'T', level: 'B1', vocab: [], vocabTests: [], planPassed: [], planStart: '2026-12-01',
     planMarks: [{ level: 'B1', section: 'speaking', date: '2026-12-01', percent: 60 }],
     planTests: [{ level: 'B1', section: 'speaking', key: 'e1:4', item: 1, band: 5, max: 5, percent: 100, date: '2026-12-01' }] };
@@ -76,7 +79,7 @@ test('the speaking section: everything due so far, best band as %, averaged with
 });
 
 test('scoring: too short is 0 without a model call; the band is clamped to the part’s scale', async () => {
-  const [track] = await bankFor('B1', MOCKS);
+  const [track] = await bank('B1');
   const item = track.items[0];
   const original = AIEvaluationService.callClaudeAPI;
   let calls = 0;

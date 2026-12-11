@@ -421,10 +421,10 @@ router.get('/:id', async (req, res, next) => {
     const speakingTries = (s.planTests || []).filter(t => t.level === s.level && t.section === 'speaking')
       .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 40)
       .map(t => ({ key: t.key, part: t.part, item: t.item, band: t.band, max: t.max, date: t.date, transcript: t.transcript, feedback: t.feedback, audioKey: t.audioKey || null }));
-    // Lesley's mocks (A2, 2026-12-11): finished attempts, newest first, with each answer.
+    // Lesley's mocks (2026-12-11): finished attempts, newest first, with each answer.
     const lesleyMocks = (s.speakingMocks || []).filter(a => a.level === s.level && a.finishedAt)
       .sort((a, b) => new Date(b.finishedAt) - new Date(a.finishedAt)).slice(0, 40)
-      .map(a => ({ mock: a.mock, title: a.title, by: a.by, score: a.score, passed: a.passed, date: a.date,
+      .map(a => ({ part: a.part || '1.1', mock: a.mock, title: a.title, by: a.by, score: a.score, passed: a.passed, date: a.date,
         answers: (a.answers || []).slice().sort((x, y) => x.i - y.i).map(x => ({ i: x.i, band: x.band, max: x.max, transcript: x.transcript, feedback: x.feedback, audioKey: x.audioKey || null })) }));
     res.json({ success: true, data: { id: String(s._id), pilot: await isPilot(s), ...(await progress(s, { userId: ids.get(s.accountEmail) || null })), passed: s.planPassed || [], speakingTries, lesleyMocks } });
   } catch (error) { next(error); }
@@ -494,11 +494,12 @@ router.post('/:id/passed', async (req, res, next) => {
     const s = await load(req.params.id);
     const unit = Number(req.body?.unit);
     if (req.body?.section === 'speaking' && req.body?.mock !== undefined) {
-      // A2: one of Lesley's mocks counts as passed (2026-12-11).
+      // One of Lesley's mocks counts as passed (2026-12-11); mock = its place in the level's list.
       const n = Number(req.body.mock);
-      if (!usesLesley(s.level) || !(await lesleyMocksFor(s.level)).some(m => m.n === n)) throw new APIError('Choose one of Lesley\'s mocks of this level', 400);
-      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'speaking' && p.book === teacherKey(n)));
-      s.planPassed.push({ level: s.level, section: 'speaking', book: teacherKey(n), unit: n, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
+      const m = usesLesley(s.level) ? (await lesleyMocksFor(s.level)).find(x => x.n === n) : null;
+      if (!m) throw new APIError('Choose one of Lesley\'s mocks of this level', 400);
+      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'speaking' && p.book === teacherKey(m)));
+      s.planPassed.push({ level: s.level, section: 'speaking', book: teacherKey(m), unit: n, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
       await s.save();
       return res.json({ success: true, data: { ok: true } });
     }

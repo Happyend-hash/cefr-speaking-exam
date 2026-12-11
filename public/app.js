@@ -4776,7 +4776,7 @@
       // nobody can mute or leave.
       if (vc.active || vc.room || vc.local) stopVoice();
       if (ch.active) stopChat();
-      // Lesley checking A2 homework stays on while the homework page is open (2026-12-11).
+      // Lesley checking speaking homework stays on while the homework page is open (2026-12-11).
       if ((ai.ws || ai.mic) && !(ai.mode === 'homework' && state.screen === 'plan-speak')) endAssistant({ quiet: true });
       if (state.screen !== 'plan-speak') lhwStopPage();
       if (state.screen === 'plan-speak' && spk.part === 'lesley') mountPortrait();
@@ -6668,7 +6668,7 @@
       // Ask it to greet, or pass on what the student tapped before connecting.
       const first = ai.pending || 'Hello!';
       ai.pending = '';
-      if (first === 'Hello!' && ai.mode === 'homework') ai.ws.send(JSON.stringify({ realtimeInput: { text: `Hello! (The student has just opened the speaking homework page.${lhw.data?.next ? ` Their next open mock is Mock ${lhw.data.next}.` : ''})` } }));
+      if (first === 'Hello!' && ai.mode === 'homework') ai.ws.send(JSON.stringify({ realtimeInput: { text: `Hello! (The student has just opened the speaking homework page.${lhwNext() ? ` Their next open mock is ${lhwName(lhwNext())}.` : ''})` } }));
       else if (first === 'Hello!') ai.ws.send(JSON.stringify({ realtimeInput: { text: 'Hello! (The student has just opened AI Ustoz.)' } }));
       else sendAiText(first);
       return;
@@ -12449,12 +12449,12 @@
   const spk = { zoom: null, part: null, data: null, key: null, phase: 'idle', result: null, error: '', rec: null, stream: null, chunks: [], timer: null, left: 0, started: 0 };
 
   function planSpeaking(p) {
-    // A2 (2026-12-11): Lesley checks the speaking homework in 20 mocks.
+    // A2, B1, B2 (2026-12-11): Lesley checks the speaking homework in mocks.
     const L = p.speaking.lesley;
     if (L) {
-      return `<section class="pl-rule">${esc(LHW_UZ.rule(L.pass, L.max, L.total))}</section><div class="pl-units" style="padding:0;margin-bottom:12px">
+      return `<section class="pl-rule">${esc(LHW_UZ.rule(L.parts || ['1.1'], L.total))}</section><div class="pl-units" style="padding:0;margin-bottom:12px">
         <button class="pl-unit spk-track" data-spk-open="lesley"><span class="pl-unit-n">L</span>
-        <span class="pl-unit-t"><b>Lesley bilan mocklar · ${L.total} ta mock</b><small>${L.passed} ta o‘tildi · bugungacha ${L.due} ta${L.next ? ` · keyingisi: Mock ${L.next}` : ''}</small></span>
+        <span class="pl-unit-t"><b>Lesley bilan mocklar · ${L.total} ta mock</b><small>${L.passed} ta o‘tildi · bugungacha ${L.due} ta${L.nextName ? ` · keyingisi: ${esc(L.nextName)}` : ''}</small></span>
         <span class="pl-unit-r">${L.passed} / ${L.total}</span></button></div>`;
     }
     const cards = p.speaking.tracks.map(t => `<button class="pl-unit spk-track" data-spk-open="${esc(t.part)}">
@@ -12467,7 +12467,7 @@
   async function openSpeak(part = null) {
     spkStop(false);
     if (part === 'lesley') {
-      Object.assign(spk, { part: 'lesley', data: null, key: null, phase: 'idle', result: null, error: '' });
+      Object.assign(spk, { part: 'lesley', data: null, key: null, phase: 'idle', result: null, error: '', zoom: null });
       lhw.error = '';
       if (!lhw.attempt) lhw.result = null;
       go('plan-speak');
@@ -12664,9 +12664,10 @@
     if (el.hasAttribute('data-spk-retry')) { spk.result = null; spk.error = ''; return spkStart(); }
   });
 
-  // ------------------------------------------------ A2 speaking with Lesley
+  // ------------------------------------------ speaking homework with Lesley
   //
-  // Jamshid, 2026-12-11: on the A2 speaking homework page Lesley (AI Ustoz in
+  // Jamshid, 2026-12-11: on the speaking homework page (A2: Part 1.1; B1: Part
+  // 1.2, then Part 2; B2: the rest of Part 2, then Part 3) Lesley (AI Ustoz in
   // homework mode) waits for the student. They say which mock they submit; she
   // asks only that mock's questions. Each answer is cut from the same
   // microphone sound she hears, sent to our server, scored there and saved;
@@ -12676,10 +12677,10 @@
   // Server: /api/plan/lesley (routes/studyPlan.js), services/LesleyMocks.js.
 
   const LHW_UZ = {
-    rule: (pass, max, total) => `${total} ta mock. Lesleyga qaysi mockni topshirishingizni ayting, masalan: “Mock 1 ni topshiraman”. U faqat shu mockning savollarini beradi va har bir javobingizni baholaydi. O‘rtacha ${pass}/${max} va undan yuqori bo‘lsa, keyingi mock ochiladi.`,
+    rule: (parts, total) => `${total} ta mock${parts.length > 1 ? `: avval Part ${parts[0]}, hammasi o‘tilgach Part ${parts[1]} ochiladi` : ''}. Lesleyga qaysi mockni topshirishingizni ayting, masalan: “Mock 1 ni topshiraman”. U faqat shu mockning savollarini beradi va har bir javobingizni baholaydi. O‘rtacha 3/5${parts.includes('3') ? ' (Part 3 da 3.6/6)' : ''} va undan yuqori bo‘lsa, keyingi mock ochiladi.`,
     waiting: 'Lesley sizni kutyapti',
     start: 'Lesley bilan boshlash',
-    say: n => `Mock ${n} ni topshiraman`,
+    say: m => `${m.part === '1.1' ? '' : `Part ${m.part}, `}Mock ${m.mock} ni topshiraman`,
     gate: 'Lesley Google Gemini orqali ishlaydi va Google shartlariga ko‘ra faqat 18 yoshdan kattalar uchun. Google suhbatlarni ko‘rib chiqishi mumkin, shuning uchun shaxsiy ma’lumotlaringizni aytmang. 18 yoshga to‘lmagan bo‘lsangiz, mockni pastdagi “Sahifada yozib topshirish” tugmasi bilan topshiring.',
     tick: 'Men 18 yoshdan kattaman va yuqoridagi shartlarga roziman',
     confirm: 'Tasdiqlash',
@@ -12689,11 +12690,14 @@
     state: { passed: 'o‘tdi', open: 'topshirish mumkin', locked: 'yopiq' },
     page: 'Sahifada yozib topshirish',
     pageHint: 'Lesleysiz ham bo‘ladi: savollar ekranda chiqadi, javobingizni yozib yuborasiz — ball xuddi shunday hisoblanadi.',
-    now: (n, done, total) => `Mock ${n} · ${done} / ${total} ta javob`,
+    now: (name, done, total) => `${name} · ${done} / ${total} ta javob`,
     scoring: 'Baholanmoqda…',
     passed: (score, max) => `Mock o‘tdi! O‘rtacha ${score}/${max}.`,
     failed: (score, max, pass) => `Hali o‘tmadi: o‘rtacha ${score}/${max} (kerak: ${pass}). Yaxshiroq tayyorlanib, qayta topshiring.`,
-    nextOpen: n => `Mock ${n} ochildi.`,
+    nextOpen: name => `${name} ochildi.`,
+    prepLong: 'Bir daqiqa tayyorlaning, keyin 2 daqiqagacha gapiring. Tayyor bo‘lsangiz, “I’m ready” deng.',
+    pics: 'Rasmlar',
+    forAgainst: ['Tarafdor dalillar', 'Qarshi dalillar'],
     allDone: 'Barcha mocklar o‘tildi. Barakalla!',
     tipTitle: 'Har bir javobga 3–4 ta to‘liq gap bilan javob bering: javob, sabab, misol.',
     prep: 'Tayyorlaning', speak: 'Gapiring', send: 'Javobni yuborish', cancel: 'To‘xtatish', retry: 'Qayta yozish',
@@ -12701,12 +12705,23 @@
     teacher: 'ustoz belgiladi'
   };
   const lhw = { data: null, error: '', attempt: null, result: null, pcm: [], aiEnds: [], you: [], said: [], floor: 0, page: null, timer: null };
+  const lhwName = m => (m ? `Part ${m.part} · Mock ${m.mock}` : '');
+  const lhwNext = () => lhw.data?.mocks?.find(m => m.n === lhw.data.next) || null;
+  const lhwLong = part => part === '2' || part === '3';
+  /** What goes with a question on the screen: Part 1.2's pictures, Part 2's task, Part 3's arguments. */
+  function lhwExtras(q) {
+    if (!q) return '';
+    const pics = (q.images || []).length ? `<div class="spk-pics">${q.images.map((u, i) => `<button type="button" class="spk-pic" data-spk-zoom="${esc(u)}" aria-label="${i + 1}-rasmni kattalashtirish"><img data-authsrc="${esc(u)}" alt="${i + 1}-rasm"></button>`).join('')}</div>` : '';
+    const topic = q.topic && q.topic !== q.text ? `<p class="spk-tip"><b>${esc(q.topic)}</b></p>` : '';
+    const args = (q.pros?.length || q.cons?.length) ? `<div class="spk-args" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px">${[q.pros, q.cons].map((list, k) => `<div><b>${LHW_UZ.forAgainst[k]}</b><ul style="margin:4px 0 0 16px;padding:0">${(list || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : '';
+    return pics + topic + args;
+  }
 
-  /** The microphone sound Lesley hears (16 kHz PCM), kept for the last 2.5 minutes. */
+  /** The microphone sound Lesley hears (16 kHz PCM), kept for the last 4 minutes. */
   function lhwKeepPcm(pcm) {
     const now = Date.now();
     lhw.pcm.push({ t: now, pcm });
-    while (lhw.pcm.length && lhw.pcm[0].t < now - 150000) lhw.pcm.shift();
+    while (lhw.pcm.length && lhw.pcm[0].t < now - 240000) lhw.pcm.shift();
   }
   function lhwResetAudio() {
     Object.assign(lhw, { pcm: [], aiEnds: [], you: [], said: [], floor: Date.now() });
@@ -12714,17 +12729,19 @@
 
   /**
    * The student's answer to the question Lesley just asked: from the moment she
-   * last stopped talking before the student's last words, up to now. Her own
-   * short words just before calling the tool ("Thank you!") are left out.
+   * last stopped talking before the student's last words (a long turn: their
+   * first words), up to now. Her own short words just before calling the tool
+   * ("Thank you!") are left out.
    */
-  function lhwSegment() {
+  function lhwSegment(long = false) {
     const now = Date.now();
     const floor = lhw.floor;
     const you = lhw.you.filter(t => t > floor);
-    const lastYou = you.length ? you[you.length - 1] : null;
-    const ends = lhw.aiEnds.filter(t => t >= floor && (lastYou === null || t < lastYou));
+    // A long turn (Part 2, 3) may have Lesley's "go on" in it: start where the student first spoke after her.
+    const mark = you.length ? (long ? you[0] : you[you.length - 1]) : null;
+    const ends = lhw.aiEnds.filter(t => t >= floor && (mark === null || t < mark));
     let from = ends.length ? ends[ends.length - 1] : floor;
-    from = Math.max(from, now - 120000);
+    from = Math.max(from, now - (long ? 180000 : 120000));
     // A chunk is stamped when it ends (~0.1 s long).
     const chunks = lhw.pcm.filter(c => c.t > from).map(c => c.pcm);
     const said = lhw.said.filter(x => x.t > from).map(x => x.text).join('').trim();
@@ -12754,18 +12771,24 @@
 
   /** Lesley's tools in homework mode: each answer goes to our server, which scores and saves it. */
   const LHW_TOOLS = {
-    async start_homework_mock({ mock }) {
-      const n = Number(String(mock ?? '').match(/\d+/)?.[0]);
-      if (!n) return { error: 'Ask the student which mock number they want to submit.' };
-      const res = await api(`/plan/lesley/${n}/start`, { method: 'POST', body: { by: 'lesley' } });
-      lhw.attempt = { id: res.attempt, n: res.n, title: res.title, questions: res.questions, answers: {}, busy: 0 };
+    async start_homework_mock({ mock, part }) {
+      const num = Number(String(mock ?? '').match(/\d+/)?.[0]);
+      if (!num) return { error: 'Ask the student which mock number they want to submit.' };
+      if (!lhw.data) lhw.data = await api('/plan/lesley');
+      const p = String(part ?? '').match(/[123](?:\.[12])?/)?.[0] || '';
+      const all = lhw.data.mocks.filter(m => m.mock === num && (!p || m.part === p));
+      const next = lhwNext();
+      const m = all.find(x => next && x.part === next.part) || all.find(x => !x.passed) || all[0];
+      if (!m) return { error: `There is no ${p ? `Part ${p} ` : ''}Mock ${num}. Parts and mocks: ${lhw.data.parts.map(x => `Part ${x.part}: ${x.total} mocks`).join('; ')}.` };
+      const res = await api(`/plan/lesley/${m.n}/start`, { method: 'POST', body: { by: 'lesley' } });
+      lhw.attempt = { id: res.attempt, n: res.n, part: res.part, name: res.name, title: res.title, questions: res.questions, answers: {}, busy: 0 };
       lhw.result = null;
       lhw.error = '';
       lhw.floor = Date.now();
       lhwPaint();
       return {
-        mock: res.n, numberOfQuestions: res.questions.length,
-        questions: res.questions.map(q => ({ number: q.i, text: q.text })),
+        mock: res.mock, part: res.part, numberOfQuestions: res.questions.length,
+        questions: res.questions.map(q => ({ number: q.i, text: q.text, ...(q.topic ? { topic: q.topic } : {}), ...(q.pros?.length ? { argumentsForAndAgainstShownOnScreen: true } : {}), ...(q.images?.length ? { picturesShownOnScreen: true } : {}), ...(lhwLong(res.part) ? { prepareSeconds: q.prepTime, speakUpToSeconds: q.answerTime } : {}) })),
         passedBefore: res.alreadyPassed, passMark: `average ${res.pass} out of ${res.max}`
       };
     },
@@ -12774,7 +12797,7 @@
       if (!at) return { error: 'No mock is started yet. Ask which mock the student wants to submit and call start_homework_mock first.' };
       const i = Number(question);
       if (!at.questions.some(q => q.i === i)) return { error: `This mock has questions 1 to ${at.questions.length}.` };
-      const seg = lhwSegment();
+      const seg = lhwSegment(lhwLong(at.part));
       lhw.floor = Date.now();
       at.busy = i;
       lhwPaint();
@@ -12802,15 +12825,19 @@
       lhw.attempt = null;
       await lhwReload();
       return {
-        mock: r.n, score: r.score, outOf: r.max, passMark: r.pass, passed: r.passed,
-        nextMock: r.next ? { number: r.next.n, open: r.next.open } : null, thatWasTheLastMock: r.lastMock,
+        mock: r.mock, part: r.part, score: r.score, outOf: r.max, passMark: r.pass, passed: r.passed,
+        nextMock: r.next ? { part: r.next.part, number: r.next.mock, open: r.next.open } : null, thatWasTheLastMock: r.lastMock,
         answers: r.answers.map(a => ({ question: a.i, score: a.band, tipUz: a.tip }))
       };
     },
     async list_homework_mocks() {
       const d = await api('/plan/lesley');
       lhw.data = d;
-      return { nextOpenMock: d.next, passMark: `average ${d.pass} out of ${d.max}`, mocks: d.mocks.map(m => ({ number: m.n, state: m.state, best: m.best })) };
+      const next = lhwNext();
+      return {
+        nextOpenMock: next ? { part: next.part, number: next.mock } : null, passMark: 'average 60% of the maximum: 3 out of 5 (Part 3: 3.6 out of 6)',
+        parts: d.parts, mocks: d.mocks.map(m => ({ part: m.part, number: m.mock, state: m.state, best: m.best, outOf: m.max }))
+      };
     }
   };
 
@@ -12827,7 +12854,7 @@
     let res;
     try { res = await api(`/plan/lesley/${n}/start`, { method: 'POST', body: { by: 'page' } }); }
     catch (error) { stream.getTracks().forEach(t => t.stop()); lhw.error = error.message; return render(); }
-    lhw.page = { n: res.n, attempt: res.attempt, questions: res.questions, idx: 0, phase: 'prep', left: res.questions[0]?.prepTime || 5, stream, rec: null, chunks: [], started: 0, answers: {} };
+    lhw.page = { n: res.n, name: res.name, attempt: res.attempt, questions: res.questions, idx: 0, phase: 'prep', left: res.questions[0]?.prepTime || 5, stream, rec: null, chunks: [], started: 0, answers: {} };
     Object.assign(lhw, { result: null, error: '', attempt: null });
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -12921,9 +12948,9 @@
   function lhwResultCard() {
     const r = lhw.result;
     if (!r) return '';
-    const nextLine = r.passed ? (r.next ? LHW_UZ.nextOpen(r.next.n) : LHW_UZ.allDone) : LHW_UZ.tipTitle;
+    const nextLine = r.passed ? (r.next ? LHW_UZ.nextOpen(r.next.name) : LHW_UZ.allDone) : LHW_UZ.tipTitle;
     return `<section class="card spk-result ${r.passed ? 'is-pass' : 'is-fail'}" role="status">
-        <div class="spk-band"><b>${r.score}<small>/${r.max}</small></b><span>Mock ${r.n} · ${esc(r.passed ? LHW_UZ.passed(r.score, r.max) : LHW_UZ.failed(r.score, r.max, r.pass))}</span></div>
+        <div class="spk-band"><b>${r.score}<small>/${r.max}</small></b><span>${esc(r.name)} · ${esc(r.passed ? LHW_UZ.passed(r.score, r.max) : LHW_UZ.failed(r.score, r.max, r.pass))}</span></div>
         <p>${esc(nextLine)}</p>
         ${r.answers.map(a => `<p class="spk-tip"><b>${a.i}-savol: ${a.band}/${r.max}.</b> ${esc(a.feedback || '')}${a.tip ? ` 💡 ${esc(a.tip)}` : ''}</p>`).join('')}
       </section>`;
@@ -12934,7 +12961,9 @@
     if (!at) return '';
     const done = Object.keys(at.answers).length;
     return `<section class="card spk-card">
-        <p class="pl-kicker" style="color:#8a5a00">${esc(LHW_UZ.now(at.n, done, at.questions.length))}</p>
+        <p class="pl-kicker" style="color:#8a5a00">${esc(LHW_UZ.now(at.name, done, at.questions.length))}</p>
+        ${lhwLong(at.part) ? `<p class="muted" style="font-size:13px">${LHW_UZ.prepLong}</p>` : ''}
+        ${lhwExtras(at.questions.find(q => !at.answers[q.i]) || at.questions[0])}
         <div class="pl-units" style="padding:0">${at.questions.map(q => {
           const a = at.answers[q.i];
           return `<div class="pl-unit is-${a ? (a.band >= lhw.data?.pass ? 'passed' : 'retake') : at.busy === q.i ? 'open' : 'locked'}">
@@ -12953,8 +12982,9 @@
         : pg.phase === 'busy' ? `<div class="spk-clock"><span class="spinner"></span><small>${LHW_UZ.scoring}</small></div>`
           : `<button class="btn btn-block" data-lhw="page-retry">${LHW_UZ.retry}</button>`;
     return `<section class="card spk-card">
-        <p class="pl-kicker" style="color:#8a5a00">Mock ${pg.n} · ${q.i} / ${pg.questions.length}</p>
-        <h1 class="spk-q">${esc(q.text)}</h1>
+        <p class="pl-kicker" style="color:#8a5a00">${esc(pg.name)} · ${q.i} / ${pg.questions.length}</p>
+        <h1 class="spk-q" style="white-space:pre-line">${esc(q.text)}</h1>
+        ${lhwExtras(q)}
         ${lhw.error ? `<p class="error">${esc(lhw.error)}</p>` : ''}
         ${control}
         <button class="btn btn-ghost btn-block" data-lhw="page-cancel" style="margin-top:8px">${LHW_UZ.cancel}</button>
@@ -12987,7 +13017,8 @@
           <button class="btn btn-lg btn-block" data-lhw="confirm" ${ai.tick ? '' : 'disabled'}>${LHW_UZ.confirm}</button>
         </section>`;
     } else {
-      const chips = !busy && d.next ? `<div class="ai-chips" style="margin-top:10px">${[d.next].map(n => `<button class="ai-chip" data-lhw-say="${esc(LHW_UZ.say(n))}">${esc(LHW_UZ.say(n))}</button>`).join('')}</div>` : '';
+      const next = lhwNext();
+      const chips = !busy && next ? `<div class="ai-chips" style="margin-top:10px"><button class="ai-chip" data-lhw-say="${esc(LHW_UZ.say(next))}">${esc(LHW_UZ.say(next))}</button></div>` : '';
       lesley = `<section class="ai-stage has-scene has-robot ${live ? 'is-live' : ''} is-${hw ? ai.phase : 'idle'} act-${ai.activity}">
           <div id="ai-face" class="ai-robot" data-persist="robot-${esc(who.id)}" role="img" aria-label="${esc(who.name)}"></div>
           <div class="ai-scene-top">
@@ -13011,27 +13042,30 @@
     const turns = hw && ai.turns.length ? `<section class="card ai-log"><div class="ch-list cx-msgs ai-msgs" id="ai-log" data-keep-scroll>${ai.turns.filter(t => t.who !== 'pics').map(t => `<div class="cx-row ${t.who === 'you' ? 'is-mine' : ''}">
         ${t.who === 'ai' ? `<img class="ch-av ai-av-face" src="${esc(who.thumb)}" alt="">` : ''}<div class="cx-col"><div class="cx-bubble">${esc(t.text)}</div></div></div>`).join('')}</div></section>` : '';
 
-    const rows = d.mocks.map(m => {
+    const row = m => {
       const can = m.state !== 'locked' && !live && !busy;
       const note = m.teacher ? LHW_UZ.teacher : LHW_UZ.state[m.state] || '';
-      const right = m.best !== null && m.best !== undefined ? `${m.best}/${d.max}` : m.state === 'locked' ? icon('lock') : '';
+      const right = m.best !== null && m.best !== undefined ? `${m.best}/${m.max}` : m.state === 'locked' ? icon('lock') : '';
       return `<div class="pl-unit is-${m.state === 'open' && m.attempts ? 'retake' : m.state}">
-          <span class="pl-unit-n">${m.n}</span>
-          <span class="pl-unit-t"><b>Mock ${m.n}${m.count ? ` · ${m.count} ta savol` : ''}</b><small>${esc(m.title)}${note ? ` · ${esc(note)}` : ''}${m.last ? ` · oxirgi ${m.last.score}/${d.max}` : ''}</small></span>
-          <span class="pl-unit-r">${right}${can ? ` <button class="btn btn-ghost btn-sm" data-lhw-page="${m.n}">${icon('mic')}</button>` : ''}</span></div>`;
-    }).join('');
+          <span class="pl-unit-n">${m.mock}</span>
+          <span class="pl-unit-t"><b>${esc(lhwName(m))}${m.count > 1 ? ` · ${m.count} ta savol` : ''}</b><small>${esc(m.title)}${note ? ` · ${esc(note)}` : ''}${m.last ? ` · oxirgi ${m.last.score}/${m.max}` : ''}</small></span>
+          <span class="pl-unit-r">${right}${can ? ` <button class="btn btn-ghost btn-sm" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.page)}">${icon('mic')}</button>` : ''}</span></div>`;
+    };
+    const parts = d.parts?.length ? d.parts : [{ part: d.mocks[0]?.part, total: d.mocks.length, passed: d.passed }];
+    const lists = parts.map(pt => `<section class="pl-block"><div class="pl-h"><h2>${LHW_UZ.list} · Part ${esc(pt.part)}</h2><span>${pt.passed} / ${pt.total}</span></div>
+        <div class="pl-units spk-list" style="padding:0">${d.mocks.filter(m => m.part === pt.part).map(row).join('')}</div></section>`).join('');
 
     return `${back}
-      <section class="pl-rule">${esc(LHW_UZ.rule(d.pass, d.max, d.mocks.length))}</section>
+      <section class="pl-rule">${esc(LHW_UZ.rule(parts.map(pt => pt.part), d.mocks.length))}</section>
       ${lhw.page ? lhwPageCard() : lesley}
       ${!lhw.page && lhw.error ? `<div class="alert alert-warn">${esc(lhw.error)}</div>` : ''}
       ${!lhw.page && ai.error && hw ? `<div class="alert alert-warn">${esc(ai.error)}</div>` : ''}
       ${lhwAttemptCard()}
       ${lhwResultCard()}
       ${turns}
-      <section class="pl-block"><div class="pl-h"><h2>${LHW_UZ.list}</h2><span>${d.passed} / ${d.mocks.length}</span></div>
-        <p class="muted" style="font-size:13px;padding:0 4px 6px">${icon('mic')} — ${esc(LHW_UZ.page)}. ${esc(LHW_UZ.pageHint)}</p>
-        <div class="pl-units spk-list" style="padding:0">${rows}</div></section>`;
+      <p class="muted" style="font-size:13px;padding:8px 4px 0">${icon('mic')} — ${esc(LHW_UZ.page)}. ${esc(LHW_UZ.pageHint)}</p>
+      ${lists}
+      ${spk.zoom ? `<div class="spk-zoom" data-spk-unzoom role="dialog" aria-label="Rasm"><img data-authsrc="${esc(spk.zoom)}" alt=""><span>Yopish uchun bosing</span></div>` : ''}`;
   }
 
   root.addEventListener('change', event => {

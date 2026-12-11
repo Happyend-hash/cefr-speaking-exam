@@ -33,7 +33,7 @@ function usageToday(user) {
   const day = today();
   return user.assistantUsage?.day === day ? user.assistantUsage.sessions || 0 : 0;
 }
-/** Homework sessions with Lesley today (A2 mocks, 2026-12-11): counted apart from chats. */
+/** Homework sessions with Lesley today (speaking mocks, 2026-12-11): counted apart from chats. */
 function homeworkToday(user) {
   return user.assistantUsage?.day === today() ? user.assistantUsage.homework || 0 : 0;
 }
@@ -82,10 +82,10 @@ router.post('/session', async (req, res, next) => {
     const homework = req.body?.mode === 'homework';
     const hwUsed = homeworkToday(user);
     if (homework) {
-      // Lesley checks A2 speaking homework: only for students whose study plan has her mocks.
+      // Lesley checks speaking homework (A2, B1, B2): only for students whose study plan has her mocks.
       const student = await linkedCourseStudent(user._id);
       if (!student || !(await isPilot(student)) || !usesLesley(student.level)) {
-        throw new APIError('Lesley bilan speaking vazifasi hozircha faqat A2 o‘quv rejasi uchun', 403, 'no_homework');
+        throw new APIError('Lesley bilan speaking vazifasi faqat A2, B1 va B2 o‘quv rejasi uchun', 403, 'no_homework');
       }
       if (!isStaff(user) && hwUsed >= HOMEWORK_DAILY_SESSIONS) {
         throw new APIError(`Bugun Lesley bilan ${HOMEWORK_DAILY_SESSIONS} marta topshirdingiz. Ertaga davom eting yoki javoblarni sahifada yozib yuboring.`, 429, 'daily_limit');

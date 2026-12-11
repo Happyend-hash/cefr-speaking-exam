@@ -10,17 +10,17 @@ import { PASS } from '../content/studyPlan.js';
  * recording on the site and scored at once by a cheap model. A question
  * passes at 4 (out of 5; 6 for Part 3); the next one opens only then.
  *
- *   B1: Part 1.2 × 25, Part 2 × 10      B2: Part 2 × 15, Part 3 × 10
- *   (A2 is checked by Lesley in 20 mocks since 2026-12-11: services/LesleyMocks.js)
+ *   Was B1: Part 1.2 × 25, Part 2 × 10; B2: Part 2 × 15, Part 3 × 10.
+ *   Since 2026-12-11 A2, B1 and B2 are checked by Lesley in mocks instead
+ *   (services/LesleyMocks.js), so no level uses this bank now. The engine and
+ *   the examiner (scoreAnswer) stay: Lesley's mocks are scored by it.
  *
  * Each part is its own track. Lesson N of a track = mock N's questions of that
  * part, due on day N of the level.
  */
 
 export const BANK = {
-  // A2 moved to Lesley's mocks on 2026-12-11 (services/LesleyMocks.js): 20 mocks checked by Lesley.
-  B1: [{ part: '1.2', count: 25 }, { part: '2', count: 10 }],
-  B2: [{ part: '2', count: 15 }, { part: '3', count: 10 }]
+  // A2, B1 and B2 moved to Lesley's mocks on 2026-12-11 (services/LesleyMocks.js).
 };
 // The same 80% as every other homework (2026-12-06): the points a part needs,
 // e.g. 4 of 5, 5 of 6. Was a flat 4 points.
@@ -62,8 +62,7 @@ export async function speakingMocks() {
 export const forgetMocks = () => { cache = { at: 0, mocks: null }; };
 
 /** The level's tracks: [{ part, name, max, items: [{ key, seq, lesson, mockTitle, text, … }] }]. */
-export async function bankFor(level, list = null) {
-  const config = BANK[level] || [];
+export async function bankFor(level, list = null, config = BANK[level] || []) {
   if (!config.length) return [];
   const all = list || await speakingMocks();
   return config.map(cfg => {

@@ -13,7 +13,7 @@ import { grammarUnitsOf, grammarItems, markGrammar, videoUrl } from '../services
 import { kinoPartsOf, kinoItems, markLine, markPart, lineHint, lineWords, kinoDoneIds, KINO_PASS } from '../services/Kino.js';
 import { GRAMMAR_PASS } from '../content/studyPlan.js';
 import mongoose from 'mongoose';
-import { usesLesley, lesleyMocksFor, mockStates, mockScore, passes, publicMock, scoringItem, MOCK_PASS, MOCK_MAX, MOCK_PASS_PCT, ATTEMPT_HOURS } from '../services/LesleyMocks.js';
+import { usesLesley, lesleyMocksFor, mockStates, mockScore, passes, passMark, publicMock, scoringItem, attemptsOf, mockName, questionExtras, MOCK_PASS, MOCK_MAX, MOCK_PASS_PCT, ATTEMPT_HOURS } from '../services/LesleyMocks.js';
 
 /**
  * The student's study-plan dashboard ("Mening rejam", 2026-12-01).
@@ -420,18 +420,21 @@ router.post('/speaking/:key', audioUpload.single('audio'), async (req, res, next
   } catch (error) { next(error); }
 });
 
-// ------------------------------------------------------------ Lesley's mocks (A2)
+// ------------------------------------------------------- Lesley's mocks (A2, B1, B2)
 
 /**
- * A2 speaking homework with Lesley (2026-12-11, services/LesleyMocks.js): 20
- * mocks, answers recorded and scored here, 3 out of 5 opens the next mock.
+ * Speaking homework with Lesley (2026-12-11, services/LesleyMocks.js): the
+ * level's mocks in order (A2: Part 1.1 ×20; B1: Part 1.2, then Part 2 ×10;
+ * B2: the rest of Part 2, then Part 3 ×10), answers recorded and scored here,
+ * 60% of the part's maximum (3 of 5) opens the next mock. :n is the mock's
+ * place in the level's list.
  * Lesley (AI Ustoz, homework mode) calls these through the browser; the page
  * calls the same ones when a student records without her.
  */
 async function lesleyFor(req) {
   const student = await linkedCourseStudent(req.user.id);
   if (!student || !(await isPilot(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
-  if (!usesLesley(student.level)) throw new APIError('Lesley bilan speaking vazifasi hozircha faqat A2 darajasi uchun', 400);
+  if (!usesLesley(student.level)) throw new APIError('Lesley bilan speaking vazifasi bu daraja uchun hali yo‘q', 400);
   const mocks = mockStates(student, await lesleyMocksFor(student.level));
   return { student, mocks, today: dayOf() };
 }
@@ -450,7 +453,7 @@ function mockOf(mocks, value) {
 
 function attemptOf(student, m, id) {
   const a = (student.speakingMocks || []).find(x => String(x._id) === String(id || ''));
-  if (!a || a.level !== student.level || a.mock !== m.n) throw new APIError('Bu urinish topilmadi — mockni qaytadan boshlang', 404, 'no_attempt');
+  if (!a || !attemptsOf(student, m).some(x => String(x._id) === String(a._id))) throw new APIError('Bu urinish topilmadi — mockni qaytadan boshlang', 404, 'no_attempt');
   if (a.finishedAt) throw new APIError('Bu urinish allaqachon yakunlangan — mockni qaytadan boshlang', 400, 'finished');
   if (Date.now() - new Date(a.startedAt).getTime() > ATTEMPT_HOURS * 3600e3) throw new APIError('Urinish vaqti tugadi — mockni qaytadan boshlang', 400, 'expired');
   return a;
@@ -464,6 +467,10 @@ router.get('/lesley', async (req, res, next) => {
       success: true,
       data: {
         level: student.level, pass: MOCK_PASS, max: MOCK_MAX, passPct: MOCK_PASS_PCT,
+        parts: [...new Set(mocks.map(m => m.part))].map(part => {
+          const list = mocks.filter(m => m.part === part);
+          return { part, total: list.length, passed: list.filter(m => m.passed).length, max: list[0].max, pass: passMark(list[0].max) };
+        }),
         usedToday: answersToday(student, today), limit: DAILY_ANSWER_LIMIT,
         next: next ? next.n : null, passed: mocks.filter(m => m.passed).length,
         mocks: mocks.map(publicMock)
@@ -478,19 +485,19 @@ router.post('/lesley/:n/start', async (req, res, next) => {
     const { student, mocks } = await lesleyFor(req);
     const m = mockOf(mocks, req.params.n);
     if (m.state === 'locked') {
-      const before = mocks.find(x => x.n === m.n - 1);
-      throw new APIError(`Mock ${m.n} hali yopiq: avval Mock ${before?.n ?? m.n - 1} ni kamida ${MOCK_PASS}/${MOCK_MAX} bilan topshiring`, 403, 'locked');
+      const first = mocks.find(x => x.n < m.n && !x.passed) || mocks[0];
+      throw new APIError(`${mockName(m)} hali yopiq: avval ${mockName(first)} ni kamida ${passMark(first.max)}/${first.max} bilan topshiring`, 403, 'locked');
     }
     const id = new mongoose.Types.ObjectId();
     await CourseStudent.updateOne({ _id: student._id }, {
-      $push: { speakingMocks: { _id: id, level: student.level, mock: m.n, title: m.title, by: req.body?.by === 'page' ? 'page' : 'lesley', startedAt: new Date(), answers: [] } }
+      $push: { speakingMocks: { _id: id, level: student.level, part: m.part, mock: m.mock, title: m.title, by: req.body?.by === 'page' ? 'page' : 'lesley', startedAt: new Date(), answers: [] } }
     });
     res.json({
       success: true,
       data: {
-        attempt: String(id), n: m.n, title: m.title, part: m.part, max: MOCK_MAX, pass: MOCK_PASS,
+        attempt: String(id), n: m.n, part: m.part, mock: m.mock, name: mockName(m), title: m.title, max: m.max, pass: passMark(m.max),
         alreadyPassed: m.passed, best: m.best,
-        questions: m.questions.map(q => ({ i: q.i, text: q.text, prepTime: q.prepTime, answerTime: q.answerTime }))
+        questions: m.questions.map(q => ({ i: q.i, text: q.text, prepTime: q.prepTime, answerTime: q.answerTime, ...questionExtras(m, q) }))
       }
     });
   } catch (error) { next(error); }
@@ -517,7 +524,7 @@ router.post('/lesley/:n/answer', audioUpload.single('audio'), async (req, res, n
     let audioKey = null;
     try {
       ({ audioKey } = await AudioStorageService.store(req.file.buffer, {
-        filename: `lesley-${student._id}-m${m.n}-q${q.i}.${ext}`,
+        filename: `lesley-${student._id}-p${m.part}-m${m.mock}-q${q.i}.${ext}`,
         contentType, studentId: req.user.id, resultId: `lesley-${a._id}`, taskNumber: q.i
       }));
     } catch (error) { console.warn('Lesley answer audio not stored:', error.message); }
@@ -560,13 +567,13 @@ router.post('/lesley/:n/finish', async (req, res, next) => {
     if (missing.length) throw new APIError(`Hali javob berilmagan savollar: ${missing.join(', ')}`, 400, 'unanswered');
     const answers = m.questions.map(q => a.answers.find(x => x.i === q.i));
     const score = mockScore(answers);
-    const passed = passes(score);
+    const passed = passes(score, m.max);
     await CourseStudent.updateOne({ _id: student._id, 'speakingMocks._id': a._id }, {
       $set: { 'speakingMocks.$.finishedAt': new Date(), 'speakingMocks.$.score': score, 'speakingMocks.$.passed': passed, 'speakingMocks.$.date': today }
     });
 
     // Recordings: only this newest attempt of the mock keeps its audio; earlier attempts' recordings are deleted.
-    const older = (student.speakingMocks || []).filter(x => x.level === student.level && x.mock === m.n && String(x._id) !== String(a._id)
+    const older = attemptsOf(student, m).filter(x => String(x._id) !== String(a._id)
       && (x.answers || []).some(y => y.audioKey));
     if (older.length) {
       older.flatMap(x => x.answers.map(y => y.audioKey).filter(Boolean)).forEach(k => AudioStorageService.delete(k).catch(() => {}));
@@ -579,9 +586,9 @@ router.post('/lesley/:n/finish', async (req, res, next) => {
     res.json({
       success: true,
       data: {
-        n: m.n, score, max: MOCK_MAX, pass: MOCK_PASS, passed, best: Math.max(score, m.best ?? 0), wasPassed: m.passed,
+        n: m.n, part: m.part, mock: m.mock, name: mockName(m), score, max: m.max, pass: passMark(m.max), passed, best: Math.max(score, m.best ?? 0), wasPassed: m.passed,
         answers: answers.map(x => ({ i: x.i, band: x.band, feedback: x.feedback, tip: x.tip })),
-        next: nextMock ? { n: nextMock.n, open: nowPassed } : null, lastMock: !nextMock
+        next: nextMock ? { n: nextMock.n, part: nextMock.part, mock: nextMock.mock, name: mockName(nextMock), open: nowPassed } : null, lastMock: !nextMock
       }
     });
   } catch (error) { next(error); }

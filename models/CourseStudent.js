@@ -185,8 +185,9 @@ const planTestSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 /**
- * A2 speaking homework with Lesley (2026-12-11, services/LesleyMocks.js): one
- * attempt at one mock, with each recorded answer and its score. `by` is
+ * Speaking homework with Lesley (2026-12-11, services/LesleyMocks.js): one
+ * attempt at one mock, with each recorded answer and its score. The mock is
+ * { part, mock }: Part 1.2 of Speaking Mock 3 is part '1.2', mock 3. `by` is
  * 'lesley' (the live AI teacher) or 'page' (recorded on the page without her).
  */
 const lesleyAnswerSchema = new mongoose.Schema({
@@ -203,12 +204,13 @@ const lesleyAnswerSchema = new mongoose.Schema({
 }, { _id: false });
 const speakingMockSchema = new mongoose.Schema({
   level: { type: String, validate: LEVEL_CHECK, required: true },
+  part: { type: String, default: '1.1' },               // the speaking part: 1.1 (A2), 1.2 and 2 (B1), 2 and 3 (B2)
   mock: { type: Number, required: true, min: 1 },
   title: { type: String, default: '' },
   by: { type: String, enum: ['lesley', 'page'], default: 'lesley' },
   startedAt: { type: Date, default: Date.now },
   finishedAt: { type: Date, default: null },
-  score: { type: Number, default: null },             // average band of the answers, out of 5
+  score: { type: Number, default: null },             // average band of the answers, out of the part's maximum (5; Part 3: 6)
   passed: { type: Boolean, default: false },
   date: { type: String, default: null },              // Tashkent day it was finished
   answers: [lesleyAnswerSchema]
