@@ -8,6 +8,8 @@ import { fileURLToPath } from 'url';
  * student types each word in its own blank; then the sentence is shown word by word with its
  * pronunciation, word type and sentence part. Finishing all lessons of a level reaches it.
  * Content: content/typing/<LEVEL>.json, made from hand-written sources by typing/build.py.
+ * Each student plays only their own level (Jamshid, 2026-12-11: "A1 level should only get A1, and
+ * A2 for A2"); the teacher sees every level.
  */
 
 export const TYPING_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -54,9 +56,18 @@ export function lessonList(level, rows = []) {
   });
 }
 
-/** Every level: how many lessons are done, and the highest level the student has finished. */
-export function levelSummary(rows = []) {
-  const levels = TYPING_LEVELS.map(level => {
+/**
+ * The levels a student may play: only their own level (none when it is unknown or has no game,
+ * e.g. C2). Staff (the teacher) see every level, to check the content.
+ */
+export function levelsFor({ staff = false, level = '' } = {}) {
+  if (staff) return [...TYPING_LEVELS];
+  return TYPING_LEVELS.includes(level) ? [level] : [];
+}
+
+/** The given levels: how many lessons are done, and the highest level the student has finished. */
+export function levelSummary(rows = [], shown = TYPING_LEVELS) {
+  const levels = TYPING_LEVELS.filter(l => shown.includes(l)).map(level => {
     const data = typingLevel(level);
     const total = data ? data.lessons.length : 0;
     const done = rows.filter(r => r.level === level && r.doneAt).length;
@@ -67,4 +78,4 @@ export function levelSummary(rows = []) {
   return { levels, reached };
 }
 
-export default { TYPING_LEVELS, typingLevel, typingWord, markTyped, sentencePoints, lessonList, levelSummary };
+export default { TYPING_LEVELS, levelsFor, typingLevel, typingWord, markTyped, sentencePoints, lessonList, levelSummary };

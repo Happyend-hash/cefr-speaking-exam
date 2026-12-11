@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { typingLevel, markTyped, typingWord, sentencePoints, lessonList, levelSummary } from '../services/Typing.js';
+import { typingLevel, markTyped, typingWord, sentencePoints, lessonList, levelSummary, levelsFor } from '../services/Typing.js';
 
 test('A1 has 36 lessons of 20 sentences, every word in exactly one chunk, no sentence twice', () => {
   const a1 = typingLevel('A1');
@@ -60,4 +60,24 @@ test('a sentence is voiced once and then read from the kept file', async () => {
   assert.equal(calls, 1);
   assert.equal(fs.readdirSync(dir).length, 1);
   delete process.env.AZURE_SPEECH_KEY; delete process.env.AZURE_SPEECH_REGION; delete process.env.TYPING_AUDIO_DIR;
+});
+
+test('each student plays only their own level; the teacher sees every level (2026-12-11)', () => {
+  assert.deepEqual(levelsFor({ level: 'A1' }), ['A1']);
+  assert.deepEqual(levelsFor({ level: 'A2' }), ['A2']);
+  assert.deepEqual(levelsFor({ level: 'C2' }), []);
+  assert.deepEqual(levelsFor({ level: '' }), []);
+  assert.deepEqual(levelsFor({ staff: true }), ['A1', 'A2', 'B1', 'B2', 'C1']);
+  const rows = Array.from({ length: 36 }, (_, i) => ({ level: 'A1', lesson: i + 1, doneAt: new Date(), best: 100 }));
+  const a2 = levelSummary(rows, levelsFor({ level: 'A2' }));
+  assert.deepEqual(a2.levels.map(l => l.level), ['A2']);
+  assert.equal(a2.reached, null);
+  assert.deepEqual(levelSummary(rows, ['A1']).levels.map(l => [l.level, l.ready, l.finished]), [['A1', true, true]]);
+});
+
+test('every level route of the game checks the student\'s own level', () => {
+  const src = fs.readFileSync(new URL('../routes/typing.js', import.meta.url), 'utf8');
+  const routes = src.match(/router\.(get|post)\('\/(level|audio)\/[^']*'/g);
+  assert.equal(routes.length, 4);
+  assert.equal((src.match(/levelOf\(acc, req\.params\.level\)/g) || []).length, 4);
 });

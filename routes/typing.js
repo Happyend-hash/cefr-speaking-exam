@@ -3,26 +3,44 @@ import User from '../models/User.js';
 import TypingProgress from '../models/TypingProgress.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { isTestEmail } from '../services/StudyPlan.js';
-import { TYPING_LEVELS, typingLevel, lessonList, levelSummary, sentencePoints } from '../services/Typing.js';
+import { linkedCourseStudent } from '../services/CourseHomework.js';
+import { TYPING_LEVELS, levelsFor, typingLevel, lessonList, levelSummary, sentencePoints } from '../services/Typing.js';
 import { sentenceAudio, ttsEngine } from '../services/TypingAudio.js';
 
 /**
  * "Eshit va yoz" (Listen & Type). Only for the teacher's test profile until Jamshid opens it
  * (TYPING_ALL=1 opens it to every student).
+ *
+ * Each student plays only their own level (Jamshid, 2026-12-11): a course student's level is the
+ * one the teacher set (for the test profile, the level it is looking at); a website account that is
+ * no course student uses the level on its profile. Admins see every level.
  */
 const router = express.Router();
 
-async function allowed(req) {
-  if (process.env.TYPING_ALL === '1') return true;
-  const u = await User.findById(req.user.id).select('email role').lean();
-  return Boolean(u) && (u.role === 'admin' || await isTestEmail(u.email));
+async function access(req) {
+  const u = await User.findById(req.user.id).select('email role social.level').lean();
+  if (!u) return { allowed: false, levels: [] };
+  const staff = u.role === 'admin';
+  if (!(process.env.TYPING_ALL === '1' || staff || await isTestEmail(u.email))) return { allowed: false, levels: [] };
+  if (staff) return { allowed: true, own: null, levels: levelsFor({ staff: true }) };
+  const student = await linkedCourseStudent(req.user.id);
+  const own = student ? student.level : (u.social?.level || '');
+  return { allowed: true, own: own || null, levels: levelsFor({ level: own }) };
 }
 const guard = handler => async (req, res, next) => {
   try {
-    if (!(await allowed(req))) throw new APIError('Bu o‘yin hali siz uchun ochilmagan', 403);
-    await handler(req, res);
+    const acc = await access(req);
+    if (!acc.allowed) throw new APIError('Bu o‘yin hali siz uchun ochilmagan', 403);
+    await handler(req, res, acc);
   } catch (error) { next(error); }
 };
+/** The level asked for, when it is one this student may play. */
+function levelOf(acc, raw) {
+  const level = String(raw);
+  if (!TYPING_LEVELS.includes(level)) throw new APIError('Bunday daraja yo‘q', 404);
+  if (!acc.levels.includes(level)) throw new APIError('Bu daraja sizning darajangiz emas', 403);
+  return level;
+}
 const rowsOf = userId => TypingProgress.find({ user: userId }).lean();
 const lessonOf = (level, n) => {
   const data = typingLevel(level);
@@ -33,20 +51,20 @@ const lessonOf = (level, n) => {
 
 router.get('/me', async (req, res, next) => {
   try {
-    if (!(await allowed(req))) return res.json({ success: true, data: { allowed: false } });
-    res.json({ success: true, data: { allowed: true, voice: Boolean(ttsEngine()), ...levelSummary(await rowsOf(req.user.id)) } });
+    const acc = await access(req);
+    if (!acc.allowed) return res.json({ success: true, data: { allowed: false } });
+    res.json({ success: true, data: { allowed: true, own: acc.own, voice: Boolean(ttsEngine()), ...levelSummary(await rowsOf(req.user.id), acc.levels) } });
   } catch (error) { next(error); }
 });
 
-router.get('/level/:level', guard(async (req, res) => {
-  const level = String(req.params.level);
-  if (!TYPING_LEVELS.includes(level)) throw new APIError('Bunday daraja yo‘q', 404);
+router.get('/level/:level', guard(async (req, res, acc) => {
+  const level = levelOf(acc, req.params.level);
   const rows = await rowsOf(req.user.id);
-  res.json({ success: true, data: { level, lessons: lessonList(level, rows), ...levelSummary(rows) } });
+  res.json({ success: true, data: { level, own: acc.own, lessons: lessonList(level, rows), ...levelSummary(rows, acc.levels) } });
 }));
 
-router.get('/level/:level/:n', guard(async (req, res) => {
-  const level = String(req.params.level);
+router.get('/level/:level/:n', guard(async (req, res, acc) => {
+  const level = levelOf(acc, req.params.level);
   const list = lessonList(level, await rowsOf(req.user.id));
   const item = list.find(l => l.n === Number(req.params.n));
   if (!item) throw new APIError('Bu dars topilmadi', 404);
@@ -59,8 +77,8 @@ router.get('/level/:level/:n', guard(async (req, res) => {
  * A finished run: for each sentence whether it was right at the first check, and whether a hint or
  * the answer was used. The score is worked out here (100 a sentence right at once, +20 for each in a row).
  */
-router.post('/level/:level/:n/finish', guard(async (req, res) => {
-  const level = String(req.params.level);
+router.post('/level/:level/:n/finish', guard(async (req, res, acc) => {
+  const level = levelOf(acc, req.params.level);
   const lesson = lessonOf(level, req.params.n);
   const runs = Array.isArray(req.body?.sentences) ? req.body.sentences.slice(0, lesson.sentences.length) : [];
   if (runs.length !== lesson.sentences.length) throw new APIError('Darsning hamma gaplarini tugating', 400);
@@ -84,14 +102,14 @@ router.post('/level/:level/:n/finish', guard(async (req, res) => {
     { upsert: true, new: true }
   ).lean();
   const rows = await rowsOf(req.user.id);
-  const summary = levelSummary(rows);
+  const summary = levelSummary(rows, acc.levels);
   const levelDone = summary.levels.find(l => l.level === level);
   res.json({ success: true, data: { score, best: row.best, bestStreak, firstTry, total: lesson.sentences.length, newBest: better && Boolean(old), levelFinished: levelDone.finished, reached: summary.reached, levels: summary.levels } });
 }));
 
 /** One sentence read aloud (mp3). 204 when no voice service is set: the page then uses the browser's voice. */
-router.get('/audio/:level/:n/:i', guard(async (req, res) => {
-  const lesson = lessonOf(String(req.params.level), req.params.n);
+router.get('/audio/:level/:n/:i', guard(async (req, res, acc) => {
+  const lesson = lessonOf(levelOf(acc, req.params.level), req.params.n);
   const s = lesson.sentences[Number(req.params.i)];
   if (!s) throw new APIError('Bu gap topilmadi', 404);
   let mp3 = null;

@@ -7125,7 +7125,7 @@
       ? `<button class="btn" data-gm="vr">${GM_UZ.vrHostBtn}</button>`
       : `<button class="btn" data-gm="vr">${GM_UZ.vrJoinTile}</button>`;
     tyLoadMe();
-    const typingCard = ty.me?.allowed ? card('is-green', 'pen', 'Eshit va yoz', 'Gapni tinglang va so‘zma-so‘z yozing: har bir darajada 36 dars, 720 gap. Barcha darslarni tugatsangiz, shu darajaga erishasiz.', null, `<button class="btn" data-ty-open="1">Boshlash</button>`) : '';
+    const typingCard = ty.me?.allowed ? card('is-green', 'pen', 'Eshit va yoz', `Gapni tinglang va so‘zma-so‘z yozing: ${ty.me.own ? `${ty.me.own} darajangizdagi` : 'darajangizdagi'} 36 dars, 720 gap. Barcha darslarni tugatsangiz, shu darajaga erishasiz.`, null, `<button class="btn" data-ty-open="1">Boshlash</button>`) : '';
     return `
       ${typingCard}
       ${card('is-indigo', 'flag', GM_UZ.vrTitle, GM_UZ.vrBody, 'vocab-race', vrButton)}
@@ -11519,6 +11519,8 @@
   // shows its words with pronunciation, word type and sentence part. 100 points a sentence right at
   // once, +20 for each one in a row. Finishing every lesson of a level reaches that level.
   // The whole game draws into one persisted node (#ty), so a redraw of the page never touches it.
+  // Each student sees only their own level (2026-12-11, Jamshid); with one ready level the game opens
+  // straight on its lessons. Admins still choose any level.
 
   const TY_ROLE = {
     S: ['Ega', 'Subject', 'r-s'], V: ['Kesim', 'Verb', 'r-v'], O: ['To‘ldiruvchi', 'Object', 'r-o'],
@@ -11635,7 +11637,13 @@
   function tyLoadMe(force = false) {
     if (!state.user || state.user.role === 'teacher' || ty.meLoading || (ty.me && !force)) return;
     ty.meLoading = true;
-    api('/typing/me').then(d => { ty.me = d; if (state.screen === 'speak' || state.screen === 'typing') render(); })
+    api('/typing/me').then(d => {
+      ty.me = d;
+      // The game is open on a level that is no longer the student's (the test profile switched level): back to theirs.
+      if (state.screen === 'typing' && ty.view === 'lessons' && !(d.levels || []).some(l => l.level === ty.level)) Object.assign(ty, { view: 'levels', level: null, list: null, msg: '' });
+      if (state.screen === 'typing' && ty.view === 'levels') tyDraw();
+      if (state.screen === 'speak' || state.screen === 'typing') render();
+    })
       .catch(() => { ty.me = { allowed: false }; }).finally(() => { ty.meLoading = false; });
   }
 
@@ -11663,8 +11671,12 @@
 
   const tyFocus = () => ty.el?.querySelector('.ty-ghost')?.focus({ preventScroll: true });
 
+  /** The student's one level, when the game shows only that one and it has lessons. */
+  const tyOnlyLevel = () => (ty.me?.allowed && ty.me.levels?.length === 1 && ty.me.levels[0].ready ? ty.me.levels[0].level : null);
+
   function tyDraw() {
     if (!ty.el) return;
+    if (ty.view === 'levels' && tyOnlyLevel()) { tyOpenLevel(tyOnlyLevel()); return; }
     if (ty.view === 'levels') ty.el.innerHTML = tyLevelsView();
     else if (ty.view === 'lessons') ty.el.innerHTML = tyLessonsView();
     else if (ty.view === 'summary') ty.el.innerHTML = tySummaryView();
@@ -11677,6 +11689,12 @@
     const me = ty.me;
     if (!me) return '<div class="center-note"><span class="spinner"></span></div>';
     if (!me.allowed) return `<section class="card"><p>${esc('Bu o‘yin hali siz uchun ochilmagan.')}</p></section>`;
+    if (!me.levels?.length) {
+      return `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>
+      <header class="ty-head"><h1>Eshit va yoz</h1></header>
+      <section class="card"><p>${esc(me.own ? `${me.own} darajasi uchun bu o‘yin hali yo‘q.` : 'Darajangiz hali belgilanmagan. Ustozingizdan darajangizni belgilashni so‘rang.')}</p></section>`;
+    }
+    const single = me.levels.length === 1;
     const cards = me.levels.map(l => `<button class="ty-level ${l.ready ? '' : 'is-soon'} ${l.finished ? 'is-done' : ''}" ${l.ready ? `data-ty-level="${l.level}"` : 'disabled'}>
         <span class="ty-level-name">${l.level}</span>
         <span class="ty-level-meta">${l.ready ? `${l.total} dars · ${l.total * 20} gap` : 'Tez orada'}</span>
@@ -11684,7 +11702,7 @@
       </button>`).join('');
     return `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>
       <header class="ty-head"><h1>Eshit va yoz</h1>
-        <p class="muted">Gapni tinglang va har bir so‘zni yozing. Bosh harflar yordam beradi. Darajani tanlang — barcha darslarni tugatsangiz, shu darajaga erishasiz.</p>
+        <p class="muted">Gapni tinglang va har bir so‘zni yozing. Bosh harflar yordam beradi. ${single ? `Sizning darajangiz: ${esc(me.levels[0].level)}. Bu daraja uchun darslar tez orada qo‘shiladi.` : 'Darajani tanlang — barcha darslarni tugatsangiz, shu darajaga erishasiz.'}</p>
         ${me.reached ? `<p class="ty-reached">🏅 Sizning darajangiz: <b>${me.reached}</b></p>` : ''}</header>
       <div class="ty-levels">${cards}</div>`;
   }
@@ -11692,7 +11710,7 @@
   async function tyOpenLevel(level) {
     Object.assign(ty, { view: 'lessons', level, list: null });
     tyDraw();
-    try { const d = await api(`/typing/level/${level}`); ty.list = d.lessons; ty.me = { ...(ty.me || {}), allowed: true, levels: d.levels, reached: d.reached }; }
+    try { const d = await api(`/typing/level/${level}`); ty.list = d.lessons; ty.me = { ...(ty.me || {}), allowed: true, own: d.own, levels: d.levels, reached: d.reached }; }
     catch (error) { ty.msg = error.message; }
     tyDraw();
   }
@@ -11704,7 +11722,7 @@
         <span class="ty-lesson-t">${esc(l.title)}<small>${esc(l.en)}</small></span>
         <span class="ty-lesson-r">${l.done ? `✓ ${l.best}` : l.open ? '▶' : icon('lock')}</span>
       </button>`).join('');
-    return `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>
+    return `${tyOnlyLevel() ? `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>` : `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>`}
       <header class="ty-head"><h1>${esc(ty.level)} · Eshit va yoz</h1>
         <p class="muted">${lv ? `${lv.done} / ${lv.total} dars tugatildi` : ''}${ty.msg ? ` · ${esc(ty.msg)}` : ''}</p></header>
       ${ty.list ? `<div class="ty-lessons">${tiles}</div>` : '<div class="center-note"><span class="spinner"></span></div>'}`;
