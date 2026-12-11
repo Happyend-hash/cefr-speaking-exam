@@ -24,5 +24,6 @@ EXPOSE 5000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
   CMD node -e "require('http').get('http://localhost:5000/api/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"
 
-# Start application
-CMD ["npm", "start"]
+# Start application. node itself, not npm: Railway's stop signal (SIGTERM) then reaches the
+# server directly, which stops cleanly (see server.js) instead of being reported as a crash.
+CMD ["node", "server.js"]
