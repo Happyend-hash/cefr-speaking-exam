@@ -107,6 +107,7 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { authenticate } from './middleware/auth.js';
 import { requireVerifiedEmail } from './middleware/verifiedEmail.js';
 import { deleteAccount } from './services/AccountDeletion.js';
+import { vocabRace } from './services/GameRooms.js';
 
 dotenv.config();
 
@@ -553,7 +554,7 @@ const databaseName = (() => {
   }
 })();
 
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`
 ╔════════════════════════════════════════════╗
 ║   CEFR Speaking Exam Platform              ║
@@ -571,5 +572,29 @@ app.listen(PORT, '0.0.0.0', () => {
     `  does not match ${PORT}. Settings → Networking → domain → Target port.\n`
   );
 });
+
+/*
+ * A clean stop (2026-12-11). Railway stops the old copy of the server with SIGTERM whenever a
+ * new version goes live. There was no handler, so the process was killed in the middle of its
+ * work and ended with an error code, and students in the middle of a vocabulary test lost it.
+ * Now: the test clocks stop (the tests are kept in the database and the new copy carries them
+ * on), no new requests are taken, and the process ends normally a moment later.
+ */
+let stopping = false;
+function stop(signal) {
+  if (stopping) return;
+  stopping = true;
+  console.log(`${signal}: stopping — vocabulary tests are handed to the new server`);
+  vocabRace.freeze();
+  server.close();
+  // Live streams (games, chat) keep connections open: do not wait for them. A short pause lets
+  // the last progress writes reach the database first.
+  setTimeout(() => {
+    mongoose.connection.close(false).catch(() => {}).finally(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  }, 1500).unref();
+}
+process.on('SIGTERM', () => stop('SIGTERM'));
+process.on('SIGINT', () => stop('SIGINT'));
 
 export default app;

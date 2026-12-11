@@ -6,6 +6,7 @@ import { saveHomeworkResult } from './CourseHomework.js';
 import { recordAnswer } from './VocabMistakes.js';
 import { voiceHub } from './VoiceRooms.js';
 import { award } from './Games.js';
+import { vocabRunStore, ownsRun } from './VocabRuns.js';
 
 /**
  * The one instance of each game for this server, wired to the points store.
@@ -41,7 +42,13 @@ export const taboo = new TabooGame({
 export const vocabRace = new VocabRaceHub({
   // "Uyga vazifani topshirish": the result goes straight into the course
   // student's vocabulary units (see services/CourseHomework.js).
-  onHomework: ({ homework }) => saveHomeworkResult(homework),
+  // A test another server process took over after a restart is saved there, not here (2026-12-11).
+  onHomework: async ({ userId, homework, code }) => {
+    if (!(await ownsRun(userId, code))) throw new Error('Test boshqa serverda davom etmoqda');
+    return saveHomeworkResult(homework);
+  },
+  // Solo tests are kept in the database while they run, so a restart does not lose them (services/VocabRuns.js).
+  store: vocabRunStore,
   // "Xatolarim": every wrong answer is kept for the student to revise.
   // Learning a word there no longer raises homework results (2026-12-01).
   onAnswer: answer => recordAnswer(answer),

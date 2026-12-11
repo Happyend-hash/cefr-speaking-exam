@@ -8,6 +8,7 @@ import { badgeOf, BADGE_FIELDS } from '../services/Premium.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { linkedCourseStudent, homeworkView, homeworkPlan } from '../services/CourseHomework.js';
 import { mistakeSummary, mistakeList, reviewWords } from '../services/VocabMistakes.js';
+import { takeRun } from '../services/VocabRuns.js';
 
 /**
  * Games: Error Hunter, Word Duel and Taboo, and the games ranking.
@@ -37,6 +38,23 @@ const reply = (res, out) => {
   res.json({ success: true, data: out || {} });
 };
 const handle = fn => async (req, res, next) => { try { await fn(req, res); } catch (e) { next(e); } };
+
+/**
+ * The student's own vocabulary test after a server restart (2026-12-11): it was only in the old
+ * process's memory, so the next answer came back "poyga topilmadi" and the result was lost. Now
+ * it is kept in the database (services/VocabRuns.js) and brought back here, paused at the word
+ * it stopped at. True when a test was brought back.
+ */
+async function bringBackRun(userId) {
+  if (vocabRace.roomOfUser(userId)) return false;
+  try {
+    const snap = await takeRun(userId);
+    return Boolean(snap && vocabRace.restore(snap));
+  } catch (error) {
+    console.error('Vocabulary test: could not bring it back:', error.message);
+    return false;
+  }
+}
 
 // ------------------------------------------------------------- overview
 
@@ -131,6 +149,7 @@ router.get('/vocabrace/stream', handle(async (req, res) => {
     'X-Accel-Buffering': 'no'
   });
   res.flushHeaders?.();
+  await bringBackRun(req.user.id);
   vocabRace.connect(me, res);
   const heartbeat = setInterval(() => res.write(': ping\n\n'), 15000);
   req.on('close', () => { clearInterval(heartbeat); vocabRace.disconnect(me.id, res); });
@@ -184,17 +203,20 @@ router.post('/vocabrace/mistakes/review', handle(async (req, res) => {
 }));
 // A solo test waits while the student is away (2026-11-06): the app says so
 // when it goes to the background, and asks where it is when it comes back.
-router.post('/vocabrace/away', handle(async (req, res) => reply(res, vocabRace.away(req.user.id))));
-router.post('/vocabrace/resume', handle(async (req, res) => reply(res, vocabRace.resume(req.user.id))));
+router.post('/vocabrace/away', handle(async (req, res) => { await bringBackRun(req.user.id); reply(res, vocabRace.away(req.user.id)); }));
+router.post('/vocabrace/resume', handle(async (req, res) => { await bringBackRun(req.user.id); reply(res, vocabRace.resume(req.user.id)); }));
 router.post('/vocabrace/style', handle(async (req, res) => reply(res, vocabRace.setStyle(req.user.id, req.body?.style))));
 router.post('/vocabrace/join', handle(async (req, res) => {
   await player(req.user.id);
   reply(res, vocabRace.join(req.user.id, req.body?.code));
 }));
 router.post('/vocabrace/start', handle(async (req, res) => reply(res, vocabRace.start(req.user.id))));
-router.post('/vocabrace/answer', handle(async (req, res) =>
-  reply(res, vocabRace.answer(req.user.id, req.body?.i, req.body?.choice))));
+router.post('/vocabrace/answer', handle(async (req, res) => {
+  // Brought back after a restart: the word on the student's screen is asked again, so this answer counts.
+  if (await bringBackRun(req.user.id)) vocabRace.resume(req.user.id);
+  reply(res, vocabRace.answer(req.user.id, req.body?.i, req.body?.choice));
+}));
 router.post('/vocabrace/end', handle(async (req, res) => reply(res, vocabRace.end(req.user.id))));
-router.post('/vocabrace/leave', handle(async (req, res) => { vocabRace.leave(req.user.id); reply(res, { ok: true }); }));
+router.post('/vocabrace/leave', handle(async (req, res) => { await bringBackRun(req.user.id); vocabRace.leave(req.user.id); reply(res, { ok: true }); }));
 
 export default router;

@@ -61,9 +61,15 @@ export class VocabRaceHub {
     onFinish = () => {},
     onHomework = async () => {},
     // every answer of every player (for "Xatolarim": the words they got wrong)
-    onAnswer = () => {}
+    onAnswer = () => {},
+    // A solo test is also kept in the database while it runs (2026-12-11, services/VocabRuns.js):
+    // { start(snapshot), progress(userId, code, progress), end(userId, code) }. A restarted server
+    // brings it back with restore() instead of losing it. None in tests: memory only, as before.
+    store = null
   } = {}) {
-    Object.assign(this, { packs, now, setTimer, clearTimer, random, onFinish, onHomework, onAnswer });
+    Object.assign(this, { packs, now, setTimer, clearTimer, random, onFinish, onHomework, onAnswer, store });
+    // Set when this server process is shutting down (freeze()): no word is asked or settled any more.
+    this.frozen = false;
     this.clients = new Map(); // id -> { user, streams, dropTimer }
     this.rooms = new Map();   // code -> room
     // id -> the code of the room this person is in. Kept apart from `clients`
@@ -88,6 +94,81 @@ export class VocabRaceHub {
 
   pack(key) {
     return this.packs.find(p => p.key === key);
+  }
+
+  // ------------------------------------------------- kept across restarts
+
+  /** Writes to the database store, never waiting and never breaking the test if it fails. */
+  persist(fn) {
+    if (!this.store || this.frozen) return;
+    try { Promise.resolve(fn(this.store)).catch(() => {}); } catch { /* the test goes on in memory */ }
+  }
+
+  /** How far a solo player got: `cursor` is the next word to ask. */
+  runProgress(player, cursor = player.cursor) {
+    return {
+      cursor, score: player.score, correct: player.correct, streak: player.streak, best: player.best,
+      answered: player.answered || 0, missed: player.missed, results: player.results || []
+    };
+  }
+
+  /** Everything needed to bring a solo test back on another server process. */
+  runSnapshot(room, player) {
+    return {
+      userId: player.user.id, code: room.code, packKey: room.packKey, packTitle: room.packTitle, unitIds: room.unitIds,
+      style: room.style, homework: room.homework || null, review: Boolean(room.review), words: room.pool.length,
+      qs: player.qs, startedAt: room.startedAt, progress: this.runProgress(player)
+    };
+  }
+
+  /**
+   * A solo test this process did not start (the server restarted while it ran): it comes back
+   * paused at the word it stopped at, and goes on when the student is back (resume()).
+   * Returns the room, or null when it cannot be brought back.
+   */
+  restore(snap) {
+    if (this.frozen || !snap?.userId || !Array.isArray(snap.qs) || !snap.qs.length) return null;
+    const userId = String(snap.userId);
+    const current = this.roomOfUser(userId);
+    if (current && !current.over) return current;
+    if (this.rooms.has(snap.code)) return null;
+    const p = snap.progress || {};
+    const c = this.clients.get(userId);
+    const player = {
+      user: { id: userId, name: c?.user?.name, premium: c?.user?.premium, avatar: c?.user?.avatar },
+      qs: snap.qs, cursor: Math.min(Math.max(Number(p.cursor) || 0, 0), snap.qs.length),
+      score: p.score || 0, correct: p.correct || 0, streak: p.streak || 0, best: p.best || 0,
+      answered: p.answered || 0, missed: Array.isArray(p.missed) ? p.missed : [], results: Array.isArray(p.results) ? p.results : [],
+      finished: false, finishedAt: null, timer: null, askedAt: 0, idle: 0, paused: true
+    };
+    const room = {
+      homework: snap.homework || null, review: Boolean(snap.review), optionPool: null,
+      code: snap.code, hostId: null, solo: true, packKey: snap.packKey, packTitle: snap.packTitle || '',
+      unitIds: snap.unitIds || [], pool: { length: snap.words || snap.qs.length },
+      style: VOCAB_RACE_STYLES.includes(snap.style) ? snap.style : 'track',
+      players: new Map([[userId, player]]),
+      started: true, over: false, createdAt: this.now(), startedAt: snap.startedAt || this.now(), restored: true
+    };
+    this.rooms.set(room.code, room);
+    this.linkRoom(userId, room.code);
+    if (player.cursor >= player.qs.length) { this.finishPlayer(room, player); return room; }
+    player.giveUp = this.setTimer(() => { if (player.paused && !room.over && !this.frozen) this.finish(room); }, PAUSED_GIVE_UP_MS);
+    return room;
+  }
+
+  /**
+   * This server process is shutting down (2026-12-11): stop every clock so no word is marked
+   * wrong and no result is saved here any more. The tests stay in the database and the new
+   * process carries them on.
+   */
+  freeze() {
+    this.frozen = true;
+    for (const room of this.rooms.values()) {
+      for (const player of room.players.values()) {
+        if (player.timer) { this.clearTimer(player.timer); player.timer = null; }
+        if (player.giveUp) { this.clearTimer(player.giveUp); player.giveUp = null; }
+      }
+    }
   }
 
   // ---------------------------------------------------------- transport
@@ -239,6 +320,7 @@ export class VocabRaceHub {
     player.qs = this.buildQuestions(room);
     this.send(userId, 'start', { total: player.qs.length });
     this.ask(room, player, 0);
+    this.persist(store => store.start(this.runSnapshot(room, player)));
     return { ok: true, code, words: pool.length, style: room.style, question: this.questionView(player) };
   }
 
@@ -391,7 +473,7 @@ export class VocabRaceHub {
     player.cursor = next;
     if (player.timer) { this.clearTimer(player.timer); player.timer = null; }
     if (player.giveUp) this.clearTimer(player.giveUp);
-    player.giveUp = this.setTimer(() => { if (player.paused && !room.over) this.finish(room); }, PAUSED_GIVE_UP_MS);
+    player.giveUp = this.setTimer(() => { if (player.paused && !room.over && !this.frozen) this.finish(room); }, PAUSED_GIVE_UP_MS);
   }
 
   /** The student is back (or asked where they are): carry on from the waiting word. */
@@ -420,7 +502,7 @@ export class VocabRaceHub {
   }
 
   ask(room, player, i) {
-    if (room.over || player.finished) return;
+    if (room.over || player.finished || this.frozen) return;
     player.cursor = i;
     player.paused = false;
     player.askedAt = this.now();
@@ -431,7 +513,7 @@ export class VocabRaceHub {
   timeout(code, userId, i) {
     const room = this.rooms.get(code);
     const player = room?.players.get(String(userId));
-    if (!room || !player || player.cursor !== i || player.finished || player.paused) return;
+    if (!room || !player || player.cursor !== i || player.finished || player.paused || this.frozen) return;
     player.idle = (player.idle || 0) + 1;
     this.settle(room, player, null, QUESTION_MS);
   }
@@ -441,7 +523,8 @@ export class VocabRaceHub {
     const room = this.roomOfUser(userId);
     const player = room?.players.get(userId);
     if (!room || !player || player.finished) return { ok: false, reason: 'poyga topilmadi' };
-    if (player.paused) return { ok: false, reason: 'kech qoldingiz' };
+    // Shutting down: the student's screen catches up with the new server process (resume).
+    if (player.paused || this.frozen) return { ok: false, reason: 'kech qoldingiz' };
     if (Number(i) !== player.cursor) return { ok: false, reason: 'kech qoldingiz' };
     const ms = this.now() - player.askedAt;
     if (ms > QUESTION_MS + 500) return { ok: false, reason: 'vaqt tugadi' };
@@ -473,6 +556,7 @@ export class VocabRaceHub {
       player.missed.push({ word: q.word, uz: q.uz });
     }
     (player.results ||= []).push({ unitId: q.unitId, word: q.word, correct });
+    if (room.solo) this.persist(store => store.progress(player.user.id, room.code, this.runProgress(player, player.cursor + 1)));
     try {
       Promise.resolve(this.onAnswer({
         userId: player.user.id, packKey: room.packKey, packTitle: room.packTitle, unitId: q.unitId,
@@ -492,7 +576,7 @@ export class VocabRaceHub {
     });
 
     this.setTimer(() => {
-      if (room.over) return;
+      if (room.over || this.frozen) return;
       if (next >= player.qs.length) this.finishPlayer(room, player);
       else if (this.shouldPause(room, player)) this.pause(room, player, next);
       else this.ask(room, player, next);
@@ -536,7 +620,7 @@ export class VocabRaceHub {
     }
     if (homework) {
       // Saved by the route (CourseStudent); the student is told when it is in.
-      Promise.resolve(this.onHomework({ userId: player.user.id, homework }))
+      Promise.resolve(this.onHomework({ userId: player.user.id, homework, code: room.code }))
         .then(() => this.send(player.user.id, 'homework-saved', { ok: true, percent: homework.percent }))
         .catch(error => this.send(player.user.id, 'homework-saved', { ok: false, reason: error?.message || 'saqlanmadi' }));
     }
@@ -567,6 +651,8 @@ export class VocabRaceHub {
     // words) -- there's no one else's podium to show them, so skip 'over'
     // and let them stay on that recap instead of flashing to a 1-name podium.
     if (!room.solo) this.broadcast(room, 'over', this.roomSummary(room));
+    // Over: nothing to bring back after a restart.
+    if (room.solo) for (const id of room.players.keys()) this.persist(store => store.end(id, room.code));
     for (const id of room.players.keys()) {
       if (this.roomOf.get(id) === room.code) this.linkRoom(id, null);
     }
