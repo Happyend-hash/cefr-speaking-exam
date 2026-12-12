@@ -142,7 +142,7 @@ test('the study plan’s A2 speaking: Lesley’s mocks, today’s task, and the 
   assert.match(task.title, /Part 1\.1 · Mock 2/);
   assert.equal(p.speaking.lesley.nextName, 'Part 1.1 · Mock 2');
   assert.equal(p.speaking.lesley.list.length, 20);
-  const recent = recentActivity(st).filter(r => r.section === 'speaking');
+  const recent = recentActivity(st, { now: Date.parse('2026-12-11T09:00:00Z') }).filter(r => r.section === 'speaking');
   assert.equal(recent.length, 2);
   assert.match(recent[0].title, /Lesley · Part 1\.1 · Mock 2 · 2\.3\/5/);
   assert.equal(recent[0].passed, false);
