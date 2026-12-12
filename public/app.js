@@ -7003,16 +7003,16 @@
     vrHwHintAnytime: "Har bir unit bir marta topshiriladi — natija darhol ustozingizga yoziladi. Natijani oshirish uchun shanba va yakshanba kunlari har bir unitni haftada bir marta qayta topshirish mumkin. Yoki barcha unitlarni bir yo'la «Umumiy test» bilan topshiring: u haftada bir marta, topshirilmagan unitlarni to'ldiradi va topshirilganlarini faqat oshiradi.",
     // Weekend resubmission (Jamshid, 2026-12-12): Saturday and Sunday, each unit once that weekend; only a better score is kept.
     vrHwRetakeOpen: sunday => (sunday
-      ? "🔁 Qayta topshirish ochiq — bugun (yakshanba) oxirgi kun. Topshirilgan har bir unitni shu hafta bir marta qayta topshirib, natijani oshirishingiz mumkin. Faqat yaxshiroq natija yoziladi."
-      : "🔁 Qayta topshirish ochiq: bugun va ertaga (shanba, yakshanba). Topshirilgan har bir unitni shu hafta bir marta qayta topshirib, natijani oshirishingiz mumkin. Faqat yaxshiroq natija yoziladi."),
+      ? "🔁 Qayta topshirish ochiq — bugun (yakshanba) oxirgi kun. Topshirilgan har bir unitni shu hafta bir marta qayta topshirish mumkin. Yangi natija yoziladi — past bo'lsa ham."
+      : "🔁 Qayta topshirish ochiq: bugun va ertaga (shanba, yakshanba). Topshirilgan har bir unitni shu hafta bir marta qayta topshirish mumkin. Yangi natija yoziladi — past bo'lsa ham."),
     vrHwRetakeClosed: day => `🔁 Natijani oshirish: topshirilgan unitlarni shanba va yakshanba kunlari haftada bir marta qayta topshirish mumkin. Keyingisi: ${day.split('-').reverse().join('.')} (shanba).`,
     vrHwRetakeGo: 'Qayta topshirish',
     vrHwRetakeUsed: 'bu hafta qayta topshirildi',
     vrHwRetakeWeekend: 'shanba–yakshanba qayta',
     vrHwRetakeBeforeTitle: 'Qayta topshirish: haftada bir marta',
-    vrHwRetakeBeforeBody: p => `Bu unitni shu hafta faqat bir marta qayta topshirasiz. Yangi natija ${p}% dan yuqori bo'lsa — u yoziladi, past yoki teng bo'lsa — avvalgi ${p}% qoladi. Test o'rtasida internet uzilsa — ustozingizga ayting.`,
+    vrHwRetakeBeforeBody: p => `Bu unitni shu hafta faqat bir marta qayta topshirasiz. Yangi natija unitning natijasi bo'ladi — ${p}% dan past bo'lsa ham (avvalgi natija tarixda qoladi). So'zlarni takrorlab oling. Test o'rtasida internet uzilsa — ustozingizga ayting.`,
     vrHwRetakeRaised: (a, b) => `✓ Natijangiz oshdi: ${a}% → ${b}%. Ustozingizga yozildi.`,
-    vrHwRetakeKept: p => `Natija oshmadi — avvalgi ${p}% qoladi. Bu unitni keyingi shanba yana qayta topshirishingiz mumkin.`,
+    vrHwRetakeLower: (a, b) => `Natija pasaydi: ${a}% → ${b}%. Yangi natija ustozingizga yozildi. So'zlarni takrorlang — keyingi shanba yana qayta topshirishingiz mumkin.`,
     vrHwNoBook: "Ustozingiz hali darajangiz uchun kitob tanlamagan. Ustozingizga ayting.",
     vrHwGeneral: 'Umumiy test',
     vrHwGeneralDesc: n => `Barcha unitlardan ${n} ta so'z — yaxshiroq natija unitlarga yoziladi`,
@@ -7724,7 +7724,7 @@
         if (vr.hwResult) setTimeout(vrCheckHomeworkSaved, 10000);
         break;
       case 'homework-saved':
-        if (vr.hwResult) { vr.hwResult.saved = Boolean(data.ok); vr.hwResult.reason = data.reason || ''; vr.hwResult.raised = data.raised; vr.hwResult.kept = data.kept; }
+        if (vr.hwResult) { vr.hwResult.saved = Boolean(data.ok); vr.hwResult.reason = data.reason || ''; vr.hwResult.raised = data.raised; vr.hwResult.before = data.before; }
         if (data.ok) loadVocabHomework();
         break;
       case 'progress': {
@@ -8226,7 +8226,7 @@
     if (hw) {
       const status = hw.saved === null ? `<p class="muted"><span class="spinner"></span> ${esc(GM_UZ.vrHwSaving)}</p>`
         : hw.saved === 'unknown' ? `<p class="muted">${esc(GM_UZ.vrHwUnknown)}</p>`
-        : hw.saved && hw.retake && hw.raised === false ? `<p class="muted">${esc(GM_UZ.vrHwRetakeKept(hw.kept))}</p>`
+        : hw.saved && hw.retake && Number.isFinite(hw.before) && hw.percent < hw.before ? `<p class="muted">${esc(GM_UZ.vrHwRetakeLower(hw.before, hw.percent))}</p>`
         : hw.saved && hw.retake && hw.raised && Number.isFinite(vr.hwRun?.before) ? `<p class="vr-hw-saved">${esc(GM_UZ.vrHwRetakeRaised(vr.hwRun.before, hw.percent))}</p>`
         : hw.saved ? `<p class="vr-hw-saved">${esc(GM_UZ.vrHwSaved)}</p>`
         : `<p class="vr-hw-failed">${esc(GM_UZ.vrHwFailed(hw.reason || ''))}</p>`;

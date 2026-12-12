@@ -118,9 +118,9 @@ const vocabTestSchema = new mongoose.Schema({
 /**
  * A weekend resubmission of one vocabulary unit (Jamshid, 2026-12-12): on
  * Saturday and Sunday (Tashkent) a student may resubmit each unit that has a
- * result once that week. Every resubmission is kept here, so the week's chance
- * counts as used even when the new score is not better; a better score is also
- * saved as the unit's new result (vocab), a lower one changes nothing.
+ * result once that week. Every resubmission is kept here (the week's chance is
+ * used) and its score is also saved as the unit's new result in vocab, higher
+ * or lower — students may forget words; the earlier results stay as history.
  * `week`: the Saturday of that weekend (YYYY-MM-DD).
  */
 const vocabRetakeSchema = new mongoose.Schema({

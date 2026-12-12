@@ -622,7 +622,7 @@ export class VocabRaceHub {
       // Saved by the route (CourseStudent); the student is told when it is in.
       Promise.resolve(this.onHomework({ userId: player.user.id, homework, code: room.code }))
         // A weekend resubmission (2026-12-12) also says whether it raised the unit, and the score the unit keeps.
-        .then(out => this.send(player.user.id, 'homework-saved', { ok: true, percent: homework.percent, ...(out && typeof out === 'object' && out.retake ? { raised: Boolean(out.raised), kept: out.kept } : {}) }))
+        .then(out => this.send(player.user.id, 'homework-saved', { ok: true, percent: homework.percent, ...(out && typeof out === 'object' && out.retake ? { raised: Boolean(out.raised), before: out.before ?? null } : {}) }))
         .catch(error => this.send(player.user.id, 'homework-saved', { ok: false, reason: error?.message || 'saqlanmadi' }));
     }
     this.broadcast(room, 'progress', {

@@ -56,8 +56,9 @@ const uzDate = day => day.split('-').reverse().join('.');
  * for all units to let students resubmit… open during Saturday and Sunday,
  * but still during this time they can submit only once per week"): a unit that
  * already has a result can be submitted again on Saturday or Sunday, Tashkent
- * time, once that weekend. Only a better score replaces the unit's result
- * (to improve it); the chance counts as used either way (vocabRetakes).
+ * time, once that weekend. The new score becomes the unit's result even when
+ * it is lower ("they might forget the words", Jamshid, 2026-12-12); the earlier
+ * results stay in the history (vocab), and every resubmission is in vocabRetakes.
  * `week`: the Saturday of the weekend that is open now, or of the next one.
  */
 export function retakeWindow(today = dayOf()) {
@@ -197,10 +198,11 @@ export async function homeworkPlan(student, unit, bookKey = null, userId = null)
 }
 
 /**
- * A finished weekend resubmission (2026-12-12) on the student: kept as used
- * whatever the score; only a better score becomes the unit's result. It was
+ * A finished weekend resubmission (2026-12-12) on the student: its score
+ * becomes the unit's result, higher or lower; the earlier ones stay as
+ * history. Returns { retake, raised, kept, before }. It was
  * open when the test started, so a test finished just after Sunday midnight
- * still counts (homework.retakeWeek). Returns { retake, raised, kept }.
+ * still counts (homework.retakeWeek).
  */
 export function applyRetake(student, homework, date = dayOf()) {
   const where = { book: homework.bookKey || null, firstBook: homework.firstBook || homework.bookKey || null };
@@ -209,8 +211,8 @@ export function applyRetake(student, homework, date = dayOf()) {
   const raised = before === null || homework.percent > before;
   if (!student.vocabRetakes) student.vocabRetakes = [];
   student.vocabRetakes.push({ level: student.level, ...(where.book ? { book: where.book } : {}), unit: homework.unit, date, week: homework.retakeWeek, percent: homework.percent, before, raised });
-  if (raised) recordUnitResult(student, { unit: homework.unit, percent: homework.percent, date, via: 'online', ...where, words: Object.values(homework.wordsByUnit || {})[0] || null });
-  return { retake: true, raised, kept: raised ? homework.percent : before };
+  recordUnitResult(student, { unit: homework.unit, percent: homework.percent, date, via: 'online', ...where, words: Object.values(homework.wordsByUnit || {})[0] || null });
+  return { retake: true, raised, kept: homework.percent, before };
 }
 
 /** Save a finished homework test on the course student (called by the quiz engine). */

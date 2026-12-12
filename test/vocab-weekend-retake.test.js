@@ -1,8 +1,8 @@
 /**
  * Weekend resubmission of vocabulary units (Jamshid, 2026-12-12): a unit that
  * already has a result can be submitted again on Saturday and Sunday (Tashkent),
- * once that weekend. Only a better score replaces the unit's result; the
- * week's chance counts as used either way.
+ * once that weekend. The new score becomes the unit's result, higher or lower;
+ * the earlier results stay as history.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,17 +56,16 @@ test('once per unit: resubmitting one unit leaves the other units open', () => {
   assert.equal(unitRetake(st, { unit: 2, ...WHERE, current: 70 }, '2026-12-13').state, 'open');
 });
 
-test('only a better score replaces the result; a lower one keeps the old score but uses the chance', () => {
+test('the new score becomes the result, higher or lower; the earlier ones stay as history (2026-12-12)', () => {
   const st = student();
   done(st, 1, 60); done(st, 2, 60);
   const up = applyRetake(st, homework(1, 85, '2026-12-12'), '2026-12-12');
-  assert.deepEqual(up, { retake: true, raised: true, kept: 85 });
+  assert.deepEqual(up, { retake: true, raised: true, kept: 85, before: 60 });
   assert.equal(currentUnitPercent(st, { unit: 1, ...WHERE }), 85);
   const down = applyRetake(st, homework(2, 40, '2026-12-12'), '2026-12-12');
-  assert.deepEqual(down, { retake: true, raised: false, kept: 60 });
-  assert.equal(currentUnitPercent(st, { unit: 2, ...WHERE }), 60, 'a lower score changes nothing');
-  const same = student(); done(same, 1, 70);
-  assert.equal(applyRetake(same, homework(1, 70, '2026-12-12'), '2026-12-12').raised, false, 'an equal score changes nothing');
+  assert.deepEqual(down, { retake: true, raised: false, kept: 40, before: 60 });
+  assert.equal(currentUnitPercent(st, { unit: 2, ...WHERE }), 40, 'a lower score is recorded too: they may have forgotten the words');
+  assert.deepEqual(st.vocab.filter(r => r.unit === 2).map(r => r.percent), [60, 40], 'the earlier score is kept in the history');
   assert.equal(st.vocabRetakes.length, 2, 'both resubmissions are kept');
   assert.deepEqual(st.vocabRetakes.map(r => [r.unit, r.percent, r.before, r.raised, r.week]), [[1, 85, 60, true, '2026-12-12'], [2, 40, 60, false, '2026-12-12']]);
 });
@@ -76,7 +75,7 @@ test('a second save for the same weekend (two tabs) is refused', () => {
   done(st, 1, 60);
   applyRetake(st, homework(1, 70, '2026-12-12'), '2026-12-12');
   assert.throws(() => applyRetake(st, homework(1, 95, '2026-12-12'), '2026-12-13'), /shu hafta/);
-  assert.equal(currentUnitPercent(st, { unit: 1, ...WHERE }), 70);
+  assert.equal(currentUnitPercent(st, { unit: 1, ...WHERE }), 70, 'the first resubmission stands');
 });
 
 test('a test started on Sunday and finished after midnight still counts for that weekend', () => {
@@ -105,6 +104,7 @@ test('the student screen offers the resubmission and shows the weekend rule', ()
   assert.ok(src.includes("u.retake === 'open' ? retakeRow(u)"), 'a done unit is offered again at the weekend');
   assert.ok(src.includes('GM_UZ.vrHwRetakeOpen(') && src.includes('GM_UZ.vrHwRetakeClosed('), 'the banner says when the window is open');
   assert.ok(src.includes('vrHwRetakeUsed'), 'a unit used this weekend says so');
+  assert.ok(!src.includes('Faqat yaxshiroq natija yoziladi'), 'the screen does not promise that only a better score counts');
   assert.ok(!src.includes("qayta topshirib bo'lmaydi."), 'no text says units can never be resubmitted');
   const model = fs.readFileSync(new URL('../models/CourseStudent.js', import.meta.url), 'utf8');
   assert.ok(model.includes('vocabRetakes: [vocabRetakeSchema]'), 'resubmissions are stored on the student');
