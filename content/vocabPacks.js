@@ -4,6 +4,7 @@ import { VOCAB_PACKS_EXTRA } from './vocabPacksExtra.js';
 import { VOCAB_PACK_COLLOCATIONS_INTERMEDIATE } from './vocabPackCollocationsIntermediate.js';
 import { VOCAB_PACK_EVU_UPPER_INTERMEDIATE } from './vocabPackEVUUpperIntermediate.js';
 import { VOCAB_PACK_SAT } from './vocabPackSAT.js';
+import { VOCAB_PACK_IELTS_CAMBRIDGE } from './vocabPackIeltsCambridge.js';
 
 /**
  * Every vocabulary source Word Sprint can race with. A teacher picks one
@@ -15,7 +16,8 @@ export const VOCAB_PACKS = [
   ...VOCAB_PACKS_EXTRA,
   VOCAB_PACK_COLLOCATIONS_INTERMEDIATE,
   VOCAB_PACK_EVU_UPPER_INTERMEDIATE,
-  VOCAB_PACK_SAT
+  VOCAB_PACK_SAT,
+  VOCAB_PACK_IELTS_CAMBRIDGE
 ];
 
 export default VOCAB_PACKS;
