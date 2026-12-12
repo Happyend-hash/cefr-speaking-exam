@@ -27,6 +27,9 @@ IPA_FIX = {  # word -> ipa for words the dictionary lacks (Uzbek names and place
     'navoiy': 'nɑvɔˈij', 'organised': 'ˈɔrɡəˌnaɪzd', 'organises': 'ˈɔrɡəˌnaɪzɪz', 'piyola': 'pijɔˈlɑ',
     'qozon': 'qɔˈzɔn', 'registan': 'rɛɡiˈstɑn', 'samsa': 'sɑmˈsɑ', 'smartphones': 'ˈsmɑrtˌfoʊnz',
     'ulugbek': 'uluɡˈbɛk', 'unfollowed': 'ənˈfɑloʊd',
+    'ageing': 'ˈeɪdʒɪŋ', 'chatbots': 'ˈtʃætˌbɑts', 'doping': 'ˈdoʊpɪŋ', 'emojis': 'ɪˈmoʊdʒiz',
+    'globalisation': 'ˌɡloʊbələˈzeɪʃən', 'honours': 'ˈɑnɝz', 'memorise': 'ˈmɛməˌraɪz', 'modernise': 'ˈmɑdɝˌnaɪz',
+    'offences': 'əˈfɛnsɪz', 'rumoured': 'ˈrumɝd', 'summarise': 'ˈsʌməˌraɪz',
 }
 
 def ipa(word):

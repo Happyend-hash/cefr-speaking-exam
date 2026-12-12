@@ -1,0 +1,189 @@
+## 19 | Energiya | Energy
+[S Solar/adj power/n] [V has/aux become/v] [C much/adv cheaper/adj] [P over/p the/d last/adj decade/n] .
+[S Most/d of/p our/d electricity/n] [V is/v] [A still/adv] [V generated/v] [P from/p gas/n] .
+[S If/c] [S every/d home/n] [V had/v] [O solar/adj panels/n] , [S we/pn] [V would/m need/v] [O far/adv fewer/d power/n stations/n] .
+[S Wind/n farms/n] [V are/aux being/aux built/v] [P in/p the/d desert/n] [P with/p foreign/adj investment/n] .
+[S We/pn] [V could/m cut/v] [O our/d bills/n] [P by/p simply/adv insulating/v the/d roof/n] .
+[S Fossil/adj fuels/n] [V will/m run/v out/prt] [A eventually/adv] , [X so/c] [S we/pn] [V need/v] [O alternatives/n] .
+[S Power/n cuts/n] [V used/v to/to be/v] [C common/adj] [P in/p winter/n] [P in/p many/d villages/n] .
+[S Nuclear/adj energy/n] [V is/v] [C clean/adj] , [X but/c] [S many/d people/n] [V are/v] [C worried/adj] [P about/p safety/n] .
+[S Leaving/v devices/n on/p standby/n] [V wastes/v] [O a/d surprising/adj amount/n of/p energy/n] .
+[S The/d government/n] [V aims/v] [V to/to produce/v] [O a/d quarter/n of/p its/d electricity/n] [P from/p renewable/adj sources/n] .
+[S Energy/n prices/n] [V have/aux had/v] [O a/d huge/adj impact/n] [P on/p household/n budgets/n] .
+[S Electric/adj cars/n] [V are/v] [C only/adv as/adv clean/adj] [P as/p the/d electricity/n] [S that/pn] [V powers/v] [O them/pn] .
+[S Old/adj buildings/n] [V lose/v] [O a/d lot/n of/p heat/n] [P through/p their/d windows/n] .
+[S Investing/v in/p clean/adj energy/n] [V creates/v] [O jobs/n] [X as/adv well/adv as/c] [V protecting/v] [O the/d planet/n] .
+[S We/pn] [V switched/v] [P to/p low/adj energy/n bulbs/n] [X and/c] [V noticed/v] [O a/d difference/n] [A immediately/adv] .
+[S Countries/n] [S that/pn] [V depend/v] [P on/p imported/adj fuel/n] [V are/v] [C more/adv vulnerable/adj] [P to/p price/n changes/n] .
+[S Hydroelectric/adj power/n] [V is/aux produced/v] [P by/p dams/n] [P on/p fast/adj rivers/n] .
+[S Saving/v energy/n] [V is/v] [C often/adv] [C as/adv simple/adj] [P as/p turning/v off/prt the/d lights/n] .
+[S Scientists/n] [V are/aux working/v] [P on/p better/adj ways/n] [V to/to store/v] [O solar/adj energy/n] .
+[S The/d energy/n] [S we/pn] [V do/aux not/neg use/v] [V is/v] [C the/d cleanest/adj energy/n] [P of/p all/d] .
+## 20 | Sayohat va turizm | Travel and tourism
+[S Mass/adj tourism/n] [V has/aux damaged/v] [O some/d of/p the/d world's/n most/adv beautiful/adj places/n] .
+[S Had/aux] [S we/pn] [V booked/v] [A earlier/adv] , [S we/pn] [V would/m have/aux got/v] [O a/d better/adj price/n] .
+[S Travelling/v] [V broadens/v] [O the/d mind/n] , [A or/c so/adv] [S people/n] [V say/v] .
+[S I/pn] [V prefer/v] [V exploring/v] [O places/n] [P on/p my/d own/adj] [P to/p joining/v a/d guided/adj tour/n] .
+[S The/d number/n of/p visitors/n] [P to/p Khiva/pr] [V has/aux increased/v] [A dramatically/adv] .
+[S Tourists/n] [V should/m respect/v] [O local/adj customs/n] [X and/c] [V dress/v] [A appropriately/adv] .
+[S Visa/n rules/n] [V have/aux been/aux relaxed/v] [V to/to attract/v] [O more/d foreign/adj visitors/n] .
+[S We/pn] [V ended/v up/prt] [V staying/v] [P in/p a/d tiny/adj guesthouse/n] [P run/v by/p a/d local/adj family/n] .
+[S Cheap/adj flights/n] [V have/aux made/v] [S it/pn] [C possible/adj] [P for/p almost/adv anyone/pn] [V to/to travel/v] [A abroad/adv] .
+[S Green/adj tourism/n] [V aims/v] [V to/to protect/v] [O nature/n] [X while/c] [V supporting/v] [O local/adj people/n] .
+[S Our/d luggage/n] [V was/aux sent/v] [P to/p the/d wrong/adj airport/n] .
+[S The/d hotel/n] [V had/aux been/aux overbooked/v] , [X so/c] [S we/pn] [V were/aux moved/v] [P to/p another/d one/pn] .
+[S Travelling/v alone/adv] [V forces/v] [O you/pn] [V to/to talk/v] [P to/p strangers/n] .
+[S The/d Silk/pr Road/pr] [V once/adv connected/v] [O China/pr] [P with/p Europe/pr] [P through/p Central/pr Asia/pr] .
+[S Tourism/n] [V provides/v] [O jobs/n] , [X but/c] [S it/pn] [V can/m also/adv push/v up/prt] [O prices/n] [P for/p locals/n] .
+[S I/pn] [V would/m love/v] [V to/to have/aux travelled/v] [P along/p the/d Silk/pr Road/pr] [P centuries/n ago/adv] .
+[S We/pn] [V got/v] [O our/d visas/n] [V extended/v] [X so/c] [S we/pn] [V could/m stay/v] [A longer/adv] .
+[S Some/d travellers/n] [V spend/v] [O more/d time/n] [V taking/v] [O photos/n] [P than/c actually/adv enjoying/v] [O the/d view/n] .
+[S The/d best/adj way/n] [V to/to get/v to/p know/v] [O a/d country/n] [V is/v] [P through/p its/d food/n] .
+[S Wherever/adv] [S you/pn] [V go/v] , [S you/pn] [V will/m find/v] [O friendly/adj people/n] [V willing/adj] [V to/to help/v] .
+## 21 | Globallashuv | Globalisation
+[S Globalisation/n] [V has/aux brought/v] [O both/d opportunities/n and/c problems/n] [P to/p developing/v countries/n] .
+[S The/d same/adj shops/n and/c brands/n] [V can/m be/aux found/v] [P in/p almost/adv every/d city/n] .
+[S Many/d products/n] [V are/aux designed/v] [P in/p one/num country/n] [X and/c] [V made/v] [P in/p another/d] .
+[S English/pr] [V has/aux become/v] [O the/d main/adj language/n] [P of/p international/adj business/n] .
+[S Some/d people/n] [V fear/v] [X that/c] [S local/adj cultures/n] [V are/aux disappearing/v] [P as/c a/d result/n] .
+[S Thanks/n to/p the/d internet/n] , [S ideas/n] [V spread/v] [P across/p the/d world/n] [P in/p seconds/n] .
+[S Millions/n of/p people/n] [V have/aux moved/v] [A abroad/adv] [P in/p search/n of/p better/adj opportunities/n] .
+[S Cheap/adj imports/n] [V have/aux put/v] [O many/d local/adj factories/n] [P out/adv of/p business/n] .
+[S International/adj cooperation/n] [V is/v] [C necessary/adj] [V to/to solve/v] [O global/adj problems/n] .
+[S Fast/adj food/n chains/n] [V have/aux spread/v] [P to/p nearly/adv every/d country/n] [P in/p the/d world/n] .
+[S Workers/n] [P in/p poorer/adj countries/n] [V are/aux often/adv paid/v] [A very/adv little/adv] [P for/p long/adj hours/n] .
+[S A/d crisis/n] [P in/p one/num country/n] [V can/m quickly/adv affect/v] [O economies/n] [A everywhere/adv] .
+[S Global/adj brands/n] [V adapt/v] [O their/d products/n] [V to/to suit/v] [O local/adj tastes/n] .
+[S Young/adj people/n] [A around/p the/d world/n] [V listen/v] [P to/p the/d same/adj songs/n] [X and/c] [V watch/v] [O the/d same/adj series/n] .
+[S Uzbek/pr fruit/n] [V is/aux now/adv exported/v] [P to/p dozens/n of/p countries/n] .
+[S Travel/n] [V has/aux made/v] [O the/d world/n] [V seem/v] [A much/adv smaller/adj] .
+[S Critics/n] [V argue/v] [X that/c] [S globalisation/n] [V benefits/v] [O the/d rich/adj] [P more/adv than/c the/d poor/adj] .
+[S Diseases/n] [V can/m now/adv travel/v] [P around/p the/d world/n] [P as/adv quickly/adv as/c] [O people/n] .
+[S Learning/v about/p other/adj cultures/n] [V helps/v] [O us/pn] [V understand/v] [O our/d own/adj] [C better/adv] .
+[S Whether/c] [S we/pn] [V like/v] [O it/pn] [X or/c] [V not/neg] , [S the/d world/n] [V is/v] [C more/adv connected/adj] [P than/c ever/adv] .
+## 22 | Madaniyat va o'zlik | Culture and identity
+[S Our/d language/n] [V is/v] [C a/d central/adj part/n of/p our/d identity/n] .
+[S Living/v abroad/adv] [V made/v] [O me/pn] [V appreciate/v] [O my/d own/adj culture/n] [C much/adv more/adv] .
+[S Traditional/adj crafts/n] [V are/aux being/aux kept/v alive/adj] [P by/p a/d new/adj generation/n of/p artists/n] .
+[S Many/d immigrants/n] [V feel/v] [X that/c] [S they/pn] [V belong/v] [P to/p two/num cultures/n] [P at/p once/adv] .
+[S Culture/n] [V is/v] [C not/neg fixed/adj] [X but/c] [V changes/v] [P from/p one/num generation/n to/p the/d next/adj] .
+[S Hospitality/n] [V is/aux deeply/adv rooted/v] [P in/p Uzbek/pr culture/n] .
+[S Children/n] [S who/pn] [V grow/v up/prt] [A abroad/adv] [A sometimes/adv] [V lose/v] [O their/d parents'/n language/n] .
+[S What/pn] [V is/aux considered/v] [C polite/adj] [P in/p one/num culture/n] [V may/m be/v] [C rude/adj] [P in/p another/d] .
+[S National/adj holidays/n] [V bring/v] [O people/n] [O together/adv] [X and/c] [V strengthen/v] [O a/d sense/n of/p belonging/n] .
+[S She/pn] [V experienced/v] [O culture/n shock/n] [X when/c] [S she/pn] [V first/adv moved/v] [P to/p Germany/pr] .
+[S Folk/n songs/n] [V tell/v] [O us/pn] [O a/d great/adj deal/n] [P about/p how/q our/d ancestors/n] [V lived/v] .
+[S The/d museum/n] [V was/aux set/v up/prt] [V to/to preserve/v] [O the/d history/n of/p the/d region/n] .
+[S Identity/n] [V is/aux shaped/v] [P by/p family/n , language/n , religion/n and/c place/n] .
+[S Some/d customs/n] [V seem/v] [C strange/adj] [P to/p outsiders/n] [X until/c] [S they/pn] [V understand/v] [O their/d meaning/n] .
+[S He/pn] [V speaks/v] [O Uzbek/pr] [P at/p home/n] , [O Russian/pr] [P at/p work/n] [X and/c] [O English/pr] [P with/p friends/n] .
+[S Food/n] [V is/v] [C often/adv] [C the/d last/adj thing/n] [S immigrants/n] [V give/v up/prt] [P from/p their/d home/n culture/n] .
+[S Our/d grandparents/n] [V passed/v down/prt] [O stories/n] [S that/pn] [V had/aux never/adv been/aux written/v down/prt] .
+[S It/pn] [V is/v] [C possible/adj] [V to/to be/v] [C proud/adj] [P of/p your/d culture/n] [P without/p looking/v down/prt on/p others/pn] .
+[S Wedding/n traditions/n] [V vary/v] [A greatly/adv] [P from/p one/num region/n to/p another/d] .
+[S Understanding/v other/adj cultures/n] [V begins/v] [P with/p curiosity/n and/c respect/n] .
+## 23 | Til va muloqot | Language and communication
+[S Body/n language/n] [V often/adv reveals/v] [O more/d] [P than/c the/d words/n] [S we/pn] [V use/v] .
+[S It/pn] [V is/v] [C said/v] [X that/c] [S thousands/n of/p languages/n] [V will/m disappear/v] [P by/p the/d end/n of/p the/d century/n] .
+[S Being/v bilingual/adj] [V has/v] [O clear/adj advantages/n] [P for/p the/d brain/n] .
+[S Misunderstandings/n] [V happen/v] [X when/c] [S people/n] [V assume/v] [O too/adv much/d] .
+[S She/pn] [V has/v] [O a/d gift/n] [P for/p explaining/v complicated/adj ideas/n] [P in/p simple/adj words/n] .
+[S English/pr] [V has/aux borrowed/v] [O words/n] [P from/p dozens/n of/p other/adj languages/n] .
+[S Good/adj listeners/n] [V are/v] [C just/adv as/adv valuable/adj] [P as/p good/adj speakers/n] .
+[S Text/n messages/n] [V can/m easily/adv be/aux misunderstood/v] [X because/c] [S they/pn] [V lack/v] [O tone/n] .
+[S The/d older/adj you/pn are/v] , [S the/d harder/adj] [S it/pn] [V becomes/v] [V to/to lose/v] [O your/d accent/n] .
+[S Making/v eye/n contact/n] [V is/aux seen/v] [P as/p a/d sign/n of/p honesty/n] [P in/p many/d cultures/n] .
+[S He/pn] [V tends/v] [V to/to interrupt/v] [O people/n] [X before/c] [S they/pn] [V have/aux finished/v] [V speaking/v] .
+[S Slang/n] [V changes/v] [C so/adv quickly/adv] [X that/c] [S dictionaries/n] [V can/m hardly/adv keep/v up/prt] .
+[S A/d good/adj translator/n] [V translates/v] [O meaning/n] , [X not/neg just/adv words/n] .
+[S Emojis/n] [V have/aux become/v] [C a/d language/n] [P of/p their/d own/adj] .
+[S I/pn] [V wish/v] [S I/pn] [V had/aux learned/v] [O a/d second/num foreign/adj language/n] [X when/c] [S I/pn] [V was/v] [C younger/adj] .
+[S Speaking/v in/p public/n] [V terrifies/v] [O many/d people/n] , [A even/adv] [O experienced/adj professionals/n] .
+[S Clear/adj instructions/n] [V save/v] [O time/n] [X and/c] [V prevent/v] [O costly/adj mistakes/n] .
+[S Uzbek/pr] [V was/aux written/v] [P in/p Arabic/pr , Latin/pr and/c Cyrillic/pr scripts/n] [P during/p the/d last/adj century/n] .
+[S The/d way/n] [S we/pn] [V speak/v] [V changes/v] [P depending/v on/p who/pn] [S we/pn] [V are/aux talking/v to/p] .
+[S Learning/v a/d language/n] [V means/v] [V learning/v] [O a/d new/adj way/n of/p seeing/v the/d world/n] .
+## 24 | San'at | The arts
+[S Public/adj funding/n] [P for/p the/d arts/n] [V has/aux been/aux cut/v] [A again/adv] [A this/d year/n] .
+[S The/d painting/n] [V was/aux sold/v] [P at/p auction/n] [P for/p a/d record/adj price/n] .
+[S Art/n] [V should/m challenge/v] [O people/n] , [X not/neg just/adv please/v them/pn] .
+[S The/d exhibition/n] [V has/aux been/aux extended/v] [P due/adj to/p popular/adj demand/n] .
+[S Street/n art/n] [V used/v to/to be/aux seen/v] [P as/p vandalism/n] , [X but/c] [S attitudes/n] [V have/aux changed/v] .
+[S The/d orchestra/n] [V performed/v] [P to/p a/d packed/adj concert/n hall/n] .
+[S Some/d critics/n] [V dismissed/v] [O the/d film/n] , [X but/c] [S audiences/n] [V loved/v] [O it/pn] .
+[S Learning/v a/d musical/adj instrument/n] [V improves/v] [O memory/n and/c concentration/n] .
+[S The/d statue/n] [V is/aux believed/v] [V to/to be/v] [O over/adv two/num thousand/num years/n old/adj] .
+[S Art/n] [V is/aux often/adv] [C the/d first/num subject/n] [V to/to be/aux cut/v] [X when/c] [S schools/n] [V save/v] [O money/n] .
+[S His/d paintings/n] [V were/aux ignored/v] [P during/p his/d lifetime/n] [X but/c] [V are/v] [C now/adv priceless/adj] .
+[S Theatre/n] [V brings/v] [O stories/n] [P to/p life/n] [P in/p a/d way/n] [S films/n] [V cannot/m+neg] .
+[S The/d festival/n] [V gives/v] [O young/adj artists/n] [O a/d chance/n] [V to/to show/v] [O their/d work/n] .
+[S Photography/n] [V has/aux become/v] [C more/adv popular/adj] [P than/c ever/adv] [P thanks/n to/p smartphones/n] .
+[S I/pn] [V am/v] [C no/d expert/n] , [X but/c] [S I/pn] [V know/v] [S what/pn] [S I/pn] [V like/v] .
+[S The/d mosaics/n] [P in/p the/d mosque/n] [V took/v] [O craftsmen/n] [O years/n] [V to/to complete/v] .
+[S Museums/n] [V are/aux increasingly/adv using/v] [O technology/n] [V to/to attract/v] [O young/adj visitors/n] .
+[S The/d novel/n] [V was/aux adapted/v] [P for/p the/d stage/n] [P by/p a/d famous/adj director/n] .
+[S Creativity/n] [V is/v] [C something/pn] [S everyone/pn] [V has/v] , [X not/neg just/adv artists/n] .
+[S Without/p art/n] , [S the/d world/n] [V would/m be/v] [C a/d much/adv duller/adj place/n] .
+## 25 | Sport va jamiyat | Sport and society
+[S Professional/adj athletes/n] [V are/aux paid/v] [O far/adv more/adv] [P than/c doctors/n or/c teachers/n] .
+[S Hosting/v the/d Olympics/pr] [V costs/v] [O billions/n] , [X but/c] [S it/pn] [V can/m boost/v] [O tourism/n] .
+[S Doping/n scandals/n] [V have/aux damaged/v] [O the/d reputation/n of/p several/d sports/n] .
+[S Team/n sports/n] [V teach/v] [O children/n] [V to/to cooperate/v] [X and/c] [V accept/v] [O defeat/n] .
+[S Football/n] [V has/v] [O the/d power/n] [V to/to unite/v] [O a/d whole/adj nation/n] .
+[S Women's/n sport/n] [V receives/v] [O much/adv less/d attention/n] [P than/c men's/n] .
+[S The/d stadium/n] [V was/aux built/v] [P for/p the/d tournament/n] [X but/c] [V has/aux hardly/adv been/aux used/v] [A since/adv] .
+[S Many/d children/n] [V give/v up/prt] [O sport/n] [X when/c] [S they/pn] [V become/v] [C teenagers/n] .
+[S She/pn] [V had/aux been/aux training/v] [P for/p years/n] [X before/c] [S she/pn] [V won/v] [O her/d first/num title/n] .
+[S Extreme/adj sports/n] [V attract/v] [O people/n] [S who/pn] [V enjoy/v] [O taking/v risks/n] .
+[S Fans/n] [V should/m be/v] [C able/adj] [V to/to watch/v] [O matches/n] [P without/p paying/v huge/adj prices/n] .
+[S Uzbek/pr boxers/n] [V have/aux won/v] [O several/d Olympic/pr medals/n] [P in/p recent/adj years/n] .
+[S Violence/n] [P among/p fans/n] [V has/aux become/v] [C less/adv common/adj] [X thanks/n to/p tighter/adj security/n] .
+[S Sport/n] [V is/v] [C a/d way/n] [P for/p young/adj people/n] [V to/to escape/v] [O difficult/adj backgrounds/n] .
+[S The/d match/n] [V was/aux watched/v] [P by/p an/d estimated/adj billion/num people/n] .
+[S Chess/n] [V is/aux now/adv recognised/v] [P as/p a/d sport/n] [P in/p many/d countries/n] .
+[S Top/adj athletes/n] [V have/v to/to follow/v] [O a/d strict/adj diet/n and/c training/n programme/n] .
+[S The/d coach/n] [V was/aux sacked/v] [P after/p a/d series/n of/p poor/adj results/n] .
+[S Too/adv much/d money/n] [V has/aux turned/v] [O some/d sports/n] [P into/p businesses/n] .
+[S Whether/c] [S you/pn] [V win/v] [X or/c] [V lose/v] , [S it/pn] [V is/v] [C how/q] [S you/pn] [V play/v] [S that/pn] [V counts/v] .
+## 26 | Ilm-fan va tadqiqot | Science and research
+[S The/d research/n] [V was/aux funded/v] [P by/p a/d large/adj international/adj organisation/n] .
+[S The/d results/n] [V have/aux not/neg yet/adv been/aux confirmed/v] [P by/p other/adj scientists/n] .
+[S Scientists/n] [V are/aux believed/v] [V to/to be/v] [C close/adj] [P to/p finding/v a/d new/adj vaccine/n] .
+[S The/d experiment/n] [V had/v to/to be/aux repeated/v] [X because/c] [S the/d data/n] [V had/aux been/aux lost/v] .
+[S Space/n exploration/n] [V has/aux led/v] [P to/p many/d inventions/n] [S we/pn] [V use/v] [A every/d day/n] .
+[S Testing/v products/n on/p animals/n] [V remains/v] [C a/d controversial/adj issue/n] .
+[S The/d discovery/n] [V could/m change/v] [O the/d way/n] [S we/pn] [V treat/v] [O cancer/n] .
+[S Research/n] [V takes/v] [O years/n] , [X and/c] [S most/d experiments/n] [V fail/v] [P along/p the/d way/n] .
+[S Young/adj girls/n] [V should/m be/aux encouraged/v] [V to/to study/v] [O science/n and/c engineering/n] .
+[S The/d telescope/n] [V allows/v] [O astronomers/n] [V to/to see/v] [O galaxies/n] [P billions/n of/p light/n years/n away/adv] .
+[S Had/aux] [S he/pn] [V not/neg noticed/v] [O the/d mistake/n] , [S the/d whole/adj project/n] [V would/m have/aux failed/v] .
+[S The/d study/n] [V found/v] [X that/c] [S people/n] [S who/pn] [V sleep/v] [A well/adv] [V live/v] [C longer/adv] .
+[S Genetic/adj research/n] [V raises/v] [O difficult/adj ethical/adj questions/n] .
+[S Scientists/n] [V share/v] [O their/d findings/n] [P in/p journals/n] [X so/c] [S others/pn] [V can/m check/v] [O them/pn] .
+[S Climate/n scientists/n] [V have/aux been/aux warning/v] [O us/pn] [P for/p decades/n] .
+[S Ulugbek's/pr star/n catalogue/n] [V was/v] [C one/num of/p the/d most/adv accurate/adj] [P of/p its/d time/n] .
+[S The/d universe/n] [V is/aux thought/v] [V to/to be/v] [O about/adv fourteen/num billion/num years/n old/adj] .
+[S Without/p careful/adj measurements/n] , [S the/d results/n] [V would/m be/v] [C meaningless/adj] .
+[S Curiosity/n] [V has/aux driven/v] [O every/d great/adj scientific/adj discovery/n] .
+[S Science/n] [V does/aux not/neg have/v] [O all/d the/d answers/n] , [X but/c] [S it/pn] [V keeps/v] [V asking/v] [O questions/n] .
+## 27 | Jinoyat va adolat | Crime and justice
+[S The/d suspect/n] [V was/aux arrested/v] [P after/p being/aux recognised/v] [P on/p security/n cameras/n] .
+[S Prison/n] [V should/m aim/v] [V to/to rehabilitate/v] [O offenders/n] , [X not/neg just/adv punish/v them/pn] .
+[S The/d jury/n] [V took/v] [O three/num days/n] [V to/to reach/v] [O a/d verdict/n] .
+[S Online/adj fraud/n] [V is/aux growing/v] [C faster/adv] [P than/c almost/adv any/d other/adj crime/n] .
+[S He/pn] [V claimed/v] [X that/c] [S he/pn] [V had/aux been/v] [P at/p home/n] [P on/p the/d night/n of/p the/d robbery/n] .
+[S The/d police/n] [V are/aux appealing/v] [P for/p anyone/pn] [P with/p information/n] [V to/to come/v forward/adv] .
+[S Longer/adj sentences/n] [V do/aux not/neg necessarily/adv reduce/v] [O crime/n] .
+[S She/pn] [V was/aux found/v] [C guilty/adj] [P of/p stealing/v money/n] [P from/p her/d employer/n] .
+[S Poverty/n and/c lack/n of/p education/n] [V are/aux often/adv linked/v] [P to/p crime/n] .
+[S The/d case/n] [V was/aux dropped/v] [P because/c of/p a/d lack/n of/p evidence/n] .
+[S Victims/n] [V should/m receive/v] [O more/d support/n] [P after/p a/d crime/n] .
+[S Someone/pn] [V must/m have/aux seen/v] [O the/d thieves/n] [V leaving/v] [O the/d building/n] .
+[S The/d new/adj law/n] [V makes/v] [S it/pn] [C illegal/adj] [V to/to use/v] [O a/d phone/n] [X while/c] [V driving/v] .
+[S Community/n service/n] [V is/v] [C a/d common/adj punishment/n] [P for/p minor/adj offences/n] .
+[S Everyone/pn] [V is/aux considered/v] [C innocent/adj] [X until/c] [V proved/v] [C guilty/adj] .
+[S Crime/n] [V has/aux fallen/v] [P in/p areas/n] [S where/adv] [S police/n] [V patrol/v] [O the/d streets/n] [P on/p foot/n] .
+[S He/pn] [V was/aux released/v] [P from/p prison/n] [P after/p serving/v half/n of/p his/d sentence/n] .
+[S Identity/n theft/n] [V can/m take/v] [O months/n] [V to/to sort/v out/prt] .
+[S The/d witness/n] [V gave/v] [O evidence/n] [P against/p the/d man/n] [P in/p court/n] .
+[S Justice/n] [V should/m be/v] [C the/d same/adj] [P for/p rich/adj and/c poor/adj] [A alike/adv] .

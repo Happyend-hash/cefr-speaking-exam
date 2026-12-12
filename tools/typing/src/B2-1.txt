@@ -1,0 +1,189 @@
+## 1 | Xulq-atvor | Personality and behaviour
+[S People/n] [S who/pn] [V are/v] [C easygoing/adj] [V tend/v] [V to/to cope/v] [P with/p stress/n] [C better/adv] .
+[S She/pn] [V comes/v across/prt] [P as/p rather/adv cold/adj] , [X but/c] [S she/pn] [V is/v] [C actually/adv very/adv kind/adj] .
+[S He/pn] [V has/v] [O a/d tendency/n] [V to/to exaggerate/v] [X whenever/c] [S he/pn] [V tells/v] [O a/d story/n] .
+[S What/pn] [S I/pn] [V admire/v] [A most/adv] [P about/p her/pn] [V is/v] [C her/d determination/n] .
+[S He/pn] [V is/v] [C so/adv competitive/adj] [X that/c] [S he/pn] [V hates/v] [V losing/v] [O even/adv a/d board/n game/n] .
+[S My/d father/n] [V would/m never/adv admit/v] [X that/c] [S he/pn] [V had/aux made/v] [O a/d mistake/n] .
+[S Being/v ambitious/adj] [V is/v] [C a/d good/adj thing/n] , [X as/adv long/adv as/c] [S you/pn] [V do/aux not/neg hurt/v] [O others/pn] .
+[S She/pn] [V tends/v] [V to/to bottle/v up/prt] [O her/d feelings/n] [P instead/adv of/p talking/v about/p them/pn] .
+[S It/pn] [V takes/v] [O a/d lot/n of/p courage/n] [V to/to admit/v] [X that/c] [S you/pn] [V were/v] [C wrong/adj] .
+[S He/pn] [V is/v] [C the/d last/adj person/n] [S I/pn] [V would/m expect/v] [V to/to lose/v] [O his/d temper/n] .
+[S Some/d people/n] [V are/v] [C naturally/adv curious/adj] [X and/c] [V never/adv stop/v] [V asking/v] [O questions/n] .
+[S Her/d sense/n of/p humour/n] [V helped/v] [O her/pn] [V get/v through/p] [O some/d very/adv difficult/adj years/n] .
+[S I/pn] [V can/m be/v] [C quite/adv indecisive/adj] [X when/c] [S it/pn] [V comes/v] [P to/p making/v important/adj choices/n] .
+[S Although/c] [S he/pn] [V seems/v] [C confident/adj] , [S he/pn] [V is/v] [C actually/adv quite/adv insecure/adj] .
+[S She/pn] [V is/v] [C incredibly/adv thoughtful/adj] [X and/c] [V never/adv forgets/v] [O anyone's/pn birthday/n] .
+[S Our/d personalities/n] [V are/aux shaped/v] [P by/p both/d our/d genes/n and/c our/d experiences/n] .
+[S He/pn] [V is/v] [C reliable/adj] [P in/p the/d sense/n] [X that/c] [S he/pn] [V always/adv does/v] [S what/pn] [S he/pn] [V promises/v] .
+[S Stubborn/adj people/n] [V rarely/adv change/v] [O their/d minds/n] , [A even/adv] [P when/c faced/v with/p clear/adj evidence/n] .
+[S I/pn] [V used/v to/to be/v] [C very/adv shy/adj] , [X but/c] [S teaching/v] [V has/aux made/v] [O me/pn] [C much/adv more/adv outgoing/adj] .
+[S Good/adj manners/n] [V cost/v] [O nothing/pn] , [X yet/c] [S they/pn] [V say/v] [O a/d great/adj deal/n] [P about/p a/d person/n] .
+## 2 | Munosabatlar | Relationships
+[S Trust/n] [V takes/v] [O years/n] [V to/to build/v] [X but/c] [S it/pn] [V can/m be/aux destroyed/v] [P in/p a/d moment/n] .
+[S They/pn] [V have/aux been/aux through/p] [O a/d lot/n] [A together/adv] , [X so/c] [S their/d friendship/n] [V is/v] [C very/adv strong/adj] .
+[S I/pn] [V wish/v] [S I/pn] [V had/aux kept/v] [P in/p touch/n] [P with/p my/d old/adj classmates/n] .
+[S She/pn] [V finds/v] [S it/pn] [C hard/adj] [V to/to open/v up/prt] [P to/p people/n] [S she/pn] [V has/aux just/adv met/v] .
+[S Relationships/n between/p people/n in/p different/adj countries/n] [V require/v] [O a/d great/adj deal/n of/p patience/n] .
+[S We/pn] [V drifted/v apart/adv] [X after/c] [S we/pn] [V went/v] [P to/p different/adj universities/n] .
+[S He/pn] [V has/aux always/adv looked/v up/prt to/p] [O his/d older/adj brother/n] .
+[S Arguments/n] [V are/v] [C normal/adj] , [X but/c] [S what/pn] [V matters/v] [V is/v] [C how/q] [S you/pn] [V resolve/v] [O them/pn] .
+[S It/pn] [V was/v] [C obvious/adj] [X that/c] [S they/pn] [V had/aux fallen/v] [P in/p love/n] [P at/p first/num sight/n] .
+[S She/pn] [V can/m always/adv rely/v on/p] [O her/d sister/n] [P for/p honest/adj advice/n] .
+[S Having/v children/n] [V changed/v] [O their/d relationship/n] [P in/p ways/n] [S they/pn] [V had/aux not/neg expected/v] .
+[S I/pn] [V would/m rather/adv have/v] [O one/num honest/adj friend/n] [P than/c ten/num polite/adj ones/pn] .
+[S They/pn] [V broke/v up/prt] [X because/c] [S they/pn] [V wanted/v] [O completely/adv different/adj things/n] [P from/p life/n] .
+[S He/pn] [V never/adv takes/v] [O her/pn] [P for/p granted/adj] , [A even/adv] [P after/p twenty/num years/n] .
+[S Good/adj communication/n] [V is/v] [C the/d key/n] [P to/p any/d successful/adj relationship/n] .
+[S My/d parents/n] [V got/v] [C married/adj] [X after/c] [S they/pn] [V had/aux known/v] [O each/d other/adj] [P for/p only/adv a/d month/n] .
+[S She/pn] [V felt/v] [C betrayed/adj] [X when/c] [S she/pn] [V found/v out/prt] [X that/c] [S he/pn] [V had/aux lied/v] .
+[S We/pn] [V do/aux not/neg always/adv see/v] [O eye/n] [P to/p eye/n] , [X but/c] [S we/pn] [V respect/v] [O each/d other/adj] .
+[S Friends/n] [S who/pn] [V stand/v by/p] [O you/pn] [P in/p hard/adj times/n] [V are/v] [C rare/adj] .
+[S Spending/v quality/n time/n together/adv] [V matters/v] [A more/adv] [P than/c expensive/adj gifts/n] .
+## 3 | Avlodlar | Generations
+[S My/d grandparents/n] [V grew/v up/prt] [P in/p a/d world/n] [P without/p phones/n or/c the/d internet/n] .
+[S Older/adj people/n] [V often/adv complain/v] [X that/c] [S young/adj people/n] [V spend/v] [A too/adv much/d time/n] [A online/adv] .
+[S Each/d generation/n] [V thinks/v] [S it/pn] [V had/v] [O a/d harder/adj life/n] [P than/c the/d next/adj] .
+[S When/c] [S my/d father/n] [V was/v] [C young/adj] , [S he/pn] [V would/m walk/v] [O five/num kilometres/n] [P to/p school/n] .
+[S Young/adj people/n] [A today/adv] [V face/v] [O pressures/n] [S their/d parents/n] [V never/adv had/v] [V to/to deal/v with/p] .
+[S There/ex] [V is/v] [O a/d lot/n] [S younger/adj people/n] [V can/m learn/v] [P from/p the/d elderly/adj] .
+[S My/d grandmother/n] [V refuses/v] [V to/to use/v] [O a/d smartphone/n] , [V insisting/v] [X that/c] [S she/pn] [V does/aux not/neg need/v] [O one/pn] .
+[S Values/n] [S that/pn] [V were/aux once/adv taken/v] [P for/p granted/adj] [V are/aux now/adv being/aux questioned/v] .
+[S Teenagers/n] [V are/v] [C under/p enormous/adj pressure/n] [V to/to fit/v in/prt] [P with/p their/d peers/n] .
+[S My/d parents/n] [V used/v to/to save/v] [O every/d spare/adj coin/n] , [X whereas/c] [S I/pn] [V tend/v] [V to/to spend/v] [O mine/pn] .
+[S Respect/n for/p elders/n] [V remains/v] [C an/d important/adj part/n of/p our/d culture/n] .
+[S Many/d grandparents/n] [V help/v] [V to/to raise/v] [O their/d grandchildren/n] [X while/c] [S the/d parents/n] [V work/v] .
+[S The/d gap/n] [P between/p generations/n] [V seems/v] [V to/to be/aux growing/v] [P because/c of/p technology/n] .
+[S It/pn] [V is/v] [C often/adv said/v] [X that/c] [S young/adj people/n] [V have/v] [O no/d patience/n] .
+[S My/d grandfather/n] [V loves/v] [V telling/v] [O stories/n] [P about/p how/q life/n] [V used/v to/to be/v] .
+[S Children/n] [A nowadays/adv] [V have/v] [O far/adv more/d freedom/n] [P than/c their/d grandparents/n] [V did/aux] .
+[S Older/adj workers/n] [V bring/v] [O experience/n] [S that/pn] [V cannot/m+neg be/aux learned/v] [P from/p books/n] .
+[S I/pn] [V wish/v] [S I/pn] [V had/aux asked/v] [O my/d grandfather/n] [O more/d] [P about/p his/d childhood/n] .
+[S Every/d generation/n] [V has/v] [O its/d own/adj music/n , slang/n and/c fashion/n] .
+[S Living/v with/p three/num generations/n under/p one/num roof/n] [V has/v] [O its/d challenges/n] .
+## 4 | Ta'lim tizimi | Education systems
+[S Some/d experts/n] [V argue/v] [X that/c] [S schools/n] [V focus/v] [A too/adv much/adv] [P on/p exams/n] .
+[S Students/n] [V should/m be/aux taught/v] [V to/to think/v] [A critically/adv] [P rather/adv than/c memorise/v facts/n] .
+[S Class/n sizes/n] [P in/p many/d state/n schools/n] [V are/v] [C far/adv too/adv large/adj] .
+[S Teachers/n] [V are/aux expected/v] [V to/to do/v] [O much/adv more/d] [P than/c just/adv teach/v] .
+[S Unless/c] [S teachers/n] [V are/v] [C better/adv paid/v] , [S talented/adj graduates/n] [V will/m choose/v] [O other/adj careers/n] .
+[S Private/adj tutoring/n] [V has/aux become/v] [C a/d huge/adj industry/n] [P in/p recent/adj years/n] .
+[S The/d school/n] [V has/aux introduced/v] [O a/d new/adj system/n] [P for/p assessing/v students/n] .
+[S Many/d parents/n] [V believe/v] [X that/c] [S homework/n] [V puts/v] [O too/adv much/d pressure/n] [P on/p children/n] .
+[S Practical/adj skills/n] [V are/v] [C just/adv as/adv important/adj] [P as/p academic/adj knowledge/n] .
+[S Students/n] [S who/pn] [V read/v] [P for/p pleasure/n] [V tend/v] [V to/to do/v] [C better/adv] [P in/p all/d subjects/n] .
+[S Education/n] [V is/aux widely/adv seen/v] [P as/p the/d best/adj way/n] [V to/to escape/v] [O poverty/n] .
+[S Online/adj learning/n] [V has/aux made/v] [O education/n] [C accessible/adj] [P to/p millions/n of/p people/n] .
+[S It/pn] [V is/v] [C essential/adj] [X that/c] [S every/d child/n] [V has/v] [O access/n] [P to/p a/d good/adj school/n] .
+[S Exams/n] [V measure/v] [O how/q well/adv] [S you/pn] [V remember/v] , [X not/neg how/q well/adv] [S you/pn] [V think/v] .
+[S The/d government/n] [V plans/v] [V to/to build/v] [O hundreds/n of/p new/adj schools/n] [P over/p the/d next/adj decade/n] .
+[S Students/n] [V learn/v] [A best/adv] [X when/c] [S they/pn] [V feel/v] [C safe/adj] [V to/to make/v] [O mistakes/n] .
+[S Too/adv much/d emphasis/n] [V is/aux placed/v] [P on/p grades/n] [P instead/adv of/p real/adj understanding/n] .
+[S Many/d schools/n] [V now/adv teach/v] [O coding/n] [P from/p a/d very/adv young/adj age/n] .
+[S A/d good/adj education/n] [V should/m prepare/v] [O young/adj people/n] [P for/p life/n] , [X not/neg just/adv for/p work/n] .
+[S The/d quality/n of/p teaching/n] [V matters/v] [A far/adv more/adv] [P than/c the/d size/n of/p the/d building/n] .
+## 5 | Universitet hayoti | University life
+[S I/pn] [V had/aux been/aux hoping/v] [V to/to study/v] [O medicine/n] , [X but/c] [S my/d grades/n] [V were/aux not/neg high/adj] [A enough/adv] .
+[S Living/v away/adv from/p home/n] [V taught/v] [O me/pn] [V to/to manage/v] [O my/d own/adj money/n] .
+[S She/pn] [V is/aux majoring/v] [P in/p international/adj relations/n] [X and/c] [V hopes/v] [V to/to become/v] [O a/d diplomat/n] .
+[S Many/d students/n] [V take/v] [O evening/n jobs/n] [V to/to cover/v] [O their/d living/adj costs/n] .
+[S The/d lecture/n] [V was/v] [C so/adv dull/adj] [X that/c] [S half/n of/p the/d students/n] [V fell/v] [C asleep/adj] .
+[S I/pn] [V should/m have/aux started/v] [V writing/v] [O my/d dissertation/n] [O much/adv earlier/adv] .
+[S Tuition/n fees/n] [V have/aux risen/v] [A sharply/adv] [P over/p the/d past/adj few/adj years/n] .
+[S Our/d professor/n] [V expects/v] [O us/pn] [V to/to have/v read/v] [O the/d articles/n] [P before/p each/d seminar/n] .
+[S She/pn] [V was/aux awarded/v] [O a/d scholarship/n] [P on/p the/d basis/n of/p her/d excellent/adj results/n] .
+[S Student/n life/n] [V is/v] [C not/neg only/adv about/p studying/v] , [X but/c] [P also/adv about/p making/v friends/n] .
+[S He/pn] [V spent/v] [O his/d final/adj year/n] [V doing/v] [O research/n] [P on/p renewable/adj energy/n] .
+[S Group/n projects/n] [V can/m be/v] [C frustrating/adj] [X when/c] [S some/d members/n] [V do/aux not/neg contribute/v] .
+[S I/pn] [V managed/v] [V to/to graduate/v] [P with/p honours/n] [P despite/p working/v] [P in/p the/d evenings/n] .
+[S The/d library/n] [V stays/v] [C open/adj] [A all/d night/n] [P during/p the/d exam/n period/n] .
+[S Most/d students/n] [V find/v] [O the/d first/num year/n] [C the/d hardest/adj] [V to/to adapt/v to/p] .
+[S Studying/v abroad/adv] [V gave/v] [O me/pn] [O a/d completely/adv new/adj perspective/n] [P on/p life/n] .
+[S Plagiarism/n] [V is/aux taken/v] [A very/adv seriously/adv] [P at/p every/d university/n] .
+[S She/pn] [V is/aux doing/v] [O a/d master's/n degree/n] [X while/c] [S she/pn] [V works/v] [P in/p a/d bank/n] .
+[S Had/aux] [S I/pn] [V known/v] [O how/q hard/adj] [S it/pn] [V would/m be/v] , [S I/pn] [V might/m have/aux chosen/v] [O another/d subject/n] .
+[S University/n] [V is/v] [C where/adv] [S many/d people/n] [V meet/v] [O their/d closest/adj friends/n] .
+## 6 | Martaba | Careers
+[S She/pn] [V has/aux worked/v] [O her/d way/n] [V up/prt] [P from/p receptionist/n] [P to/p director/n] .
+[S He/pn] [V is/aux considering/v] [V changing/v] [O careers/n] [X because/c] [S he/pn] [V feels/v] [C stuck/adj] .
+[S Job/n security/n] [V matters/v] [A more/adv] [P to/p me/pn] [P than/c a/d high/adj salary/n] .
+[S She/pn] [V turned/v down/prt] [O a/d promotion/n] [X because/c] [S it/pn] [V would/m have/aux meant/v] [V moving/v] [P to/p another/d city/n] .
+[S Networking/n] [V is/v] [C often/adv] [C the/d key/n] [P to/p finding/v the/d right/adj job/n] .
+[S Many/d people/n] [V change/v] [O jobs/n] [A several/d times/n] [P during/p their/d working/adj lives/n] .
+[S He/pn] [V was/aux made/v] [C redundant/adj] [X when/c] [S the/d factory/n] [V closed/v] [V down/prt] .
+[S If/c] [S I/pn] [V had/aux not/neg taken/v] [O that/d job/n] , [S I/pn] [V would/m never/adv have/aux met/v] [O my/d business/n partner/n] .
+[S Employers/n] [V are/aux increasingly/adv looking/v for/p] [O candidates/n] [P with/p strong/adj soft/adj skills/n] .
+[S She/pn] [V is/v] [C highly/adv qualified/adj] , [X yet/c] [S she/pn] [V struggled/v] [V to/to find/v] [O work/n] .
+[S Doing/v an/d internship/n] [V is/v] [C a/d great/adj way/n] [V to/to gain/v] [O experience/n] .
+[S He/pn] [V has/aux always/adv wanted/v] [V to/to run/v] [O his/d own/adj company/n] .
+[S Freelancers/n] [V enjoy/v] [O more/d freedom/n] , [X but/c] [S their/d income/n] [V is/v] [C less/adv predictable/adj] .
+[S I/pn] [V would/m rather/adv do/v] [O a/d job/n] [S I/pn] [V love/v] [P than/c earn/v a/d lot/n of/p money/n] .
+[S Her/d hard/adj work/n] [V finally/adv paid/v off/prt] [X when/c] [S she/pn] [V was/aux offered/v] [O a/d partnership/n] .
+[S Before/p accepting/v the/d offer/n] , [S you/pn] [V should/m read/v] [O the/d contract/n] [A carefully/adv] .
+[S He/pn] [V retired/v] [A early/adv] [V to/to spend/v] [O more/d time/n] [P with/p his/d grandchildren/n] .
+[S Teaching/n] [V is/v] [C a/d demanding/adj but/c rewarding/adj profession/n] .
+[S Getting/v your/d first/num job/n] [V is/v] [A often/adv] [C harder/adj] [P than/c getting/v the/d second/num] .
+[S Whatever/pn] [S you/pn] [V choose/v] [V to/to do/v] , [V make/v] [O sure/adj] [S it/pn] [V gives/v] [O you/pn] [O satisfaction/n] .
+## 7 | Ish va hayot muvozanati | Work and life balance
+[S More/d and/c more/d people/n] [V are/aux choosing/v] [V to/to work/v] [O fewer/d hours/n] [P for/p less/d pay/n] .
+[S I/pn] [V try/v] [V not/neg to/to check/v] [O work/n emails/n] [X once/c] [S I/pn] [V get/v] [A home/adv] .
+[S Working/v long/adj hours/n] [V can/m have/v] [O a/d serious/adj effect/n] [P on/p your/d health/n] .
+[S Since/c] [S she/pn] [V started/v] [V working/v] [P from/p home/n] , [S she/pn] [V has/aux had/v] [O more/d time/n] [P for/p her/d family/n] .
+[S Many/d companies/n] [V now/adv offer/v] [O flexible/adj working/adj hours/n] .
+[S He/pn] [V is/v] [C so/adv busy/adj] [X that/c] [S he/pn] [V hardly/adv ever/adv sees/v] [O his/d children/n] .
+[S Taking/v regular/adj breaks/n] [V actually/adv makes/v] [O you/pn] [C more/adv productive/adj] .
+[S Some/d countries/n] [V are/aux experimenting/v] [P with/p a/d shorter/adj working/adj week/n] .
+[S I/pn] [V wish/v] [S my/d boss/n] [V would/m stop/v] [V sending/v] [O messages/n] [P at/p the/d weekend/n] .
+[S Burnout/n] [V is/v] [C becoming/v] [O a/d common/adj problem/n] [P among/p young/adj professionals/n] .
+[S She/pn] [V decided/v] [V to/to reduce/v] [O her/d hours/n] [X after/c] [S her/d second/num child/n] [V was/aux born/v] .
+[S It/pn] [V is/v] [C important/adj] [V to/to set/v] [O clear/adj boundaries/n] [P between/p work/n and/c home/n] .
+[S Hobbies/n] [V help/v] [O people/n] [V to/to switch/v off/prt] [P from/p the/d stress/n of/p work/n] .
+[S Commuting/v two/num hours/n a/d day/n] [V leaves/v] [O little/d time/n] [P for/p anything/pn else/adv] .
+[S He/pn] [V admitted/v] [X that/c] [S he/pn] [V had/aux been/aux neglecting/v] [O his/d health/n] [P for/p years/n] .
+[S No/d one/pn] [V ever/adv wished/v] [S they/pn] [V had/aux spent/v] [O more/d time/n] [P at/p the/d office/n] .
+[S Working/v from/p home/n] [V has/v] [O both/d benefits/n and/c drawbacks/n] .
+[S Our/d company/n] [V encourages/v] [O staff/n] [V to/to take/v] [O all/d their/d holiday/n] .
+[S She/pn] [V finds/v] [S it/pn] [C impossible/adj] [V to/to relax/v] [X unless/c] [S she/pn] [V turns/v off/prt] [O her/d phone/n] .
+[S Finding/v the/d right/adj balance/n] [V is/v] [C different/adj] [P for/p everyone/pn] .
+## 8 | Biznes | Business and start-ups
+[S She/pn] [V set/v up/prt] [O her/d own/adj business/n] [P with/p money/n] [S she/pn] [V had/aux saved/v] [P for/p years/n] .
+[S Most/d new/adj businesses/n] [V fail/v] [P within/p their/d first/num three/num years/n] .
+[S The/d company/n] [V was/aux founded/v] [P by/p two/num brothers/n] [P in/p a/d small/adj garage/n] .
+[S They/pn] [V are/aux hoping/v] [V to/to attract/v] [O investors/n] [P for/p their/d new/adj app/n] .
+[S If/c] [S we/pn] [V lower/v] [O our/d prices/n] , [S we/pn] [V might/m attract/v] [O more/d customers/n] .
+[S The/d business/n] [V has/aux expanded/v] [A rapidly/adv] [P since/p it/pn] [V opened/v] .
+[S A/d good/adj business/n plan/n] [V is/v] [C essential/adj] [X before/c] [S you/pn] [V ask/v] [P for/p a/d loan/n] .
+[S Small/adj businesses/n] [V are/v] [C the/d backbone/n of/p the/d economy/n] .
+[S He/pn] [V took/v] [O a/d huge/adj risk/n] [X when/c] [S he/pn] [V left/v] [O his/d secure/adj job/n] .
+[S The/d company/n] [V is/aux being/aux taken/v over/prt] [P by/p a/d larger/adj competitor/n] .
+[S Customer/n feedback/n] [V helped/v] [O us/pn] [V to/to improve/v] [O our/d products/n] .
+[S They/pn] [V had/v to/to cut/v] [O costs/n] [X after/c] [S sales/n] [V dropped/v] [A dramatically/adv] .
+[S Running/v a/d business/n] [V means/v] [V working/v] [A much/adv longer/adv hours/n] [P than/c an/d employee/n] .
+[S The/d company/n] [V launched/v] [O its/d products/n] [P in/p three/num new/adj markets/n] [A last/adj year/n] .
+[S Social/adj media/n] [V allows/v] [O small/adj brands/n] [V to/to reach/v] [O customers/n] [P all/d over/p the/d world/n] .
+[S Our/d profits/n] [V have/aux doubled/v] [X since/c] [S we/pn] [V started/v] [V selling/v] [A online/adv] .
+[S She/pn] [V negotiated/v] [O a/d better/adj deal/n] [P with/p her/d suppliers/n] .
+[S Failure/n] [V is/v] [C part/n of/p the/d learning/n process/n] [P for/p every/d entrepreneur/n] .
+[S The/d business/n] [V would/m have/aux collapsed/v] [X if/c] [S they/pn] [V had/aux not/neg changed/v] [O direction/n] .
+[S Starting/v a/d company/n] [V requires/v] [O courage/n , patience/n and/c luck/n] .
+## 9 | Iqtisodiyot | The economy
+[S The/d cost/n of/p living/n] [V has/aux risen/v] [A faster/adv] [P than/c wages/n] [A this/d year/n] .
+[S Inflation/n] [V means/v] [X that/c] [S money/n] [V buys/v] [O less/d] [P than/c it/pn] [V used/v to/to] .
+[S Unemployment/n] [V has/aux fallen/v] [P to/p its/d lowest/adj level/n] [P in/p ten/num years/n] .
+[S The/d government/n] [V has/aux promised/v] [V to/to create/v] [O thousands/n of/p new/adj jobs/n] .
+[S Tourism/n] [V makes/v] [O a/d major/adj contribution/n] [P to/p the/d national/adj economy/n] .
+[S Many/d families/n] [V are/aux struggling/v] [V to/to make/v] [O ends/n meet/v] .
+[S Interest/n rates/n] [V are/aux expected/v] [V to/to rise/v] [A again/adv] [P before/p the/d end/n of/p the/d year/n] .
+[S The/d economy/n] [V is/aux growing/v] , [X but/c] [S not/neg everyone/pn] [V is/aux benefiting/v] [P from/p it/pn] .
+[S Money/n] [S that/pn] [S migrants/n] [V send/v] [A home/adv] [V supports/v] [O millions/n of/p families/n] .
+[S Exports/n] [P of/p cotton/n and/c fruit/n] [V have/aux increased/v] [A considerably/adv] .
+[S A/d strong/adj economy/n] [V depends/v] [P on/p an/d educated/adj workforce/n] .
+[S Prices/n] [P of/p basic/adj goods/n] [V have/aux gone/v up/prt] [P by/p almost/adv a/d third/num] .
+[S Foreign/adj investment/n] [V has/aux helped/v] [V to/to modernise/v] [O local/adj industry/n] .
+[S The/d gap/n] [P between/p rich/adj and/c poor/adj] [V continues/v] [V to/to grow/v] .
+[S People/n] [V tend/v] [V to/to spend/v] [O less/d] [X when/c] [S they/pn] [V feel/v] [C uncertain/adj] [P about/p the/d future/n] .
+[S The/d new/adj tax/n] [V is/aux intended/v] [V to/to reduce/v] [O pollution/n] [P from/p factories/n] .
+[S Economists/n] [V disagree/v] [P about/p how/q to/to deal/v with/p rising/v prices/n] .
+[S Had/aux] [S the/d bank/n] [V acted/v] [A sooner/adv] , [S the/d crisis/n] [V might/m have/aux been/aux avoided/v] .
+[S Online/adj shopping/n] [V has/aux changed/v] [O the/d way/n] [S the/d retail/n industry/n] [V works/v] .
+[S A/d growing/adj economy/n] [V needs/v] [O good/adj roads/n , reliable/adj energy/n and/c skilled/adj workers/n] .

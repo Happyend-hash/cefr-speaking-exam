@@ -1,0 +1,189 @@
+## 10 | Iste'mol | Consumerism
+[S We/pn] [V are/aux constantly/adv encouraged/v] [V to/to buy/v] [O things/n] [S we/pn] [V do/aux not/neg really/adv need/v] .
+[S Fast/adj fashion/n] [V has/aux made/v] [O clothes/n] [C cheaper/adj] , [X but/c] [P at/p a/d huge/adj cost/n] [P to/p the/d planet/n] .
+[S I/pn] [V try/v] [V to/to buy/v] [O fewer/d things/n] [X but/c] [P of/p better/adj quality/n] .
+[S Many/d products/n] [V are/aux designed/v] [V to/to break/v] [P after/p only/adv a/d few/adj years/n] .
+[S Shopping/n] [V has/aux become/v] [C a/d hobby/n] [P for/p many/d people/n] [P rather/adv than/c a/d necessity/n] .
+[S She/pn] [V regretted/v] [V buying/v] [O the/d dress/n] [P as/adv soon/adv as/c] [S she/pn] [V got/v] [A home/adv] .
+[S People/n] [V often/adv judge/v] [O others/pn] [P by/p what/pn] [S they/pn] [V own/v] .
+[S Charity/n shops/n] [V are/aux becoming/v] [C popular/adj] [P among/p young/adj people/n] .
+[S We/pn] [V could/m save/v] [O a/d lot/n of/p money/n] [X if/c] [S we/pn] [V repaired/v] [O things/n] [P instead/adv of/p replacing/v them/pn] .
+[S Black/pr Friday/pr] [V encourages/v] [O people/n] [V to/to spend/v] [O money/n] [S they/pn] [V do/aux not/neg have/v] .
+[S It/pn] [V is/v] [C easy/adj] [V to/to get/v] [P into/p debt/n] [X when/c] [S credit/n] [V is/v] [C so/adv easy/adj] [V to/to get/v] .
+[S Advertisers/n] [V target/v] [O children/n] [X because/c] [S they/pn] [V influence/v] [O what/pn] [S their/d parents/n] [V buy/v] .
+[S He/pn] [V has/v] [O so/adv many/d gadgets/n] [X that/c] [S he/pn] [V hardly/adv uses/v] [O half/n of/p them/pn] .
+[S Buying/v local/adj products/n] [V supports/v] [O small/adj farmers/n] [X and/c] [V reduces/v] [O transport/n] .
+[S Owning/v more/d things/n] [V does/aux not/neg necessarily/adv make/v] [O people/n] [C happier/adj] .
+[S The/d sales/n] [V attract/v] [O huge/adj crowds/n] [X even/adv though/c] [S the/d discounts/n] [V are/v] [C often/adv small/adj] .
+[S Before/p buying/v anything/pn expensive/adj] , [S I/pn] [V always/adv compare/v] [O prices/n] [A online/adv] .
+[S A/d growing/adj number/n of/p people/n] [V are/aux choosing/v] [V to/to live/v] [P with/p less/d] .
+[S Plastic/n packaging/n] [V is/v] [C one/num of/p the/d biggest/adj sources/n of/p waste/n] .
+[S Think/v twice/adv] [X before/c] [S you/pn] [V buy/v] [O something/pn] [P on/p impulse/n] .
+## 11 | Texnologiya va jamiyat | Technology and society
+[S Technology/n] [V has/aux transformed/v] [O almost/adv every/d aspect/n of/p our/d lives/n] .
+[S Most/d of/p us/pn] [V would/m feel/v] [C lost/adj] [X if/c] [S we/pn] [V had/v] [V to/to live/v] [P without/p our/d phones/n] .
+[S Smartphones/n] [V have/aux made/v] [S it/pn] [C possible/adj] [V to/to work/v] [P from/p almost/adv anywhere/adv] .
+[S Some/d people/n] [V worry/v] [X that/c] [S technology/n] [V is/aux making/v] [O us/pn] [C less/adv sociable/adj] .
+[S Online/adj banking/n] [V has/aux made/v] [O queues/n] [P at/p the/d bank/n] [O a/d thing/n of/p the/d past/n] .
+[S Personal/adj data/n] [V is/aux being/aux collected/v] [P on/p a/d scale/n] [S we/pn] [V can/m hardly/adv imagine/v] .
+[S Older/adj people/n] [V sometimes/adv struggle/v] [V to/to keep/v up/prt with/p] [O new/adj technology/n] .
+[S Video/n calls/n] [V allow/v] [O families/n] [V to/to stay/v] [C close/adj] [A even/adv] [P when/c they/pn live/v far/adv apart/adv] .
+[S Screens/n] [V should/m be/aux switched/v off/prt] [P at/p least/adj an/d hour/n] [P before/p bed/n] .
+[S Many/d jobs/n] [S that/pn] [V existed/v] [O twenty/num years/n] [A ago/adv] [V have/aux now/adv disappeared/v] .
+[S Online/adj attacks/n] [V have/aux become/v] [C a/d serious/adj threat/n] [P to/p businesses/n] .
+[S Children/n] [V are/aux exposed/v] [P to/p technology/n] [P from/p a/d very/adv early/adj age/n] .
+[S Without/p the/d internet/n] , [S my/d business/n] [V would/m not/neg exist/v] .
+[S Some/d schools/n] [V have/aux banned/v] [O phones/n] [V to/to help/v] [O students/n] [V concentrate/v] .
+[S Technology/n] [V can/m connect/v] [O people/n] , [X but/c] [S it/pn] [V can/m also/adv isolate/v] [O them/pn] .
+[S It/pn] [V is/v] [C hard/adj] [V to/to imagine/v] [C how/q] [S people/n] [V managed/v] [P before/p mobile/adj phones/n] .
+[S Driverless/adj cars/n] [V could/m make/v] [O roads/n] [C much/adv safer/adj] [P in/p the/d future/n] .
+[S Free/adj apps/n] [V make/v] [O money/n] [P by/p selling/v] [O information/n] [P about/p their/d users/n] .
+[S He/pn] [V spends/v] [O so/adv much/d time/n] [P on/p his/d laptop/n] [X that/c] [S he/pn] [V rarely/adv goes/v] [A out/adv] .
+[S New/adj technology/n] [V should/m serve/v] [O people/n] , [X not/neg the/d other/adj way/n round/adv] .
+## 12 | Sun'iy intellekt | Artificial intelligence
+[S Artificial/adj intelligence/n] [V is/aux already/adv being/aux used/v] [V to/to diagnose/v] [O diseases/n] .
+[S Many/d people/n] [V fear/v] [X that/c] [S machines/n] [V will/m eventually/adv replace/v] [O human/adj workers/n] .
+[S AI/n] [V can/m translate/v] [O texts/n] [P in/p seconds/n] , [X but/c] [S it/pn] [V still/adv makes/v] [O mistakes/n] .
+[S Students/n] [V are/aux using/v] [O chatbots/n] [V to/to help/v] [O them/pn] [P with/p their/d homework/n] .
+[S Some/d experts/n] [V believe/v] [X that/c] [S AI/n] [V should/m be/aux strictly/adv regulated/v] .
+[S Voice/n assistants/n] [V can/m answer/v] [O questions/n] , [V play/v] [O music/n] [X and/c] [V control/v] [O your/d lights/n] .
+[S It/pn] [V is/v] [C becoming/v] [C harder/adj] [V to/to tell/v] [X whether/c] [S a/d photo/n] [V is/v] [C real/adj or/c fake/adj] .
+[S Computers/n] [V can/m now/adv write/v] [O music/n] [S that/pn] [V sounds/v] [C surprisingly/adv human/adj] .
+[S Who/pn] [V should/m be/aux held/v] [C responsible/adj] [X if/c] [S a/d robot/n] [V makes/v] [O a/d mistake/n] ?
+[S AI/n] [V will/m probably/adv create/v] [O new/adj jobs/n] [P as/adv well/adv as/c] [V replacing/v] [O old/adj ones/pn] .
+[S Banks/n] [V use/v] [O smart/adj software/n] [V to/to detect/v] [O unusual/adj payments/n] .
+[S Teachers/n] [V will/m need/v] [V to/to rethink/v] [O the/d way/n] [S they/pn] [V set/v] [O homework/n] .
+[S The/d programme/n] [V was/aux trained/v] [P on/p millions/n of/p books/n and/c articles/n] .
+[S I/pn] [V asked/v] [O the/d app/n] [V to/to summarise/v] [O the/d article/n] [P for/p me/pn] .
+[S Machines/n] [V are/v] [C good/adj] [P at/p repeating/v tasks/n] , [X but/c] [S humans/n] [V are/v] [C better/adj] [P at/p creativity/n] .
+[S Personal/adj information/n] [V must/m be/aux protected/v] [X when/c] [S AI/n] [V is/aux used/v] .
+[S Nobody/pn] [V knows/v] [A exactly/adv] [C how/q] [S AI/n] [V will/m change/v] [O society/n] .
+[S Some/d doctors/n] [V rely/v on/p] [O computers/n] [V to/to read/v] [O medical/adj scans/n] .
+[S If/c] [S used/v wisely/adv] , [S AI/n] [V could/m solve/v] [O some/d of/p our/d biggest/adj problems/n] .
+[S We/pn] [V should/m not/neg believe/v] [O everything/pn] [S a/d machine/n] [V tells/v] [O us/pn] .
+## 13 | Ommaviy axborot | Media and trust
+[S It/pn] [V is/aux becoming/v] [C increasingly/adv difficult/adj] [V to/to know/v] [O which/d news/n sources/n] [V to/to trust/v] .
+[S The/d story/n] [V was/aux shared/v] [O thousands/n of/p times/n] [X before/c] [S anyone/pn] [V checked/v] [O the/d facts/n] .
+[S Journalists/n] [V have/v] [O a/d responsibility/n] [V to/to report/v] [O events/n] [A accurately/adv] .
+[S The/d newspaper/n] [V was/aux forced/v] [V to/to apologise/v] [P for/p publishing/v false/adj information/n] .
+[S Headlines/n] [V are/aux often/adv written/v] [V to/to shock/v] [O readers/n] [P rather/adv than/c inform/v them/pn] .
+[S Social/adj media/n] [V tends/v] [V to/to show/v] [O us/pn] [O opinions/n] [S we/pn] [V already/adv agree/v with/p] .
+[S Celebrities/n] [V complain/v] [X that/c] [S photographers/n] [V invade/v] [O their/d privacy/n] .
+[S It/pn] [V is/aux reported/v] [X that/c] [S the/d minister/n] [V will/m resign/v] [A next/adj week/n] .
+[S I/pn] [V always/adv check/v] [O at/p least/adj two/num sources/n] [X before/c] [S I/pn] [V believe/v] [O a/d story/n] .
+[S Local/adj newspapers/n] [V are/aux closing/v] [X because/c] [S fewer/d people/n] [V are/v] [C willing/adj] [V to/to pay/v] [P for/p news/n] .
+[S The/d documentary/n] [V raised/v] [O awareness/n] [P of/p the/d problem/n] [P around/p the/d world/n] .
+[S Freedom/n of/p the/d press/n] [V is/v] [C essential/adj] [P in/p a/d democratic/adj society/n] .
+[S The/d interview/n] [V was/aux edited/v] [V to/to make/v] [O him/pn] [V look/v] [C foolish/adj] .
+[S Many/d young/adj people/n] [V get/v] [O their/d news/n] [P from/p short/adj videos/n] [P rather/adv than/c newspapers/n] .
+[S The/d rumour/n] [V turned/v out/prt] [V to/to be/v] [C completely/adv untrue/adj] .
+[S Advertisers/n] [V have/v] [O a/d strong/adj influence/n] [P on/p what/pn] [S the/d media/n] [V publish/v] .
+[S Some/d journalists/n] [V work/v] [V to/to expose/v] [O false/adj claims/n] [V made/v] [P by/p politicians/n] .
+[S Readers/n] [V should/m be/v] [C aware/adj] [X that/c] [S every/d news/n source/n] [V has/v] [O its/d own/adj bias/n] .
+[S The/d scandal/n] [V dominated/v] [O the/d headlines/n] [P for/p weeks/n] .
+[S Good/adj journalism/n] [V asks/v] [O difficult/adj questions/n] [X and/c] [V holds/v] [O powerful/adj people/n] [C accountable/adj] .
+## 14 | Sog'lom turmush tarzi | Health and lifestyle
+[S Doctors/n] [V recommend/v] [X that/c] [S adults/n] [V get/v] [O at/p least/adj seven/num hours/n of/p sleep/n] .
+[S Sitting/v at/p a/d desk/n all/d day/n] [V is/v] [C almost/adv as/adv harmful/adj] [P as/p smoking/v] .
+[S I/pn] [V have/aux cut/v down/prt on/p] [O sugar/n] [X and/c] [V feel/v] [C much/adv more/adv energetic/adj] .
+[S Obesity/n] [V has/aux become/v] [C a/d serious/adj problem/n] [P among/p children/n] .
+[S He/pn] [V took/v up/prt] [O running/n] [X after/c] [S his/d doctor/n] [V warned/v] [O him/pn] [P about/p his/d weight/n] .
+[S A/d balanced/adj diet/n] [V includes/v] [O plenty/n of/p fruit/n , vegetables/n and/c whole/adj grains/n] .
+[S You/pn] [V do/aux not/neg need/v] [O expensive/adj equipment/n] [V to/to stay/v] [C fit/adj] .
+[S Prevention/n] [V is/v] [C better/adj] [P than/c cure/n] , [X as/c] [S the/d saying/n] [V goes/v] .
+[S Many/d illnesses/n] [V could/m be/aux avoided/v] [X if/c] [S people/n] [V exercised/v] [A regularly/adv] .
+[S She/pn] [V has/aux given/v up/prt] [O meat/n] [P for/p both/d health/n and/c ethical/adj reasons/n] .
+[S Processed/adj food/n] [V is/v] [C often/adv high/adj] [P in/p salt/n and/c fat/n] .
+[S Walking/v to/p work/n] [V is/v] [C an/d easy/adj way/n] [V to/to build/v] [O exercise/n] [P into/p your/d day/n] .
+[S He/pn] [V should/m have/aux seen/v] [O a/d doctor/n] [A much/adv sooner/adv] .
+[S Drinking/v too/adv much/d coffee/n] [V can/m make/v] [S it/pn] [C hard/adj] [V to/to sleep/v] .
+[S The/d government/n] [V has/aux launched/v] [O a/d campaign/n] [V to/to encourage/v] [O healthy/adj eating/n] .
+[S Some/d people/n] [V become/v] [C obsessed/adj] [P with/p counting/v calories/n] .
+[S Regular/adj medical/adj tests/n] [V can/m help/v] [V to/to catch/v] [O problems/n] [A early/adv] .
+[S Stress/n] [V affects/v] [O our/d bodies/n] [A as/adv much/adv as/c] [O our/d minds/n] .
+[S I/pn] [V am/v] [C trying/v] [V to/to get/v into/p] [O the/d habit/n of/p stretching/v] [A every/d morning/n] .
+[S Healthy/adj habits/n] [V are/v] [C much/adv easier/adj] [V to/to build/v] [P when/c you/pn are/v young/adj] .
+## 15 | Ruhiy salomatlik | Mental wellbeing
+[S Talking/v about/p your/d feelings/n] [V is/v] [C not/neg a/d sign/n of/p weakness/n] .
+[S Mental/adj health/n] [V is/v] [C just/adv as/adv important/adj] [P as/p physical/adj health/n] .
+[S She/pn] [V has/aux been/aux under/p] [O a/d lot/n of/p pressure/n] [X since/c] [S she/pn] [V started/v] [O her/d new/adj job/n] .
+[S Spending/v time/n in/p nature/n] [V has/v] [O a/d calming/adj effect/n] [P on/p most/d people/n] .
+[S Loneliness/n] [V is/v] [C a/d growing/adj problem/n] , [A especially/adv] [P among/p the/d elderly/adj] .
+[S He/pn] [V finally/adv decided/v] [V to/to get/v] [O professional/adj help/n] [P for/p his/d anxiety/n] .
+[S Getting/v enough/d sleep/n] [V makes/v] [O a/d huge/adj difference/n] [P to/p your/d mood/n] .
+[S Constantly/adv comparing/v yourself/pn to/p others/pn] [V can/m damage/v] [O your/d confidence/n] .
+[S Exercise/n] [V releases/v] [O chemicals/n] [S that/pn] [V make/v] [O us/pn] [V feel/v] [C good/adj] .
+[S Many/d companies/n] [V now/adv offer/v] [O support/n] [P for/p employees/n] [S who/pn] [V are/aux struggling/v] .
+[S It/pn] [V is/v] [C okay/adj] [V to/to say/v] [O no/neg] [X when/c] [S you/pn] [V feel/v] [C overwhelmed/adj] .
+[S She/pn] [V keeps/v] [O a/d journal/n] [V to/to help/v] [O her/pn] [V make/v] [O sense/n] [P of/p her/d thoughts/n] .
+[S Being/v kind/adj to/p yourself/pn] [V is/v] [C as/adv important/adj] [P as/p being/v kind/adj to/p others/pn] .
+[S Social/adj media/n] [V can/m make/v] [O people/n] [V feel/v] [X that/c] [S everyone/pn else/adv] [V has/v] [O a/d perfect/adj life/n] .
+[S Meditation/n] [V helps/v] [O me/pn] [V to/to stay/v] [C calm/adj] [P under/p pressure/n] .
+[S Exams/n] [V cause/v] [O a/d great/adj deal/n of/p stress/n] [P for/p young/adj people/n] .
+[S If/c] [S you/pn] [V are/aux feeling/v] [C low/adj] , [V reach/v out/prt] [P to/p someone/pn] [S you/pn] [V trust/v] .
+[S Setting/v small/adj goals/n] [V can/m help/v] [O you/pn] [V feel/v] [C more/adv in/p control/n] .
+[S He/pn] [V realised/v] [X that/c] [S he/pn] [V had/aux been/aux working/v] [A far/adv too/adv hard/adv] .
+[S Laughter/n] [V really/adv is/v] [C one/num of/p the/d best/adj medicines/n] .
+## 16 | Shaharsozlik | Cities and urban planning
+[S More/d than/c half/n of/p the/d world's/n population/n] [V now/adv lives/v] [P in/p cities/n] .
+[S The/d city/n] [V has/aux grown/v] [C so/adv quickly/adv] [X that/c] [S the/d roads/n] [V can/m no/d longer/adv cope/v] .
+[S Old/adj buildings/n] [V are/aux being/aux knocked/v down/prt] [V to/to make/v] [O room/n] [P for/p offices/n] .
+[S Green/adj spaces/n] [V make/v] [O cities/n] [C healthier/adj and/c more/adv pleasant/adj places/n] [V to/to live/v] .
+[S Rents/n] [P in/p the/d centre/n] [V have/aux become/v] [C too/adv high/adj] [P for/p ordinary/adj families/n] .
+[S The/d new/adj metro/n line/n] [V should/m have/aux been/aux finished/v] [O two/num years/n ago/adv] .
+[S Planners/n] [V are/aux trying/v] [V to/to reduce/v] [O the/d number/n of/p cars/n] [P in/p the/d city/n centre/n] .
+[S Many/d historic/adj neighbourhoods/n] [V have/aux been/aux restored/v] [P in/p recent/adj years/n] .
+[S Living/v in/p a/d tall/adj block/n of/p flats/n] [V can/m feel/v] [C quite/adv isolating/adj] .
+[S Cities/n] [V need/v] [V to/to be/aux designed/v] [P for/p people/n] , [X not/neg just/adv for/p cars/n] .
+[S Wider/adj pavements/n] [V would/m encourage/v] [O more/d people/n] [V to/to walk/v] .
+[S The/d council/n] [V has/aux decided/v] [V to/to turn/v] [O the/d old/adj factory/n] [P into/p a/d museum/n] .
+[S Noise/n and/c air/n pollution/n] [V are/v] [C the/d price/n] [S we/pn] [V pay/v] [P for/p city/n life/n] .
+[S Affordable/adj housing/n] [V is/v] [C one/num of/p the/d biggest/adj challenges/n] [P for/p any/d growing/adj city/n] .
+[S Thousands/n of/p trees/n] [V have/aux been/aux planted/v] [P along/p the/d main/adj roads/n] .
+[S People/n] [V move/v] [P to/p cities/n] [P in/p search/n of/p work/n and/c better/adj services/n] .
+[S Street/n lighting/n] [V makes/v] [O people/n] [V feel/v] [C safer/adj] [V walking/v] [A home/adv] [P at/p night/n] .
+[S A/d good/adj city/n] [V has/v] [O schools/n , shops/n and/c parks/n] [P within/p walking/n distance/n] .
+[S The/d suburbs/n] [V have/aux spread/v] [A far/adv] [P beyond/p the/d original/adj city/n limits/n] .
+[S Tashkent/pr] [V has/aux changed/v] [P beyond/p recognition/n] [P since/p I/pn was/v a/d child/n] .
+## 17 | Transport | Transport
+[S Traffic/n congestion/n] [V costs/v] [O the/d economy/n] [O millions/n] [A every/d year/n] .
+[S If/c] [S public/adj transport/n] [V were/v] [C cheaper/adj] , [S fewer/d people/n] [V would/m drive/v] .
+[S The/d fast/adj train/n] [V takes/v] [O just/adv over/adv two/num hours/n] [P from/p Tashkent/pr to/p Samarkand/pr] .
+[S Cycling/v to/p work/n] [V is/v] [C healthy/adj] , [X but/c] [S it/pn] [V can/m be/v] [C dangerous/adj] [P without/p proper/adj lanes/n] .
+[S Electric/adj buses/n] [V have/aux been/aux introduced/v] [P on/p several/d routes/n] .
+[S We/pn] [V would/m have/aux caught/v] [O the/d flight/n] [X if/c] [S the/d taxi/n] [V had/aux not/neg broken/v down/prt] .
+[S Flying/v is/v] [C convenient/adj] , [X but/c] [S it/pn] [V produces/v] [O a/d lot/n of/p carbon/n] .
+[S The/d bridge/n] [V will/m have/aux been/aux completed/v] [P by/p the/d end/n of/p next/adj year/n] .
+[S Many/d drivers/n] [V ignore/v] [O speed/n limits/n] [X unless/c] [S there/ex] [V is/v] [O a/d camera/n] .
+[S Car/n sharing/v] [V is/v] [C a/d good/adj way/n] [V to/to save/v] [O money/n] [X and/c] [V reduce/v] [O traffic/n] .
+[S The/d price/n of/p petrol/n] [V has/aux risen/v] [A sharply/adv] [P over/p the/d past/adj year/n] .
+[S Hardly/adv anyone/pn] [V uses/v] [O the/d old/adj railway/n line/n] [A any/d more/adv] .
+[S Road/n accidents/n] [V are/v] [C one/num of/p the/d main/adj causes/n of/p death/n] [P among/p young/adj people/n] .
+[S Taxis/n] [V can/m now/adv be/aux ordered/v] [P through/p an/d app/n] [P in/p a/d few/adj seconds/n] .
+[S The/d airport/n] [V is/aux being/aux expanded/v] [V to/to handle/v] [O more/d international/adj flights/n] .
+[S It/pn] [V is/v] [C quicker/adj] [V to/to take/v] [O the/d metro/n] [P than/c to/to drive/v] [P during/p rush/n hour/n] .
+[S Delivery/n drones/n] [V might/m become/v] [C common/adj] [P within/p the/d next/adj decade/n] .
+[S He/pn] [V lost/v] [O his/d licence/n] [P for/p driving/v] [P after/p drinking/v] .
+[S Good/adj transport/n links/n] [V make/v] [O a/d town/n] [C more/adv attractive/adj] [P to/p businesses/n] .
+[S Walking/v] [V is/v] [C still/adv] [C the/d cheapest/adj and/c greenest/adj way/n] [V to/to travel/v] .
+## 18 | Ekologik muammolar | Environmental issues
+[S Deforestation/n] [V is/aux destroying/v] [O the/d homes/n of/p countless/adj species/n] .
+[S Unless/c] [S we/pn] [V reduce/v] [O emissions/n] , [S temperatures/n] [V will/m continue/v] [V to/to rise/v] .
+[S The/d drying/v up/prt of/p the/d Aral/pr Sea/pr] [V is/v] [C one/num of/p the/d worst/adj environmental/adj disasters/n] .
+[S Tons/n of/p plastic/n] [V end/v up/prt] [P in/p the/d ocean/n] [A every/d year/n] .
+[S Many/d species/n] [V are/v] [C at/p risk/n of/p extinction/n] [P because/c of/p human/adj activity/n] .
+[S Farmers/n] [V are/aux being/aux encouraged/v] [V to/to use/v] [O less/d water/n] [P for/p irrigation/n] .
+[S Air/n quality/n] [P in/p the/d capital/n] [V has/aux got/v] [C worse/adj] [P in/p recent/adj winters/n] .
+[S Recycling/n] [V alone/adv] [V will/m not/neg solve/v] [O the/d problem/n of/p waste/n] .
+[S Factories/n] [V should/m be/aux fined/v] [X if/c] [S they/pn] [V pollute/v] [O rivers/n] .
+[S Individuals/n] [V can/m make/v] [O a/d difference/n] , [X but/c] [S governments/n] [V must/m take/v] [O the/d lead/n] .
+[S The/d hole/n in/p the/d ozone/n layer/n] [V is/v] [A slowly/adv] [V recovering/v] .
+[S Many/d animals/n] [V are/aux losing/v] [O their/d habitats/n] [P as/c cities/n] [V expand/v] .
+[S Food/n waste/n] [V is/v] [C a/d bigger/adj problem/n] [P than/c most/d people/n] [V realise/v] .
+[S Volunteers/n] [V collected/v] [O over/adv a/d ton/n of/p rubbish/n] [P from/p the/d riverbank/n] .
+[S The/d new/adj law/n] [V aims/v] [V to/to protect/v] [O endangered/adj animals/n] [P from/p hunters/n] .
+[S Planting/v trees/n] [V is/v] [C one/num of/p the/d simplest/adj ways/n] [V to/to fight/v] [O climate/n change/n] .
+[S Environmental/adj problems/n] [V do/aux not/neg respect/v] [O national/adj borders/n] .
+[S We/pn] [V should/m have/aux acted/v] [A decades/n ago/adv] [X when/c] [S scientists/n] [V first/adv warned/v] [O us/pn] .
+[S The/d desert/n] [V is/aux slowly/adv spreading/v] [P across/p parts/n of/p Central/pr Asia/pr] .
+[S Protecting/v the/d environment/n] [V is/v] [C everyone's/pn responsibility/n] .
