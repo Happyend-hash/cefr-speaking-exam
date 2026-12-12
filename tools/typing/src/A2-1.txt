@@ -1,0 +1,189 @@
+## 1 | O'zim haqimda | About me
+[S I/pn] [V was/aux born/v] [P in/p a/d small/adj town/n] [P near/p Bukhara/pr] .
+[S I/pn] [V have/aux lived/v] [P in/p Tashkent/pr] [P for/p five/num years/n] .
+[S My/d parents/n] [V work/v] [P in/p the/d same/adj hospital/n] .
+[S I/pn] [V am/v] [C the/d oldest/adj child/n] [P in/p my/d family/n] .
+[S I/pn] [V am/v] [C twenty/num years/n old/adj] [X and/c] [S I/pn] [V study/v] [O economics/n] .
+[S I/pn] [V speak/v] [O Uzbek/pr] , [O Russian/pr] [X and/c] [O a/d little/adj English/pr] .
+[S I/pn] [V want/v] [V to/to improve/v] [O my/d English/pr] [P for/p my/d job/n] .
+[P In/p my/d free/adj time/n] , [S I/pn] [V enjoy/v] [O reading/n] .
+[S I/pn] [V am/v] [C quite/adv shy/adj] [X but/c] [S I/pn] [V am/v] [C friendly/adj] .
+[S My/d best/adj friend/n] [V lives/v] [A next/adj door/n] .
+[S I/pn] [V have/aux never/adv been/v] [P to/p another/d country/n] .
+[S I/pn] [V usually/adv get/v up/prt] [A early/adv] , [A even/adv] [P at/p weekends/n] .
+[S People/n] [V say/v] [S I/pn] [V look/v] [P like/p my/d father/n] .
+[S I/pn] [V would/m like/v] [V to/to become/v] [C a/d teacher/n] [A one/num day/n] .
+[S I/pn] [V do/aux not/neg like/v] [O cold/adj weather/n] [A very/adv much/adv] .
+[S My/d hobby/n] [V is/v] [C taking/v photos/n] [P of/p old/adj buildings/n] .
+[S I/pn] [V started/v] [V learning/v] [O English/pr] [A two/num years/n ago/adv] .
+[S I/pn] [V can/m play/v] [O the/d piano/n] [A a/d little/adj] .
+[S I/pn] [V am/v] [C interested/adj] [P in/p science/n] [X and/c] [P in/p history/n] .
+[S My/d dream/n] [V is/v] [C to/to visit/v London/pr] .
+## 2 | Kundalik tartib | My daily routine
+[S I/pn] [V wake/v up/prt] [P at/p half/n past/p six/num] [A every/d morning/n] .
+[A First/adv] , [S I/pn] [V make/v] [O a/d cup/n of/p tea/n] .
+[S I/pn] [V have/v] [O a/d quick/adj shower/n] [P before/p breakfast/n] .
+[S My/d brother/n] [V always/adv spends/v] [O a/d long/adj time/n] [P in/p the/d bathroom/n] .
+[S We/pn] [V usually/adv have/v] [O breakfast/n] [A together/adv] .
+[S I/pn] [V leave/v] [O home/n] [P at/p about/adv eight/num o'clock/adv] .
+[S It/pn] [V takes/v] [O me/pn] [A twenty/num minutes/n] [V to/to get/v] [P to/p work/n] .
+[S I/pn] [V go/v] [P to/p work/n] [P by/p bus/n] [A most/d days/n] .
+[S I/pn] [V have/v] [O lunch/n] [P with/p my/d colleagues/n] .
+[S My/d classes/n] [V finish/v] [P at/p four/num] [P in/p the/d afternoon/n] .
+[P After/p work/n] , [S I/pn] [V sometimes/adv go/v] [P to/p the/d gym/n] .
+[S My/d mother/n] [V cooks/v] [O dinner/n] [P at/p seven/num] .
+[S We/pn] [V never/adv watch/v] [O TV/n] [P during/p dinner/n] .
+[S I/pn] [V do/v] [O my/d homework/n] [P after/p dinner/n] .
+[S My/d father/n] [V reads/v] [O the/d news/n] [P on/p his/d phone/n] .
+[Q How/q often/adv] [V do/aux] [S you/pn] [V go/v] [O shopping/n] ?
+[S I/pn] [V go/v] [O shopping/n] [A once/adv a/d week/n] .
+[P On/p Sundays/pr] , [S I/pn] [V get/v up/prt] [A late/adv] .
+[S I/pn] [V usually/adv go/v] [P to/p bed/n] [P at/p eleven/num] .
+[S My/d day/n] [V is/v] [C busy/adj] [X but/c] [S I/pn] [V like/v] [O it/pn] .
+## 3 | Uy ishlari | Housework
+[S I/pn] [V make/v] [O my/d bed/n] [A every/d morning/n] .
+[Q Whose/q turn/n] [V is/v] [S it/pn] [C to/to wash/v the/d dishes/n] ?
+[S My/d sister/n] [V washes/v] [O the/d dishes/n] [P after/p dinner/n] .
+[S I/pn] [V hate/v] [V cleaning/v] [O the/d bathroom/n] .
+[V Can/m] [S you/pn] [V take/v out/prt] [O the/d rubbish/n] , [X please/adv] ?
+[S My/d father/n] [V irons/v] [O his/d own/adj shirts/n] .
+[S We/pn] [V clean/v] [O the/d whole/adj house/n] [P on/p Saturdays/pr] .
+[S I/pn] [V have/aux already/adv tidied/v] [O my/d room/n] .
+[V Do/aux not/neg forget/v] [V to/to water/v] [O the/d plants/n] .
+[S The/d washing/n machine/n] [V is/v] [C broken/adj] [A again/adv] .
+[S My/d mother/n] [V hangs/v] [O the/d clothes/n] [A outside/adv] [V to/to dry/v] .
+[Q Who/q] [V usually/adv cooks/v] [P in/p your/d house/n] ?
+[S I/pn] [V vacuum/v] [O the/d carpets/n] [A twice/adv a/d week/n] .
+[S The/d kitchen/n floor/n] [V is/v] [C very/adv dirty/adj] .
+[S We/pn] [V share/v] [O the/d housework/n] [A equally/adv] .
+[S My/d little/adj brother/n] [V feeds/v] [O the/d cat/n] .
+[S I/pn] [V need/v] [V to/to buy/v] [O some/d washing/n powder/n] .
+[X Please/adv] [V put/v] [O your/d dirty/adj socks/n] [P in/p the/d basket/n] .
+[S It/pn] [V took/v] [O us/pn] [A three/num hours/n] [V to/to clean/v] [O the/d flat/n] .
+[A Now/adv] [S the/d house/n] [V looks/v] [C clean/adj and/c tidy/adj] .
+## 4 | Oziq-ovqat xaridi | Food shopping
+[S We/pn] [V need/v] [O some/d eggs/n] [X and/c] [O a/d bottle/n of/p milk/n] .
+[Q How/q much/d sugar/n] [V do/aux] [S we/pn] [V have/v] ?
+[S There/ex] [V is/v not/neg] [C much/d rice/n left/v] .
+[Q How/q many/d apples/n] [V would/m] [S you/pn] [V like/v] ?
+[S I/pn] [V would/m like/v] [O a/d kilo/n of/p tomatoes/n] , [X please/adv] .
+[V Could/m] [S I/pn] [V have/v] [O a/d loaf/n of/p bread/n] , [X please/adv] ?
+[S These/d oranges/n] [V are/v] [C on/p special/adj offer/n] [A today/adv] .
+[V Are/v] [S there/ex] [C any/d onions/n] [P in/p the/d fridge/n] ?
+[S We/pn] [V have/v] [O plenty/n of/p potatoes/n] .
+[S I/pn] [V forgot/v] [V to/to buy/v] [O cheese/n] .
+[S The/d market/n] [V is/v] [C cheaper/adj] [P than/c the/d supermarket/n] .
+[S A/d packet/n of/p biscuits/n] [V costs/v] [C ten/num thousand/num som/n] .
+[S I/pn] [V always/adv make/v] [O a/d shopping/n list/n] .
+[S We/pn] [V do/aux not/neg need/v] [O any/d more/adj juice/n] .
+[Q Where/q] [V can/m] [S I/pn] [V find/v] [O the/d flour/n] ?
+[S It/pn] [V is/v] [P in/p aisle/n three/num] , [P next/adj to/p the/d pasta/n] .
+[S These/d strawberries/n] [V are/v] [C fresh/adj] [X and/c] [C sweet/adj] .
+[S I/pn] [V paid/v] [P by/p card/n] [P at/p the/d checkout/n] .
+[V Can/m] [S I/pn] [V have/v] [O a/d bag/n] , [X please/adv] ?
+[S We/pn] [V spent/v] [O too/adv much/d money/n] [A this/d week/n] .
+## 5 | Restoranda | At the restaurant
+[S I/pn] [V would/m like/v] [V to/to book/v] [O a/d table/n] [P for/p four/num] .
+[V Are/v] [S you/pn] [C ready/adj] [V to/to order/v] ?
+[S I/pn] [V will/m have/v] [O the/d chicken/n soup/n] , [X please/adv] .
+[Q What/q] [V do/aux] [S you/pn] [V recommend/v] ?
+[S The/d fish/n] [V is/v] [C very/adv popular/adj] [A here/adv] .
+[V Could/m] [S we/pn] [V see/v] [O the/d menu/n] , [X please/adv] ?
+[S I/pn] [V am/v] [C a/d vegetarian/n] , [X so/c] [S I/pn] [V do/aux not/neg eat/v] [O meat/n] .
+[V Would/m] [S you/pn] [V like/v] [O something/pn] [V to/to drink/v] ?
+[X Just/adv] [O a/d glass/n of/p water/n] , [X thanks/n] .
+[S This/d steak/n] [V is/v] [C delicious/adj] .
+[S The/d waiter/n] [V brought/v] [O the/d wrong/adj dish/n] .
+[S My/d soup/n] [V is/v] [C a/d bit/n cold/adj] .
+[V Can/m] [S we/pn] [V have/v] [O the/d bill/n] , [X please/adv] ?
+[V Is/v] [S service/n] [C included/v] ?
+[S We/pn] [V left/v] [O a/d small/adj tip/n] [P for/p the/d waiter/n] .
+[S The/d restaurant/n] [V was/v] [C full/adj] , [X so/c] [S we/pn] [V waited/v] .
+[S I/pn] [V have/aux never/adv tried/v] [O Japanese/pr food/n] .
+[V Let's/v+pn share/v] [O a/d dessert/n] .
+[S The/d portions/n] [A here/adv] [V are/v] [C very/adv big/adj] .
+[X Thank/v you/pn] , [S it/pn] [V was/v] [C a/d lovely/adj meal/n] .
+## 6 | Oshxonada | Cooking
+[S My/d grandmother/n] [V taught/v] [O me/pn] [C how/q to/to cook/v plov/n] .
+[A First/adv] , [V wash/v] [O the/d rice/n] [A carefully/adv] .
+[V Cut/v] [O the/d onions/n] [P into/p small/adj pieces/n] .
+[V Heat/v] [O some/d oil/n] [P in/p a/d large/adj pan/n] .
+[V Add/v] [O the/d meat/n] [X and/c] [V fry/v] [O it/pn] [P for/p ten/num minutes/n] .
+[A Then/adv] [V add/v] [O the/d carrots/n] [X and/c] [O a/d little/adj salt/n] .
+[V Leave/v] [O it/pn] [P on/p a/d low/adj heat/n] [P for/p an/d hour/n] .
+[S I/pn] [V am/aux making/v] [O a/d salad/n] [P for/p dinner/n] .
+[V Can/m] [S you/pn] [V pass/v] [O me/pn] [O the/d salt/n] , [X please/adv] ?
+[S The/d cake/n] [V needs/v] [A forty/num minutes/n] [P in/p the/d oven/n] .
+[V Mix/v] [O the/d flour/n] [P with/p two/num eggs/n] .
+[S Something/pn] [V smells/v] [C wonderful/adj] [P in/p here/adv] !
+[S I/pn] [V burnt/v] [O the/d rice/n] [A again/adv] .
+[S He/pn] [V cooks/v] [A much/adv better/adv] [P than/c me/pn] .
+[V Taste/v] [O the/d soup/n] [X and/c] [V add/v] [O some/d pepper/n] .
+[S We/pn] [V do/aux not/neg have/v] [O enough/d butter/n] [P for/p this/d recipe/n] .
+[S This/d dish/n] [V is/v] [C easy/adj to/to make/v] .
+[S My/d mother/n] [V bakes/v] [O bread/n] [A every/d Friday/pr] .
+[V Do/aux not/neg touch/v] [O the/d pan/n] , [S it/pn] [V is/v] [C very/adv hot/adj] !
+[S The/d secret/n] [V is/v] [C to/to cook/v it/pn] [A slowly/adv] .
+## 7 | Shahar bo'ylab | Around town
+[S There/ex] [V is/v] [C a/d new/adj shopping/n centre/n] [P near/p my/d house/n] .
+[Q How/q] [V do/aux] [S I/pn] [V get/v] [P to/p the/d train/n station/n] ?
+[V Go/v] [A straight/adv on/prt] [X and/c] [V turn/v] [A left/adv] [P at/p the/d traffic/n lights/n] .
+[S The/d bank/n] [V is/v] [P opposite/p the/d post/n office/n] .
+[S The/d museum/n] [V is/v] [P between/p the/d library/n and/c the/d park/n] .
+[V Is/v] [S there/ex] [C a/d chemist/n] [P near/p here/adv] ?
+[S It/pn] [V is/v] [C about/adv five/num minutes/n] [P on/p foot/n] .
+[S You/pn] [V can't/m+neg miss/v] [O it/pn] .
+[V Take/v] [O the/d second/num turning/n] [P on/p the/d left/n] .
+[S The/d cinema/n] [V is/v] [P at/p the/d end/n of/p this/d road/n] .
+[S Our/d city/n] [V has/v] [O many/d beautiful/adj parks/n] .
+[S They/pn] [V are/aux building/v] [O a/d new/adj bridge/n] [P over/p the/d river/n] .
+[S The/d streets/n] [V are/v] [C very/adv busy/adj] [P in/p the/d morning/n] .
+[S I/pn] [V got/v] [C lost/adj] [P in/p the/d old/adj town/n] .
+[V Excuse/v] [O me/pn] , [Q where/q] [V is/v] [S the/d nearest/adj bus/n stop/n] ?
+[S The/d police/n station/n] [V is/v] [P behind/p the/d hospital/n] .
+[V Cross/v] [O the/d road/n] [P at/p the/d zebra/n crossing/n] .
+[S The/d supermarket/n] [V is/v] [C open/adj] [P until/p midnight/n] .
+[S My/d office/n] [V is/v] [P on/p the/d third/num floor/n] [P of/p that/d building/n] .
+[V Walk/v] [P past/p the/d mosque/n] [X and/c] [S you/pn] [V will/m see/v] [O the/d market/n] .
+## 8 | Sayohat va transport | Travel and transport
+[S I/pn] [V prefer/v] [V travelling/v] [P by/p train/n] .
+[S The/d train/n] [P to/p Samarkand/pr] [V leaves/v] [P at/p eight/num fifteen/num] .
+[S I/pn] [V would/m like/v] [O a/d return/adj ticket/n] , [X please/adv] .
+[S The/d bus/n] [V was/v] [C late/adj] [A again/adv] [A this/d morning/n] .
+[S We/pn] [V missed/v] [O the/d last/adj train/n] [A last/adj night/n] .
+[Q How/q long/adj] [V does/aux] [S the/d journey/n] [V take/v] ?
+[S It/pn] [V takes/v] [A about/adv two/num hours/n] .
+[S A/d taxi/n] [V is/v] [C faster/adj] [X but/c] [C more/adv expensive/adj] .
+[S My/d brother/n] [V rides/v] [O his/d bike/n] [P to/p university/n] .
+[S I/pn] [V am/aux learning/v] [V to/to drive/v] [P at/p the/d moment/n] .
+[S The/d metro/n] [V is/v] [C the/d cheapest/adj way/n] [V to/to travel/v] .
+[X Please/adv] [V fasten/v] [O your/d seat/n belt/n] .
+[S We/pn] [V got/v off/prt] [O the/d bus/n] [P at/p the/d wrong/adj stop/n] .
+[Q Which/q platform/n] [V does/aux] [S the/d train/n] [V leave/v] [P from/p] ?
+[S There/ex] [V was/v] [C a/d lot/n of/p traffic/n] [P on/p the/d way/n] .
+[S I/pn] [V usually/adv walk/v] [P to/p work/n] [P in/p summer/n] .
+[S The/d plane/n] [V is/v] [C more/adv comfortable/adj] [P than/c the/d bus/n] .
+[S He/pn] [V parked/v] [O his/d car/n] [P outside/p the/d station/n] .
+[S You/pn] [V must/m buy/v] [O a/d ticket/n] [X before/c] [S you/pn] [V get/v on/prt] .
+[S The/d road/n] [P to/p the/d mountains/n] [V is/v] [C long/adj and/c narrow/adj] .
+## 9 | Aeroportda | At the airport
+[S Our/d flight/n] [V leaves/v] [P from/p gate/n twelve/num] .
+[V Can/m] [S I/pn] [V see/v] [O your/d passport/n] , [X please/adv] ?
+[S I/pn] [V only/adv have/v] [O one/num bag/n] [V to/to check/v in/prt] .
+[S Your/d suitcase/n] [V is/v] [C too/adv heavy/adj] .
+[S The/d flight/n] [V has/aux been/aux delayed/v] [P by/p two/num hours/n] .
+[S We/pn] [V need/v] [V to/to be/v] [P at/p the/d airport/n] [A early/adv] .
+[V Would/m] [S you/pn] [V like/v] [O a/d window/n seat/n] [X or/c] [O an/d aisle/n seat/n] ?
+[S Passengers/n] [V must/m switch/v off/prt] [O their/d phones/n] .
+[S I/pn] [V have/aux lost/v] [O my/d boarding/n pass/n] !
+[S The/d plane/n] [V landed/v] [A safely/adv] [P in/p Istanbul/pr] .
+[S We/pn] [V waited/v] [A a/d long/adj time/n] [P for/p our/d luggage/n] .
+[X Please/adv] [V put/v] [O your/d bag/n] [P on/p the/d scales/n] .
+[V Did/aux] [S you/pn] [V pack/v] [O this/d bag/n] [A yourself/pn] ?
+[S The/d flight/n] [P to/p Moscow/pr] [V is/aux now/adv boarding/v] .
+[S My/d uncle/n] [V met/v] [O us/pn] [P at/p arrivals/n] .
+[S I/pn] [V always/adv feel/v] [C nervous/adj] [P on/p planes/n] .
+[S The/d shops/n] [P at/p the/d airport/n] [V are/v] [C very/adv expensive/adj] .
+[S We/pn] [V took/v] [O a/d taxi/n] [P from/p the/d airport/n] [P to/p the/d hotel/n] .
+[S Liquids/n] [V are/aux not/neg allowed/v] [P in/p hand/n luggage/n] .
+[S The/d flight/n] [V was/v] [C long/adj] [X but/c] [S the/d food/n] [V was/v] [C good/adj] .

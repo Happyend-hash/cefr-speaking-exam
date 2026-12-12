@@ -1,0 +1,189 @@
+## 19 | Sport | Sport and fitness
+[S I/pn] [V go/v] [O swimming/n] [A twice/adv a/d week/n] .
+[S He/pn] [V has/aux played/v] [O tennis/n] [P for/p ten/num years/n] .
+[S Our/d team/n] [V lost/v] [O the/d match/n] [A yesterday/adv] .
+[S Running/n] [V is/v] [C good/adj] [P for/p your/d heart/n] .
+[S She/pn] [V won/v] [O a/d gold/adj medal/n] [P in/p judo/n] .
+[S I/pn] [V do/v] [O yoga/n] [A every/d morning/n] [P before/p work/n] .
+[S Football/n] [V is/v] [C the/d most/adv popular/adj sport/n] [P in/p our/d country/n] .
+[S You/pn] [V should/m warm/v up/prt] [X before/c] [S you/pn] [V start/v] .
+[S We/pn] [V watched/v] [O the/d match/n] [P on/p TV/n] [A last/adj night/n] .
+[S My/d father/n] [V walks/v] [O ten/num thousand/num steps/n] [A every/d day/n] .
+[S I/pn] [V am/v] [C not/neg very/adv good/adj] [P at/p basketball/n] .
+[S The/d gym/n] [V is/v] [C always/adv busy/adj] [P in/p the/d evening/n] .
+[S He/pn] [V scored/v] [O two/num goals/n] [P in/p the/d first/num half/n] .
+[S Cycling/n] [V is/v] [C a/d great/adj way/n] [V to/to keep/v] [C fit/adj] .
+[S I/pn] [V want/v] [V to/to run/v] [O a/d marathon/n] [A one/num day/n] .
+[Q Who/q] [V won/v] [O the/d game/n] [A yesterday/adv] ?
+[S I/pn] [V hurt/v] [O my/d knee/n] [V playing/v] [O volleyball/n] .
+[S She/pn] [V trains/v] [A hard/adv] [A every/d day/n] .
+[S We/pn] [V need/v] [O one/num more/adj player/n] [P for/p our/d team/n] .
+[S Exercise/n] [V makes/v] [O me/pn] [C feel/v happy/adj] .
+## 20 | Qiziqishlar | Hobbies
+[S I/pn] [V enjoy/v] [V playing/v] [O chess/n] [P with/p my/d grandfather/n] .
+[S She/pn] [V loves/v] [V drawing/v] [O animals/n] .
+[S I/pn] [V do/aux not/neg mind/v] [V cooking/v] [P for/p my/d family/n] .
+[S He/pn] [V is/v] [C good/adj] [P at/p fixing/v computers/n] .
+[S We/pn] [V are/v] [C interested/adj] [P in/p learning/v languages/n] .
+[S My/d mother/n] [V likes/v] [V growing/v] [O flowers/n] [P in/p the/d garden/n] .
+[S I/pn] [V hate/v] [V waiting/v] [P for/p people/n] .
+[S Reading/n] [V helps/v] [O me/pn] [V relax/v] [P after/p work/n] .
+[S My/d brother/n] [V collects/v] [O old/adj coins/n] .
+[S I/pn] [V have/aux just/adv started/v] [V learning/v] [O the/d guitar/n] .
+[S She/pn] [V spends/v] [O hours/n] [V playing/v] [O video/n games/n] .
+[S I/pn] [V would/m like/v] [V to/to try/v] [O painting/n] .
+[V Do/aux] [S you/pn] [V enjoy/v] [V dancing/v] ?
+[S My/d friends/n and/c I/pn] [V often/adv go/v] [O fishing/n] .
+[S He/pn] [V gave/v up/prt] [V smoking/v] [A last/adj year/n] .
+[S Knitting/n] [V is/v] [C very/adv relaxing/adj] .
+[S I/pn] [V am/v] [C not/neg keen/adj] [P on/p shopping/n] .
+[S She/pn] [V writes/v] [O short/adj stories/n] [P in/p her/d free/adj time/n] .
+[S We/pn] [V joined/v] [O a/d photography/n club/n] [A last/adj month/n] .
+[S I/pn] [V can/m spend/v] [O all/d day/n] [V reading/v] [O comics/n] .
+## 21 | Musiqa va filmlar | Music and films
+[S I/pn] [V listen/v] [P to/p music/n] [P on/p my/d way/n] [P to/p work/n] .
+[Q What/q kind/n of/p music/n] [V do/aux] [S you/pn] [V like/v] ?
+[S I/pn] [V like/v] [O pop/n] [X but/c] [S I/pn] [V can't/m+neg stand/v] [O jazz/n] .
+[S The/d concert/n] [V was/v] [C amazing/adj] .
+[S We/pn] [V went/v] [P to/p the/d cinema/n] [P on/p Saturday/pr] .
+[S The/d film/n] [V was/v] [C so/adv boring/adj] [X that/c] [S I/pn] [V fell/v] [C asleep/adj] .
+[Q Who/q] [V is/v] [C your/d favourite/adj actor/n] ?
+[S This/d song/n] [V reminds/v] [O me/pn] [P of/p my/d school/n days/n] .
+[S She/pn] [V sings/v] [P in/p a/d choir/n] .
+[V Have/aux] [S you/pn] [V seen/v] [O the/d new/adj comedy/n] [A yet/adv] ?
+[S The/d tickets/n] [V sold/v out/prt] [P in/p ten/num minutes/n] .
+[S I/pn] [V prefer/v] [O comedies/n] [P to/p horror/n films/n] .
+[S My/d brother/n] [V plays/v] [O the/d drums/n] [P in/p a/d band/n] .
+[S The/d ending/n] [P of/p the/d film/n] [V was/v] [C very/adv sad/adj] .
+[S We/pn] [V watched/v] [O a/d documentary/n] [P about/p whales/n] .
+[S I/pn] [V download/v] [O new/adj songs/n] [A every/d week/n] .
+[S The/d actors/n] [V were/v] [C brilliant/adj] .
+[S The/d festival/n] [V lasts/v] [A three/num days/n] .
+[S This/d album/n] [V came/v out/prt] [A last/adj year/n] .
+[V Let's/v+pn watch/v] [O a/d film/n] [A tonight/adv] .
+## 22 | Texnologiya | Technology
+[S I/pn] [V use/v] [O my/d phone/n] [P for/p everything/pn] .
+[S My/d laptop/n] [V is/v] [C very/adv slow/adj] [A today/adv] .
+[V Can/m] [S you/pn] [V send/v] [O me/pn] [O the/d photos/n] [P by/p email/n] ?
+[S I/pn] [V forgot/v] [O my/d password/n] [A again/adv] .
+[S The/d internet/n] [V is/aux not/neg working/v] [P in/p my/d room/n] .
+[S She/pn] [V spends/v] [O too/adv much/d time/n] [P on/p social/adj media/n] .
+[S I/pn] [V need/v] [V to/to charge/v] [O my/d phone/n] .
+[S My/d battery/n] [V is/v] [C almost/adv empty/adj] .
+[V Turn/v off/prt] [O the/d computer/n] [X when/c] [S you/pn] [V finish/v] .
+[S I/pn] [V bought/v] [O this/d tablet/n] [A online/adv] .
+[S He/pn] [V downloaded/v] [O a/d new/adj app/n] [P for/p learning/v English/pr] .
+[S You/pn] [V can/m pay/v] [P with/p your/d phone/n] [A now/adv] .
+[S My/d grandmother/n] [V does/aux not/neg know/v] [C how/q to/to use/v a/d smartphone/n] .
+[S The/d printer/n] [V has/aux run/v out/prt of/p] [O ink/n] .
+[S I/pn] [V always/adv save/v] [O my/d work/n] [P on/p a/d memory/n stick/n] .
+[V Click/v] [P on/p this/d link/n] [V to/to download/v] [O the/d file/n] .
+[S We/pn] [V have/v] [O video/n calls/n] [P with/p my/d uncle/n] [P in/p Seoul/pr] .
+[S This/d camera/n] [V takes/v] [O very/adv good/adj photos/n] .
+[S My/d phone/n] [V fell/v] [P into/p the/d water/n] [X and/c] [V stopped/v working/v] .
+[S Technology/n] [V makes/v] [O our/d lives/n] [C easier/adj] .
+## 23 | Ish | Work
+[S I/pn] [V work/v] [P for/p a/d big/adj company/n] [P in/p the/d city/n centre/n] .
+[S She/pn] [V is/v] [C in/p charge/n of/p twenty/num people/n] .
+[S He/pn] [V works/v] [A long/adj hours/n] [X but/c] [S the/d pay/n] [V is/v] [C good/adj] .
+[S I/pn] [V have/v] [O a/d job/n interview/n] [A tomorrow/adv morning/n] .
+[S My/d boss/n] [V is/v] [C very/adv fair/adj] .
+[S We/pn] [V have/v] [O a/d meeting/n] [A every/d Monday/pr] .
+[S She/pn] [V got/v] [O a/d promotion/n] [A last/adj month/n] .
+[S I/pn] [V would/m like/v] [V to/to work/v] [A abroad/adv] [A one/num day/n] .
+[S He/pn] [V lost/v] [O his/d job/n] [X when/c] [S the/d factory/n] [V closed/v] .
+[S My/d colleagues/n] [V are/v] [C helpful/adj] [X and/c] [C friendly/adj] .
+[S I/pn] [V start/v] [O work/n] [P at/p nine/num] [X and/c] [V finish/v] [P at/p six/num] .
+[S Nurses/n] [V often/adv work/v] [P at/p night/n] .
+[S He/pn] [V wants/v] [V to/to find/v] [O a/d job/n] [P for/p the/d summer/n] .
+[S I/pn] [V am/v] [C responsible/adj] [P for/p the/d website/n] .
+[S She/pn] [V earns/v] [O more/d money/n] [P than/c her/d husband/n] .
+[S Our/d office/n] [V is/v] [C closed/adj] [P on/p public/adj holidays/n] .
+[S I/pn] [V sent/v] [O my/d application/n] [P to/p five/num companies/n] .
+[S Working/n] [P from/p home/n] [V saves/v] [O me/pn] [O a/d lot/n of/p time/n] .
+[S He/pn] [V retired/v] [A last/adj year/n] [P after/p forty/num years/n] .
+[Q What/q] [V do/aux] [S you/pn] [V do/v] [P for/p a/d living/n] ?
+## 24 | O'qish | School and studying
+[S We/pn] [V have/v to/to wear/v] [O a/d uniform/n] [P at/p school/n] .
+[S I/pn] [V have/v to/to finish/v] [O this/d essay/n] [P by/p Friday/pr] .
+[S You/pn] [V do/aux not/neg have/v to/to come/v] [A tomorrow/adv] .
+[S Students/n] [V must/m not/neg use/v] [O phones/n] [P in/p the/d exam/n] .
+[S I/pn] [V failed/v] [O my/d driving/n test/n] [A last/adj week/n] .
+[S She/pn] [V passed/v] [O all/d her/d exams/n] [A easily/adv] .
+[S I/pn] [V am/aux revising/v] [P for/p my/d maths/n test/n] .
+[S Our/d teacher/n] [V gives/v] [O us/pn] [O a/d lot/n of/p homework/n] .
+[S He/pn] [V wants/v] [V to/to study/v] [O law/n] [P at/p university/n] .
+[S I/pn] [V made/v] [O a/d lot/n of/p mistakes/n] [P in/p my/d test/n] .
+[V Can/m] [S I/pn] [V borrow/v] [O your/d notes/n] , [X please/adv] ?
+[S The/d library/n] [V closes/v] [P at/p eight/num] [P in/p the/d evening/n] .
+[S I/pn] [V got/v] [O a/d good/adj mark/n] [P in/p history/n] .
+[S We/pn] [V had/v to/to learn/v] [O fifty/num new/adj words/n] .
+[V Did/aux] [S you/pn] [V have/v to/to take/v] [O an/d exam/n] ?
+[S I/pn] [V study/v] [A best/adv] [P in/p the/d morning/n] .
+[S Our/d school/n] [V has/v] [O a/d new/adj computer/n room/n] .
+[S He/pn] [V was/v] [C late/adj] [P for/p class/n] [A again/adv] [A today/adv] .
+[X Please/adv] [V write/v] [O your/d name/n] [P at/p the/d top/n of/p the/d page/n] .
+[S I/pn] [V want/v] [V to/to get/v] [O a/d scholarship/n] [V to/to study/v] [A abroad/adv] .
+## 25 | Kiyim do'konida | Shopping for clothes
+[V Can/m] [S I/pn] [V try/v on/prt] [O this/d jacket/n] , [X please/adv] ?
+[S These/d trousers/n] [V are/v] [C too/adv long/adj] [P for/p me/pn] .
+[S This/d shirt/n] [V is/v not/neg] [C big/adj enough/adv] .
+[Q What/q size/n] [V are/v] [S you/pn] ?
+[V Have/aux] [S you/pn] [V got/v] [O this/d dress/n] [P in/p a/d smaller/adj size/n] ?
+[S The/d changing/n rooms/n] [V are/v] [A over/p there/adv] .
+[S It/pn] [V suits/v] [O you/pn] [A very/adv well/adv] .
+[S I/pn] [V am/v] [C afraid/adj] [S it/pn] [V does/aux not/neg fit/v] .
+[Q How/q much/adv] [V are/v] [S these/d boots/n] ?
+[S They/pn] [V are/v] [C half/n price/n] [P in/p the/d sale/n] .
+[S I/pn] [V can't/m+neg afford/v] [O that/d coat/n] .
+[S This/d sweater/n] [V is/v] [C made/v of/p wool/n] .
+[S I/pn] [V would/m like/v] [V to/to return/v] [O these/d shoes/n] .
+[V Do/aux] [S you/pn] [V have/v] [O the/d receipt/n] ?
+[S The/d jeans/n] [V are/v] [C not/neg cheap/adj enough/adv] [P for/p me/pn] .
+[S She/pn] [V bought/v] [O a/d beautiful/adj silk/n scarf/n] .
+[S These/d shoes/n] [V are/v] [C comfortable/adj] [X but/c] [C ugly/adj] .
+[S I/pn] [V will/m take/v] [O the/d blue/adj one/pn] .
+[V Can/m] [S I/pn] [V pay/v] [P in/p cash/n] ?
+[S The/d shop/n] [V is/v] [C too/adv crowded/adj] [A today/adv] .
+## 26 | Odamlarni tasvirlash | Describing people
+[S My/d sister/n] [V has/v] [O long/adj , dark/adj hair/n] .
+[S He/pn] [V is/v] [C tall/adj and/c slim/adj] .
+[S She/pn] [V looks/v] [P like/p her/d mother/n] .
+[Q What/q] [V does/aux] [S your/d brother/n] [V look/v] [C like/p] ?
+[S He/pn] [V has/v] [O a/d beard/n] [X and/c] [V wears/v] [O glasses/n] .
+[S My/d grandfather/n] [V is/v] [C in/p his/d seventies/n] .
+[S She/pn] [V is/v] [C very/adv friendly/adj] [X and/c] [V smiles/v] [A a/d lot/n] .
+[S Our/d new/adj neighbour/n] [V seems/v] [C quite/adv shy/adj] .
+[S He/pn] [V is/v] [C the/d funniest/adj person/n] [S I/pn] [V know/v] .
+[S My/d aunt/n] [V is/v] [C a/d bit/n lazy/adj] [X but/c] [C very/adv kind/adj] .
+[S The/d man/n] [V was/v] [C about/adv forty/num] [X and/c] [V had/v] [O short/adj grey/adj hair/n] .
+[S She/pn] [V is/v] [C clever/adj] [X and/c] [V works/v] [A very/adv hard/adv] .
+[S My/d father/n] [V is/v] [C a/d very/adv patient/adj man/n] .
+[S He/pn] [V is/v] [A now/adv] [C taller/adj] [P than/c his/d father/n] .
+[S Everybody/pn] [V says/v] [S she/pn] [V is/v] [C very/adv generous/adj] .
+[S My/d cousin/n] [V has/v] [O curly/adj red/adj hair/n] [X and/c] [O green/adj eyes/n] .
+[S He/pn] [V is/v] [C not/neg very/adv polite/adj] .
+[S She/pn] [V is/v always/adv] [C on/p time/n] .
+[S My/d best/adj friend/n] [V is/v] [C honest/adj] [X and/c] [C reliable/adj] .
+[S The/d baby/n] [V has/v] [O big/adj brown/adj eyes/n] .
+## 27 | Joylarni tasvirlash | Describing places
+[S Samarkand/pr] [V is/v] [C a/d city/n] [S which/pn] [V is/v] [C famous/adj] [P for/p its/d history/n] .
+[S This/pn] [V is/v] [C the/d café/n] [A where/q] [S we/pn] [V first/adv met/v] .
+[S The/d woman/n] [S who/pn] [V lives/v] [A next/adj door/n] [V is/v] [C a/d doctor/n] .
+[S I/pn] [V live/v] [P in/p a/d quiet/adj area/n] [P near/p the/d river/n] .
+[S Our/d village/n] [V is/v] [C surrounded/v by/p mountains/n] .
+[S It/pn] [V is/v] [C the/d oldest/adj building/n] [P in/p the/d city/n] .
+[S The/d streets/n] [P in/p the/d old/adj town/n] [V are/v] [C narrow/adj] .
+[S There/ex] [V are/v] [C lots/n of/p things/n] [V to/to do/v] [A there/adv] .
+[S This/d hotel/n] [V has/v] [O a/d wonderful/adj view/n] [P of/p the/d sea/n] .
+[S The/d park/n] [O that/pn] [S we/pn] [V visited/v] [V was/v] [C huge/adj] .
+[S Khiva/pr] [V is/v] [C full/adj of/p beautiful/adj old/adj buildings/n] .
+[S The/d beach/n] [V was/v] [C clean/adj] [X but/c] [C very/adv crowded/adj] .
+[S I/pn] [V know/v] [O a/d restaurant/n] [S which/pn] [V serves/v] [O great/adj plov/n] .
+[S The/d city/n centre/n] [V is/v] [C noisy/adj] [P at/p night/n] .
+[S Tashkent/pr] [V is/v] [C the/d capital/n of/p Uzbekistan/pr] .
+[S The/d countryside/n] [V is/v] [C green/adj and/c peaceful/adj] [P in/p spring/n] .
+[S The/d museum/n] [V has/v] [O a/d lot/n of/p interesting/adj things/n] .
+[S He/pn] [V lives/v] [P in/p a/d flat/n] [P on/p the/d tenth/num floor/n] .
+[S The/d market/n] [V is/v] [C the/d best/adj place/n] [V to/to buy/v] [O fruit/n] .
+[V Is/v] [S your/d neighbourhood/n] [C safe/adj] [P at/p night/n] ?

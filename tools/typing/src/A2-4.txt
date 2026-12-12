@@ -1,0 +1,189 @@
+## 28 | Bayramlar | Celebrations
+[S We/pn] [V celebrate/v] [O Navruz/pr] [P in/p March/pr] .
+[S My/d whole/adj family/n] [V gets/v] [C together/adv] [P for/p New/adj Year/n] .
+[S We/pn] [V decorated/v] [O the/d house/n] [P with/p balloons/n] .
+[S She/pn] [V is/aux having/v] [O a/d party/n] [P for/p her/d birthday/n] [P on/p Saturday/pr] .
+[S They/pn] [V invited/v] [O two/num hundred/num guests/n] [P to/p the/d wedding/n] .
+[S My/d mother/n] [V made/v] [O sumalak/n] [P for/p the/d holiday/n] .
+[S We/pn] [V gave/v] [O our/d teacher/n] [O some/d flowers/n] .
+[S Children/n] [V get/v] [O presents/n] [P at/p New/adj Year/n] .
+[S Everyone/pn] [V wore/v] [O traditional/adj clothes/n] .
+[S The/d wedding/n] [V went/v on/prt] [P until/p midnight/n] .
+[S We/pn] [V watched/v] [O the/d fireworks/n] [P from/p the/d roof/n] .
+[X Happy/adj birthday/n] ! [S I/pn] [V hope/v] [S you/pn] [V have/v] [O a/d great/adj day/n] .
+[S My/d parents/n] [V are/aux celebrating/v] [O their/d anniversary/n] [A next/adj week/n] .
+[S We/pn] [V always/adv visit/v] [O our/d relatives/n] [P during/p the/d holidays/n] .
+[S There/ex] [V was/v] [C music/n and/c dancing/n] [A all/d night/n] .
+[S I/pn] [V sent/v] [O my/d best/adj wishes/n] [P to/p the/d bride/n and/c groom/n] .
+[S Many/d people/n] [V share/v] [O food/n] [P with/p their/d neighbours/n] .
+[S We/pn] [V are/aux planning/v] [O a/d surprise/n party/n] [P for/p Laylo/pr] .
+[S The/d streets/n] [V were/v] [C full/adj of/p people/n] [P on/p Independence/pr Day/pr] .
+[X Thank/v you/pn] [P for/p inviting/v me/pn] [P to/p your/d party/n] .
+## 29 | Taklif va iltimos | Invitations and requests
+[V Would/m] [S you/pn] [V like/v] [V to/to come/v] [P to/p dinner/n] [P on/p Friday/pr] ?
+[S I/pn] [V would/m love/v to/to] , [X thank/v you/pn] !
+[S I/pn] [V am/v] [C sorry/adj] , [S I/pn] [V am/v] [C busy/adj] [P on/p Friday/pr] .
+[V Could/m] [S you/pn] [V open/v] [O the/d window/n] , [X please/adv] ?
+[V Do/aux] [S you/pn] [V mind/v] [X if/c] [S I/pn] [V sit/v] [A here/adv] ?
+[V Shall/m] [S we/pn] [V go/v] [P for/p a/d walk/n] ?
+[Q Why/q] [V don't/aux+neg] [S we/pn] [V meet/v] [P at/p the/d park/n] ?
+[V Can/m] [S you/pn] [V help/v] [O me/pn] [P with/p this/d box/n] ?
+[X Of/p course/n] , [Q what/q] [V can/m] [S I/pn] [V do/v] ?
+[V Could/m] [S you/pn] [V lend/v] [O me/pn] [O some/d money/n] [P until/p Monday/pr] ?
+[S I/pn] [V am/v] [C afraid/adj] [S I/pn] [V have/v] [O other/adj plans/n] [A that/d evening/n] .
+[V Would/m] [S you/pn] [V mind/v] [V closing/v] [O the/d door/n] ?
+[Q How/q about/p] [V going/v] [P to/p the/d cinema/n] [A tonight/adv] ?
+[S That/pn] [V sounds/v] [C like/p a/d great/adj idea/n] !
+[V Could/m] [S you/pn] [V speak/v] [A more/adv slowly/adv] , [X please/adv] ?
+[X Thanks/n] [P for/p the/d invitation/n] , [S I/pn] [V will/m be/v] [A there/adv] .
+[V Let/v] [O me/pn] [V know/v] [X if/c] [S you/pn] [V can/m come/v] .
+[V Can/m] [S I/pn] [V use/v] [O your/d phone/n] [P for/p a/d minute/n] ?
+[S I/pn] [V would/m rather/adv stay/v] [P at/p home/n] [A tonight/adv] .
+[X Please/adv] [V come/v in/prt] [X and/c] [V sit/v down/prt] .
+## 30 | Xabarlar va xatlar | Messages and emails
+[S I/pn] [V am/aux writing/v] [V to/to thank/v] [O you/pn] [P for/p your/d help/n] .
+[X Thank/v you/pn] [P for/p your/d email/n] .
+[S I/pn] [V will/m call/v] [O you/pn] [A back/adv] [A later/adv] .
+[V Could/m] [S you/pn] [V send/v] [O me/pn] [O your/d address/n] ?
+[S I/pn] [V am/v] [C sorry/adj] [P for/p the/d late/adj reply/n] .
+[X Please/adv] [V find/v] [O the/d photos/n] [C attached/v] .
+[V Can/m] [S I/pn] [V leave/v] [O a/d message/n] [P for/p Rustam/pr] ?
+[S He/pn] [V is/v not/neg] [A here/adv] [P at/p the/d moment/n] .
+[S I/pn] [V will/m text/v] [O you/pn] [X when/c] [S I/pn] [V arrive/v] .
+[S I/pn] [V am/aux looking/v forward/adv to/p seeing/v] [O you/pn] .
+[S She/pn] [V did/aux not/neg answer/v] [O my/d message/n] .
+[V Say/v] [O hello/i] [P to/p your/d family/n] [P from/p me/pn] .
+[S I/pn] [V got/v] [O your/d letter/n] [A yesterday/adv] .
+[S My/d phone/n] [V was/v] [C off/adv] , [X so/c] [S I/pn] [V missed/v] [O your/d call/n] .
+[V Let/v] [O me/pn] [V know/v] [Q what/q time/n] [S you/pn] [V are/aux coming/v] .
+[S I/pn] [V have/aux sent/v] [O you/pn] [O the/d file/n] [A again/adv] .
+[V Write/v] [P to/p me/pn] [A soon/adv] !
+[X Best/adj wishes/n] , [X Malika/pr] .
+[S I/pn] [V could/m not/neg open/v] [O the/d document/n] .
+[X Please/adv] [V reply/v] [P before/p Friday/pr] .
+## 31 | Tabiat | Nature and the environment
+[S We/pn] [V should/m recycle/v] [O plastic/n bottles/n] .
+[S The/d river/n] [P near/p our/d town/n] [V is/v] [C very/adv polluted/adj] .
+[V Turn/v off/prt] [O the/d lights/n] [V to/to save/v] [O energy/n] .
+[S Many/d animals/n] [V are/v] [C in/p danger/n] .
+[S We/pn] [V planted/v] [O ten/num trees/n] [P in/p the/d school/n garden/n] .
+[S The/d Aral/pr Sea/pr] [V has/aux become/v] [C much/adv smaller/adj] .
+[V Do/aux not/neg throw/v] [O rubbish/n] [P in/p the/d street/n] .
+[S Cars/n] [V make/v] [O the/d air/n] [C dirty/adj] .
+[S I/pn] [V take/v] [O a/d shopping/n bag/n] [P with/p me/pn] [A every/d time/n] .
+[S There/ex] [V are/v] [C beautiful/adj lakes/n] [P in/p the/d mountains/n] .
+[S Water/n] [V is/v] [C very/adv precious/adj] [P in/p the/d desert/n] .
+[S We/pn] [V went/v] [O hiking/n] [P in/p the/d national/adj park/n] .
+[S You/pn] [V should/m use/v] [O public/adj transport/n] [A more/adv] .
+[S The/d forest/n] [V is/v] [C home/n to/p many/d birds/n] .
+[S Some/d people/n] [V waste/v] [O a/d lot/n of/p water/n] .
+[S Our/d school/n] [V collects/v] [O old/adj paper/n] [P for/p recycling/n] .
+[S The/d weather/n] [V is/aux getting/v] [C warmer/adj] [A every/d year/n] .
+[S We/pn] [V saw/v] [O eagles/n] [P on/p our/d trip/n] [P to/p the/d mountains/n] .
+[S Pollution/n] [V is/v] [C a/d big/adj problem/n] [P in/p big/adj cities/n] .
+[S Everyone/pn] [V can/m help/v] [V to/to protect/v] [O nature/n] .
+## 32 | Agar... | If...
+[X If/c] [S it/pn] [V rains/v] , [S we/pn] [V will/m stay/v] [P at/p home/n] .
+[X If/c] [S you/pn] [V study/v] [A hard/adv] , [S you/pn] [V will/m pass/v] .
+[S I/pn] [V will/m call/v] [O you/pn] [X if/c] [S I/pn] [V need/v] [O help/n] .
+[X If/c] [S you/pn] [V hurry/v] , [S you/pn] [V will/m catch/v] [O the/d bus/n] .
+[X If/c] [S she/pn] [V does/aux not/neg come/v] , [S we/pn] [V will/m go/v] [P without/p her/pn] .
+[Q What/q] [V will/m] [S you/pn] [V do/v] [X if/c] [S you/pn] [V miss/v] [O the/d train/n] ?
+[X If/c] [S you/pn] [V eat/v] [O too/adv much/pn] , [S you/pn] [V will/m feel/v] [C sick/adj] .
+[X If/c] [S I/pn] [V have/v] [O time/n] , [S I/pn] [V will/m help/v] [O you/pn] .
+[X If/c] [S you/pn] [V heat/v] [O ice/n] , [S it/pn] [V melts/v] .
+[S We/pn] [V will/m have/v] [O a/d picnic/n] [X if/c] [S the/d weather/n] [V is/v] [C nice/adj] .
+[X If/c] [S you/pn] [V do/aux not/neg wear/v] [O a/d coat/n] , [S you/pn] [V will/m be/v] [C cold/adj] .
+[X If/c] [S he/pn] [V gets/v] [O the/d job/n] , [S he/pn] [V will/m move/v] [P to/p Tashkent/pr] .
+[X If/c] [S you/pn] [V press/v] [O this/d button/n] , [S the/d machine/n] [V starts/v] .
+[S I/pn] [V will/m buy/v] [O a/d car/n] [X if/c] [S I/pn] [V save/v] [O enough/d money/n] .
+[X If/c] [S you/pn] [V are/v] [C tired/adj] , [V go/v] [P to/p bed/n] [A early/adv] .
+[X If/c] [S we/pn] [V leave/v] [A now/adv] , [S we/pn] [V will/m be/v] [P on/p time/n] .
+[S She/pn] [V will/m be/v] [C angry/adj] [X if/c] [S you/pn] [V are/v] [C late/adj] [A again/adv] .
+[X If/c] [S you/pn] [V see/v] [O Aziza/pr] , [V tell/v] [O her/pn] [V to/to call/v] [O me/pn] .
+[X Unless/c] [S you/pn] [V hurry/v] , [S you/pn] [V will/m be/v] [C late/adj] .
+[X If/c] [S it/pn] [V is/v] [C sunny/adj] [A tomorrow/adv] , [S we/pn] [V will/m go/v] [P to/p the/d lake/n] .
+## 33 | Hissiyotlar | Feelings
+[S I/pn] [V was/v] [C so/adv excited/adj] [P about/p the/d trip/n] .
+[S She/pn] [V felt/v] [C nervous/adj] [P before/p her/d interview/n] .
+[S The/d news/n] [V was/v] [C very/adv surprising/adj] .
+[S I/pn] [V am/v] [C bored/adj] , [S there/ex] [V is/v] [C nothing/pn] [V to/to do/v] .
+[S He/pn] [V was/v] [C disappointed/adj] [P with/p his/d results/n] .
+[V Don't/aux+neg be/v] [C afraid/adj] , [S it/pn] [V is/v] [C only/adv a/d small/adj dog/n] .
+[S I/pn] [V am/v] [C worried/adj] [P about/p my/d exams/n] .
+[S We/pn] [V were/v] [C really/adv proud/adj] [P of/p our/d son/n] .
+[S The/d film/n] [V was/v] [C frightening/adj] , [X so/c] [S I/pn] [V closed/v] [O my/d eyes/n] .
+[S She/pn] [V gets/v] [C angry/adj] [A very/adv easily/adv] .
+[S I/pn] [V felt/v] [C embarrassed/adj] [X when/c] [S I/pn] [V fell/v over/prt] .
+[S He/pn] [V is/v] [C upset/adj] [X because/c] [S he/pn] [V lost/v] [O his/d wallet/n] .
+[S I/pn] [V am/v] [C really/adv pleased/adj] [P with/p my/d new/adj flat/n] .
+[S The/d lesson/n] [V was/v] [C so/adv interesting/adj] [X that/c] [S nobody/pn] [V left/v] [A early/adv] .
+[S I/pn] [V feel/v] [C lonely/adj] [X when/c] [S my/d family/n] [V is/v] [A away/adv] .
+[S They/pn] [V were/v] [C shocked/adj] [P by/p the/d price/n] .
+[Q Why/q] [V are/v] [S you/pn] [C so/adv sad/adj] [A today/adv] ?
+[S I/pn] [V was/v] [C relieved/adj] [X when/c] [S the/d plane/n] [V landed/v] .
+[S It/pn] [V is/v] [C annoying/adj] [X when/c] [S people/n] [V talk/v] [P in/p the/d cinema/n] .
+[S I/pn] [V am/v] [C grateful/adj] [P for/p your/d help/n] .
+## 34 | Maslahat | Giving advice
+[S You/pn] [V should/m go/v] [P to/p bed/n] [A earlier/adv] .
+[S You/pn] [V should/m not/neg spend/v] [O so/adv much/d money/n] .
+[Q What/q] [V should/m] [S I/pn] [V do/v] ?
+[S I/pn] [V think/v] [S you/pn] [V should/m talk/v] [P to/p your/d teacher/n] .
+[Q Why/q] [V don't/aux+neg] [S you/pn] [V ask/v] [O your/d father/n] [P for/p help/n] ?
+[X If/c] [S I/pn] [V were/v] [C you/pn] , [S I/pn] [V would/m say/v] [O sorry/adj] .
+[S You/pn] [V had/m better/adv take/v] [O an/d umbrella/n] .
+[S You/pn] [V ought/m to/to eat/v] [O more/d fruit/n] [X and/c] [O vegetables/n] .
+[S It/pn] [V is/v] [C a/d good/adj idea/n] [V to/to book/v] [O tickets/n] [A early/adv] .
+[V Try/v] [V to/to drink/v] [O eight/num glasses/n of/p water/n] [A a/d day/n] .
+[S You/pn] [V shouldn't/m+neg drive/v] [X when/c] [S you/pn] [V are/v] [C tired/adj] .
+[V Don't/aux+neg worry/v] [A too/adv much/adv] [P about/p the/d test/n] .
+[A Maybe/adv] [S you/pn] [V should/m look/v] [P for/p a/d new/adj job/n] .
+[V Make/v] [C sure/adj] [S you/pn] [V lock/v] [O the/d door/n] .
+[S You/pn] [V need/v] [V to/to practise/v] [V speaking/v] [A every/d day/n] .
+[V Remember/v] [V to/to take/v] [O your/d passport/n] .
+[S You/pn] [V must/m see/v] [O this/d film/n] , [S it/pn] [V is/v] [C great/adj] !
+[S My/d advice/n] [V is/v] [C to/to wait/v a/d few/adj days/n] .
+[S You/pn] [V should/m listen/v] [P to/p English/pr podcasts/n] .
+[S I/pn] [V would/m not/neg buy/v] [O that/d phone/n] , [S it/pn] [V is/v] [C too/adv expensive/adj] .
+## 35 | Eng yaxshisi | The best and the worst
+[S My/d brother/n] [V is/v] [C as/adv tall/adj] [P as/p my/d father/n] .
+[S This/d test/n] [V was/v] [C not/neg as/adv easy/adj] [P as/p the/d last/adj one/pn] .
+[S It/pn] [V is/v] [C the/d most/adv beautiful/adj place/n] [S I/pn] [V have/aux ever/adv visited/v] .
+[Q Who/q] [V is/v] [C the/d best/adj player/n] [P in/p your/d team/n] ?
+[S That/pn] [V was/v] [C the/d worst/adj meal/n] [S I/pn] [V have/aux ever/adv had/v] .
+[S Trains/n] [V are/v] [C safer/adj] [P than/c cars/n] .
+[S This/pn] [V is/v] [C the/d most/adv expensive/adj hotel/n] [P in/p town/n] .
+[S My/d new/adj job/n] [V is/v] [C more/adv interesting/adj] [P than/c my/d old/adj one/pn] .
+[S She/pn] [V speaks/v] [O English/pr] [A better/adv] [P than/c me/pn] .
+[S Today/n] [V is/v] [C the/d hottest/adj day/n] [P of/p the/d year/n] .
+[S The/d blue/adj dress/n] [V is/v] [C less/adv expensive/adj] [P than/c the/d red/adj one/pn] .
+[S He/pn] [V runs/v] [A faster/adv] [P than/c anyone/pn] [P in/p our/d class/n] .
+[S Russian/pr] [V is/v] [C more/adv difficult/adj] [P than/c English/pr] [P for/p me/pn] .
+[S My/d flat/n] [V is/v] [C not/neg as/adv big/adj] [P as/p yours/pn] .
+[S This/pn] [V is/v] [C the/d funniest/adj book/n] [S I/pn] [V have/aux ever/adv read/v] .
+[S Uzbekistan/pr] [V is/v] [C bigger/adj] [P than/c the/d United/pr Kingdom/pr] .
+[Q Which/q] [V is/v] [C the/d longest/adj river/n] [P in/p the/d world/n] ?
+[S The/d second/num exam/n] [V was/v] [C much/adv harder/adj] .
+[S My/d grandmother/n] [V is/v] [C the/d oldest/adj person/n] [P in/p our/d street/n] .
+[S Walking/n] [V is/v] [C slower/adj] [P than/c driving/n] [X but/c] [C healthier/adj] .
+## 36 | Takrorlash | Review
+[S I/pn] [V have/aux lived/v] [A here/adv] [X since/c] [S I/pn] [V was/v] [C a/d child/n] .
+[A Yesterday/adv] [S I/pn] [V met/v] [O an/d old/adj friend/n] [P in/p the/d market/n] .
+[S We/pn] [V are/aux going/v to/to visit/v] [O Khiva/pr] [A next/adj month/n] .
+[S She/pn] [V was/aux reading/v] [X when/c] [S I/pn] [V came/v in/prt] .
+[S You/pn] [V should/m try/v] [O the/d plov/n] [P in/p this/d restaurant/n] .
+[S I/pn] [V think/v] [S it/pn] [V will/m be/v] [C a/d busy/adj week/n] .
+[V Have/aux] [S you/pn] [V finished/v] [O the/d book/n] [A yet/adv] ?
+[S He/pn] [V used/v to/to smoke/v] [X but/c] [S he/pn] [V stopped/v] .
+[X If/c] [S you/pn] [V need/v] [O anything/pn] , [V call/v] [O me/pn] .
+[S This/d bag/n] [V is/v] [C too/adv heavy/adj to/to carry/v] .
+[S The/d man/n] [S who/pn] [V helped/v] [O me/pn] [V was/v] [C very/adv kind/adj] .
+[S We/pn] [V have/v to/to leave/v] [P before/p six/num o'clock/adv] .
+[S I/pn] [V enjoy/v] [V walking/v] [P along/p the/d river/n] [P in/p the/d evening/n] .
+[S It/pn] [V was/v] [C the/d best/adj day/n] [P of/p my/d life/n] !
+[S They/pn] [V have/aux just/adv arrived/v] [P from/p the/d airport/n] .
+[V Could/m] [S you/pn] [V tell/v] [O me/pn] [O the/d way/n] [P to/p the/d station/n] ?
+[S I/pn] [V did/aux not/neg go/v out/prt] [X because/c] [S I/pn] [V was/v] [C tired/adj] .
+[S My/d sister/n] [V is/v] [C better/adj] [P at/p maths/n] [P than/c me/pn] .
+[S I/pn] [V am/aux meeting/v] [O my/d friends/n] [P after/p work/n] .
+[S English/pr] [V is/v] [C not/neg as/adv difficult/adj] [X as/c] [S I/pn] [V thought/v] .

@@ -18,8 +18,9 @@ POS = {'n', 'pr', 'pn', 'v', 'aux', 'm', 'adj', 'adv', 'p', 'd', 'c', 'num', 'q'
 TOK = re.compile(r"\[([A-Z])\s|\]|([^\s\[\]]+)/([a-z+]+)|([,.?!;:])")
 IPA_FIX = {  # word -> ipa for words the dictionary lacks (Uzbek names and places, a few others)
     'andijan': 'ændiˈʒɑn', 'aziza': 'ɑˈzizɑ', 'bobur': 'bɔˈbur', 'bukhara': 'buˈxɑrɑ', 'café': 'kæˈfeɪ',
-    'dilnoza': 'dilˈnɔzɑ', 'kamola': 'kɑˈmɔlɑ', 'karimov': 'kɑˈrimɔv', 'laylo': 'lɑjˈlɔ', 'malika': 'ˈmɑlikɑ',
-    'maths': 'mæθs', 'navruz': 'nɑvˈruz', 'pe': 'ˌpiˈi', 'plov': 'plɔv', 'rustam': 'rusˈtɑm', 'sardor': 'sɑrˈdɔr',
+    'dilnoza': 'dilˈnɔzɑ', 'khiva': 'ˈxivɑ', 'kamola': 'kɑˈmɔlɑ', 'karimov': 'kɑˈrimɔv', 'laylo': 'lɑjˈlɔ', 'malika': 'ˈmɑlikɑ', 'podcasts': 'ˈpɑdˌkæsts',
+    'maths': 'mæθs', 'navruz': 'nɑvˈruz', 'pe': 'ˌpiˈi', 'plov': 'plɔv', 'rustam': 'rusˈtɑm', 'sardor': 'sɑrˈdɔr', 'smartphone': 'ˈsmɑrtˌfoʊn',
+    'sumalak': 'sumɑˈlɑk', 'tidied': 'ˈtaɪdid', 'tv': 'ˌtiˈvi',
 }
 
 def ipa(word):
