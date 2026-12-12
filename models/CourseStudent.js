@@ -116,6 +116,25 @@ const vocabTestSchema = new mongoose.Schema({
 }, { _id: true, timestamps: true });
 
 /**
+ * A weekend resubmission of one vocabulary unit (Jamshid, 2026-12-12): on
+ * Saturday and Sunday (Tashkent) a student may resubmit each unit that has a
+ * result once that week. Every resubmission is kept here, so the week's chance
+ * counts as used even when the new score is not better; a better score is also
+ * saved as the unit's new result (vocab), a lower one changes nothing.
+ * `week`: the Saturday of that weekend (YYYY-MM-DD).
+ */
+const vocabRetakeSchema = new mongoose.Schema({
+  level: { type: String, validate: LEVEL_CHECK, required: true },
+  book: { type: String, default: undefined },
+  unit: { type: Number, required: true, min: 1, max: 200 },
+  date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
+  week: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
+  percent: { type: Number, required: true, min: 0, max: 100 },
+  before: { type: Number, min: 0, max: 100, default: null },
+  raised: { type: Boolean, default: false }
+}, { _id: true, timestamps: true });
+
+/**
  * One stretch of a student's time in the course (Jamshid, 2026-10-27): from a
  * month, to a month (null while it goes on), in one group at one fee. Moving
  * group or changing the fee starts a new period from that month, so earlier
@@ -249,6 +268,7 @@ const courseStudentSchema = new mongoose.Schema({
   payments: [paymentSchema],
   vocab: [vocabResultSchema],
   vocabTests: [vocabTestSchema],
+  vocabRetakes: [vocabRetakeSchema],
   speaking: [speakingSchema],
   lastParentVisit: Date,
   /**

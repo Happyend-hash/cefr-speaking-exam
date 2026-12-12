@@ -7000,7 +7000,19 @@
     vrHwOptionDesc: book => (book ? `${book} — natija ustozingizga avtomatik yuboriladi` : 'Natija ustozingizga avtomatik yuboriladi'),
     vrHwBookDone: (d, n) => `${n} ta unitdan ${d} tasi`,
     vrHwTitle: 'Uyga vazifa',
-    vrHwHintAnytime: "Har bir unit bir marta topshiriladi — natija darhol ustozingizga yoziladi, qayta topshirib bo'lmaydi. Yoki barcha unitlarni bir yo'la «Umumiy test» bilan topshiring: u haftada bir marta, topshirilmagan unitlarni to'ldiradi va topshirilganlarini faqat oshiradi.",
+    vrHwHintAnytime: "Har bir unit bir marta topshiriladi — natija darhol ustozingizga yoziladi. Natijani oshirish uchun shanba va yakshanba kunlari har bir unitni haftada bir marta qayta topshirish mumkin. Yoki barcha unitlarni bir yo'la «Umumiy test» bilan topshiring: u haftada bir marta, topshirilmagan unitlarni to'ldiradi va topshirilganlarini faqat oshiradi.",
+    // Weekend resubmission (Jamshid, 2026-12-12): Saturday and Sunday, each unit once that weekend; only a better score is kept.
+    vrHwRetakeOpen: sunday => (sunday
+      ? "🔁 Qayta topshirish ochiq — bugun (yakshanba) oxirgi kun. Topshirilgan har bir unitni shu hafta bir marta qayta topshirib, natijani oshirishingiz mumkin. Faqat yaxshiroq natija yoziladi."
+      : "🔁 Qayta topshirish ochiq: bugun va ertaga (shanba, yakshanba). Topshirilgan har bir unitni shu hafta bir marta qayta topshirib, natijani oshirishingiz mumkin. Faqat yaxshiroq natija yoziladi."),
+    vrHwRetakeClosed: day => `🔁 Natijani oshirish: topshirilgan unitlarni shanba va yakshanba kunlari haftada bir marta qayta topshirish mumkin. Keyingisi: ${day.split('-').reverse().join('.')} (shanba).`,
+    vrHwRetakeGo: 'Qayta topshirish',
+    vrHwRetakeUsed: 'bu hafta qayta topshirildi',
+    vrHwRetakeWeekend: 'shanba–yakshanba qayta',
+    vrHwRetakeBeforeTitle: 'Qayta topshirish: haftada bir marta',
+    vrHwRetakeBeforeBody: p => `Bu unitni shu hafta faqat bir marta qayta topshirasiz. Yangi natija ${p}% dan yuqori bo'lsa — u yoziladi, past yoki teng bo'lsa — avvalgi ${p}% qoladi. Test o'rtasida internet uzilsa — ustozingizga ayting.`,
+    vrHwRetakeRaised: (a, b) => `✓ Natijangiz oshdi: ${a}% → ${b}%. Ustozingizga yozildi.`,
+    vrHwRetakeKept: p => `Natija oshmadi — avvalgi ${p}% qoladi. Bu unitni keyingi shanba yana qayta topshirishingiz mumkin.`,
     vrHwNoBook: "Ustozingiz hali darajangiz uchun kitob tanlamagan. Ustozingizga ayting.",
     vrHwGeneral: 'Umumiy test',
     vrHwGeneralDesc: n => `Barcha unitlardan ${n} ta so'z — yaxshiroq natija unitlarga yoziladi`,
@@ -7011,7 +7023,7 @@
     vrHwSubmitted: 'topshirildi',
     // Before every homework test (Jamshid, 2026-12-01).
     vrHwBeforeTitle: 'Diqqat: bu test bir marta topshiriladi',
-    vrHwBeforeBody: "Testni boshlaganingizdan keyin natija ustozingizga yoziladi va uni qayta topshirib bo'lmaydi. Agar test o'rtasida internet uzilsa yoki boshqa muammo bo'lsa, ustozingizga ayting — u natijani o'chirsa, unit qayta ochiladi.",
+    vrHwBeforeBody: "Testni boshlaganingizdan keyin natija ustozingizga yoziladi. Uni faqat shanba va yakshanba kunlari, haftada bir marta qayta topshirib oshirish mumkin. Agar test o'rtasida internet uzilsa yoki boshqa muammo bo'lsa, ustozingizga ayting — u natijani o'chirsa, unit qayta ochiladi.",
     vrHwBeforeBodyPlan: "Natija darhol ustozingizga yoziladi. 80% dan past bo'lsa, xato so'zlarni Xatolarimda o'rganasiz va faqat bir marta qayta topshira olasiz. Test o'rtasida internet uzilsa — ustozingizga ayting.",
     vrHwBeforeTip: "Boshlashdan oldin internet yaxshi ishlayotganini va 10–15 daqiqa bo'sh vaqtingiz borligini tekshiring.",
     vrHwBeforeTipGeneral: n => `Bu test uzun: ${n} ta savol, taxminan ${Math.max(10, Math.round((n * 12) / 60))} daqiqa. Internet yaxshi ishlayotganini va vaqtingiz yetarli ekanini tekshiring.`,
@@ -7539,8 +7551,10 @@
     if (vr.hwResult !== r || r.saved !== null) return;
     const unit = vr.hwRun?.unit;
     const book = (vr.hw?.books || []).find(b => b.key === vr.hwRun?.book) || vr.hw;
-    const now = unit === 'general' ? book?.general?.percent : book?.units?.find(u => u.n === unit)?.percent;
-    r.saved = now === r.percent ? true : 'unknown';
+    const row = unit === 'general' ? null : book?.units?.find(u => u.n === unit);
+    const now = unit === 'general' ? book?.general?.percent : row?.percent;
+    // A weekend resubmission that did not raise the unit leaves the old score: "used" this weekend shows it was saved.
+    r.saved = now === r.percent || (r.retake && row?.retake === 'used') ? true : 'unknown';
     if (state.screen === 'vr') render();
   }
 
@@ -7710,7 +7724,7 @@
         if (vr.hwResult) setTimeout(vrCheckHomeworkSaved, 10000);
         break;
       case 'homework-saved':
-        if (vr.hwResult) { vr.hwResult.saved = Boolean(data.ok); vr.hwResult.reason = data.reason || ''; }
+        if (vr.hwResult) { vr.hwResult.saved = Boolean(data.ok); vr.hwResult.reason = data.reason || ''; vr.hwResult.raised = data.raised; vr.hwResult.kept = data.kept; }
         if (data.ok) loadVocabHomework();
         break;
       case 'progress': {
@@ -7932,6 +7946,12 @@
     const section = b => {
       const open = !several || vr.hwOpenBook === b.key;
       const done = b.units.filter(u => u.percent !== null).length;
+      // Weekend resubmission (2026-12-12): a done unit is offered again on Saturday and Sunday, once that weekend.
+      const retakeRow = u => `<button class="vr-unit-row vr-hw-unit vr-hw-retake" data-gm-hw="${u.n}" data-gm-book="${esc(b.key)}" ${vr.busy ? 'disabled' : ''} aria-label="${esc(`${u.n}. ${u.title}: ${u.percent}% — ${GM_UZ.vrHwRetakeGo}`)}">
+            <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
+            <span class="vr-unit-count">🔁 ${esc(GM_UZ.vrHwRetakeGo)}</span>
+            <span class="vr-hw-pct ${band(u.percent)}">${u.percent}%</span></button>`;
+      const retakeNote = u => (u.retake === 'used' ? ` · ${GM_UZ.vrHwRetakeUsed}` : u.retake === 'closed' ? ` · ${GM_UZ.vrHwRetakeWeekend}` : '');
       // Study plan pilot (2026-12-01): 80% to pass (one mark for all homework, 2026-12-06), Xatolarim, one retake.
       const planRow = u => {
         const last = u.attempts?.length ? `${u.attempts[u.attempts.length - 1]}%` : '';
@@ -7947,17 +7967,19 @@
             <span class="vr-unit-count">Avval Xatolarim: ${u.openMistakes} ta so‘z</span>
             <span class="vr-hw-pct is-low">${last}</span></button>`;
         }
-        const label = u.state === 'passed' ? `✓ ${u.teacher ? 'ustoz belgiladi' : 'o‘tdi'}` : u.state === 'done' ? `✓ ${GM_UZ.vrHwSubmitted}` : u.state === 'stuck' ? 'Ustozingizga ayting' : '🔒';
+        if (u.retake === 'open') return retakeRow(u);
+        const label = u.state === 'passed' ? `✓ ${u.teacher ? 'ustoz belgiladi' : 'o‘tdi'}${retakeNote(u)}` : u.state === 'done' ? `✓ ${GM_UZ.vrHwSubmitted}${retakeNote(u)}` : u.state === 'stuck' ? 'Ustozingizga ayting' : '🔒';
         return `<div class="vr-unit-row vr-hw-unit is-done ${u.state === 'locked' ? 'is-locked' : ''}">
           <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
           <span class="vr-unit-count">${label}</span>
           <span class="vr-hw-pct ${band(u.percent)}">${u.percent === null ? '' : `${u.percent}%`}</span></div>`;
       };
-      // One submission (2026-12-01): a unit with a result is shown, not offered.
-      const rows = hw.pilot ? b.units.map(planRow).join('') : b.units.map(u => (u.percent !== null
+      // One submission (2026-12-01): a unit with a result is shown, not offered —
+      // except at the weekend (2026-12-12), when it can be resubmitted once.
+      const rows = hw.pilot ? b.units.map(planRow).join('') : b.units.map(u => (u.retake === 'open' ? retakeRow(u) : u.percent !== null
         ? `<div class="vr-unit-row vr-hw-unit is-done" aria-label="${esc(`${u.n}. ${u.title}: ${u.percent}%`)}">
           <span class="vr-unit-title">${u.n}. ${esc(u.title)}</span>
-          <span class="vr-unit-count">✓ ${esc(GM_UZ.vrHwSubmitted)}</span>
+          <span class="vr-unit-count">✓ ${esc(GM_UZ.vrHwSubmitted)}${esc(retakeNote(u))}</span>
           <span class="vr-hw-pct ${band(u.percent)}">${u.percent}%</span>
         </div>`
         : `<button class="vr-unit-row vr-hw-unit" data-gm-hw="${u.n}" data-gm-book="${esc(b.key)}" ${vr.busy ? 'disabled' : ''}>
@@ -7988,11 +8010,15 @@
     if (vr.hwConfirm) {
       const c = vr.hwConfirm;
       const bk = books.find(x => x.key === c.book) || books[0];
-      const label = c.unit === 'general' ? GM_UZ.vrHwGeneral : `${c.unit}. ${bk.units.find(u => u.n === c.unit)?.title || ''}`;
+      const cu = c.unit === 'general' ? null : bk.units.find(u => u.n === c.unit);
+      const label = c.unit === 'general' ? GM_UZ.vrHwGeneral : `${c.unit}. ${cu?.title || ''}`;
+      const again = cu?.retake === 'open';
+      const title = c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeTitle : again ? GM_UZ.vrHwRetakeBeforeTitle : hw.gate ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle;
+      const body = c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeBody : again ? GM_UZ.vrHwRetakeBeforeBody(cu.percent) : hw.gate ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody;
       return `<section class="card gm-card vr-hw-before" role="alertdialog" aria-labelledby="vr-hw-before-t">
-        <div class="gm-card-head"><span class="gm-icon is-indigo">⚠️</span><h2 id="vr-hw-before-t">${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeTitle : hw.gate ? 'Diqqat: natija ustozingizga yoziladi' : GM_UZ.vrHwBeforeTitle)}</h2></div>
-        <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b></p>
-        <p>${esc(c.unit === 'general' ? GM_UZ.vrHwGeneralBeforeBody : hw.gate ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
+        <div class="gm-card-head"><span class="gm-icon is-indigo">${again ? '🔁' : '⚠️'}</span><h2 id="vr-hw-before-t">${esc(title)}</h2></div>
+        <p class="vr-hw-before-what">📘 ${esc(bk.title)} — <b>${esc(label)}</b>${again ? ` · ${cu.percent}%` : ''}</p>
+        <p>${esc(body)}</p>
         <p class="muted">${esc(c.unit === 'general' ? GM_UZ.vrHwBeforeTipGeneral(bk.generalWords || 0) : GM_UZ.vrHwBeforeTip)}</p>
         <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
           <button class="btn" data-gm-hw-go ${vr.busy ? 'disabled' : ''}>${esc(GM_UZ.vrHwBeforeGo)}</button>
@@ -8004,6 +8030,7 @@
       <div class="gm-card-head"><span class="gm-icon is-indigo">${icon('flag')}</span><h2>${esc(several ? GM_UZ.vrHwTitle : books[0].title)}</h2></div>
       <p class="muted">${esc(hw.name)} · ${esc(hw.level)}${hw.average !== null && hw.average !== undefined ? ` · ${esc(GM_UZ.vrHwAvg(hw.average))}` : ''}</p>
       <p class="muted">${esc(hw.gate ? PL_UZ.vocabRule(85) : GM_UZ.vrHwHintAnytime)}</p>
+      ${hw.retake ? `<p class="vr-hw-retake-note ${hw.retake.open ? 'is-open' : ''}" role="status">${esc(hw.retake.open ? GM_UZ.vrHwRetakeOpen(Boolean(hw.retake.lastDay)) : GM_UZ.vrHwRetakeClosed(hw.retake.next))}</p>` : ''}
       <p class="vr-hw-note">⚠️ ${esc(hw.gate ? GM_UZ.vrHwBeforeBodyPlan : GM_UZ.vrHwBeforeBody)}</p>
       ${books.map(section).join('')}
     </section>`;
@@ -8199,6 +8226,8 @@
     if (hw) {
       const status = hw.saved === null ? `<p class="muted"><span class="spinner"></span> ${esc(GM_UZ.vrHwSaving)}</p>`
         : hw.saved === 'unknown' ? `<p class="muted">${esc(GM_UZ.vrHwUnknown)}</p>`
+        : hw.saved && hw.retake && hw.raised === false ? `<p class="muted">${esc(GM_UZ.vrHwRetakeKept(hw.kept))}</p>`
+        : hw.saved && hw.retake && hw.raised && Number.isFinite(vr.hwRun?.before) ? `<p class="vr-hw-saved">${esc(GM_UZ.vrHwRetakeRaised(vr.hwRun.before, hw.percent))}</p>`
         : hw.saved ? `<p class="vr-hw-saved">${esc(GM_UZ.vrHwSaved)}</p>`
         : `<p class="vr-hw-failed">${esc(GM_UZ.vrHwFailed(hw.reason || ''))}</p>`;
       return `<section class="card gm-summary">

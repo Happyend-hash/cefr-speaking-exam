@@ -613,7 +613,7 @@ export class VocabRaceHub {
     const homework = room.homework && !unanswered ? { ...room.homework, ...this.homeworkResult(player) } : null;
     this.send(player.user.id, 'finished-you', {
       score: player.score, correct: player.correct, total: player.qs.length, missed: player.missed,
-      homework: room.homework ? { percent: homework ? homework.percent : 0, kind: room.homework.kind, label: room.homework.label, saved: null } : null
+      homework: room.homework ? { percent: homework ? homework.percent : 0, kind: room.homework.kind, label: room.homework.label, retake: Boolean(room.homework.retake), saved: null } : null
     });
     if (unanswered) {
       this.send(player.user.id, 'homework-saved', { ok: false, reason: 'Hech bir so‘zga javob berilmadi — natija saqlanmadi. Testni qaytadan topshiring.' });
@@ -621,7 +621,8 @@ export class VocabRaceHub {
     if (homework) {
       // Saved by the route (CourseStudent); the student is told when it is in.
       Promise.resolve(this.onHomework({ userId: player.user.id, homework, code: room.code }))
-        .then(() => this.send(player.user.id, 'homework-saved', { ok: true, percent: homework.percent }))
+        // A weekend resubmission (2026-12-12) also says whether it raised the unit, and the score the unit keeps.
+        .then(out => this.send(player.user.id, 'homework-saved', { ok: true, percent: homework.percent, ...(out && typeof out === 'object' && out.retake ? { raised: Boolean(out.raised), kept: out.kept } : {}) }))
         .catch(error => this.send(player.user.id, 'homework-saved', { ok: false, reason: error?.message || 'saqlanmadi' }));
     }
     this.broadcast(room, 'progress', {

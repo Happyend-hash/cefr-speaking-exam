@@ -52,6 +52,42 @@ export function bookStatus(student, book, firstBook, today = dayOf()) {
 const uzDate = day => day.split('-').reverse().join('.');
 
 /**
+ * Weekend resubmission (Jamshid, 2026-12-12: "open the vocabulary submission
+ * for all units to let students resubmit… open during Saturday and Sunday,
+ * but still during this time they can submit only once per week"): a unit that
+ * already has a result can be submitted again on Saturday or Sunday, Tashkent
+ * time, once that weekend. Only a better score replaces the unit's result
+ * (to improve it); the chance counts as used either way (vocabRetakes).
+ * `week`: the Saturday of the weekend that is open now, or of the next one.
+ */
+export function retakeWindow(today = dayOf()) {
+  const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();   // 0 = Sunday, 6 = Saturday
+  const open = weekday === 6 || weekday === 0;
+  const saturday = weekday === 6 ? today : weekday === 0 ? addDaysTo(today, -1) : addDaysTo(today, 6 - weekday);
+  return { open, week: saturday, from: saturday, to: addDaysTo(saturday, 1), next: open ? addDaysTo(saturday, 7) : saturday };
+}
+
+/** Has this unit been resubmitted in weekend `week`? */
+export function retakeUsed(student, { unit, book = null, firstBook = null, week }) {
+  return (student.vocabRetakes || []).some(r => r.level === student.level && r.unit === unit && r.week === week
+    && (r.book || firstBook || null) === (book || null));
+}
+
+/**
+ * Can this unit (its result: `current`) be resubmitted today? `state`:
+ *  'open' (go ahead), 'used' (done this weekend), 'closed' (a weekday),
+ *  'full' (100% already), 'none' (no result yet: an ordinary first submission).
+ */
+export function unitRetake(student, { unit, book = null, firstBook = null, current }, today = dayOf()) {
+  if (current === null || current === undefined) return { state: 'none' };
+  const w = retakeWindow(today);
+  if (current >= 100) return { state: 'full', reason: `Bu unit topshirilgan (${current}%) — natijani bundan oshirib bo‘lmaydi` };
+  if (!w.open) return { state: 'closed', next: w.next, reason: `Bu unit topshirilgan (${current}%). Natijani oshirish uchun uni shanba va yakshanba kunlari bir marta qayta topshirish mumkin — keyingisi ${uzDate(w.next)} (shanba) dan` };
+  if (retakeUsed(student, { unit, book, firstBook, week: w.week })) return { state: 'used', next: w.next, reason: `Bu unitni shu hafta qayta topshirdingiz — keyingi imkoniyat ${uzDate(w.next)} (shanba) dan` };
+  return { state: 'open', week: w.week };
+}
+
+/**
  * The books a student does homework from: the study plan's books for a pilot
  * student (2026-12-01), the level's books from the teacher's settings for
  * everyone else.
@@ -78,7 +114,9 @@ export async function linkedCourseStudent(userId) {
  */
 export async function homeworkView(student, userId = null) {
   const { pilot, list } = await booksFor(student);
-  const base = { name: student.name, level: student.level, pilot, gate: pilot && VOCAB_GATE };
+  const today = dayOf();
+  const weekend = retakeWindow(today);
+  const base = { name: student.name, level: student.level, pilot, gate: pilot && VOCAB_GATE, retake: { open: weekend.open, from: weekend.from, to: weekend.to, next: weekend.next, lastDay: weekend.open && today === weekend.to } };
   // Pilot (study plan): each unit's state — 85% to pass, Xatolarim, one retake.
   const states = pilot ? vocabUnits(student, list, await openMistakesByUnit(userId)) : null;
   if (!list.length) return { ...base, books: [], book: null, units: [], general: null, average: null };
@@ -95,8 +133,13 @@ export async function homeworkView(student, userId = null) {
       units: book.units.map(u => {
         const cur = t.list[u.n - 1] || {};
         const st = states?.[i]?.units[u.n - 1];
+        const percent = cur.percent ?? null;
+        // A pilot unit still in its own steps (retake, Xatolarim, locked) is not a weekend resubmission.
+        const own = st && !['done', 'passed'].includes(st.state);
+        const rt = percent === null || own ? null : unitRetake(student, { unit: u.n, book: book.key, firstBook: list[0].key, current: percent }, today).state;
         return {
-          n: u.n, title: u.title, words: u.words, percent: cur.percent ?? null, date: cur.date || null, source: cur.source || null,
+          n: u.n, title: u.title, words: u.words, percent, date: cur.date || null, source: cur.source || null,
+          ...(rt ? { retake: rt } : {}),
           ...(st ? { state: st.state, attempts: st.attempts, openMistakes: st.openMistakes, teacher: st.teacher } : {})
         };
       }),
@@ -130,17 +173,44 @@ export async function homeworkPlan(student, unit, bookKey = null, userId = null)
   }
   const u = book.units.find(x => x.n === Number(unit));
   if (!u) throw new Error('Bu unit topilmadi');
+  const where = { unit: u.n, book: book.key, firstBook: list[0].key };
+  const current = currentUnitPercent(student, where);
+  // A unit with a result: the weekend resubmission (2026-12-12), or closed.
+  let retake = null;
   if (pilot) {
     const gate = vocabGate(student, list, book.key, u.n, await openMistakesByUnit(userId));
-    if (!gate.ok) throw new Error(gate.reason);
-  } else {
-    const done = currentUnitPercent(student, { unit: u.n, book: book.key, firstBook: list[0].key });
-    if (done !== null) throw new Error(`Bu unit topshirilgan (${done}%). Har bir unit bir marta topshiriladi — natijani umumiy test orqali oshirishingiz mumkin.`);
+    if (!gate.ok) {
+      if (current === null || !['done', 'passed'].includes(gate.unit?.state)) throw new Error(gate.reason);
+      retake = unitRetake(student, { ...where, current });
+    }
+  } else if (current !== null) {
+    retake = unitRetake(student, { ...where, current });
   }
+  if (retake && retake.state !== 'open') throw new Error(retake.reason);
   return {
     packKey: book.key, unitIds: [u.id], perUnit: 0,
-    homework: { ...base, kind: 'unit', unit: u.n, label: `${book.title} — ${u.title}`, unitNumbers: { [u.id]: u.n } }
+    homework: {
+      ...base, kind: 'unit', unit: u.n, label: `${book.title} — ${u.title}${retake ? ' (qayta topshirish)' : ''}`, unitNumbers: { [u.id]: u.n },
+      ...(retake ? { retake: true, retakeWeek: retake.week, before: current } : {})
+    }
   };
+}
+
+/**
+ * A finished weekend resubmission (2026-12-12) on the student: kept as used
+ * whatever the score; only a better score becomes the unit's result. It was
+ * open when the test started, so a test finished just after Sunday midnight
+ * still counts (homework.retakeWeek). Returns { retake, raised, kept }.
+ */
+export function applyRetake(student, homework, date = dayOf()) {
+  const where = { book: homework.bookKey || null, firstBook: homework.firstBook || homework.bookKey || null };
+  if (retakeUsed(student, { unit: homework.unit, ...where, week: homework.retakeWeek })) throw new Error('Bu unit shu hafta qayta topshirilgan');
+  const before = currentUnitPercent(student, { unit: homework.unit, ...where });
+  const raised = before === null || homework.percent > before;
+  if (!student.vocabRetakes) student.vocabRetakes = [];
+  student.vocabRetakes.push({ level: student.level, ...(where.book ? { book: where.book } : {}), unit: homework.unit, date, week: homework.retakeWeek, percent: homework.percent, before, raised });
+  if (raised) recordUnitResult(student, { unit: homework.unit, percent: homework.percent, date, via: 'online', ...where, words: Object.values(homework.wordsByUnit || {})[0] || null });
+  return { retake: true, raised, kept: raised ? homework.percent : before };
 }
 
 /** Save a finished homework test on the course student (called by the quiz engine). */
@@ -152,6 +222,11 @@ export async function saveHomeworkResult(homework) {
   const date = dayOf();
   const where = { book: homework.bookKey || null, firstBook: homework.firstBook || homework.bookKey || null };
   const words = homework.wordsByUnit || {};
+  if (homework.kind === 'unit' && homework.retake) {
+    const out = applyRetake(student, homework, date);
+    await student.save();
+    return out;
+  }
   if (homework.kind === 'unit') {
     if (homework.pilot) {
       // Study plan: at most two attempts, and none once the unit is passed.
@@ -192,4 +267,4 @@ export async function raiseHomeworkForLearntWord(userId, { packKey, word }) {
   return raised;
 }
 
-export default { linkedCourseStudent, homeworkView, homeworkPlan, saveHomeworkResult, raiseHomeworkForLearntWord, bookStatus, GENERAL_EVERY_DAYS };
+export default { linkedCourseStudent, homeworkView, homeworkPlan, saveHomeworkResult, raiseHomeworkForLearntWord, bookStatus, retakeWindow, retakeUsed, unitRetake, applyRetake, GENERAL_EVERY_DAYS };

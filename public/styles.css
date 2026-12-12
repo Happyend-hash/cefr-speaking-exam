@@ -2699,5 +2699,12 @@ main.has-tabs .sp-chat { height: calc(100dvh - 250px); }
 .vr-hw-general.is-locked:disabled { cursor: not-allowed; opacity: .55; }
 .vr-hw-note { margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: #fff7ed; color: #9a3412; font-size: 13.5px; line-height: 1.5; }
 :root[data-theme="night"] .vr-hw-note { background: rgba(251, 146, 60, .12); color: #fdba74; }
+/* Weekend resubmission (2026-12-12): the banner, green while Saturday-Sunday is open, and the unit row that offers it. */
+.vr-hw-retake-note { margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: #f1f5f9; color: #334155; font-size: 13.5px; line-height: 1.5; }
+.vr-hw-retake-note.is-open { background: #ecfdf5; color: #065f46; font-weight: 600; }
+:root[data-theme="night"] .vr-hw-retake-note { background: rgba(148, 163, 184, .12); color: #cbd5e1; }
+:root[data-theme="night"] .vr-hw-retake-note.is-open { background: rgba(16, 185, 129, .14); color: #6ee7b7; }
+.vr-hw-retake .vr-unit-count { color: #047857; font-weight: 600; }
+:root[data-theme="night"] .vr-hw-retake .vr-unit-count { color: #6ee7b7; }
 .vr-hw-before p { line-height: 1.55; }
 .vr-hw-before-what { margin: 6px 0 10px; }

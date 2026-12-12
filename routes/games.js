@@ -179,7 +179,7 @@ router.post('/vocabrace/homework/start', handle(async (req, res) => {
   let plan;
   try { plan = await homeworkPlan(student, unit, req.body?.book ? String(req.body.book) : null, req.user.id); } catch (error) { throw new APIError(error.message, 400); }
   const out = vocabRace.solo(req.user.id, plan.packKey, plan.unitIds, req.body?.style, { homework: plan.homework, perUnit: plan.perUnit });
-  reply(res, out.ok ? { ...out, homework: { kind: plan.homework.kind, label: plan.homework.label } } : out);
+  reply(res, out.ok ? { ...out, homework: { kind: plan.homework.kind, label: plan.homework.label, ...(plan.homework.retake ? { retake: true, before: plan.homework.before } : {}) } } : out);
 }));
 /**
  * "Xatolarim" (2026-10-28): every word the student got wrong, per book, until
