@@ -1,0 +1,189 @@
+## 10 | Moliya va xavf | Personal finance and risk
+[S Compound/adj interest/n] [V is/aux often/adv described/v] [P as/p the/d most/adv powerful/adj force/n] [P in/p personal/adj finance/n] .
+[S Had/aux] [S I/pn] [V started/v] [V saving/v] [P in/p my/d twenties/n] , [S I/pn] [V would/m be/v] [C far/adv better/adv off/adv] [A now/adv] .
+[S Diversifying/v your/d investments/n] [V reduces/v] [O the/d risk/n of/p losing/v everything/pn] [P at/p once/adv] .
+[S Many/d people/n] [V live/v] [P beyond/p their/d means/n] , [V relying/v] [P on/p credit/n] [V to/to fund/v] [O everyday/adj expenses/n] .
+[S Financial/adj literacy/n] [V ought/m to/to be/aux taught/v] [P in/p schools/n] [P alongside/p maths/n and/c reading/n] .
+[S The/d promise/n of/p quick/adj returns/n] [V has/aux lured/v] [O countless/adj investors/n] [P into/p disastrous/adj schemes/n] .
+[S If/c] [S an/d offer/n] [V sounds/v] [C too/adv good/adj] [V to/to be/v] [C true/adj] , [S it/pn] [V almost/adv certainly/adv is/v] .
+[S An/d emergency/n fund/n] [V provides/v] [O a/d cushion/n] [P against/p unexpected/adj expenses/n] [P such/adj as/p job/n loss/n] .
+[S She/pn] [V lost/v] [O a/d substantial/adj sum/n] [X when/c] [S the/d company/n] [S she/pn] [V had/aux invested/v in/p] [V went/v] [C bankrupt/adj] .
+[S Impulse/n buying/n] [V is/aux driven/v] [A more/adv] [P by/p emotion/n] [P than/c by/p genuine/adj need/n] .
+[S Inflation/n] [V quietly/adv erodes/v] [O the/d value/n of/p savings/n] [S that/pn] [V are/aux left/v] [P in/p a/d bank/n] .
+[S Budgeting/n] [V is/v] [C less/adv about/p restriction/n] [P than/c about/p making/v conscious/adj choices/n] .
+[S Borrowing/v to/to buy/v a/d home/n] [V is/aux generally/adv considered/v] [C a/d reasonable/adj form/n of/p debt/n] .
+[S Few/d people/n] [V read/v] [O the/d small/adj print/n] [X before/c] [V signing/v] [O a/d financial/adj agreement/n] .
+[S Money/n worries/n] [V are/v] [C among/p the/d leading/adj causes/n of/p stress/n] [P in/p relationships/n] .
+[S He/pn] [V made/v] [O a/d fortune/n] [P in/p property/n] [X only/adv to/to lose/v] [O most/d of/p it/pn] [P in/p a/d single/adj year/n] .
+[S The/d earlier/adv] [S you/pn] [V start/v] [V planning/v] [P for/p retirement/n] , [S the/d less/adv] [S you/pn] [V need/v] [V to/to save/v] [A each/d month/n] .
+[S Cryptocurrencies/n] [V are/v] [C notoriously/adv volatile/adj] [X and/c] [V largely/adv unregulated/adj] .
+[S Owning/v a/d car/n] [V costs/v] [A far/adv more/adv] [P than/c the/d price/n] [S you/pn] [V pay/v] [P at/p the/d showroom/n] .
+[S Financial/adj independence/n] [V gives/v] [O you/pn] [O the/d freedom/n] [V to/to make/v] [O choices/n] [P on/p your/d own/adj terms/n] .
+## 11 | Raqamli asr | Life in a digital age
+[S We/pn] [V check/v] [O our/d phones/n] [P on/p average/n] [P more/adv than/c a/d hundred/num times/n a/d day/n] .
+[S Social/adj media/n platforms/n] [V are/aux deliberately/adv designed/v] [V to/to capture/v] [O as/adv much/d of/p our/d attention/n] [P as/p possible/adj] .
+[S The/d boundary/n] [P between/p our/d online/adj and/c offline/adj lives/n] [V has/aux all/adv but/c vanished/v] .
+[S Digital/adj detoxes/n] [V have/aux become/v] [C fashionable/adj] [P among/p those/pn] [S who/pn] [V feel/v] [C overwhelmed/adj] [P by/p technology/n] .
+[S Algorithms/n] [V decide/v] [O much/d of/p what/pn] [S we/pn] [V read/v , watch/v and/c buy/v] .
+[S Never/adv before/adv] [V has/aux] [S information/n] [V been/aux] [C so/adv freely/adv available/adj] [P to/p so/adv many/d people/n] .
+[S Constant/adj notifications/n] [V fragment/v] [O our/d attention/n] [X and/c] [V make/v] [O deep/adj concentration/n] [C difficult/adj] .
+[S Online/adj anonymity/n] [V can/m bring/v out/prt] [O the/d worst/adj] [P in/p people/n] .
+[S The/d digital/adj divide/n] [V leaves/v] [O older/adj and/c poorer/adj citizens/n] [P at/p a/d serious/adj disadvantage/n] .
+[S Children/n] [S who/pn] [V have/aux grown/v up/prt] [P with/p screens/n] [V are/aux sometimes/adv called/v] [O digital/adj natives/n] .
+[S Much/d of/p what/pn] [S we/pn] [V post/v] [A online/adv] [V will/m remain/v] [C accessible/adj] [P long/adv after/c] [S we/pn] [V have/aux forgotten/v] [O it/pn] .
+[S Streaming/v services/n] [V have/aux transformed/v] [O the/d way/n] [S we/pn] [V consume/v] [O music/n and/c film/n] .
+[S Excessive/adj screen/n time/n] [V has/aux been/aux linked/v] [P to/p poor/adj sleep/n] [P among/p teenagers/n] .
+[S The/d internet/n] [V has/aux democratised/v] [O access/n] [P to/p knowledge/n] [P on/p an/d unprecedented/adj scale/n] .
+[S Online/adj reviews/n] [V wield/v] [O enormous/adj influence/n] [P over/p consumer/n decisions/n] .
+[S It/pn] [V is/v] [C worth/adj] [V asking/v] [X whether/c] [S convenience/n] [V has/aux come/v] [P at/p the/d cost/n of/p privacy/n] .
+[S He/pn] [V deleted/v] [O his/d social/adj media/n accounts/n] [X and/c] [V has/aux never/adv looked/v back/adv] .
+[S Virtual/adj meetings/n] [V save/v] [O time/n] , [X but/c] [V lack/v] [O the/d subtle/adj cues/n of/p meeting/v in/p person/n] .
+[S Our/d growing/adj dependence/n on/p technology/n] [V leaves/v] [O us/pn] [C vulnerable/adj] [X when/c] [S systems/n] [V fail/v] .
+[S Technology/n] [V is/v] [C a/d good/adj servant/n] [X but/c] [C a/d bad/adj master/n] .
+## 12 | Maxfiylik va kuzatuv | Privacy and surveillance
+[S Every/d click/n , search/n and/c purchase/n] [V leaves/v] [O a/d digital/adj trace/n] [S that/pn] [V can/m be/aux tracked/v] .
+[S Governments/n] [V justify/v] [O mass/adj surveillance/n] [P on/p the/d grounds/n of/p national/adj security/n] .
+[S Few/d users/n] [V realise/v] [O how/q much/d personal/adj data/n] [S they/pn] [V surrender/v] [P in/p exchange/n for/p free/adj services/n] .
+[S Facial/adj recognition/n technology/n] [V raises/v] [O serious/adj concerns/n] [P about/p civil/adj liberties/n] .
+[S Privacy/n] , [X once/c] [V lost/v] , [V is/v] [C extremely/adv difficult/adj] [V to/to regain/v] .
+[S The/d company/n] [V was/aux fined/v] [O heavily/adv] [P for/p failing/v to/to protect/v] [O its/d customers'/n data/n] .
+[S If/c] [S you/pn] [V have/v] [O nothing/pn] [V to/to hide/v] , [S some/d argue/v] , [S you/pn] [V have/v] [O nothing/pn] [V to/to fear/v] .
+[S That/d argument/n] , [X however/adv] , [V overlooks/v] [O the/d potential/adj for/p abuse/n] [P by/p those/pn in/p power/n] .
+[S Employees/n] [V are/aux increasingly/adv monitored/v] [A even/adv] [X while/c] [V working/v] [P from/p home/n] .
+[S Smart/adj devices/n] [P in/p our/d homes/n] [V may/m be/aux listening/v] [A more/adv] [P than/c we/pn] [V suspect/v] .
+[S Data/n] [V has/aux been/aux described/v] [P as/p the/d most/adv valuable/adj resource/n] [P of/p the/d century/n] .
+[S Users/n] [V should/m be/aux given/v] [O genuine/adj control/n] [P over/p how/q their/d information/n is/aux used/v] .
+[S Privacy/n policies/n] [V are/aux often/adv written/v] [P in/p language/n] [S that/pn] [V is/v] [C deliberately/adv obscure/adj] .
+[S Security/n cameras/n] [V may/m deter/v] [O crime/n] , [X but/c] [S they/pn] [V also/adv normalise/v] [O constant/adj observation/n] .
+[S Once/c] [S information/n] [V is/aux leaked/v] , [S there/ex] [V is/v] [O no/d way/n] [V of/p retrieving/v] [O it/pn] .
+[S Striking/v a/d balance/n] [P between/p security/n and/c freedom/n] [V is/v] [C a/d perennial/adj challenge/n] .
+[S Journalists/n] [V rely/v] [P on/p anonymous/adj sources/n] [S whose/d identities/n] [V must/m be/aux protected/v] .
+[S Children's/n data/n] [V deserves/v] [O particularly/adv strict/adj protection/n] .
+[S Encryption/n] [V allows/v] [O people/n] [V to/to communicate/v] [P without/p fear/n of/p interception/n] .
+[S The/d right/n to/p privacy/n] [V is/aux enshrined/v] [P in/p most/d modern/adj constitutions/n] .
+## 13 | Yolg'on axborot | Misinformation
+[S False/adj stories/n] [V spread/v] [A considerably/adv faster/adv] [P online/adv] [P than/c accurate/adj ones/pn] .
+[S Misinformation/n] [V thrives/v] [X where/adv] [S trust/n in/p institutions/n] [V has/aux broken/v down/prt] .
+[S A/d single/adj misleading/adj headline/n] [V can/m shape/v] [O public/adj opinion/n] [P for/p years/n] .
+[S Checking/v facts/n] [V cannot/m+neg keep/v] [O pace/n] [P with/p the/d sheer/adj volume/n of/p content/n] [V being/aux produced/v] .
+[S Conspiracy/n theories/n] [V offer/v] [O simple/adj explanations/n] [P for/p complex/adj and/c frightening/adj events/n] .
+[S Many/d people/n] [V share/v] [O articles/n] [P without/p having/aux read/v beyond/p the/d headline/n] .
+[S Digitally/adv altered/v videos/n] [V are/aux becoming/v] [C almost/adv impossible/adj] [V to/to detect/v] .
+[S Once/c] [S a/d false/adj belief/n] [V takes/v] [O root/n] , [S correcting/v it/pn] [V can/m be/v] [C remarkably/adv difficult/adj] .
+[S Satire/n] [V is/aux sometimes/adv mistaken/v] [P for/p genuine/adj news/n] [P by/p unsuspecting/adj readers/n] .
+[S Platforms/n] [V face/v] [O mounting/adj pressure/n] [V to/to take/v] [O responsibility/n] [P for/p what/pn] [S they/pn] [V host/v] .
+[S The/d claim/n] [V was/aux debunked/v] [A within/p hours/n] , [X yet/c] [S it/pn] [V continued/v] [V to/to circulate/v] [P for/p months/n] .
+[S Emotional/adj content/n] [V is/v] [C far/adv more/adv likely/adj] [V to/to be/aux shared/v] [P than/c balanced/adj analysis/n] .
+[S Media/n literacy/n] [V should/m be/aux treated/v] [P as/p a/d core/adj skill/n] [P in/p every/d school/n] .
+[S It/pn] [V is/v] [C wise/adj] [V to/to check/v] [O who/pn] [V is/v] [P behind/p a/d story/n] [X before/c] [V passing/v] [O it/pn] [V on/prt] .
+[S Rumours/n] [V spread/v] [A rapidly/adv] [P during/p crises/n] [X when/c] [S reliable/adj information/n] [V is/v] [C scarce/adj] .
+[S Propaganda/n] [V works/v] [A best/adv] [X when/c] [S people/n] [V do/aux not/neg realise/v] [S they/pn] [V are/aux being/aux persuaded/v] .
+[S Even/adv reputable/adj outlets/n] [V occasionally/adv publish/v] [O errors/n] , [X which/pn] [S they/pn] [V must/m correct/v] [A openly/adv] .
+[S Repeating/v a/d falsehood/n] [V often/adv enough/adv] [V can/m make/v] [O it/pn] [V seem/v] [C credible/adj] .
+[S Healthy/adj scepticism/n] [V should/m not/neg tip/v over/prt] [P into/p blanket/adj distrust/n of/p all/d sources/n] .
+[S The/d truth/n] [V is/v] [A often/adv] [C less/adv exciting/adj] [P than/c the/d lie/n] , [X which/pn] [V is/v] [C precisely/adv the/d problem/n] .
+## 14 | Sog'liqni saqlash tizimi | Healthcare systems
+[S Universal/adj healthcare/n] [V ensures/v] [X that/c] [S treatment/n] [V is/aux based/v] [P on/p need/n] [P rather/adv than/c ability/n to/p pay/v] .
+[S An/d ageing/adj population/n] [V is/aux placing/v] [O unprecedented/adj strain/n] [P on/p health/n services/n] .
+[S Preventive/adj care/n] [V is/v] [C far/adv cheaper/adj] [P in/p the/d long/adj run/n] [P than/c emergency/n treatment/n] .
+[S Waiting/n lists/n] [P for/p routine/adj operations/n] [V have/aux grown/v] [A alarmingly/adv] [P over/p the/d past/adj decade/n] .
+[S Rural/adj areas/n] [V often/adv struggle/v] [V to/to attract/v] [X and/c] [V retain/v] [O qualified/adj doctors/n] .
+[S The/d overuse/n of/p antibiotics/n] [V has/aux given/v] [O rise/n] [P to/p resistant/adj strains/n of/p bacteria/n] .
+[S Mental/adj health/n services/n] [V remain/v] [C chronically/adv underfunded/adj] [P in/p many/d countries/n] .
+[S Nurses/n] [V are/aux leaving/v] [O the/d profession/n] [P in/p large/adj numbers/n] [P due/adj to/p burnout/n] .
+[S Telemedicine/n] [V allows/v] [O patients/n] [P in/p remote/adj regions/n] [V to/to consult/v] [O specialists/n] [P without/p travelling/v] .
+[S Public/adj health/n campaigns/n] [V have/aux dramatically/adv reduced/v] [O smoking/n rates/n] .
+[S The/d cost/n of/p new/adj drugs/n] [V puts/v] [O them/pn] [P beyond/p the/d reach/n of/p many/d patients/n] .
+[S Doctors/n] [V are/aux increasingly/adv expected/v] [V to/to involve/v] [O patients/n] [P in/p decisions/n about/p their/d treatment/n] .
+[S Vaccination/n programmes/n] [V have/aux eradicated/v] [O diseases/n] [S that/pn] [V once/adv killed/v] [O millions/n] .
+[S Lifestyle/n diseases/n] [P such/adj as/p diabetes/n] [V now/adv account/v for/p] [O a/d growing/adj share/n of/p spending/n] .
+[S A/d second/num opinion/n] [V can/m make/v] [O a/d crucial/adj difference/n] [P in/p complex/adj cases/n] .
+[S Hospitals/n] [V are/aux under/p pressure/n] [V to/to cut/v] [O costs/n] [P without/p compromising/v patient/n safety/n] .
+[S Investment/n in/p clean/adj water/n] [V has/aux saved/v] [O more/d lives/n] [P than/c almost/adv any/d medical/adj breakthrough/n] .
+[S Health/n inequalities/n] [V mirror/v] [O inequalities/n] [P in/p income/n , education/n and/c housing/n] .
+[S Medical/adj records/n] [V must/m be/aux kept/v] [C strictly/adv confidential/adj] .
+[S A/d health/n system/n] [V is/v] [C only/adv as/adv strong/adj] [P as/p the/d people/n] [S who/pn] [V work/v] [P in/p it/pn] .
+## 15 | Ong va xulq | The mind and behaviour
+[S We/pn] [V like/v] [V to/to think/v] [O ourselves/pn] [C rational/adj] , [X but/c] [S most/d decisions/n] [V are/aux made/v] [A intuitively/adv] .
+[S Habits/n] [V are/v] [C notoriously/adv hard/adj] [V to/to break/v] [X because/c] [S they/pn] [V operate/v] [A largely/adv] [A unconsciously/adv] .
+[S People/n] [V tend/v] [V to/to overestimate/v] [O their/d own/adj abilities/n] [P in/p areas/n] [S they/pn] [V know/v] [A little/adv about/p] .
+[S Under/p pressure/n] , [S even/adv experienced/adj professionals/n] [V make/v] [O basic/adj errors/n] .
+[S The/d brain/n] [V continues/v] [V to/to adapt/v] [X and/c] [V form/v] [O new/adj connections/n] [P throughout/p life/n] .
+[S Procrastination/n] [V is/v] [C less/adv about/p laziness/n] [P than/c about/p avoiding/v unpleasant/adj feelings/n] .
+[S We/pn] [V are/v] [C far/adv more/adv influenced/v] [P by/p the/d people/n around/p us/pn] [P than/c we/pn] [V care/v] [V to/to admit/v] .
+[S Sleep/n deprivation/n] [V impairs/v] [O judgement/n] [P to/p a/d degree/n] [S comparable/adj] [P to/p being/v drunk/adj] .
+[S Gratitude/n] , [X when/c practised/v regularly/adv] , [V appears/v] [V to/to improve/v] [O wellbeing/n] .
+[S Faced/v with/p too/adv many/d choices/n] , [S people/n] [V often/adv end/v up/prt] [V choosing/v] [O nothing/pn] [P at/p all/d] .
+[S First/num impressions/n] [V are/v] [C formed/v] [P within/p seconds/n] [X and/c] [V are/v] [C remarkably/adv hard/adj] [V to/to revise/v] .
+[S Losses/n] [V loom/v] [C larger/adj] [P in/p our/d minds/n] [P than/c gains/n of/p the/d same/adj size/n] .
+[S Willpower/n] [V seems/v] [V to/to diminish/v] [P as/p the/d day/n] [V wears/v on/prt] .
+[S Group/n pressure/n] [V can/m lead/v] [O otherwise/adv sensible/adj people/n] [V to/to act/v] [P against/p their/d better/adj judgement/n] .
+[S Memories/n] [V are/aux reconstructed/v] [A each/d time/n] [S we/pn] [V recall/v] [O them/pn] , [X which/pn] [V makes/v] [O them/pn] [C unreliable/adj] .
+[S Rewards/n] [V can/m undermine/v] [O motivation/n] [X if/c] [S they/pn] [V replace/v] [O the/d pleasure/n of/p the/d task/n itself/pn] .
+[S Stress/n] , [P in/p small/adj doses/n] , [V can/m actually/adv enhance/v] [O performance/n] .
+[S We/pn] [V notice/v] [O information/n] [S that/pn] [V fits/v] [O our/d expectations/n] [X and/c] [V overlook/v] [O what/pn] [V does/aux not/neg] .
+[S Curiosity/n] [V activates/v] [O the/d same/adj reward/n systems/n] [P in/p the/d brain/n] [P as/p food/n] .
+[S Understanding/v why/q we/pn behave/v as/c we/pn do/v] [V is/v] [C the/d first/num step/n] [P towards/p changing/v it/pn] .
+## 16 | Urbanizatsiya | Urbanisation
+[A By/p the/d middle/n of/p the/d century/n] , [S most/d people/n] [V are/aux expected/v] [V to/to live/v] [P in/p cities/n] .
+[S Rapid/adj urbanisation/n] [V has/aux outpaced/v] [O the/d provision/n of/p housing/n and/c basic/adj services/n] .
+[S Gentrification/n] [V tends/v] [V to/to push/v out/prt] [O the/d very/adj communities/n] [S that/pn] [V gave/v] [O a/d neighbourhood/n] [O its/d character/n] .
+[S Thoughtfully/adv designed/v public/adj spaces/n] [V encourage/v] [O people/n] [V to/to linger/v] [X and/c] [V interact/v] .
+[S Cities/n] [V generate/v] [O the/d bulk/n of/p national/adj wealth/n] [X yet/c] [V also/adv concentrate/v] [O poverty/n] .
+[S Urban/adj sprawl/n] [V swallows/v] [O farmland/n] [X and/c] [V lengthens/v] [O commutes/n] .
+[S Planners/n] [V are/aux rethinking/v] [O cities/n] [P around/p pedestrians/n] [P rather/adv than/c motorists/n] .
+[S Informal/adj settlements/n] [V house/v] [O roughly/adv a/d billion/num people/n] [P worldwide/adv] .
+[S Mixed/adj neighbourhoods/n] [X where/adv] [S people/n] [V live/v , work/v and/c shop/v] [V reduce/v] [O the/d need/n] [V to/to travel/v] .
+[S The/d heat/n] [V trapped/v] [P by/p concrete/n and/c asphalt/n] [V makes/v] [O cities/n] [C noticeably/adv warmer/adj] [P than/c the/d countryside/n] .
+[S Historic/adj quarters/n] [V must/m be/aux protected/v] [P from/p insensitive/adj redevelopment/n] .
+[S Housing/n affordability/n] [V has/aux become/v] [C the/d defining/adj political/adj issue/n] [P in/p many/d capitals/n] .
+[S Smart/adj cities/n] [V use/v] [O data/n] [V to/to manage/v] [O traffic/n , energy/n and/c waste/n] [C more/adv efficiently/adv] .
+[S Anonymity/n] [P in/p a/d large/adj city/n] [V can/m feel/v] [C liberating/adj] [P to/p some/d] [X and/c] [C isolating/adj] [P to/p others/pn] .
+[S Investment/n in/p public/adj transport/n] [V tends/v] [V to/to pay/v] [P for/p itself/pn] [P many/d times/n over/adv] .
+[S Tashkent's/pr skyline/n] [V has/aux been/aux transformed/v] [P beyond/p recognition/n] [P within/p a/d decade/n] .
+[S Residents/n] [V should/m have/v] [O a/d meaningful/adj say/n] [P in/p how/q their/d neighbourhoods/n are/aux developed/v] .
+[S Parks/n] [V are/v] [C not/neg a/d luxury/n] [X but/c] [C an/d essential/adj part/n of/p urban/adj infrastructure/n] .
+[S Migration/n from/p rural/adj areas/n] [V has/aux left/v] [O many/d villages/n] [V populated/v] [A largely/adv] [P by/p the/d elderly/adj] .
+[S A/d city/n] [V is/v] [C ultimately/adv] [C its/d people/n] , [X not/neg its/d buildings/n] .
+## 17 | Barqarorlik | Sustainability
+[S Sustainability/n] [V means/v] [V meeting/v] [O our/d needs/n] [P without/p compromising/v those/pn of/p future/adj generations/n] .
+[S The/d circular/adj economy/n] [V aims/v] [V to/to eliminate/v] [O waste/n] [P by/p keeping/v materials/n in/p use/n] .
+[S Consumers/n] [V are/aux increasingly/adv prepared/v] [V to/to pay/v] [O a/d premium/n] [P for/p ethically/adv produced/v goods/n] .
+[S Greenwashing/n] [V misleads/v] [O customers/n] [P into/p believing/v that/c products/n are/v greener/adj than/c they/pn are/v] .
+[S Individual/adj choices/n] [V matter/v] , [X but/c] [S systemic/adj change/n] [V is/v] [C indispensable/adj] .
+[S The/d fashion/n industry/n] [V is/v] [C among/p the/d most/adv polluting/adj] [P in/p the/d world/n] .
+[S Water/n scarcity/n] [V is/aux likely/adj] [V to/to become/v] [O a/d major/adj source/n of/p conflict/n] [P this/d century/n] .
+[S Sustainable/adj farming/n] [V seeks/v] [V to/to protect/v] [O soil/n] [S that/pn] [V took/v] [O centuries/n] [V to/to form/v] .
+[S Repairing/v rather/adv than/c replacing/v] [V should/m become/v] [O the/d norm/n] [A once/adv again/adv] .
+[S Companies/n] [V are/aux under/p mounting/adj pressure/n] [V to/to disclose/v] [O their/d environmental/adj impact/n] .
+[S The/d true/adj cost/n of/p cheap/adj goods/n] [V is/aux often/adv borne/v] [P by/p workers/n and/c ecosystems/n] [A elsewhere/adv] .
+[S Local/adj food/n systems/n] [V reduce/v] [O transport/n emissions/n] [X and/c] [V support/v] [O rural/adj economies/n] .
+[S Overfishing/n] [V has/aux pushed/v] [O several/d species/n] [P to/p the/d brink/n of/p collapse/n] .
+[S Sustainability/n] [V is/aux sometimes/adv dismissed/v] [P as/p a/d luxury/n] [P for/p wealthy/adj nations/n] .
+[S Small/adj changes/n] , [X multiplied/v] [P across/p millions/n of/p households/n] , [V add/v up/prt] [P to/p a/d significant/adj impact/n] .
+[S Disposable/adj plastic/adj bags/n] [V have/aux been/aux banned/v] [P in/p a/d growing/adj number/n of/p countries/n] .
+[S Businesses/n] [X that/pn] [V ignore/v] [O sustainability/n] [V risk/v] [V alienating/v] [O younger/adj customers/n] .
+[S Traditional/adj practices/n] [V often/adv embody/v] [O a/d wisdom/n] [X that/pn] [S modern/adj industry/n] [V has/aux forgotten/v] .
+[S Measuring/v progress/n] [P solely/adv by/p economic/adj growth/n] [V ignores/v] [O the/d depletion/n of/p natural/adj resources/n] .
+[S We/pn] [V do/aux not/neg inherit/v] [O the/d earth/n] [P from/p our/d ancestors/n] ; [S we/pn] [V borrow/v] [O it/pn] [P from/p our/d children/n] .
+## 18 | Iqlim siyosati | Climate policy
+[S Governments/n] [V have/aux repeatedly/adv pledged/v] [V to/to cut/v] [O emissions/n] , [X yet/c] [S progress/n] [V remains/v] [C painfully/adv slow/adj] .
+[S The/d countries/n least/adv responsible/adj] [P for/p climate/n change/n] [V are/aux often/adv the/d hardest/adj hit/v] .
+[S A/d tax/n on/p carbon/n] [V would/m make/v] [O polluters/n] [V pay/v] [P for/p the/d damage/n] [S they/pn] [V cause/v] .
+[S Adapting/v to/p a/d warmer/adj world/n] [V is/v] [A now/adv] [C as/adv urgent/adj] [P as/p preventing/v further/adj warming/n] .
+[S International/adj agreements/n] [V are/v] [C only/adv as/adv effective/adj] [P as/p the/d willingness/n to/to enforce/v them/pn] .
+[S Phasing/v out/prt coal/n] [V poses/v] [O serious/adj challenges/n] [P for/p regions/n] [S that/pn] [V depend/v] [P on/p mining/n] .
+[S Wealthier/adj nations/n] [V have/aux been/aux urged/v] [V to/to finance/v] [O adaptation/n] [P in/p poorer/adj ones/pn] .
+[V Were/v] [S emissions/n] [V to/to continue/v] [P at/p current/adj rates/n] , [S the/d consequences/n] [V would/m be/v] [C catastrophic/adj] .
+[S Climate/n policy/n] [V must/m be/v] [C fair/adj] [X if/c] [S it/pn] [V is/v] [V to/to win/v] [O public/adj support/n] .
+[S Extreme/adj weather/n events/n] [V have/aux become/v] [C both/adv more/adv frequent/adj and/c more/adv severe/adj] .
+[S Subsidies/n for/p fossil/adj fuels/n] [V continue/v] [V to/to dwarf/v] [O investment/n] [P in/p renewables/n] .
+[S Young/adj activists/n] [V have/aux played/v] [O a/d pivotal/adj role/n] [P in/p raising/v public/adj awareness/n] .
+[S The/d cost/n of/p inaction/n] [V far/adv outweighs/v] [O the/d cost/n of/p acting/v now/adv] .
+[S Glacial/adj melt/n] [V threatens/v] [O the/d water/n supply/n] [P of/p millions/n] [P in/p Central/pr Asia/pr] .
+[S Political/adj cycles/n of/p only/adv a/d few/d years/n] [V make/v] [O planning/n for/p the/d long/adj term/n] [C notoriously/adv difficult/adj] .
+[S Cities/n] [V are/aux increasingly/adv taking/v the/d lead/n] [X where/adv] [S national/adj governments/n] [V have/aux hesitated/v] .
+[S Planting/v forests/n] [A alone/adv] [V cannot/m+neg offset/v] [O current/adj levels/n of/p emissions/n] .
+[S Public/adj opinion/n] [P on/p climate/n change/n] [V has/aux shifted/v] [A markedly/adv] [P in/p recent/adj years/n] .
+[S Technological/adj innovation/n] [V will/m be/v] [C vital/adj] , [X but/c] [S it/pn] [V is/v] [C no/d substitute/n] [P for/p political/adj will/n] .
+[S Future/adj generations/n] [V will/m judge/v] [O us/pn] [P by/p what/pn] [S we/pn] [V did/v] [P with/p what/pn] [S we/pn] [V knew/v] .

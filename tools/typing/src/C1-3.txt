@@ -1,0 +1,189 @@
+## 19 | Ilm va axloq | Science and ethics
+[S Scientific/adj progress/n] [V has/aux consistently/adv outpaced/v] [O our/d capacity/n] [V to/to regulate/v] [O it/pn] .
+[S Gene/n editing/n] [V raises/v] [O profound/adj questions/n] [P about/p what/pn it/pn means/v to/to be/v human/adj] .
+[S Researchers/n] [V have/v] [O an/d obligation/n] [V to/to consider/v] [O how/q their/d findings/n might/m be/aux misused/v] .
+[S Animal/n testing/n] [V remains/v] [C deeply/adv controversial/adj] , [X even/adv where/adv] [S it/pn] [V is/aux tightly/adv regulated/v] .
+[S Funding/n from/p private/adj companies/n] [V can/m compromise/v] [O the/d independence/n of/p research/n] .
+[S Informed/adj consent/n] [V lies/v] [P at/p the/d heart/n of/p ethical/adj research/n on/p human/adj subjects/n] .
+[S Science/n] [V tells/v] [O us/pn] [O what/pn we/pn can/m do/v] , [X but/c] [V not/neg] [O whether/c we/pn should/m do/v it/pn] .
+[S Findings/n that/pn cannot/m+neg be/aux replicated/v] [V undermine/v] [O public/adj trust/n] [P in/p science/n] .
+[S Scientists/n] [V are/aux sometimes/adv reluctant/adj] [V to/to communicate/v] [O uncertainty/n] [P to/p the/d public/n] .
+[S Cloning/n] [V provoked/v] [O fierce/adj debate/n] [P when/c the/d first/adj mammal/n was/aux cloned/v] .
+[S The/d pressure/n to/to publish/v] [V can/m tempt/v] [O researchers/n] [V to/to exaggerate/v] [O their/d results/n] .
+[S Ethics/n committees/n] [V exist/v] [V to/to protect/v] [O participants/n] [P from/p harm/n and/c exploitation/n] .
+[S Few/d discoveries/n] [V are/v] [C inherently/adv good/adj or/c evil/adj] ; [S it/pn] [V is/v] [O their/d application/n] [S that/pn] [V matters/v] .
+[S Artificial/adj intelligence/n] [V poses/v] [O ethical/adj dilemmas/n] [X that/pn] [S philosophers/n] [V barely/adv anticipated/v] .
+[S Open/adj access/n] [P to/p research/n] [V allows/v] [O scientists/n in/p poorer/adj countries/n] [V to/to participate/v] [C fully/adv] .
+[S Whistleblowers/n] [V have/aux exposed/v] [O misconduct/n] [P in/p some/d of/p the/d world's/n leading/adj laboratories/n] .
+[S Public/adj funding/n] [V should/m support/v] [O research/n driven/v purely/adv by/p curiosity/n] [P as/adv well/adv as/p practical/adj projects/n] .
+[S The/d line/n between/p treatment/n and/c enhancement/n] [V is/v] [C becoming/v increasingly/adv blurred/adj] .
+[S Scepticism/n] [V is/v] [C a/d virtue/n] [P in/p science/n] , [X but/c] [S cynicism/n] [V is/v] [C not/neg] .
+[S Every/d generation/n of/p scientists/n] [V must/m decide/v] [O where/adv to/to draw/v the/d line/n] .
+## 20 | Tibbiyot kelajagi | The future of medicine
+[S Personalised/adj medicine/n] [V tailors/v] [O treatment/n] [P to/p a/d patient's/n genetic/adj profile/n] .
+[S Antibiotic/adj resistance/n] [V threatens/v] [V to/to undo/v] [O a/d century/n of/p medical/adj progress/n] .
+[S Algorithms/n] [V can/m now/adv detect/v] [O certain/adj cancers/n] [P earlier/adv than/c experienced/adj doctors/n] .
+[S Remote/adj consultations/n] [V have/aux made/v] [O healthcare/n] [C accessible/adj] [P to/p patients/n in/p isolated/adj areas/n] .
+[S The/d cost/n of/p new/adj treatments/n] [V puts/v] [O them/pn] [P beyond/p the/d reach/n of/p many/d health/n systems/n] .
+[S Preventing/v illness/n] [V is/v] [C invariably/adv cheaper/adj] [P than/c treating/v it/pn] [A once/c it/pn has/aux developed/v] .
+[S Wearable/adj devices/n] [V monitor/v] [O our/d vital/adj signs/n] [P around/p the/d clock/n] .
+[S Medical/adj breakthroughs/n] [V rarely/adv happen/v] [C overnight/adv] ; [S most/pn] [V are/v] [O the/d result/n of/p decades/n of/p work/n] .
+[S An/d ageing/v population/n] [V will/m place/v] [O enormous/adj strain/n] [P on/p hospitals/n and/c carers/n] .
+[S Vaccines/n] [V have/aux saved/v] [O more/d lives/n] [P than/c perhaps/adv any/d other/adj medical/adj intervention/n] .
+[S Robotic/adj surgery/n] [V allows/v] [O operations/n] [V to/to be/aux performed/v] [P with/p remarkable/adj precision/n] .
+[S Patients/n] [V increasingly/adv expect/v] [V to/to be/aux treated/v] [P as/p partners/n] [P in/p their/d own/adj care/n] .
+[S Mental/adj health/n] [V is/aux finally/adv receiving/v] [O the/d attention/n] [S it/pn] [V has/aux long/adv deserved/v] .
+[S The/d sharing/n of/p medical/adj data/n] [V could/m accelerate/v] [O research/n] , [X but/c] [V raises/v] [O privacy/n concerns/n] .
+[S Doctors/n] [V worry/v] [X that/c] [S patients/n] [V trust/v] [O online/adj searches/n] [P more/adv than/c professional/adj advice/n] .
+[S Life/n expectancy/n] [V has/aux risen/v] , [X but/c] [S healthy/adj life/n expectancy/n] [V has/aux lagged/v behind/prt] .
+[S Rare/adj diseases/n] [V are/aux often/adv neglected/v] [X because/c] [S treating/v them/pn] [V is/v] [C unprofitable/adj] .
+[S Nurses/n] [V remain/v] [C the/d backbone/n of/p any/d functioning/adj health/n system/n] .
+[S Medicine/n] [V will/m always/adv require/v] [O compassion/n] [P as/adv much/adv as/p technical/adj skill/n] .
+[S The/d hospital/n of/p the/d future/n] [V may/m treat/v] [O most/d patients/n] [P in/p their/d own/adj homes/n] .
+## 21 | Madaniy meros | Cultural heritage
+[S Cultural/adj heritage/n] [V connects/v] [O us/pn] [P to/p those/pn who/pn came/v before/p us/pn] .
+[S The/d ancient/adj cities/n of/p Uzbekistan/pr] [V bear/v] [O witness/n] [P to/p centuries/n of/p trade/n and/c scholarship/n] .
+[S Mass/n tourism/n] [V can/m damage/v] [O the/d very/adj sites/n] [S it/pn] [V claims/v] [V to/to celebrate/v] .
+[S Intangible/adj heritage/n] , [X such/adj as/p music/n and/c craftsmanship/n] , [V is/v] [C particularly/adv vulnerable/adj] .
+[S Restoring/v monuments/n] [V requires/v] [O a/d delicate/adj balance/n] [P between/p preservation/n and/c renewal/n] .
+[S Many/d museums/n] [V are/aux being/aux urged/v] [V to/to return/v] [O artefacts/n] [P to/p their/d countries/n of/p origin/n] .
+[S Traditional/adj crafts/n] [V risk/v] [V dying/v out/prt] [X unless/c] [S young/adj people/n] [V are/aux trained/v] [P in/p them/pn] .
+[S Heritage/n] [V is/v] [C not/neg merely/adv] [C something/pn to/to be/aux preserved/v] , [X but/c] [C something/pn to/to be/aux lived/v] .
+[S Folk/n songs/n] [V preserve/v] [O stories/n] [S that/pn] [V were/aux never/adv written/v down/prt] .
+[S Globalisation/n] [V has/aux both/adv threatened/v and/c revived/v] [O interest/n] [P in/p local/adj traditions/n] .
+[S The/d destruction/n of/p heritage/n] [P in/p wartime/n] [V is/aux now/adv recognised/v] [P as/p a/d serious/adj crime/n] .
+[S Silk/n weaving/n] [P in/p the/d Fergana/pr Valley/pr] [V has/aux been/aux passed/v down/prt] [P through/p generations/n] .
+[S Digitising/v archives/n] [V ensures/v] [X that/c] [S fragile/adj manuscripts/n] [V survive/v] [P for/p future/adj scholars/n] .
+[S Who/pn] [V decides/v] [O which/d parts/n of/p the/d past/n] [V deserve/v] [V to/to be/aux remembered/v] ?
+[S Cuisine/n] [V is/v] [C as/adv much/adv a/d part/n of/p heritage/n] [P as/p architecture/n or/c literature/n] .
+[S Communities/n] [V should/m be/aux involved/v] [P in/p decisions/n about/p their/d own/adj heritage/n] .
+[S Some/d traditions/n] [V deserve/v] [V to/to be/aux questioned/v] [P rather/adv than/c blindly/adv preserved/v] .
+[S Old/adj caravanserais/n] [V are/aux being/aux converted/v] [P into/p hotels/n and/c cultural/adj centres/n] .
+[S Language/n] [V is/v] [C perhaps/adv the/d most/adv precious/adj heritage/n] [S a/d people/n] [V possess/v] .
+[S A/d society/n that/pn forgets/v its/d past/n] [V loses/v] [O a/d sense/n of/p who/pn it/pn is/v] .
+## 22 | Til va jamiyat | Language and society
+[S The/d way/n we/pn speak/v] [V reveals/v] [O a/d great/adj deal/n] [P about/p our/d background/n and/c identity/n] .
+[S Bilingual/adj children/n] [V often/adv develop/v] [O greater/adj cognitive/adj flexibility/n] .
+[S Hundreds/n of/p languages/n] [V are/aux in/p danger/n] [V of/p disappearing/v] [P within/p this/d century/n] .
+[S English/pr] [V has/aux become/v] [O the/d dominant/adj language/n of/p science/n and/c business/n] .
+[S Accents/n] [V can/m still/adv trigger/v] [O unfair/adj assumptions/n] [P about/p a/d person's/n intelligence/n] .
+[S Every/d language/n] [V carves/v up/prt] [O the/d world/n] [P in/p a/d slightly/adv different/adj way/n] .
+[S Uzbek/pr] [V has/aux absorbed/v] [O words/n] [P from/p Persian/pr , Arabic/pr and/c Russian/pr] [P over/p the/d centuries/n] .
+[S Switching/v between/p languages/n] [P in/p a/d single/adj conversation/n] [V is/v] [C perfectly/adv natural/adj] [P for/p bilinguals/n] .
+[S Slang/n] [V evolves/v] [C so/adv quickly/adv] [X that/c] [S dictionaries/n] [V struggle/v] [V to/to keep/v up/prt] .
+[S Language/n policy/n] [V can/m unite/v] [O a/d nation/n] [X or/c] [V deepen/v] [O its/d divisions/n] .
+[S Learning/v another/d language/n] [V changes/v] [O not/neg only/adv how/q we/pn speak/v] [X but/c] [O also/adv how/q we/pn think/v] .
+[S Purists/n] [V complain/v] [X that/c] [S the/d language/n] [V is/aux being/aux corrupted/v] [P by/p borrowed/adj words/n] .
+[S Politeness/n] [V is/v] [C expressed/v] [P in/p remarkably/adv different/adj ways/n] [P across/p cultures/n] .
+[S Machine/n translation/n] [V has/aux improved/v] [A dramatically/adv] , [X yet/c] [S it/pn] [V still/adv misses/v] [O nuance/n] .
+[S Children/n] [V acquire/v] [O grammar/n] [P without/p ever/adv being/aux explicitly/adv taught/v] [O it/pn] .
+[S The/d words/n we/pn choose/v] [V can/m reinforce/v] [X or/c] [V challenge/v] [O stereotypes/n] .
+[S A/d shared/adj language/n] [V does/aux not/neg guarantee/v] [O mutual/adj understanding/n] .
+[S Writing/n systems/n] [V have/aux changed/v] [A several/d times/n] [P in/p Uzbekistan's/pr recent/adj history/n] .
+[S Fluency/n] [V is/v] [C less/adv about/p perfection/n] [P than/c about/p the/d confidence/n to/to communicate/v] .
+[S When/c a/d language/n dies/v] , [S a/d unique/adj view/n of/p the/d world/n] [V dies/v] [P with/p it/pn] .
+## 23 | Adabiyot | Literature
+[S Great/adj literature/n] [V allows/v] [O us/pn] [V to/to inhabit/v] [O lives/n] [A utterly/adv] [C unlike/p our/d own/adj] .
+[S The/d novel/n] [V explores/v] [O the/d tension/n] [P between/p individual/adj desire/n and/c social/adj duty/n] .
+[S Poetry/n] [V compresses/v] [O complex/adj emotions/n] [P into/p a/d handful/n of/p carefully/adv chosen/v words/n] .
+[S Navoiy/pr] [V demonstrated/v] [X that/c] [S Turkic/adj] [V could/m rival/v] [O Persian/pr] [P as/p a/d literary/adj language/n] .
+[S Reading/v fiction/n] [V has/aux been/aux shown/v] [V to/to enhance/v] [O our/d capacity/n for/p empathy/n] .
+[S The/d narrator/n] [V is/v] [C unreliable/adj] , [X so/c] [S readers/n] [V must/m question/v] [O everything/pn they/pn are/aux told/v] .
+[S Some/d books/n] [V only/adv reveal/v] [O their/d depth/n] [P on/p a/d second/adj or/c third/adj reading/n] .
+[S Classic/adj novels/n] [V endure/v] [X because/c] [S they/pn] [V address/v] [O questions/n] [S that/pn] [V never/adv go/v away/prt] .
+[S Translation/n] [V inevitably/adv loses/v] [O something/pn] , [X but/c] [S it/pn] [V also/adv opens/v] [O doors/n] .
+[S The/d ending/n] [V is/aux deliberately/adv ambiguous/adj] , [V leaving/v] [O readers/n] [V to/to draw/v] [O their/d own/adj conclusions/n] .
+[S Censorship/n] [V has/aux historically/adv targeted/v] [O writers/n] [S who/pn] [V dared/v] [V to/to criticise/v] [O those/pn in/p power/n] .
+[S Oral/adj epics/n like/p Alpomish/pr] [V were/aux recited/v] [P long/adv before/c they/pn were/aux written/v down/prt] .
+[S The/d author's/n prose/n] [V is/v] [C spare/adj] , [X yet/c] [S every/d sentence/n] [V carries/v] [O enormous/adj weight/n] .
+[S Literature/n] [V holds/v] [O a/d mirror/n] [P up/prt to/p society/n] , [A often/adv uncomfortably/adv] .
+[S Contemporary/adj fiction/n] [V increasingly/adv blurs/v] [O the/d boundaries/n] [P between/p genres/n] .
+[S A/d vividly/adv drawn/v character/n] [V feels/v] [C more/adv real/adj] [P than/c many/d people/n we/pn actually/adv meet/v] .
+[S Reading/n for/p pleasure/n] [V is/aux declining/v] [P among/p teenagers/n] [P in/p many/d countries/n] .
+[S Her/d memoir/n] [V offers/v] [O an/d unflinching/adj account/n] [P of/p growing/v up/prt in/p poverty/n] .
+[S Writers/n] [V often/adv draw/v] [P on/p their/d own/adj experiences/n] , [X however/adv much/adv] [S they/pn] [V disguise/v] [O them/pn] .
+[S Literature/n] [V cannot/m+neg change/v] [O the/d world/n] [A directly/adv] , [X but/c] [S it/pn] [V can/m change/v] [O readers/n] .
+## 24 | San'at va jamiyat | Art and its value
+[S Art/n] [V does/aux not/neg need/v] [V to/to be/v] [C useful/adj] [V to/to be/v] [C valuable/adj] .
+[S The/d price/n of/p a/d painting/n] [V often/adv reflects/v] [O its/d rarity/n] [P rather/adv than/c its/d artistic/adj merit/n] .
+[S Public/adj funding/n for/p the/d arts/n] [V is/aux frequently/adv the/d first/adj casualty/n] [P of/p budget/n cuts/n] .
+[S Street/n art/n] [V challenges/v] [O traditional/adj notions/n] [P of/p who/pn gets/v to/to decide/v what/pn art/n is/v] .
+[S Abstract/adj art/n] [V invites/v] [O viewers/n] [V to/to bring/v] [O their/d own/adj interpretations/n] [P to/p the/d work/n] .
+[S Artists/n] [V have/aux long/adv used/v] [O their/d work/n] [V to/to provoke/v] [O political/adj debate/n] .
+[S Miniature/adj painting/n] [V flourished/v] [P at/p the/d courts/n of/p Herat/pr and/c Samarkand/pr] .
+[V Should/m] [S art/n] [V be/v] [C judged/v] [P by/p its/d beauty/n] [X or/c] [P by/p the/d ideas/n it/pn conveys/v] ?
+[S Images/n generated/v by/p machines/n] [V have/aux sparked/v] [O fierce/adj debate/n] [P about/p creativity/n and/c authorship/n] .
+[S Museums/n] [V are/aux rethinking/v] [O how/q they/pn engage/v] [O younger/adj and/c more/adv diverse/adj audiences/n] .
+[S Music/n] [V can/m convey/v] [O emotions/n] [X that/pn] [S words/n] [V struggle/v] [V to/to express/v] .
+[S The/d art/n market/n] [V is/aux notoriously/adv opaque/adj] [X and/c] [V vulnerable/adj] [P to/p money/n laundering/n] .
+[S Many/d celebrated/adj artists/n] [V lived/v] [P in/p poverty/n] [X and/c] [V were/aux recognised/v] [A only/adv after/p death/n] .
+[S Creative/adj education/n] [V nurtures/v] [O skills/n] [X that/pn] [S employers/n] [V increasingly/adv value/v] .
+[S Cinema/n] [V has/aux the/d power/n] [V to/to shape/v] [O how/q entire/adj nations/n see/v themselves/pn] .
+[S Art/n that/pn makes/v us/pn uncomfortable/adj] [V is/aux often/adv the/d art/n] [S we/pn] [V need/v] [A most/adv] .
+[S Ceramics/n from/p Rishton/pr] [V are/aux admired/v] [P for/p their/d distinctive/adj blue/adj glazes/n] .
+[S The/d distinction/n between/p art/n and/c craft/n] [V is/v] [C largely/adv a/d modern/adj invention/n] .
+[S Patrons/n] [V have/aux always/adv influenced/v] [O what/pn artists/n were/aux able/adj to/to create/v] .
+[S A/d society/n] [X that/pn] [V neglects/v] [O the/d arts/n] [V impoverishes/v] [O its/d own/adj imagination/n] .
+## 25 | Tarix saboqlari | Lessons from history
+[S Those/pn who/pn ignore/v history/n] [V are/v] [C condemned/v] [V to/to repeat/v] [O its/d mistakes/n] .
+[S History/n] [V is/aux usually/adv written/v] [P by/p the/d victors/n] , [X not/neg the/d defeated/v] .
+[S The/d Silk/n Road/n] [V carried/v] [O ideas/n and/c religions/n] [P as/adv well/adv as/p goods/n] .
+[S Ulugbek's/pr observatory/n] [V produced/v] [O star/n tables/n of/p astonishing/adj accuracy/n] .
+[S Historians/n] [V must/m distinguish/v] [O carefully/adv] [P between/p evidence/n and/c legend/n] .
+[S Empires/n] [V tend/v] [V to/to collapse/v] [P from/p within/p] [A long/adv before/c] [S they/pn] [V are/aux conquered/v] .
+[S Ordinary/adj people's/n lives/n] [V were/aux largely/adv ignored/v] [P by/p historians/n] [P until/p relatively/adv recently/adv] .
+[S Every/d generation/n] [V reinterprets/v] [O the/d past/n] [P in/p the/d light/n of/p its/d own/adj concerns/n] .
+[S The/d plague/n] [V reshaped/v] [O European/adj society/n] [P in/p ways/n that/pn are/aux still/adv debated/v] .
+[S National/adj myths/n] [V often/adv simplify/v] [O a/d far/adv more/adv complicated/adj past/n] .
+[S Primary/adj sources/n] [V give/v] [O us/pn] [O a/d direct/adj glimpse/n] [P into/p how/q people/n once/adv thought/v] .
+[V Had/aux] [S the/d printing/n press/n] [V not/neg been/aux invented/v] , [S the/d Reformation/pr] [V might/m never/adv have/aux happened/v] .
+[S Amir/pr Temur/pr] [V remains/v] [C a/d deeply/adv contested/adj figure/n] [P outside/p Uzbekistan/pr] .
+[S Archaeology/n] [V continues/v] [V to/to overturn/v] [O assumptions/n that/pn were/aux long/adv taken/v for/p granted/v] [P about/p ancient/adj societies/n] .
+[S Uncomfortable/adj chapters/n of/p history/n] [V are/aux often/adv quietly/adv left/v out/prt] [P of/p textbooks/n] .
+[S The/d past/n] [V is/v] [C a/d foreign/adj country/n] ; [S they/pn] [V do/v] [O things/n] [C differently/adv] [P there/adv] .
+[S Studying/v history/n] [V trains/v] [O us/pn] [V to/to weigh/v] [O conflicting/adj accounts/n] [C critically/adv] .
+[S Few/d historical/adj events/n] [V have/v] [O a/d single/adj cause/n] ; [S most/pn] [V result/v] [P from/p many/d] .
+[S Oral/adj testimony/n] [V preserves/v] [O memories/n] [X that/pn] [S official/adj records/n] [V overlook/v] .
+[S History/n] [V does/aux not/neg repeat/v itself/pn] , [X but/c] [S it/pn] [V often/adv rhymes/v] .
+## 26 | Siyosat | Politics and power
+[S Power/n] [V tends/v] [V to/to corrupt/v] , [X and/c] [S absolute/adj power/n] [V corrupts/v] [A absolutely/adv] .
+[S Voter/n turnout/n] [V has/aux fallen/v] [A steadily/adv] [P among/p young/adj people/n] [P in/p many/d democracies/n] .
+[S A/d free/adj press/n] [V is/v] [C essential/adj] [V to/to hold/v] [O those/pn in/p power/n] [C accountable/adj] .
+[S Populist/adj leaders/n] [V thrive/v] [P on/p public/adj anger/n] [X and/c] [V distrust/v] [P of/p elites/n] .
+[S Politicians/n] [V are/aux often/adv accused/v] [P of/p promising/v far/adv more/d than/c they/pn can/m deliver/v] .
+[S Local/adj government/n] [V tends/v] [V to/to be/v] [C more/adv responsive/adj] [P to/p citizens'/n needs/n] .
+[S Lobbying/n] [V gives/v] [O wealthy/adj interests/n] [O a/d disproportionate/adj influence/n] [P over/p policy/n] .
+[S Compromise/n] [V is/aux sometimes/adv dismissed/v] [P as/p weakness/n] , [X yet/c] [S it/pn] [V is/v] [C the/d essence/n of/p politics/n] .
+[S Social/adj media/n] [V has/aux transformed/v] [O the/d way/n] [S political/adj campaigns/n] [V are/aux fought/v] .
+[S The/d separation/n of/p powers/n] [V prevents/v] [O any/d single/adj branch/n] [P from/p dominating/v] .
+[S Corruption/n] [V erodes/v] [O public/adj trust/n] [X and/c] [V deters/v] [O foreign/adj investment/n] .
+[S Civil/adj society/n] [V plays/v] [O a/d crucial/adj role/n] [P in/p holding/v governments/n to/p account/n] .
+[S Political/adj polarisation/n] [V has/aux made/v] [O reasoned/adj debate/n] [C increasingly/adv rare/adj] .
+[S Diplomacy/n] [V requires/v] [O patience/n] , [O discretion/n] [X and/c] [O a/d willingness/n to/to listen/v] .
+[S Term/n limits/n] [V are/aux designed/v] [V to/to prevent/v] [O leaders/n] [P from/p clinging/v to/p power/n] .
+[S Ordinary/adj citizens/n] [V often/adv feel/v] [C powerless/adj] [V to/to influence/v] [O national/adj decisions/n] .
+[S The/d media/n] [V shape/v] [O not/neg only/adv what/pn we/pn think/v] , [X but/c] [O what/pn we/pn think/v about/p] .
+[S Reform/n] [V tends/v] [V to/to be/v] [C slow/adj] [X because/c] [S those/pn who/pn benefit/v from/p the/d system/n] [V resist/v] [O it/pn] .
+[S Freedom/n of/p expression/n] [V protects/v] [P above/p all/pn] [O opinions/n we/pn find/v offensive/adj] .
+[S Democracy/n] [V depends/v] [P on/p citizens/n] [S who/pn] [V are/v] [C informed/v , engaged/v and/c tolerant/adj] .
+## 27 | Huquq va adolat | Law and ethics
+[S Everyone/pn] [V is/aux equal/adj] [P before/p the/d law/n] , [X at/p least/adj in/p principle/n] .
+[S The/d defendant/n] [V is/aux presumed/v] [C innocent/adj] [P until/p proven/v guilty/adj] .
+[S Laws/n] [X that/pn] [V are/aux not/neg enforced/v] [V quickly/adv lose/v] [O their/d authority/n] .
+[S An/d independent/adj judiciary/n] [V is/v] [C the/d cornerstone/n of/p the/d rule/n of/p law/n] .
+[S What/pn is/v legal/adj] [V is/v] [C not/neg necessarily/adv] [C what/pn is/v right/adj] .
+[S Prisons/n] [V should/m aim/v] [V to/to rehabilitate/v] [O offenders/n] [P rather/adv than/c merely/adv punish/v them/pn] .
+[S Access/n to/p justice/n] [V is/aux often/adv limited/v] [P by/p the/d cost/n of/p legal/adj representation/n] .
+[S The/d jury/n] [V deliberated/v] [P for/p three/num days/n] [P before/p reaching/v a/d verdict/n] .
+[S Civil/adj disobedience/n] [V has/aux sometimes/adv forced/v] [O unjust/adj laws/n] [V to/to change/v] .
+[S Legislation/n] [V struggles/v] [V to/to keep/v pace/n] [P with/p technological/adj change/n] .
+[S Victims/n] [V deserve/v] [V to/to have/v] [O their/d voices/n] [V heard/v] [P throughout/p the/d legal/adj process/n] .
+[S Mandatory/adj sentences/n] [V leave/v] [O judges/n] [P with/p little/d discretion/n] [P in/p individual/adj cases/n] .
+[S Ignorance/n of/p the/d law/n] [V is/aux rarely/adv accepted/v] [P as/p an/d excuse/n] .
+[S Wrongful/adj convictions/n] [V undermine/v] [O confidence/n] [P in/p the/d entire/adj justice/n system/n] .
+[S Human/adj rights/n] [V are/aux meant/v] [V to/to be/v] [C universal/adj] , [X yet/c] [S they/pn] [V are/aux applied/v] [C unevenly/adv] .
+[S Corporations/n] [V should/m be/aux held/v] [C liable/adj] [P for/p the/d harm/n their/d products/n cause/v] .
+[S The/d lawyer/n] [V argued/v] [X that/c] [S her/d client/n] [V had/aux acted/v] [V to/to defend/v] [O herself/pn] .
+[S Restorative/adj justice/n] [V brings/v] [O offenders/n and/c victims/n] [A together/adv] [V to/to repair/v] [O the/d harm/n done/v] .
+[S Laws/n] [V reflect/v] [O the/d values/n of/p the/d society/n] [S that/pn] [V makes/v] [O them/pn] .
+[A As/c the/d old/adj saying/n goes/v] , [S justice/n delayed/v] [V is/v] [C justice/n denied/v] .

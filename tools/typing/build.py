@@ -30,6 +30,14 @@ IPA_FIX = {  # word -> ipa for words the dictionary lacks (Uzbek names and place
     'ageing': 'ˈeɪdʒɪŋ', 'chatbots': 'ˈtʃætˌbɑts', 'doping': 'ˈdoʊpɪŋ', 'emojis': 'ɪˈmoʊdʒiz',
     'globalisation': 'ˌɡloʊbələˈzeɪʃən', 'honours': 'ˈɑnɝz', 'memorise': 'ˈmɛməˌraɪz', 'modernise': 'ˈmɑdɝˌnaɪz',
     'offences': 'əˈfɛnsɪz', 'rumoured': 'ˈrumɝd', 'summarise': 'ˈsʌməˌraɪz',
+    'alpomish': 'ælpoʊˈmiʃ', 'artefacts': 'ˈɑrtəˌfækts', 'bilinguals': 'baɪˈlɪŋgwəlz', 'caravanserais': 'ˌkærəˈvænsəˌraɪz',
+    'carers': 'ˈkɛrɝz', 'civilisation': 'ˌsɪvəlɪˈzeɪʃən', 'criticise': 'ˈkrɪtɪˌsaɪz', 'criticised': 'ˈkrɪtɪˌsaɪzd',
+    'cryptocurrencies': 'ˌkrɪptoʊˈkɝənsiz', 'democratised': 'dɪˈmɑkrəˌtaɪzd', 'detoxes': 'ˈditɑksɪz', 'digitising': 'ˈdɪʤɪˌtaɪzɪŋ',
+    'emphasise': 'ˈɛmfəˌsaɪz', 'fergana': 'fɛrˈgɑnə', 'greenwashing': 'ˈgrinˌwɑʃɪŋ', 'headhunted': 'ˈhɛdˌhʌntɪd',
+    'herat': 'hɛˈrɑt', 'introverts': 'ˈɪntrəˌvɝts', 'normalise': 'ˈnɔrməˌlaɪz', 'personalised': 'ˈpɝsənəˌlaɪzd',
+    'polarisation': 'ˌpoʊlɝɪˈzeɪʃən', 'programmes': 'ˈproʊˌgræmz', 'reinterprets': 'ˌriɪnˈtɝprɪts', 'renewables': 'rɪˈnuəbəlz',
+    'rishton': 'rɪʃˈtɔn', 'scepticism': 'ˈskɛptɪˌsɪzəm', 'temur': 'tɛˈmur', 'trialled': 'ˈtraɪəld',
+    'urbanisation': 'ˌɝbənɪˈzeɪʃən',
 }
 
 def ipa(word):

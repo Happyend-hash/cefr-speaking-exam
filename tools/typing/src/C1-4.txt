@@ -1,0 +1,189 @@
+## 28 | Migratsiya | Migration
+[S Remittances/n from/p workers/n abroad/adv] [V make/v up/prt] [O a/d significant/adj share/n of/p Uzbekistan's/pr economy/n] .
+[S People/n] [V rarely/adv leave/v] [O their/d homeland/n] [A lightly/adv] ; [S most/pn] [V are/aux driven/v] [P by/p necessity/n] .
+[S The/d brain/n drain/n] [V deprives/v] [O developing/v countries/n] [P of/p the/d talent/n] [S they/pn] [V need/v] [A most/adv] .
+[S Migrants/n] [V often/adv take/v] [O jobs/n] [X that/pn] [S local/adj workers/n] [V are/aux unwilling/adj] [V to/to do/v] .
+[S Children/n left/v behind/adv] [P by/p migrant/adj parents/n] [V are/aux often/adv raised/v] [P by/p their/d grandparents/n] .
+[S Integration/n] [V is/v] [C a/d process/n] [X that/pn] [V demands/v] [O effort/n] [P from/p newcomers/n and/c their/d hosts/n alike/adv] .
+[S Public/adj debate/n on/p immigration/n] [V is/aux frequently/adv distorted/v] [P by/p fear/n and/c misinformation/n] .
+[S Ageing/v societies/n] [V will/m increasingly/adv depend/v] [P on/p workers/n from/p abroad/adv] .
+[S Many/d returning/v migrants/n] [V bring/v back/prt] [O skills/n and/c capital/n] [S that/pn] [V transform/v] [O their/d villages/n] .
+[S Refugees/n] [V flee/v] [O persecution/n] , [X whereas/c] [S economic/adj migrants/n] [V seek/v] [O better/adj opportunities/n] .
+[S Language/n barriers/n] [V remain/v] [O one/num of/p the/d greatest/adj obstacles/n] [P to/p successful/adj integration/n] .
+[S Migration/n] [V has/aux shaped/v] [O human/adj history/n] [P since/p our/d ancestors/n first/adv left/v Africa/pr] .
+[S Exploitative/adj employers/n] [V take/v advantage/n] [P of/p migrants'/n insecure/adj legal/adj status/n] .
+[S Diaspora/n communities/n] [V help/v] [V to/to keep/v] [O cultural/adj traditions/n] [C alive/adj] [P abroad/adv] .
+[S Living/v between/p two/num cultures/n] [V can/m be/v] [C both/adv enriching/adj and/c disorienting/adj] .
+[S Climate/n change/n] [V is/aux expected/v] [V to/to displace/v] [O millions/n of/p people/n] [P in/p the/d coming/adj decades/n] .
+[S Remote/adj villages/n] [V have/aux been/aux emptied/v] [P of/p young/adj men/n] [S who/pn] [V work/v] [P in/p Russia/pr] .
+[S Recognising/v foreign/adj qualifications/n] [V would/m allow/v] [O skilled/adj migrants/n] [V to/to work/v] [P in/p their/d professions/n] .
+[S Nostalgia/n for/p home/n] [V often/adv grows/v] [C stronger/adj] [P with/p every/d year/n spent/v abroad/adv] .
+[S Borders/n] [V may/m divide/v] [O nations/n] , [X but/c] [S families/n] [V find/v] [O ways/n] [V to/to stay/v] [C connected/v] .
+## 29 | Inversiya | Never have I...
+[A Never/adv] [V have/aux] [S I/pn] [V witnessed/v] [O such/d a/d remarkable/adj display/n of/p courage/n] .
+[A Rarely/adv] [V do/aux] [S we/pn] [V stop/v] [V to/to consider/v] [O the/d consequences/n of/p our/d habits/n] .
+[A Not/neg only/adv] [V did/aux] [S she/pn] [V win/v] [O the/d competition/n] , [X but/c] [S she/pn] [V also/adv broke/v] [O the/d record/n] .
+[A Hardly/adv] [V had/aux] [S we/pn] [V sat/v down/prt] [X when/c] [S the/d fire/n alarm/n] [V went/v off/prt] .
+[A Under/p no/d circumstances/n] [V should/m] [S passengers/n] [V leave/v] [O their/d luggage/n] [C unattended/adj] .
+[A Little/adv] [V did/aux] [S he/pn] [V realise/v] [X that/c] [S his/d life/n] [V was/aux about/adj to/to change/v] [A forever/adv] .
+[A No/d sooner/adv] [V had/aux] [S the/d film/n] [V started/v] [X than/c] [S the/d power/n] [V went/v out/prt] .
+[A Only/adv after/p years/n of/p struggle/n] [V did/aux] [S she/pn] [V achieve/v] [O the/d recognition/n] [S she/pn] [V deserved/v] .
+[A Seldom/adv] [V has/aux] [S a/d debut/n novel/n] [V received/v] [O such/d universal/adj acclaim/n] .
+[A At/p no/d point/n] [V did/aux] [S anyone/pn] [V warn/v] [O us/pn] [P about/p the/d hidden/adj costs/n] .
+[A Not/neg until/p I/pn moved/v abroad/adv] [V did/aux] [S I/pn] [V appreciate/v] [O my/d mother's/n cooking/n] .
+[A Scarcely/adv] [V had/aux] [S the/d meeting/n] [V begun/v] [X when/c] [S the/d arguments/n] [V started/v] .
+[A On/p no/d account/n] [V must/m] [S this/d door/n] [V be/aux left/v] [C unlocked/adj] [P at/p night/n] .
+[A Only/adv by/p working/v together/adv] [V can/m] [S we/pn] [V hope/v] [V to/to solve/v] [O this/d problem/n] .
+[A Nowhere/adv] [V is/v] [S the/d contrast/n between/p wealth/n and/c poverty/n] [C more/adv visible/adj] [P than/c here/adv] .
+[V Should/m] [S you/pn] [V require/v] [O any/d further/adj information/n] , [V do/aux not/neg hesitate/v] [V to/to contact/v] [O us/pn] .
+[V Had/aux] [S I/pn] [V known/v] [O about/p the/d traffic/n] , [S I/pn] [V would/m have/aux left/v] [A much/adv earlier/adv] .
+[A So/adv exhausted/adj] [V was/v] [S she/pn] [X that/c] [S she/pn] [V fell/v] [C asleep/adj] [P at/p her/d desk/n] .
+[A Not/neg once/adv] [V did/aux] [S he/pn] [V apologise/v] [P for/p the/d trouble/n] [S he/pn] [V had/aux caused/v] .
+[A In/p no/d way/n] [V can/m] [S this/d decision/n] [V be/aux described/v] [P as/p fair/adj] .
+## 30 | Urg'u gaplar | It was... that / What I...
+[S It/pn] [V was/v] [C my/d grandmother/n] [S who/pn] [V first/adv taught/v] [O me/pn] [V to/to love/v] [O books/n] .
+[S What/pn I/pn admire/v most/adv about/p her/pn] [V is/v] [C her/d refusal/n] [V to/to give/v up/prt] .
+[S It/pn] [V was/v] [C not/neg until/p the/d next/adj morning/n] [X that/c] [S we/pn] [V realised/v] [O our/d mistake/n] .
+[S What/pn worries/v me/pn] [V is/v] [C not/neg the/d cost/n] [X but/c] [C the/d time/n it/pn will/m take/v] .
+[S All/pn I/pn wanted/v] [V was/v] [C a/d quiet/adj evening/n] [P at/p home/n] [P with/p my/d family/n] .
+[S It/pn] [V is/v] [C the/d small/adj details/n] [S that/pn] [V make/v] [O a/d presentation/n] [C memorable/adj] .
+[S What/pn surprised/v everyone/pn] [V was/v] [C how/q calmly/adv she/pn handled/v the/d crisis/n] .
+[S The/d reason/n I/pn left/v] [V was/v] [X that/c] [S I/pn] [V no/d longer/adv felt/v] [C valued/v] .
+[S It/pn] [V was/v] [P in/p Samarkand/pr] [X that/c] [S my/d parents/n] [V first/adv met/v] .
+[S What/pn the/d company/n needs/v] [V is/v] [C a/d clear/adj strategy/n] , [X not/neg more/d meetings/n] .
+[S The/d thing/n that/pn annoys/v me/pn most/adv] [V is/v] [C people/n who/pn interrupt/v constantly/adv] .
+[S It/pn] [V was/v] [C only/adv when/c I/pn fell/v ill/adj] [X that/c] [S I/pn] [V understood/v] [O the/d value/n of/p health/n] .
+[S What/pn happened/v next/adv] [V was/v] [C completely/adv unexpected/adj] [P for/p all/pn of/p us/pn] .
+[S What/pn I/pn did/v] [V was/v] [V to/to rewrite/v] [O the/d entire/adj report/n] [P from/p scratch/n] .
+[S It/pn] [V is/v] [C you/pn] , [X not/neg your/d qualifications/n] , [X that/pn] [S the/d interviewers/n] [V want/v] [V to/to meet/v] .
+[S Where/adv we/pn went/v wrong/adj] [V was/v] [P in/p underestimating/v the/d competition/n] .
+[S What/pn matters/v] [V is/v] [C not/neg what/pn you/pn say/v] [X but/c] [C what/pn you/pn do/v] .
+[S It/pn] [V was/v] [C his/d honesty/n] , [X more/adv than/c anything/pn] , [S that/pn] [V won/v] [O people/n] [V over/prt] .
+[S The/d last/adj thing/n I/pn expected/v] [V was/v] [C a/d phone/n call/n] [P from/p my/d old/adj teacher/n] .
+[S What/pn we/pn need/v] [V is/v] [C less/d talk/n and/c more/d action/n] .
+## 31 | Aralash shartlar | Mixed conditionals
+[X If/c] [S I/pn] [V had/aux studied/v] [O medicine/n] , [S I/pn] [V would/m be/v] [C a/d doctor/n] [A now/adv] .
+[X If/c] [S she/pn] [V were/v] [C more/adv organised/adj] , [S she/pn] [V would/m not/neg have/aux missed/v] [O the/d flight/n] .
+[X If/c] [S we/pn] [V had/aux invested/v] [O that/d money/n] [A wisely/adv] , [S we/pn] [V would/m be/v] [C much/adv better/adj off/adv] [A today/adv] .
+[X If/c] [S he/pn] [V spoke/v] [O English/pr] , [S he/pn] [V would/m have/aux got/v] [O the/d job/n] [P in/p London/pr] .
+[X If/c] [S I/pn] [V had/aux not/neg met/v] [O you/pn] , [S my/d life/n] [V would/m be/v] [C completely/adv different/adj] .
+[X If/c] [S they/pn] [V were/v] [C genuinely/adv interested/adj] , [S they/pn] [V would/m have/aux replied/v] [P by/p now/adv] .
+[X If/c] [S you/pn] [V had/aux listened/v] [P to/p my/d advice/n] , [S you/pn] [V would/m not/neg be/v] [P in/p this/d mess/n] .
+[X If/c] [S I/pn] [V were/v] [C less/adv stubborn/adj] , [S I/pn] [V might/m have/aux apologised/v] [A sooner/adv] .
+[X If/c] [S the/d bridge/n] [V had/aux been/aux built/v] [C properly/adv] , [S it/pn] [V would/m still/adv be/v] [C standing/v] .
+[X If/c] [S she/pn] [V did/aux not/neg love/v] [O teaching/n] , [S she/pn] [V would/m have/aux quit/v] [O years/n ago/adv] .
+[X If/c] [S I/pn] [V had/aux taken/v] [O that/d job/n] [P in/p Tashkent/pr] , [S I/pn] [V would/m be/v] [V living/v] [P there/adv] [A now/adv] .
+[X If/c] [S he/pn] [V were/v] [C a/d better/adj listener/n] , [S they/pn] [V would/m not/neg have/aux argued/v] [A so/adv often/adv] .
+[X Had/aux] [S I/pn] [V known/v] [O how/q hard/adj it/pn would/m be/v] , [S I/pn] [V would/m not/neg be/v] [V doing/v] [O this/d now/adv] .
+[X If/c] [S we/pn] [V lived/v] [P closer/adv to/p the/d city/n] , [S we/pn] [V would/m have/aux arrived/v] [P on/p time/n] .
+[X If/c] [S you/pn] [V had/aux not/neg reminded/v] [O me/pn] , [S I/pn] [V would/m still/adv be/v] [V waiting/v] [P at/p the/d wrong/adj station/n] .
+[X If/c] [S she/pn] [V were/v] [C not/neg so/adv talented/adj] , [S the/d school/n] [V would/m never/adv have/aux offered/v] [O her/pn] [O a/d scholarship/n] .
+[X If/c] [S the/d government/n] [V had/aux acted/v] [A earlier/adv] , [S fewer/d people/n] [V would/m be/v] [V suffering/v] [A today/adv] .
+[X If/c] [S I/pn] [V did/aux not/neg trust/v] [O you/pn] , [S I/pn] [V would/m never/adv have/aux lent/v] [O you/pn] [O the/d car/n] .
+[X If/c] [S he/pn] [V had/aux saved/v] [O more/d] [P in/p his/d twenties/n] , [S he/pn] [V could/m retire/v] [A comfortably/adv] [A now/adv] .
+[X If/c] [S humans/n] [V had/aux never/adv discovered/v] [O fire/n] , [S civilisation/n] [V would/m look/v] [C very/adv different/adj] [A today/adv] .
+## 32 | Ehtiyotkor fikr | Hedging and caution
+[S It/pn] [V would/m appear/v] [X that/c] [S the/d initial/adj estimates/n] [V were/v] [C overly/adv optimistic/adj] .
+[S There/ex] [V is/v] [O some/d evidence/n to/to suggest/v] [X that/c] [S the/d policy/n] [V has/aux been/aux effective/adj] .
+[S The/d results/n] [V seem/v] [V to/to indicate/v] [O a/d link/n] [P between/p sleep/n and/c memory/n] .
+[S It/pn] [V is/aux widely/adv believed/v] [X that/c] [S the/d manuscript/n] [V dates/v] [P from/p the/d fifteenth/num century/n] .
+[S This/d] [V may/m well/adv be/v] [C the/d most/adv significant/adj discovery/n] [P of/p the/d decade/n] .
+[S It/pn] [V could/m be/aux argued/v] [X that/c] [S the/d reforms/n] [V did/aux not/neg go/v] [C far/adv enough/adv] .
+[P To/p some/d extent/n] , [S the/d problem/n] [V is/v] [C of/p our/d own/adj making/n] .
+[S The/d figures/n] [V tend/v] [V to/to suggest/v] [O a/d gradual/adj rather/adv than/c sudden/adj decline/n] .
+[S It/pn] [V is/v] [C not/neg entirely/adv clear/adj] [X whether/c] [S the/d drug/n] [V has/v] [O any/d lasting/adj benefits/n] .
+[A Arguably/adv] , [S the/d greatest/adj challenge/n] [V lies/v] [P not/neg in/p technology/n] [X but/c] [P in/p attitudes/n] .
+[S The/d findings/n] [V should/m be/aux treated/v] [P with/p a/d degree/n of/p caution/n] .
+[S It/pn] [V is/v] [C conceivable/adj] [X that/c] [S the/d two/num events/n] [V are/v] [C unrelated/adj] .
+[P In/p most/d cases/n] , [S patients/n] [V appear/v] [V to/to respond/v] [A well/adv] [P to/p the/d treatment/n] .
+[S There/ex] [V is/v] [O a/d strong/adj possibility/n] [X that/c] [S the/d project/n] [V will/m be/aux delayed/v] .
+[S It/pn] [V is/aux generally/adv accepted/v] [X that/c] [S early/adj intervention/n] [V produces/v] [O better/adj outcomes/n] .
+[S The/d evidence/n] , [X while/c] [C promising/adj] , [V is/v] [C far/adv from/p conclusive/adj] .
+[S I/pn] [V would/m tentatively/adv suggest/v] [X that/c] [S we/pn] [V postpone/v] [O the/d decision/n] .
+[S It/pn] [V is/v] [C likely/adj] [X that/c] [S prices/n] [V will/m continue/v] [V to/to rise/v] [P for/p some/d time/n] .
+[A Broadly/adv speaking/v] , [S the/d new/adj system/n] [V has/aux been/aux well/adv received/v] [P by/p staff/n] .
+[S We/pn] [V cannot/m+neg rule/v out/prt] [O the/d possibility/n] [X that/c] [S the/d data/n] [V contains/v] [O errors/n] .
+## 33 | Rasmiy uslub | Formal register
+[S I/pn] [V am/aux writing/v] [V to/to express/v] [O my/d dissatisfaction/n] [P with/p the/d service/n] [S I/pn] [V received/v] .
+[A Please/adv] [V find/v] [O attached/v] [O a/d copy/n of/p my/d curriculum/n vitae/n] [P for/p your/d consideration/n] .
+[S We/pn] [V regret/v] [V to/to inform/v] [O you/pn] [X that/c] [S your/d application/n] [V has/aux been/aux unsuccessful/adj] .
+[S I/pn] [V would/m be/v] [C grateful/adj] [X if/c] [S you/pn] [V could/m respond/v] [P at/p your/d earliest/adj convenience/n] .
+[S Further/adj to/p our/d conversation/n] , [S I/pn] [V would/m like/v] [V to/to confirm/v] [O the/d arrangements/n] .
+[S Applicants/n] [V are/aux required/v] [V to/to submit/v] [O all/d documents/n] [P prior/adj to/p the/d deadline/n] .
+[V Should/m] [S the/d problem/n] [V persist/v] , [S I/pn] [V shall/m be/aux obliged/v] [V to/to take/v] [O further/adj action/n] .
+[S The/d committee/n] [V wishes/v] [V to/to express/v] [O its/d sincere/adj gratitude/n] [P for/p your/d contribution/n] .
+[P In/p accordance/n with/p the/d regulations/n] , [S all/d visitors/n] [V must/m sign/v in/prt] [P at/p reception/n] .
+[S I/pn] [V am/v] [C writing/v] [P with/p regard/n to/p the/d position/n] [V advertised/v] [P on/p your/d website/n] .
+[S Your/d prompt/adj attention/n to/p this/d matter/n] [V would/m be/aux greatly/adv appreciated/v] .
+[S Notwithstanding/p these/d difficulties/n] , [S the/d project/n] [V was/aux completed/v] [P on/p schedule/n] .
+[S It/pn] [V has/aux come/v] [P to/p our/d attention/n] [X that/c] [S several/d invoices/n] [V remain/v] [C unpaid/adj] .
+[S We/pn] [V would/m appreciate/v] [O it/pn] [X if/c] [S you/pn] [V could/m clarify/v] [O the/d terms/n of/p the/d agreement/n] .
+[S The/d management/n] [V apologises/v] [P for/p any/d inconvenience/n] [S this/d] [V may/m cause/v] .
+[S Owing/v to/p unforeseen/adj circumstances/n] , [S the/d conference/n] [V has/aux been/aux postponed/v] .
+[S I/pn] [V look/v forward/adv] [P to/p hearing/v] [P from/p you/pn] [P in/p due/adj course/n] .
+[S Members/n] [V are/aux kindly/adv requested/v] [V to/to refrain/v] [P from/p using/v their/d phones/n] [P during/p the/d performance/n] .
+[S The/d proposal/n] [V will/m be/aux considered/v] [P at/p the/d next/adj meeting/n of/p the/d board/n] .
+[S I/pn] [V remain/v] [C at/p your/d disposal/n] [P should/m you/pn require/v further/adj details/n] .
+## 34 | Idiomalar | Idiomatic English
+[S We/pn] [V will/m have/v] [V to/to cross/v] [O that/d bridge/n] [X when/c] [S we/pn] [V come/v] [P to/p it/pn] .
+[S She/pn] [V hit/v] [O the/d nail/n] [P on/p the/d head/n] [X when/c] [S she/pn] [V described/v] [O the/d problem/n] .
+[S After/p months/n of/p negotiation/n] , [S the/d deal/n] [V finally/adv fell/v through/prt] [P at/p the/d last/adj minute/n] .
+[S He/pn] [V tends/v] [V to/to beat/v] [P about/p the/d bush/n] [X instead/adv of/p saying/v what/pn he/pn means/v] .
+[S Let's/v+pn] [V not/neg jump/v] [P to/p conclusions/n] [P before/p we/pn have/v all/d the/d facts/n] .
+[S The/d new/adj manager/n] [V really/adv rocked/v] [O the/d boat/n] [P with/p her/d radical/adj ideas/n] .
+[S I/pn] [V am/v] [C on/p the/d fence/n] [P about/p whether/c to/to accept/v the/d offer/n] .
+[S He/pn] [V let/v] [O the/d cat/n] [P out/prt of/p the/d bag/n] [P about/p the/d surprise/n party/n] .
+[S It/pn] [V is/v] [A not/neg exactly/adv] [C rocket/n science/n] , [X but/c] [S it/pn] [V does/aux require/v] [O patience/n] .
+[S We/pn] [V are/v] [C back/adv to/p square/adj one/num] [X after/c] [S the/d investors/n] [V pulled/v out/prt] .
+[S She/pn] [V bent/v] [O over/prt backwards/adv] [V to/to make/v] [O her/d guests/n] [V feel/v] [C welcome/adj] .
+[S Their/d promises/n] [V turned/v out/prt] [V to/to be/v] [C nothing/pn but/c a/d drop/n in/p the/d ocean/n] .
+[S The/d exam/n] [V was/v] [C a/d piece/n of/p cake/n] [X compared/v with/p what/pn we/pn had/aux expected/v] .
+[S He/pn] [V has/aux bitten/v off/prt] [O more/pn than/c he/pn can/m chew/v] [P with/p this/d project/n] .
+[S You/pn] [V should/m take/v] [O his/d stories/n] [P with/p a/d pinch/n of/p salt/n] .
+[S The/d decision/n] [V is/v] [C up/adv in/p the/d air/n] [P until/p the/d director/n returns/v] .
+[S We/pn] [V need/v] [V to/to get/v] [O the/d ball/n] [V rolling/v] [X if/c] [S we/pn] [V want/v] [V to/to finish/v] [P on/p time/n] .
+[S She/pn] [V has/aux a/d habit/n of/p burning/v the/d candle/n at/p both/d ends/n] .
+[S Every/d cloud/n] [V has/v] [O a/d silver/adj lining/n] , [X even/adv if/c] [S it/pn] [V is/aux hard/adj] [V to/to see/v] [O it/pn] [A at/p first/adj] .
+[S The/d proof/n of/p the/d pudding/n] [V is/v] [P in/p the/d eating/n] , [X as/c] [S they/pn] [V say/v] .
+## 35 | Argument | Building an argument
+[S Opponents/n] [V argue/v] [X that/c] [S the/d policy/n] [V is/v] [C too/adv expensive/adj] ; [X however/adv] , [S this/d] [V overlooks/v] [O the/d savings/n it/pn brings/v over/p time/n] .
+[A Firstly/adv] , [S it/pn] [V is/v] [C worth/adj] [V considering/v] [O who/pn actually/adv benefits/v from/p the/d proposal/n] .
+[X While/c] [S there/ex] [V is/v] [O some/d truth/n] [P in/p this/d claim/n] , [S it/pn] [V ignores/v] [O a/d crucial/adj point/n] .
+[P On/p the/d one/num hand/n] , [S technology/n] [V saves/v] [O time/n] ; [P on/p the/d other/adj hand/n] , [S it/pn] [V creates/v] [O new/adj distractions/n] .
+[S It/pn] [V does/aux not/neg necessarily/adv follow/v] [X that/c] [S more/d spending/n] [V leads/v] [P to/p better/adj results/n] .
+[S Critics/n] [V point/v out/prt] , [X with/p some/d justification/n] , [X that/c] [S the/d plan/n] [V lacks/v] [O detail/n] .
+[P Taking/v everything/pn into/p account/n] , [S the/d benefits/n] [V clearly/adv outweigh/v] [O the/d drawbacks/n] .
+[S This/d argument/n] [V rests/v] [P on/p the/d assumption/n] [X that/c] [S people/n] [V always/adv act/v] [C rationally/adv] .
+[P By/p the/d same/adj token/n] , [S we/pn] [V should/m apply/v] [O the/d rule/n] [P to/p everyone/pn] , [X not/neg just/adv newcomers/n] .
+[S Far/adv from/p solving/v the/d problem/n] , [S the/d new/adj law/n] [V has/aux arguably/adv made/v] [O it/pn] [C worse/adj] .
+[A Admittedly/adv] , [S the/d evidence/n] [V is/v] [C limited/adj] , [X but/c] [S it/pn] [V points/v] [P in/p one/num direction/n] .
+[S The/d crux/n of/p the/d matter/n] [V is/v] [X whether/c] [S we/pn] [V can/m afford/v] [V to/to wait/v] [A any/d longer/adv] .
+[A To/to put/v it/pn another/d way/n] , [S doing/v nothing/pn] [V is/v] [C itself/pn a/d decision/n] [P with/p consequences/n] .
+[X Whereas/c] [S supporters/n] [V emphasise/v] [O freedom/n] , [S opponents/n] [V focus/v] [P on/p safety/n] .
+[S A/d compelling/adj case/n] [V can/m be/aux made/v] [P for/p raising/v the/d age/n at/p which/pn students/n can/m leave/v school/n] .
+[S It/pn] [V would/m be/v] [C naive/adj] [V to/to assume/v] [X that/c] [S the/d market/n] [V will/m solve/v] [O this/d alone/adv] .
+[A Ultimately/adv] , [S the/d question/n] [V is/v] [C not/neg whether/c to/to act/v] , [X but/c] [C how/q] .
+[S The/d statistics/n] [V speak/v] [P for/p themselves/pn] , [X yet/c] [S they/pn] [V do/aux not/neg tell/v] [O the/d whole/adj story/n] .
+[S Even/adv if/c] [S we/pn] [V accept/v] [O this/d premise/n] , [S the/d conclusion/n] [V does/aux not/neg follow/v] .
+[P In/p conclusion/n] , [S the/d arguments/n against/p the/d proposal/n] [V are/v] [C simply/adv too/adv strong/adj] [V to/to ignore/v] .
+## 36 | Takrorlash | Review
+[A Not/neg only/adv] [V does/aux] [S reading/n] [V broaden/v] [O the/d mind/n] , [X but/c] [S it/pn] [V also/adv deepens/v] [O empathy/n] .
+[S It/pn] [V was/v] [C her/d persistence/n] , [X rather/adv than/c talent/n] , [S that/pn] [V eventually/adv paid/v off/prt] .
+[X If/c] [S I/pn] [V had/aux learnt/v] [O English/pr] [A earlier/adv] , [S I/pn] [V would/m be/v] [V working/v] [A abroad/adv] [A now/adv] .
+[S It/pn] [V would/m seem/v] [X that/c] [S attitudes/n towards/p remote/adj work/n] [V have/aux shifted/v] [A permanently/adv] .
+[S What/pn struck/v me/pn most/adv] [V was/v] [C the/d generosity/n of/p complete/adj strangers/n] .
+[A Seldom/adv] [V have/aux] [S I/pn] [V felt/v] [C so/adv welcome/adj] [P in/p a/d place/n] [S I/pn] [V had/aux never/adv visited/v] .
+[S The/d government's/n critics/n] [V argue/v] [X that/c] [S the/d reforms/n] [V have/aux barely/adv scratched/v] [O the/d surface/n] .
+[V Had/aux] [S it/pn] [V not/neg been/v] [P for/p your/d support/n] , [S I/pn] [V would/m never/adv have/aux finished/v] [O the/d degree/n] .
+[S We/pn] [V should/m not/neg judge/v] [O a/d book/n] [P by/p its/d cover/n] , [X nor/c] [O a/d person/n] [P by/p their/d accent/n] .
+[S Cities/n] [X that/pn] [V invest/v] [P in/p public/adj transport/n] [V tend/v] [V to/to be/v] [C cleaner/adj and/c fairer/adj] .
+[P In/p light/n of/p recent/adj events/n] , [S the/d board/n] [V has/aux decided/v] [V to/to review/v] [O its/d policies/n] .
+[S There/ex] [V is/v] [O little/d doubt/n] [X that/c] [S language/n] [V shapes/v] [O the/d way/n] [S we/pn] [V think/v] .
+[S Despite/p their/d differences/n] , [S the/d two/num parties/n] [V managed/v] [V to/to reach/v] [O a/d compromise/n] .
+[V Were/v] [S the/d price/n] [V to/to fall/v] [A further/adv] , [S many/d farmers/n] [V would/m go/v] [C out/prt of/p business/n] .
+[S What/pn makes/v a/d good/adj teacher/n] [V is/v] [C not/neg knowledge/n alone/adv] [X but/c] [C the/d ability/n to/to inspire/v] .
+[A So/adv rarely/adv] [V do/aux] [S we/pn] [V pause/v] [V to/to reflect/v] [X that/c] [S we/pn] [V forget/v] [O what/pn we/pn have/aux already/adv achieved/v] .
+[S It/pn] [V remains/v] [C to/to be/aux seen/v] [X whether/c] [S the/d new/adj measures/n] [V will/m have/v] [O any/d lasting/adj effect/n] .
+[S Freedom/n] [V without/p responsibility/n] [V quickly/adv descends/v] [P into/p chaos/n] .
+[S Learning/v a/d language/n] [V to/p this/d level/n] [V is/v] [C an/d achievement/n] [S you/pn] [V should/m be/v] [C proud/adj] [P of/p] .
+[A Whatever/d path/n you/pn choose/v] , [S the/d effort/n you/pn have/aux made/v] [V will/m never/adv be/v] [C wasted/v] .

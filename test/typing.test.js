@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { typingLevel, markTyped, typingWord, sentencePoints, lessonList, levelSummary, levelsFor } from '../services/Typing.js';
 
-for (const lv of ['A1', 'A2', 'B1', 'B2']) test(`${lv} has 36 lessons of 20 sentences, every word in exactly one chunk, no sentence twice`, () => {
+for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) test(`${lv} has 36 lessons of 20 sentences, every word in exactly one chunk, no sentence twice`, () => {
   const data = typingLevel(lv);
   assert.equal(data.level, lv);
   assert.equal(data.lessons.length, 36);
@@ -47,6 +47,14 @@ test('B2 sentences are new: none of them is already in A1, A2 or B1, and they ar
   assert.deepEqual(text('B2').filter(t => before.has(t.toLowerCase())), []);
   const avg = lv => typingLevel(lv).lessons.flatMap(l => l.sentences).reduce((n, s) => n + s.words.length, 0) / 720;
   assert.ok(avg('B2') > avg('B1') + 1, `B2 ${avg('B2')} vs B1 ${avg('B1')}`);
+});
+
+test('C1 sentences are new: none of them is already in A1, A2, B1 or B2, and they are longer than B2 on average', () => {
+  const text = lv => typingLevel(lv).lessons.flatMap(l => l.sentences.map(s => s.text));
+  const before = new Set([...text('A1'), ...text('A2'), ...text('B1'), ...text('B2')].map(t => t.toLowerCase()));
+  assert.deepEqual(text('C1').filter(t => before.has(t.toLowerCase())), []);
+  const avg = lv => typingLevel(lv).lessons.flatMap(l => l.sentences).reduce((n, s) => n + s.words.length, 0) / 720;
+  assert.ok(avg('C1') > avg('B2') + 0.5, `C1 ${avg('C1')} vs B2 ${avg('B2')}`);
 });
 
 test('typed words: case, punctuation and apostrophes do not matter', () => {
