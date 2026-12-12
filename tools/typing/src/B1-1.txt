@@ -1,0 +1,189 @@
+## 1 | Xarakter | Personality
+[S My/d sister/n] [V is/v] [C very/adv outgoing/adj] [X and/c] [V makes/v] [O friends/n] [A easily/adv] .
+[S He/pn] [V can/m be/v] [C quite/adv stubborn/adj] [X when/c] [S he/pn] [V thinks/v] [S he/pn] [V is/v] [C right/adj] .
+[S I/pn] [V would/m describe/v] [O myself/pn] [P as/p a/d calm/adj and/c patient/adj person/n] .
+[S People/n] [S who/pn] [V are/v] [C confident/adj] [V do/aux not/neg worry/v] [P about/p making/v mistakes/n] .
+[S My/d best/adj friend/n] [V is/v] [C reliable/adj] , [X so/c] [S I/pn] [V always/adv trust/v] [O her/pn] .
+[S She/pn] [V is/v] [C so/adv generous/adj] [X that/c] [S she/pn] [V gives/v away/prt] [O most/d of/p her/d things/n] .
+[X Although/c] [S he/pn] [V seems/v] [C shy/adj] , [S he/pn] [V is/v] [C very/adv funny/adj] [P with/p his/d friends/n] .
+[S My/d boss/n] [V expects/v] [O everyone/pn] [V to/to be/v] [C as/adv organised/adj] [X as/c] [S she/pn] [V is/v] .
+[S It/pn] [V is/v] [C rude/adj] [V to/to interrupt/v] [O people/n] [X when/c] [S they/pn] [V are/aux speaking/v] .
+[S My/d brother/n] [V gets/v] [C bored/adj] [A easily/adv] [X and/c] [V never/adv finishes/v] [O anything/pn] .
+[S I/pn] [V admire/v] [O people/n] [S who/pn] [V stay/v] [C positive/adj] [P in/p difficult/adj situations/n] .
+[S She/pn] [V is/v] [C sensible/adj] [X and/c] [V always/adv thinks/v] [X before/c] [S she/pn] [V acts/v] .
+[S He/pn] [V lost/v] [O his/d temper/n] [X and/c] [V shouted/v] [P at/p everyone/pn] .
+[S Being/v honest/adj] [V is/v] [C more/adv important/adj] [P to/p me/pn] [P than/c being/v popular/adj] .
+[S My/d grandfather/n] [V has/v] [O a/d great/adj sense/n of/p humour/n] .
+[S I/pn] [V used/v to/to be/v] [C very/adv impatient/adj] , [X but/c] [S I/pn] [V have/aux changed/v] .
+[S She/pn] [V is/v] [C the/d kind/n of/p person/n] [S who/pn] [V never/adv gives/v up/prt] .
+[S Some/d people/n] [V think/v] [S he/pn] [V is/v] [C arrogant/adj] , [X but/c] [S he/pn] [V is/v] [C just/adv shy/adj] .
+[S My/d mother/n] [V is/v] [C strict/adj] [X but/c] [C fair/adj] [P with/p all/d of/p us/pn] .
+[S Our/d personality/n] [V can/m change/v] [A a/d lot/n] [X as/c] [S we/pn] [V get/v] [C older/adj] .
+## 2 | Oila munosabatlari | Family and relationships
+[S I/pn] [V get/v on/prt] [A really/adv well/adv] [P with/p my/d older/adj brother/n] .
+[S My/d cousins/n] [V live/v] [A abroad/adv] , [X so/c] [S we/pn] [V only/adv see/v] [O them/pn] [P in/p summer/n] .
+[S She/pn] [V takes/v after/p] [O her/d father/n] [P in/p many/d ways/n] .
+[S My/d grandparents/n] [V brought/v] [O me/pn] [V up/prt] [X while/c] [S my/d parents/n] [V were/aux working/v] .
+[S We/pn] [V argue/v] [A sometimes/adv] , [X but/c] [S we/pn] [V always/adv make/v up/prt] [A quickly/adv] .
+[S He/pn] [V has/aux been/aux going/v out/prt] [P with/p Malika/pr] [P for/p two/num years/n] .
+[S They/pn] [V got/v] [C engaged/adj] [A last/adj spring/n] [X and/c] [V are/aux getting/v] [C married/adj] [P in/p autumn/n] .
+[S My/d aunt/n] [V looks/v after/p] [O my/d little/adj cousins/n] [P at/p weekends/n] .
+[P In/p many/d Uzbek/pr families/n] , [S three/num generations/n] [V live/v] [P under/p one/num roof/n] .
+[S I/pn] [V fell/v out/prt] [P with/p my/d sister/n] [P over/p something/pn silly/adj] .
+[S My/d parents/n] [V always/adv supported/v] [O me/pn] , [A even/adv] [X when/c] [S I/pn] [V made/v] [O mistakes/n] .
+[S Elderly/adj people/n] [V are/aux treated/v] [P with/p great/adj respect/n] [P in/p our/d culture/n] .
+[S My/d brother/n and/c I/pn] [V have/v] [O very/adv different/adj interests/n] .
+[S She/pn] [V is/v] [C an/d only/adj child/n] , [X so/c] [S she/pn] [V never/adv had/v] [V to/to share/v] [O anything/pn] .
+[S My/d father/n] [V taught/v] [O me/pn] [V to/to respect/v] [O older/adj people/n] .
+[S Family/n] [V is/v] [C the/d most/adv important/adj thing/n] [P in/p my/d life/n] .
+[S We/pn] [V have/v] [O a/d big/adj family/n dinner/n] [A every/d Friday/pr evening/n] .
+[S My/d nephew/n] [V was/aux born/v] [A last/adj month/n] , [X so/c] [S I/pn] [V am/v] [C an/d uncle/n] [A now/adv] .
+[S Living/v with/p your/d parents/n] [V has/v] [O both/d advantages/n and/c disadvantages/n] .
+[S I/pn] [V call/v] [O my/d grandmother/n] [A every/d day/n] [V to/to see/v] [C how/q] [S she/pn] [V is/v] .
+## 3 | Do'stlik | Friendship
+[S I/pn] [V have/aux known/v] [O my/d best/adj friend/n] [X since/c] [S we/pn] [V were/v] [P at/p primary/adj school/n] .
+[S A/d true/adj friend/n] [V is/v] [C someone/pn] [S who/pn] [V tells/v] [O you/pn] [O the/d truth/n] .
+[S We/pn] [V lost/v] [O touch/n] [X after/c] [S she/pn] [V moved/v] [P to/p another/d city/n] .
+[S I/pn] [V met/v] [O most/d of/p my/d friends/n] [P at/p university/n] .
+[S He/pn] [V let/v] [O me/pn] [V down/prt] [X when/c] [S I/pn] [V needed/v] [O his/d help/n] .
+[S We/pn] [V have/aux been/v] [C friends/n] [P for/p over/adv ten/num years/n] .
+[S It/pn] [V is/v] [C important/adj] [V to/to keep/v] [O your/d promises/n] .
+[S She/pn] [V always/adv listens/v] [X when/c] [S I/pn] [V have/v] [O a/d problem/n] .
+[S I/pn] [V would/m rather/adv have/v] [O a/d few/adj close/adj friends/n] [P than/c lots/n of/p acquaintances/n] .
+[S We/pn] [V do/aux not/neg see/v] [O each/d other/adj] [A often/adv] , [X but/c] [S we/pn] [V talk/v] [A every/d week/n] .
+[S Friends/n] [S who/pn] [V share/v] [O your/d interests/n] [V are/v] [C easier/adj] [V to/to talk/v] [P to/p] .
+[S I/pn] [V apologised/v] [P to/p her/pn] [X and/c] [S we/pn] [V are/v] [C friends/n] [A again/adv] .
+[S He/pn] [V introduced/v] [O me/pn] [P to/p his/d friends/n] [P from/p work/n] .
+[S She/pn] [V kept/v] [O my/d secret/n] [P for/p years/n] .
+[S Making/v new/adj friends/n] [V is/v] [C harder/adj] [X when/c] [S you/pn] [V are/v] [C older/adj] .
+[S We/pn] [V met/v] [P by/p chance/n] [P on/p a/d train/n] [P to/p Bukhara/pr] .
+[S My/d friends/n] [V organised/v] [O a/d party/n] [P for/p me/pn] [X before/c] [S I/pn] [V left/v] .
+[S I/pn] [V trust/v] [O him/pn] [A completely/adv] [X because/c] [S he/pn] [V has/aux never/adv lied/v] [P to/p me/pn] .
+[S Online/adj friends/n] [V can/m be/v] [C as/adv important/adj] [P as/p real/adj ones/pn] .
+[S A/d good/adj friendship/n] [V needs/v] [O time/n] [X and/c] [O effort/n] .
+## 4 | Uy-joy | Homes and housing
+[S We/pn] [V are/aux looking/v for/p] [O a/d flat/n] [P with/p two/num bedrooms/n] .
+[S The/d rent/n] [V is/v] [C too/adv high/adj] [P for/p a/d student/n] [P like/p me/pn] .
+[S Our/d landlord/n] [V finally/adv repaired/v] [O the/d heating/n] [P after/p three/num weeks/n] .
+[S They/pn] [V moved/v] [P into/p their/d new/adj house/n] [A last/adj month/n] .
+[S The/d flat/n] [V is/aux being/aux painted/v] [P at/p the/d moment/n] .
+[S I/pn] [V would/m prefer/v] [V to/to live/v] [P in/p a/d house/n] [P with/p a/d garden/n] .
+[S We/pn] [V had/v] [O the/d kitchen/n] [V redecorated/v] [A last/adj summer/n] .
+[S The/d neighbours/n] [V make/v] [O a/d lot/n of/p noise/n] [P at/p night/n] .
+[S Houses/n] [P in/p the/d city/n centre/n] [V are/v] [C much/adv more/adv expensive/adj] .
+[S I/pn] [V share/v] [O a/d flat/n] [P with/p two/num other/adj students/n] .
+[S The/d living/n room/n] [V gets/v] [O a/d lot/n of/p sunlight/n] [P in/p the/d morning/n] .
+[S We/pn] [V need/v] [V to/to pay/v] [O a/d deposit/n] [X before/c] [S we/pn] [V move/v in/prt] .
+[S The/d building/n] [V was/aux built/v] [A over/adv fifty/num years/n ago/adv] .
+[S There/ex] [V is/v] [C a/d lift/n] , [X but/c] [S it/pn] [V is/v] [A often/adv] [C out/adv of/p order/n] .
+[S My/d dream/n] [V is/v] [C to/to own/v a/d house/n] [P by/p the/d sea/n] .
+[S The/d bills/n] [V are/aux not/neg included/v] [P in/p the/d rent/n] .
+[S We/pn] [V are/aux thinking/v] [P of/p moving/v] [P to/p a/d quieter/adj area/n] .
+[S The/d previous/adj owners/n] [V left/v] [O some/d old/adj furniture/n] [A behind/adv] .
+[S It/pn] [V took/v] [O us/pn] [O a/d whole/adj weekend/n] [V to/to unpack/v] [O everything/pn] .
+[S A/d bigger/adj flat/n] [V would/m be/v] [C nice/adj] , [X but/c] [S we/pn] [V can't/m+neg afford/v] [O it/pn] .
+## 5 | Shahar va qishloq | City and country life
+[S Life/n] [P in/p the/d countryside/n] [V is/v] [C much/adv slower/adj] [P than/c in/p the/d city/n] .
+[S I/pn] [V grew/v up/prt] [P in/p a/d village/n] , [X but/c] [S I/pn] [V have/aux lived/v] [P in/p Tashkent/pr] [P for/p years/n] .
+[S There/ex] [V are/v] [C more/d job/n opportunities/n] [P in/p big/adj cities/n] .
+[S The/d air/n] [V is/v] [C cleaner/adj] [X and/c] [S people/n] [V seem/v] [C friendlier/adj] [P in/p villages/n] .
+[S Public/adj transport/n] [V is/v] [C very/adv convenient/adj] [P in/p the/d city/n] .
+[S Many/d young/adj people/n] [V leave/v] [O their/d villages/n] [V to/to find/v] [O work/n] .
+[S I/pn] [V miss/v] [O the/d peace/n and/c quiet/n] [P of/p my/d hometown/n] .
+[S Traffic/n jams/n] [V are/v] [C a/d serious/adj problem/n] [P in/p most/d capitals/n] .
+[S Everyone/pn] [V knows/v] [O everyone/pn else/adv] [P in/p a/d small/adj village/n] .
+[S The/d city/n] [V is/v] [C full/adj of/p life/n] [A even/adv] [P at/p midnight/n] .
+[S Living/v in/p the/d countryside/n] [V would/m be/v] [C boring/adj] [P for/p me/pn] .
+[S My/d grandparents/n] [V grow/v] [O most/d of/p their/d own/adj vegetables/n] .
+[S The/d nearest/adj hospital/n] [V is/v] [C an/d hour/n away/adv] [P from/p our/d village/n] .
+[S Cities/n] [V are/v] [C exciting/adj] , [X but/c] [S they/pn] [V can/m also/adv be/v] [C stressful/adj] .
+[S More/d and/c more/d people/n] [V are/aux moving/v] [P to/p the/d suburbs/n] .
+[S It/pn] [V is/v] [C difficult/adj] [V to/to find/v] [O a/d parking/n space/n] [P in/p the/d centre/n] .
+[S We/pn] [V spend/v] [O our/d weekends/n] [P at/p our/d country/n house/n] .
+[S The/d village/n] [V has/v] [O only/adv one/num shop/n] [X and/c] [O a/d small/adj school/n] .
+[S Noise/n] [V is/v] [C the/d thing/n] [S I/pn] [V like/v] [A least/adv] [P about/p city/n life/n] .
+[S I/pn] [V would/m like/v] [V to/to retire/v] [P to/p a/d quiet/adj village/n] [P in/p the/d mountains/n] .
+## 6 | Sayohat hikoyalari | Travel stories
+[X When/c] [S we/pn] [V arrived/v] [P at/p the/d station/n] , [S the/d train/n] [V had/aux already/adv left/v] .
+[S I/pn] [V had/aux never/adv seen/v] [O the/d sea/n] [X before/c] [S I/pn] [V went/v] [P to/p Turkey/pr] .
+[S We/pn] [V realised/v] [S we/pn] [V had/aux left/v] [O our/d passports/n] [P at/p the/d hotel/n] .
+[S The/d flight/n] [V was/aux cancelled/v] [X because/c of/p] [O the/d storm/n] .
+[S We/pn] [V got/v] [C lost/adj] [X and/c] [V had/v to/to ask/v] [O a/d local/adj man/n] [P for/p directions/n] .
+[X By/p the/d time/n] [S we/pn] [V reached/v] [O the/d top/n] , [S the/d sun/n] [V had/aux set/v] .
+[S Our/d guide/n] [V told/v] [O us/pn] [O some/d fascinating/adj stories/n] [P about/p the/d city/n] .
+[S I/pn] [V had/aux booked/v] [O the/d hotel/n] [A online/adv] , [X but/c] [S they/pn] [V had/v] [O no/d record/n of/p it/pn] .
+[S We/pn] [V travelled/v] [P around/p Europe/pr] [P by/p train/n] [P for/p a/d month/n] .
+[S It/pn] [V was/v] [C the/d first/num time/n] [S I/pn] [V had/aux travelled/v] [A alone/adv] .
+[S The/d taxi/n driver/n] [V charged/v] [O us/pn] [O twice/adv the/d normal/adj price/n] .
+[S We/pn] [V stayed/v] [P with/p a/d local/adj family/n] [S who/pn] [V cooked/v] [O amazing/adj food/n] .
+[S My/d suitcase/n] [V did/aux not/neg arrive/v] , [X so/c] [S I/pn] [V had/v to/to buy/v] [O new/adj clothes/n] .
+[S We/pn] [V had/aux been/aux driving/v] [P for/p hours/n] [X when/c] [S the/d car/n] [V broke/v down/prt] .
+[S I/pn] [V will/m never/adv forget/v] [O the/d view/n] [P from/p that/d mountain/n] .
+[S The/d hotel/n] [V was/v] [C nothing/pn like/p the/d photos/n] [P on/p the/d website/n] .
+[S We/pn] [V missed/v] [O our/d connection/n] [X and/c] [V spent/v] [O the/d night/n] [P at/p the/d airport/n] .
+[S She/pn] [V had/aux saved/v] [P for/p a/d year/n] [V to/to pay/v] [P for/p the/d trip/n] .
+[S The/d locals/n] [V were/v] [C very/adv welcoming/adj] [X and/c] [C helpful/adj] .
+[S It/pn] [V was/v] [C the/d best/adj trip/n] [S I/pn] [V had/aux ever/adv taken/v] .
+## 7 | Turizm | Tourism
+[S The/d oldest/adj building/n] [P on/p Registan/pr Square/pr] [V was/aux built/v] [P in/p the/d fifteenth/num century/n] .
+[S Millions/n of/p tourists/n] [V visit/v] [O Uzbekistan/pr] [A every/d year/n] .
+[S The/d museum/n] [V is/aux visited/v] [P by/p thousands/n of/p people/n] [A every/d month/n] .
+[S Tickets/n] [V can/m be/aux bought/v] [A online/adv] [X or/c] [P at/p the/d entrance/n] .
+[S Photos/n] [V are/aux not/neg allowed/v] [P inside/p the/d mosque/n] .
+[S The/d old/adj city/n] [V has/aux been/aux restored/v] [A beautifully/adv] .
+[S Tourism/n] [V brings/v] [O a/d lot/n of/p money/n] [P to/p the/d region/n] .
+[S The/d tour/n] [V includes/v] [O lunch/n] [X and/c] [O a/d visit/n] [P to/p the/d old/adj market/n] .
+[S Visitors/n] [V are/aux asked/v] [V to/to cover/v] [O their/d shoulders/n] [P in/p religious/adj buildings/n] .
+[S The/d palace/n] [V was/aux destroyed/v] [P in/p a/d fire/n] [X and/c] [V rebuilt/v] [A later/adv] .
+[S Bukhara/pr] [V is/v] [C famous/adj] [P for/p its/d ancient/adj mosques/n and/c madrasas/n] .
+[S Too/adv many/d tourists/n] [V can/m damage/v] [O historic/adj sites/n] .
+[S The/d guided/adj tour/n] [V lasts/v] [A about/adv two/num hours/n] .
+[S The/d castle/n] [V is/aux surrounded/v] [P by/p a/d deep/adj river/n] .
+[S English/pr] [V is/aux spoken/v] [P in/p most/d hotels/n] [P in/p the/d capital/n] .
+[S The/d festival/n] [V attracts/v] [O visitors/n] [P from/p all/d over/p the/d world/n] .
+[S We/pn] [V were/aux shown/v] [P around/p the/d palace/n] [P by/p a/d local/adj guide/n] .
+[S Silk/n carpets/n] [V have/aux been/aux made/v] [P in/p this/d town/n] [P for/p centuries/n] .
+[S The/d hotel/n] [V will/m be/aux opened/v] [A next/adj year/n] .
+[S Local/adj people/n] [V are/v] [C proud/adj] [P of/p their/d history/n] .
+## 8 | Sog'lom turmush | Healthy living
+[S I/pn] [V have/aux been/aux going/v] [P to/p the/d gym/n] [P for/p six/num months/n] .
+[S She/pn] [V has/aux been/aux trying/v] [V to/to eat/v] [O less/d sugar/n] .
+[Q How/q long/adj] [V have/aux] [S you/pn] [V been/aux doing/v] [O yoga/n] ?
+[S I/pn] [V have/aux been/aux sleeping/v] [A badly/adv] [A recently/adv] .
+[S Doctors/n] [V say/v] [S we/pn] [V should/m walk/v] [A at/p least/adj thirty/num minutes/n] [A a/d day/n] .
+[S He/pn] [V has/aux lost/v] [O five/num kilos/n] [X since/c] [S he/pn] [V started/v] [V running/v] .
+[S Drinking/v enough/d water/n] [V helps/v] [O you/pn] [V to/to concentrate/v] .
+[S I/pn] [V have/aux given/v up/prt] [O fizzy/adj drinks/n] [A completely/adv] .
+[S Too/adv much/d stress/n] [V can/m make/v] [O you/pn] [C ill/adj] .
+[S She/pn] [V is/v] [C tired/adj] [X because/c] [S she/pn] [V has/aux been/aux working/v] [A late/adv] .
+[S Fresh/adj fruit/n] [V is/v] [C a/d much/adv healthier/adj snack/n] [P than/c crisps/n] .
+[S We/pn] [V have/aux been/aux cycling/v] [P to/p work/n] [P since/p spring/n] .
+[S Getting/v enough/d sleep/n] [V is/v] [C just/adv as/adv important/adj] [P as/p exercise/n] .
+[S He/pn] [V decided/v] [V to/to cut/v down/prt on/p] [O coffee/n] .
+[S I/pn] [V try/v] [V not/neg to/to eat/v] [P after/p eight/num o'clock/adv] .
+[S My/d eyes/n] [V hurt/v] [X because/c] [S I/pn] [V have/aux been/aux looking/v] [P at/p a/d screen/n] [A all/d day/n] .
+[S Regular/adj exercise/n] [V reduces/v] [O the/d risk/n of/p heart/n disease/n] .
+[S You/pn] [V do/aux not/neg have/v to/to join/v] [O a/d gym/n] [V to/to stay/v] [C fit/adj] .
+[S She/pn] [V has/aux been/aux feeling/v] [C much/adv better/adj] [X since/c] [S she/pn] [V changed/v] [O her/d diet/n] .
+[S A/d healthy/adj breakfast/n] [V gives/v] [O you/pn] [O energy/n] [P for/p the/d whole/adj morning/n] .
+## 9 | Tibbiyot | Health care
+[S I/pn] [V have/aux had/v] [O this/d pain/n] [P in/p my/d back/n] [P for/p weeks/n] .
+[S The/d doctor/n] [V asked/v] [O me/pn] [C how/q long/adj] [S I/pn] [V had/aux been/aux feeling/v] [C ill/adj] .
+[S You/pn] [V need/v] [O a/d prescription/n] [P for/p this/d medicine/n] .
+[S She/pn] [V was/aux taken/v] [P to/p hospital/n] [P by/p ambulance/n] .
+[S The/d operation/n] [V went/v] [A well/adv] [X and/c] [S he/pn] [V is/aux recovering/v] [A now/adv] .
+[S I/pn] [V have/aux been/aux vaccinated/v] [P against/p flu/n] .
+[V Take/v] [O this/d medicine/n] [P after/p meals/n] [P for/p a/d week/n] .
+[S He/pn] [V twisted/v] [O his/d ankle/n] [X while/c] [S he/pn] [V was/aux playing/v] [O football/n] .
+[S Waiting/n times/n] [P at/p the/d hospital/n] [V can/m be/v] [C very/adv long/adj] .
+[S The/d nurse/n] [V took/v] [O my/d temperature/n] [X and/c] [V checked/v] [O my/d blood/n pressure/n] .
+[S I/pn] [V am/v] [C allergic/adj] [P to/p some/d kinds/n of/p antibiotics/n] .
+[X If/c] [S the/d pain/n] [V gets/v] [C worse/adj] , [V come/v back/adv] [A immediately/adv] .
+[S She/pn] [V has/aux not/neg been/v] [P to/p work/n] [P since/p Monday/pr] .
+[S The/d dentist/n] [V said/v] [S I/pn] [V needed/v] [O a/d filling/n] .
+[S Many/d illnesses/n] [V can/m be/aux prevented/v] [P with/p a/d healthy/adj lifestyle/n] .
+[S He/pn] [V fainted/v] [X because/c] [S he/pn] [V had/aux not/neg eaten/v] [A all/d day/n] .
+[V Do/aux] [S you/pn] [V have/v] [O any/d medicine/n] [P for/p a/d headache/n] ?
+[S My/d grandfather/n] [V has/v] [O his/d blood/n pressure/n] [V checked/v] [A every/d month/n] .
+[S The/d new/adj hospital/n] [V has/v] [O the/d latest/adj equipment/n] .
+[S You/pn] [V should/m not/neg take/v] [O more/d than/c four/num tablets/n] [P in/p a/d day/n] .

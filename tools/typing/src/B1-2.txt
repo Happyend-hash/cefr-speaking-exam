@@ -1,0 +1,189 @@
+## 10 | Ta'lim | Education
+[S Education/n] [V is/v] [C free/adj] [P in/p state/n schools/n] [P in/p our/d country/n] .
+[S I/pn] [V wish/v] [S I/pn] [V had/aux studied/v] [C harder/adv] [P at/p school/n] .
+[S She/pn] [V is/aux doing/v] [O a/d degree/n] [P in/p economics/n] [P at/p a/d university/n] [P in/p Samarkand/pr] .
+[S Students/n] [V have/v to/to take/v] [O an/d entrance/n exam/n] [V to/to get/v into/p] [O university/n] .
+[S Our/d teacher/n] [V made/v] [O us/pn] [V rewrite/v] [O the/d whole/adj essay/n] .
+[S He/pn] [V failed/v] [O his/d maths/n exam/n] [X but/c] [V passed/v] [O it/pn] [P on/p the/d second/num attempt/n] .
+[S Online/adj courses/n] [V allow/v] [O people/n] [V to/to study/v] [P at/p their/d own/adj pace/n] .
+[S I/pn] [V am/aux revising/v] [P for/p my/d final/adj exams/n] [P at/p the/d moment/n] .
+[S Teachers/n] [V should/m encourage/v] [O students/n] [V to/to ask/v] [O questions/n] .
+[S She/pn] [V got/v] [O a/d scholarship/n] [V to/to study/v] [A abroad/adv] .
+[S Learning/v by/p heart/n] [V is/v] [C not/neg always/adv the/d best/adj method/n] .
+[S We/pn] [V were/aux not/neg allowed/v] [V to/to use/v] [O our/d phones/n] [P in/p class/n] .
+[S The/d school/n] [V offers/v] [O extra/adj lessons/n] [P for/p students/n] [S who/pn] [V need/v] [O help/n] .
+[S My/d favourite/adj subject/n] [V was/v] [C history/n] [X because/c] [S the/d teacher/n] [V made/v] [O it/pn] [C interesting/adj] .
+[S He/pn] [V dropped/v out/prt of/p] [O university/n] [V to/to start/v] [O his/d own/adj business/n] .
+[S Students/n] [V learn/v] [C better/adv] [X when/c] [S they/pn] [V are/v] [C interested/adj] [P in/p the/d topic/n] .
+[S I/pn] [V have/aux applied/v] [P to/p three/num universities/n] [X and/c] [V am/aux waiting/v] [P for/p their/d answers/n] .
+[S The/d exam/n results/n] [V will/m be/aux published/v] [A next/adj week/n] .
+[S Homework/n] [V helps/v] [O students/n] [V to/to remember/v] [S what/pn] [S they/pn] [V learned/v] .
+[S A/d good/adj teacher/n] [V can/m change/v] [O a/d student's/n life/n] .
+## 11 | Til o'rganish | Learning languages
+[S I/pn] [V have/aux been/aux learning/v] [O English/pr] [P for/p three/num years/n] .
+[S The/d best/adj way/n] [V to/to learn/v] [O a/d language/n] [V is/v] [V to/to speak/v] [O it/pn] [A every/d day/n] .
+[S I/pn] [V find/v] [O English/pr pronunciation/n] [C quite/adv difficult/adj] .
+[S She/pn] [V speaks/v] [O four/num languages/n] [A fluently/adv] , [V including/p] [O Russian/pr] .
+[S Watching/v films/n] [P with/p English/pr subtitles/n] [V has/aux improved/v] [O my/d listening/n] .
+[S I/pn] [V always/adv write/v] [O new/adj words/n] [P in/p a/d notebook/n] .
+[S Do/aux not/neg be/v] [C afraid/adj] [P of/p making/v mistakes/n] [X when/c] [S you/pn] [V speak/v] .
+[S He/pn] [V moved/v] [P to/p London/pr] [V to/to improve/v] [O his/d English/pr] .
+[S Grammar/n] [V is/v] [C important/adj] , [X but/c] [S vocabulary/n] [V matters/v] [A even/adv more/adv] .
+[S I/pn] [V can/m understand/v] [O most/d things/n] , [X but/c] [S I/pn] [V still/adv find/v] [O speaking/n] [C hard/adj] .
+[S Reading/v graded/adj books/n] [V is/v] [C a/d great/adj way/n] [V to/to build/v] [O vocabulary/n] .
+[S She/pn] [V practises/v] [O speaking/n] [P with/p a/d partner/n] [A online/adv] .
+[S I/pn] [V am/v] [C used/adj to/p hearing/v] [O different/adj accents/n] [A now/adv] .
+[S Learning/v a/d language/n] [V opens/v] [O many/d doors/n] [P for/p your/d career/n] .
+[S He/pn] [V translated/v] [O the/d letter/n] [P from/p Uzbek/pr] [P into/p English/pr] .
+[S It/pn] [V takes/v] [O years/n] [V to/to become/v] [C fluent/adj] [P in/p a/d foreign/adj language/n] .
+[S Children/n] [V usually/adv learn/v] [O languages/n] [C faster/adv] [P than/c adults/n] .
+[S I/pn] [V listen/v] [P to/p English/pr podcasts/n] [P on/p my/d way/n] [P to/p work/n] .
+[S Our/d teacher/n] [V only/adv speaks/v] [O English/pr] [P in/p class/n] .
+[X If/c] [S you/pn] [V practise/v] [A regularly/adv] , [S you/pn] [V will/m see/v] [O progress/n] [A quickly/adv] .
+## 12 | Ish qidirish | Looking for a job
+[S I/pn] [V am/aux looking/v for/p] [O a/d job/n] [P in/p marketing/n] .
+[S She/pn] [V sent/v] [O her/d CV/n] [P to/p ten/num different/adj companies/n] .
+[S He/pn] [V has/aux been/aux invited/v] [P to/p an/d interview/n] [A next/adj Tuesday/pr] .
+[S The/d company/n] [V is/aux looking/v for/p] [O someone/pn] [P with/p experience/n] [P in/p sales/n] .
+[S I/pn] [V was/v] [C so/adv nervous/adj] [P before/p the/d interview/n] [X that/c] [S I/pn] [V could/m not/neg eat/v] .
+[S They/pn] [V offered/v] [O me/pn] [O the/d job/n] [X but/c] [S the/d salary/n] [V was/v] [C too/adv low/adj] .
+[S You/pn] [V should/m research/v] [O the/d company/n] [X before/c] [S you/pn] [V go/v] [P to/p the/d interview/n] .
+[S She/pn] [V applied/v] [P for/p the/d position/n] [P of/p office/n manager/n] .
+[S Many/d graduates/n] [V find/v] [S it/pn] [C hard/adj] [V to/to get/v] [O their/d first/num job/n] .
+[S The/d interviewer/n] [V asked/v] [O me/pn] [P about/p my/d strengths/n and/c weaknesses/n] .
+[S He/pn] [V was/aux offered/v] [O a/d job/n] [X as/c] [S soon/adv] [X as/c] [S he/pn] [V finished/v] [O university/n] .
+[S I/pn] [V need/v] [V to/to update/v] [O my/d CV/n] [X before/c] [S I/pn] [V apply/v] .
+[S The/d job/n] [V involves/v] [O a/d lot/n of/p travelling/n] [P around/p the/d country/n] .
+[S Experience/n] [V is/v] [C often/adv more/adv important/adj] [P than/c qualifications/n] .
+[S I/pn] [V am/v] [C still/adv waiting/v] [V to/to hear/v] [P from/p them/pn] .
+[S She/pn] [V is/v] [C hoping/v] [V to/to find/v] [O a/d job/n] [S that/pn] [V allows/v] [O her/pn] [V to/to work/v] [P from/p home/n] .
+[S The/d company/n] [V will/m contact/v] [O successful/adj candidates/n] [P by/p email/n] .
+[S He/pn] [V turned/v down/prt] [O the/d offer/n] [X because/c] [S it/pn] [V was/v] [C too/adv far/adv from/p home/n] .
+[S Good/adj communication/n skills/n] [V are/v] [C essential/adj] [P for/p this/d job/n] .
+[S I/pn] [V got/v] [O the/d job/n] [X and/c] [V start/v] [P on/p Monday/pr] !
+## 13 | Ish joyida | At work
+[S I/pn] [V am/v] [C responsible/adj] [P for/p training/v new/adj staff/n] .
+[S We/pn] [V have/v] [O a/d meeting/n] [A every/d Monday/pr morning/n] [V to/to plan/v] [O the/d week/n] .
+[S My/d manager/n] [V asked/v] [O me/pn] [V to/to finish/v] [O the/d report/n] [P by/p Friday/pr] .
+[S She/pn] [V was/aux promoted/v] [P to/p head/n of/p department/n] [A last/adj year/n] .
+[S I/pn] [V have/v to/to work/v] [O overtime/n] [P at/p the/d end/n of/p every/d month/n] .
+[S Our/d office/n] [V is/aux being/aux moved/v] [P to/p a/d new/adj building/n] .
+[S He/pn] [V gets/v on/prt] [A well/adv] [P with/p all/d his/d colleagues/n] .
+[S The/d deadline/n] [V is/v] [C tomorrow/adv] , [X so/c] [S we/pn] [V are/v] [C all/d very/adv busy/adj] .
+[S I/pn] [V usually/adv deal/v with/p] [O customer/n complaints/n] [P by/p phone/n] .
+[S She/pn] [V is/aux on/p] [O maternity/n leave/n] [P until/p next/adj spring/n] .
+[S We/pn] [V work/v] [P in/p teams/n] [V to/to solve/v] [O problems/n] [A more/adv quickly/adv] .
+[S The/d company/n] [V gives/v] [O its/d employees/n] [O a/d bonus/n] [P at/p the/d end/n of/p the/d year/n] .
+[S I/pn] [V have/aux been/aux working/v] [A here/adv] [X since/c] [S I/pn] [V left/v] [O university/n] .
+[S He/pn] [V was/aux fired/v] [X because/c] [S he/pn] [V was/v] [A always/adv] [C late/adj] .
+[S Working/v from/p home/n] [V saves/v] [O me/pn] [O two/num hours/n] [O a/d day/n] .
+[S Could/m] [S you/pn] [V send/v] [O me/pn] [O the/d figures/n] [X before/c] [S the/d meeting/n] ?
+[S Our/d team/n] [V has/aux just/adv finished/v] [O a/d very/adv important/adj project/n] .
+[S I/pn] [V am/aux thinking/v] [P about/p asking/v] [P for/p a/d pay/n rise/n] .
+[S She/pn] [V handed/v in/prt] [O her/d notice/n] [X and/c] [V left/v] [O the/d company/n] [P in/p June/pr] .
+[S A/d good/adj boss/n] [V listens/v] [P to/p the/d people/n] [S who/pn] [V work/v] [P for/p them/pn] .
+## 14 | Pul | Money
+[S I/pn] [V am/aux saving/v up/prt] [P for/p a/d new/adj laptop/n] .
+[S He/pn] [V spends/v] [O most/d of/p his/d salary/n] [P on/p rent/n and/c food/n] .
+[S Could/m] [S you/pn] [V lend/v] [O me/pn] [O some/d money/n] [P until/p Friday/pr] ?
+[S I/pn] [V borrowed/v] [O money/n] [P from/p my/d brother/n] [V to/to buy/v] [O a/d car/n] .
+[S Prices/n] [V have/aux gone/v up/prt] [A a/d lot/n] [P in/p the/d last/adj few/adj years/n] .
+[S She/pn] [V always/adv pays/v] [P by/p card/n] [X because/c] [S she/pn] [V never/adv carries/v] [O cash/n] .
+[S We/pn] [V can't/m+neg afford/v] [V to/to go/v] [P on/p holiday/n] [A this/d year/n] .
+[S I/pn] [V keep/v] [O a/d record/n] [P of/p everything/pn] [S I/pn] [V spend/v] .
+[S He/pn] [V took/v out/prt] [O a/d loan/n] [V to/to start/v] [O his/d business/n] .
+[S It/pn] [V is/v] [C a/d waste/n of/p money/n] [V to/to buy/v] [O things/n] [S you/pn] [V do/aux not/neg need/v] .
+[S The/d bank/n] [V charges/v] [O a/d small/adj fee/n] [P for/p every/d transfer/n] .
+[S She/pn] [V earns/v] [O twice/adv as/adv much/adv as/c] [S I/pn] [V do/aux] .
+[S I/pn] [V need/v] [V to/to pay/v] [O back/adv] [O the/d money/n] [S I/pn] [V owe/v] [O you/pn] .
+[S Credit/n cards/n] [V make/v] [S it/pn] [C easy/adj] [V to/to spend/v] [O too/adv much/d] .
+[S Many/d people/n] [V send/v] [O money/n] [A home/adv] [P to/p their/d families/n] .
+[S We/pn] [V split/v] [O the/d bill/n] [P between/p the/d four/num of/p us/pn] .
+[S He/pn] [V is/v] [C very/adv careful/adj] [P with/p his/d money/n] .
+[S Children/n] [V should/m learn/v] [P about/p money/n] [P from/p an/d early/adj age/n] .
+[S I/pn] [V withdrew/v] [O some/d cash/n] [P from/p the/d machine/n] [P near/p the/d station/n] .
+[S Money/n] [V can't/m+neg buy/v] [O happiness/n] , [X but/c] [S it/pn] [V helps/v] .
+## 15 | Xarid va shikoyat | Shopping and complaints
+[S I/pn] [V would/m like/v] [V to/to return/v] [O these/d shoes/n] [X because/c] [S they/pn] [V are/v] [C damaged/adj] .
+[S The/d jacket/n] [S I/pn] [V ordered/v] [A online/adv] [V has/aux not/neg arrived/v] [A yet/adv] .
+[S Can/m] [S I/pn] [V have/v] [O a/d refund/n] [X or/c] [V do/aux] [S I/pn] [V have/v to/to get/v] [O a/d new/adj one/pn] ?
+[S The/d shop/n assistant/n] [V was/v] [C very/adv helpful/adj] [X and/c] [V found/v] [O my/d size/n] .
+[S I/pn] [V bought/v] [O this/d phone/n] [P in/p the/d sales/n] [P at/p half/d price/n] .
+[S The/d washing/n machine/n] [V stopped/v] [V working/v] [P after/p only/adv a/d week/n] .
+[S I/pn] [V want/v] [V to/to speak/v] [P to/p the/d manager/n] , [V please/adv] .
+[S You/pn] [V need/v] [V to/to keep/v] [O the/d receipt/n] [X if/c] [S you/pn] [V want/v] [V to/to change/v] [O it/pn] .
+[S The/d price/n] [P on/p the/d label/n] [V was/v] [C different/adj] [P from/p the/d price/n] [P at/p the/d till/n] .
+[S I/pn] [V complained/v] [P about/p the/d service/n] , [X but/c] [S nothing/pn] [V changed/v] .
+[S Online/adj shopping/n] [V is/v] [C convenient/adj] , [X but/c] [S you/pn] [V can't/m+neg try/v] [O things/n] [V on/prt] .
+[S They/pn] [V promised/v] [V to/to deliver/v] [O it/pn] [P within/p three/num days/n] .
+[S The/d dress/n] [V did/aux not/neg fit/v] , [X so/c] [S I/pn] [V exchanged/v] [O it/pn] [P for/p a/d bigger/adj size/n] .
+[S I/pn] [V am/aux writing/v] [V to/to complain/v] [P about/p a/d delay/n] [P with/p my/d order/n] .
+[S Is/v] [S this/pn] [C the/d best/adj price/n] [S you/pn] [V can/m give/v] [O me/pn] ?
+[S We/pn] [V always/adv buy/v] [O fruit/n and/c vegetables/n] [P at/p the/d local/adj market/n] .
+[S The/d box/n] [V was/v] [C empty/adj] [X when/c] [S I/pn] [V opened/v] [O it/pn] .
+[S They/pn] [V apologised/v] [X and/c] [V gave/v] [O me/pn] [O a/d discount/n] [P on/p my/d next/adj order/n] .
+[S I/pn] [V regret/v] [V buying/v] [O such/d an/d expensive/adj coat/n] .
+[S The/d guarantee/n] [V lasts/v] [P for/p two/num years/n] [P from/p the/d date/n of/p purchase/n] .
+## 16 | Reklama | Advertising
+[S Advertisements/n] [V are/v] [C everywhere/adv] [P in/p our/d daily/adj lives/n] .
+[S Companies/n] [V spend/v] [O millions/n] [P on/p advertising/n] [A every/d year/n] .
+[S Some/d adverts/n] [V make/v] [O people/n] [V buy/v] [O things/n] [S they/pn] [V do/aux not/neg need/v] .
+[S Famous/adj sportsmen/n] [V are/aux often/adv paid/v] [V to/to advertise/v] [O products/n] .
+[S I/pn] [V always/adv skip/v] [O the/d adverts/n] [X when/c] [S I/pn] [V watch/v] [O videos/n] [A online/adv] .
+[S The/d advert/n] [V was/v] [C so/adv funny/adj] [X that/c] [S everyone/pn] [V was/aux talking/v] [P about/p it/pn] .
+[S Advertising/n] [P aimed/v at/p children/n] [V should/m be/aux controlled/v] .
+[S Social/adj media/n] [V is/v] [C now/adv the/d main/adj place/n] [P for/p advertising/n] .
+[S The/d product/n] [V was/v] [C not/neg as/adv good/adj] [X as/c] [S the/d advert/n] [V promised/v] .
+[S Billboards/n] [V can/m be/aux seen/v] [P along/p every/d main/adj road/n] .
+[S A/d good/adj slogan/n] [V is/v] [C short/adj] [X and/c] [C easy/adj] [V to/to remember/v] .
+[S Many/d bloggers/n] [V earn/v] [O money/n] [P by/p promoting/v] [O brands/n] .
+[S I/pn] [V do/aux not/neg trust/v] [O adverts/n] [S that/pn] [V seem/v] [C too/adv good/adj] [V to/to be/v] [C true/adj] .
+[S Our/d company/n] [V is/aux planning/v] [O a/d new/adj advertising/n campaign/n] .
+[S The/d advert/n] [V shows/v] [O a/d happy/adj family/n] [V eating/v] [O breakfast/n] [A together/adv] .
+[S Adverts/n] [V on/p television/n] [V are/v] [C very/adv expensive/adj] [V to/to make/v] .
+[S People/n] [V are/v] [C more/adv likely/adj] [V to/to buy/v] [O something/pn] [S their/d friends/n] [V recommend/v] .
+[S Websites/n] [V collect/v] [O information/n] [V to/to show/v] [O you/pn] [O personal/adj adverts/n] .
+[S The/d new/adj shop/n] [V advertised/v] [O its/d opening/n] [P on/p the/d radio/n] .
+[S Free/adj samples/n] [V are/v] [C a/d popular/adj way/n] [V to/to attract/v] [O customers/n] .
+## 17 | Ommaviy axborot | The media and news
+[S I/pn] [V usually/adv read/v] [O the/d news/n] [P on/p my/d phone/n] [P in/p the/d morning/n] .
+[S The/d story/n] [V was/aux reported/v] [P in/p all/d the/d newspapers/n] .
+[S You/pn] [V can't/m+neg believe/v] [O everything/pn] [S you/pn] [V read/v] [A online/adv] .
+[S Fewer/d people/n] [V buy/v] [O printed/adj newspapers/n] [A these/d days/n] .
+[S The/d journalist/n] [V interviewed/v] [O the/d mayor/n] [P about/p the/d new/adj road/n] .
+[S Fake/adj news/n] [V spreads/v] [C very/adv quickly/adv] [P on/p social/adj media/n] .
+[S The/d programme/n] [V is/aux broadcast/v] [A live/adv] [A every/d evening/n] [P at/p nine/num] .
+[S She/pn] [V works/v] [P as/p a/d reporter/n] [P for/p a/d local/adj television/n channel/n] .
+[S The/d headline/n] [V said/v] [S that/c] [S prices/n] [V would/m rise/v] [A again/adv] .
+[S I/pn] [V prefer/v] [O documentaries/n] [P to/p reality/n shows/n] .
+[S The/d news/n] [V is/v] [A often/adv] [C so/adv depressing/adj] [X that/c] [S I/pn] [V stop/v] [V watching/v] .
+[S It/pn] [V is/v] [C important/adj] [V to/to check/v] [O facts/n] [X before/c] [S you/pn] [V share/v] [O a/d story/n] .
+[S The/d accident/n] [V was/aux shown/v] [P on/p the/d evening/n news/n] .
+[S Journalists/n] [V should/m be/v] [C free/adj] [V to/to report/v] [O the/d truth/n] .
+[S Podcasts/n] [V have/aux become/v] [C very/adv popular/adj] [A recently/adv] .
+[S I/pn] [V subscribe/v] [P to/p a/d magazine/n] [P about/p science/n] .
+[S The/d interview/n] [V was/aux watched/v] [P by/p over/adv a/d million/num people/n] .
+[S Local/adj newspapers/n] [V report/v] [O what/pn] [V happens/v] [P in/p your/d own/adj town/n] .
+[S He/pn] [V writes/v] [O a/d weekly/adj column/n] [P about/p sport/n] .
+[S Most/d young/adj people/n] [V get/v] [O their/d news/n] [P from/p social/adj media/n] .
+## 18 | Internet | The internet and social media
+[S I/pn] [V spend/v] [A too/adv much/d time/n] [P on/p social/adj media/n] .
+[S She/pn] [V posts/v] [O photos/n] [P of/p everything/pn] [S she/pn] [V eats/v] .
+[S Someone/pn] [V hacked/v] [O my/d account/n] [X and/c] [V sent/v] [O strange/adj messages/n] .
+[S You/pn] [V should/m never/adv share/v] [O your/d password/n] [P with/p anyone/pn] .
+[S The/d internet/n] [V has/aux changed/v] [O the/d way/n] [S we/pn] [V communicate/v] .
+[S His/d video/n] [V went/v] [C viral/adj] [X and/c] [V was/aux watched/v] [A millions/n of/p times/n] .
+[S I/pn] [V turned/v off/prt] [O notifications/n] [V to/to help/v] [O me/pn] [V concentrate/v] .
+[S Many/d people/n] [V compare/v] [O their/d lives/n] [P with/p what/pn] [S they/pn] [V see/v] [A online/adv] .
+[S Our/d page/n] [V has/aux got/v] [O over/adv a/d thousand/num followers/n] [A now/adv] .
+[S She/pn] [V unfollowed/v] [O him/pn] [X after/c] [S they/pn] [V had/v] [O an/d argument/n] .
+[S The/d website/n] [V was/v] [C down/adv] [P for/p most/d of/p the/d day/n] .
+[S I/pn] [V do/aux most/d of/p my/d shopping/n] [A online/adv] [A now/adv] .
+[S Parents/n] [V worry/v] [P about/p how/q much/adv time/n] [S children/n] [V spend/v] [P on/p screens/n] .
+[S It/pn] [V is/v] [C easy/adj] [V to/to stay/v] [P in/p touch/n] [P with/p friends/n] [P abroad/adv] .
+[S You/pn] [V can/m find/v] [O the/d answer/n] [P to/p almost/adv any/d question/n] [A online/adv] .
+[S I/pn] [V deleted/v] [O the/d app/n] [X because/c] [S it/pn] [V was/aux wasting/v] [O my/d time/n] .
+[S Please/adv] [V like/v] [X and/c] [V share/v] [O our/d post/n] [X if/c] [S you/pn] [V found/v] [O it/pn] [C useful/adj] .
+[S Personal/adj information/n] [V should/m be/aux kept/v] [C private/adj] .
+[S Online/adj comments/n] [V can/m be/v] [C very/adv cruel/adj] [A sometimes/adv] .
+[S I/pn] [V took/v] [O a/d break/n] [P from/p social/adj media/n] [X and/c] [V felt/v] [C much/adv happier/adj] .

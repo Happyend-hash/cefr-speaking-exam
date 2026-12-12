@@ -21,6 +21,12 @@ IPA_FIX = {  # word -> ipa for words the dictionary lacks (Uzbek names and place
     'dilnoza': 'dilˈnɔzɑ', 'khiva': 'ˈxivɑ', 'kamola': 'kɑˈmɔlɑ', 'karimov': 'kɑˈrimɔv', 'laylo': 'lɑjˈlɔ', 'malika': 'ˈmɑlikɑ', 'podcasts': 'ˈpɑdˌkæsts',
     'maths': 'mæθs', 'navruz': 'nɑvˈruz', 'pe': 'ˌpiˈi', 'plov': 'plɔv', 'rustam': 'rusˈtɑm', 'sardor': 'sɑrˈdɔr', 'smartphone': 'ˈsmɑrtˌfoʊn',
     'sumalak': 'sumɑˈlɑk', 'tidied': 'ˈtaɪdid', 'tv': 'ˌtiˈvi',
+    'advert': 'ˈædvɝt', 'adverts': 'ˈædvɝts', 'alisher': 'ɑliˈʃɛr', 'audiobooks': 'ˈɔdioʊˌbʊks',
+    'colours': 'ˈkʌlɝz', 'crisps': 'krɪsps', 'cv': 'ˌsiˈvi', 'fizzy': 'ˈfɪzi', 'footballers': 'ˈfʊtˌbɔlɝz',
+    'khorezm': 'xɔˈrɛzm', 'madrasa': 'mɑˈdrɑsɑ', 'madrasas': 'mɑˈdrɑsɑz', 'margilan': 'mɑrɡiˈlɑn',
+    'navoiy': 'nɑvɔˈij', 'organised': 'ˈɔrɡəˌnaɪzd', 'organises': 'ˈɔrɡəˌnaɪzɪz', 'piyola': 'pijɔˈlɑ',
+    'qozon': 'qɔˈzɔn', 'registan': 'rɛɡiˈstɑn', 'samsa': 'sɑmˈsɑ', 'smartphones': 'ˈsmɑrtˌfoʊnz',
+    'ulugbek': 'uluɡˈbɛk', 'unfollowed': 'ənˈfɑloʊd',
 }
 
 def ipa(word):

@@ -1,0 +1,189 @@
+## 19 | Ilm-fan | Science and inventions
+[S The/d telephone/n] [V was/aux invented/v] [P by/p Alexander/pr Graham/pr Bell/pr] .
+[S Penicillin/n] [V was/aux discovered/v] [P by/p accident/n] .
+[S Scientists/n] [V have/aux found/v] [O water/n] [P on/p the/d moon/n] .
+[S The/d first/num computers/n] [V were/v] [C as/adv big/adj] [P as/p a/d room/n] .
+[S Ulugbek/pr] [V built/v] [O a/d famous/adj observatory/n] [P in/p Samarkand/pr] .
+[S The/d experiment/n] [V was/aux repeated/v] [O several/d times/n] [V to/to check/v] [O the/d results/n] .
+[S Many/d diseases/n] [V have/aux been/aux cured/v] [X thanks/n to/p] [O modern/adj medicine/n] .
+[S Which/d invention/n] [V has/aux changed/v] [O our/d lives/n] [O the/d most/adv] ?
+[S Electric/adj cars/n] [V are/aux becoming/v] [C more/adv and/c more/adv popular/adj] .
+[S The/d results/n] [V were/aux published/v] [P in/p a/d science/n journal/n] .
+[S Robots/n] [V are/aux used/v] [V to/to build/v] [O cars/n] [P in/p modern/adj factories/n] .
+[S Scientists/n] [V are/aux trying/v] [V to/to find/v] [O a/d cure/n] [P for/p cancer/n] .
+[S The/d light/n bulb/n] [V was/aux invented/v] [P in/p the/d nineteenth/num century/n] .
+[S Space/n travel/n] [V might/m be/v] [C possible/adj] [P for/p ordinary/adj people/n] [A one/num day/n] .
+[S Ibn/pr Sino/pr] [V wrote/v] [O a/d famous/adj book/n] [P about/p medicine/n] .
+[S The/d machine/n] [V is/aux controlled/v] [P by/p a/d small/adj computer/n] .
+[S Artificial/adj intelligence/n] [V can/m already/adv write/v] [O texts/n] [X and/c] [V draw/v] [O pictures/n] .
+[S The/d bridge/n] [V was/aux designed/v] [P by/p a/d team/n of/p young/adj engineers/n] .
+[S Without/p electricity/n] , [S modern/adj life/n] [V would/m be/v] [C impossible/adj] .
+[S Science/n] [V helps/v] [O us/pn] [V to/to understand/v] [O the/d world/n] [P around/p us/pn] .
+## 20 | Atrof-muhit | The environment
+[S Plastic/n] [V is/aux polluting/v] [O our/d rivers/n and/c oceans/n] .
+[S We/pn] [V should/m recycle/v] [O as/adv much/d] [X as/c] [S we/pn] [V can/m] .
+[S Thousands/n of/p trees/n] [V are/aux cut/v down/prt] [A every/d day/n] .
+[S The/d Aral/pr Sea/pr] [V has/aux lost/v] [O most/d of/p its/d water/n] .
+[S Air/n pollution/n] [V is/v] [C a/d big/adj problem/n] [P in/p many/d cities/n] .
+[S I/pn] [V always/adv take/v] [O my/d own/adj bag/n] [X when/c] [S I/pn] [V go/v] [V shopping/v] .
+[S Many/d animals/n] [V are/v] [C in/p danger/n of/p disappearing/v] .
+[S We/pn] [V can/m save/v] [O energy/n] [P by/p switching/v off/prt] [O lights/n] .
+[S Solar/adj panels/n] [V are/aux being/aux installed/v] [P on/p many/d roofs/n] .
+[S The/d river/n] [V was/v] [C so/adv dirty/adj] [X that/c] [S the/d fish/n] [V died/v] .
+[S Cars/n] [V produce/v] [O a/d lot/n of/p harmful/adj gases/n] .
+[S Our/d school/n] [V planted/v] [O a/d hundred/num trees/n] [A last/adj spring/n] .
+[S People/n] [V throw/v away/prt] [O too/adv much/d food/n] .
+[S Saving/v water/n] [V is/v] [C very/adv important/adj] [P in/p hot/adj countries/n] .
+[S The/d government/n] [V has/aux banned/v] [O plastic/n bags/n] [P in/p some/d shops/n] .
+[S If/c] [S we/pn] [V do/aux not/neg act/v] [A now/adv] , [S it/pn] [V will/m be/v] [C too/adv late/adj] .
+[S Public/adj transport/n] [V is/v] [C better/adj] [P for/p the/d environment/n] [P than/c cars/n] .
+[S Rubbish/n] [V should/m be/aux sorted/v] [X before/c] [S it/pn] [V is/aux collected/v] .
+[S Volunteers/n] [V cleaned/v] [O the/d park/n] [P on/p Saturday/pr morning/n] .
+[S Small/adj changes/n] [P in/p our/d habits/n] [V can/m make/v] [O a/d big/adj difference/n] .
+## 21 | Iqlim | Climate and weather
+[S Summers/n] [V are/aux getting/v] [C hotter/adj] [A every/d year/n] .
+[S The/d temperature/n] [V reached/v] [O over/adv forty/num degrees/n] [P in/p July/pr] .
+[S The/d weather/n] [V has/aux been/v] [C very/adv unusual/adj] [A this/d winter/n] .
+[S Heavy/adj rain/n] [V caused/v] [O floods/n] [P in/p several/d villages/n] .
+[S We/pn] [V had/v] [O hardly/adv any/d snow/n] [A last/adj winter/n] .
+[S Climate/n change/n] [V is/v] [C one/num of/p the/d biggest/adj problems/n] [P of/p our/d time/n] .
+[S The/d glaciers/n] [P in/p the/d mountains/n] [V are/aux melting/v] [A quickly/adv] .
+[S Farmers/n] [V are/aux worried/adj] [X because/c] [S there/ex] [V has/aux been/v] [O no/d rain/n] .
+[S It/pn] [V was/v] [C so/adv windy/adj] [X that/c] [S some/d trees/n] [V fell/v down/prt] .
+[S Spring/n] [V is/v] [C the/d best/adj season/n] [V to/to visit/v] [O Uzbekistan/pr] .
+[S Dust/n storms/n] [V have/aux become/v] [C more/adv common/adj] [P in/p the/d region/n] .
+[S The/d forecast/n] [V says/v] [S it/pn] [V will/m be/v] [C sunny/adj] [P for/p the/d rest/n of/p the/d week/n] .
+[S The/d drought/n] [V lasted/v] [P for/p almost/adv two/num years/n] .
+[S We/pn] [V stayed/v] [A indoors/adv] [X because/c] [S it/pn] [V was/v] [C too/adv hot/adj] [V to/to go/v] [O out/adv] .
+[S Scientists/n] [V say/v] [S sea/n levels/n] [V will/m continue/v] [V to/to rise/v] .
+[S The/d roads/n] [V were/v] [C icy/adj] , [X so/c] [S we/pn] [V drove/v] [A very/adv slowly/adv] .
+[S It/pn] [V has/aux been/aux raining/v] [X since/c] [S we/pn] [V arrived/v] .
+[S Hot/adj summers/n] [V make/v] [S it/pn] [C difficult/adj] [V to/to grow/v] [O crops/n] .
+[S The/d storm/n] [V knocked/v down/prt] [O power/n lines/n] [A all/d over/p the/d city/n] .
+[S Everyone/pn] [V can/m help/v] [V to/to slow/v down/prt] [O climate/n change/n] .
+## 22 | Sport | Sport and competition
+[S Our/d team/n] [V won/v] [O the/d final/n] [P after/p extra/adj time/n] .
+[S She/pn] [V has/aux won/v] [O three/num gold/n medals/n] [P in/p boxing/n] .
+[S The/d match/n] [V was/aux cancelled/v] [X because/c of/p] [O the/d heavy/adj rain/n] .
+[S He/pn] [V has/aux been/aux training/v] [P for/p the/d marathon/n] [X since/c] [O January/pr] .
+[S Uzbekistan/pr] [V qualified/v] [P for/p the/d World/pr Cup/pr] [P for/p the/d first/num time/n] .
+[S The/d referee/n] [V gave/v] [O him/pn] [O a/d red/adj card/n] .
+[S Thousands/n of/p fans/n] [V were/aux waiting/v] [P outside/p the/d stadium/n] .
+[S I/pn] [V do/aux not/neg like/v] [V losing/v] , [X even/adv when/c] [S it/pn] [V is/v] [C just/adv a/d game/n] .
+[S The/d players/n] [V were/v] [C exhausted/adj] [P after/p the/d match/n] .
+[S He/pn] [V broke/v] [O the/d national/adj record/n] [P for/p the/d high/adj jump/n] .
+[S Wrestling/n] [V has/aux been/aux popular/adj] [P in/p Central/pr Asia/pr] [P for/p centuries/n] .
+[S We/pn] [V were/aux losing/v] [P at/p half/n time/n] , [X but/c] [S we/pn] [V won/v] [P in/p the/d end/n] .
+[S The/d coach/n] [V makes/v] [O us/pn] [V train/v] [A every/d day/n] .
+[S Professional/adj footballers/n] [V earn/v] [O huge/adj amounts/n of/p money/n] .
+[S She/pn] [V injured/v] [O her/d knee/n] [X and/c] [V could/m not/neg play/v] [P for/p months/n] .
+[S Taking/v part/n] [V is/v] [C more/adv important/adj] [P than/c winning/v] .
+[S The/d Olympic/pr Games/pr] [V are/aux held/v] [A every/d four/num years/n] .
+[S Our/d school/n] [V organises/v] [O a/d sports/n day/n] [A every/d spring/n] .
+[S The/d tickets/n] [P for/p the/d final/n] [V were/aux sold/v out/prt] [P in/p an/d hour/n] .
+[S Doing/v a/d team/n sport/n] [V teaches/v] [O you/pn] [V to/to work/v] [P with/p others/pn] .
+## 23 | San'at | Art and culture
+[S The/d exhibition/n] [V includes/v] [O paintings/n] [P by/p local/adj artists/n] .
+[S This/d portrait/n] [V was/aux painted/v] [P over/adv two/num hundred/num years/n ago/adv] .
+[S I/pn] [V am/v] [C not/neg very/adv good/adj] [P at/p drawing/v] , [X but/c] [S I/pn] [V love/v] [O art/n] .
+[S The/d museum/n] [V has/v] [O a/d large/adj collection/n of/p ancient/adj coins/n] .
+[S Uzbek/pr ceramics/n] [V are/aux known/v] [P for/p their/d bright/adj blue/adj colours/n] .
+[S Entry/n] [P to/p the/d gallery/n] [V is/v] [C free/adj] [P on/p Sundays/pr] .
+[S The/d statue/n] [P in/p the/d square/n] [V was/aux made/v] [P by/p a/d famous/adj sculptor/n] .
+[S Modern/adj art/n] [V is/v] [C hard/adj] [V to/to understand/v] [A sometimes/adv] .
+[S She/pn] [V took/v] [O photography/n lessons/n] [P for/p a/d year/n] .
+[S The/d walls/n of/p the/d madrasa/n] [V are/aux covered/v] [P with/p beautiful/adj tiles/n] .
+[S Traditional/adj music/n] [V is/aux played/v] [P at/p every/d wedding/n] .
+[S Every/d city/n] [V should/m have/v] [O a/d theatre/n] [X and/c] [O a/d concert/n hall/n] .
+[S He/pn] [V sold/v] [O his/d first/num painting/n] [X when/c] [S he/pn] [V was/v] [O only/adv sixteen/num] .
+[S Craftsmen/n] [P in/p Margilan/pr] [V still/adv make/v] [O silk/n] [P by/p hand/n] .
+[S The/d concert/n] [V was/v] [C so/adv popular/adj] [X that/c] [S there/ex] [V were/v] [C no/d seats/n left/v] .
+[S Art/n] [V should/m be/v] [C part/n of/p every/d child's/n education/n] .
+[S I/pn] [V prefer/v] [O landscapes/n] [P to/p abstract/adj paintings/n] .
+[S The/d festival/n] [V celebrates/v] [O the/d music/n and/c dance/n] [P of/p many/d nations/n] .
+[S Most/d of/p his/d works/n] [V are/aux kept/v] [P in/p private/adj collections/n] .
+[S Visiting/v galleries/n] [V helps/v] [O me/pn] [V to/to relax/v] [X and/c] [V think/v] .
+## 24 | Kitoblar | Books and reading
+[S I/pn] [V could/m not/neg put/v] [O the/d book/n] [V down/prt] [X until/c] [S I/pn] [V had/aux finished/v] [O it/pn] .
+[S The/d novel/n] [V has/aux been/aux translated/v] [P into/p forty/num languages/n] .
+[S I/pn] [V prefer/v] [O printed/adj books/n] [P to/p reading/v on/p a/d screen/n] .
+[S The/d story/n] [V is/aux set/v] [P in/p a/d small/adj village/n] [P in/p the/d mountains/n] .
+[S Alisher/pr Navoiy/pr] [V is/v] [C the/d most/adv famous/adj poet/n] [P in/p Uzbek/pr literature/n] .
+[S The/d main/adj character/n] [V is/v] [C a/d young/adj girl/n] [S who/pn] [V wants/v] [V to/to be/v] [C a/d doctor/n] .
+[S I/pn] [V usually/adv read/v] [P for/p half/d an/d hour/n] [X before/c] [S I/pn] [V go/v] [P to/p sleep/n] .
+[S The/d ending/n] [V was/v] [C so/adv sad/adj] [X that/c] [S I/pn] [V cried/v] .
+[S I/pn] [V borrowed/v] [O this/d book/n] [P from/p the/d library/n] [A last/adj week/n] .
+[S She/pn] [V has/aux written/v] [O three/num novels/n] [X and/c] [O a/d book/n of/p poems/n] .
+[S The/d book/n] [V was/v] [C much/adv better/adj] [P than/c the/d film/n] .
+[S Reading/v] [V improves/v] [O your/d vocabulary/n] [X and/c] [O your/d imagination/n] .
+[S I/pn] [V have/aux just/adv started/v] [V reading/v] [O a/d detective/n story/n] .
+[S The/d plot/n] [V was/v] [C quite/adv difficult/adj] [V to/to follow/v] .
+[S Audiobooks/n] [V are/v] [C great/adj] [X when/c] [S you/pn] [V are/aux driving/v] .
+[S He/pn] [V reads/v] [A at/p least/adj one/num book/n] [O a/d month/n] .
+[S The/d bookshop/n] [P on/p the/d corner/n] [V sells/v] [O old/adj and/c used/adj books/n] .
+[S This/d book/n] [V is/aux based/v] [P on/p a/d true/adj story/n] .
+[S My/d grandfather/n] [V told/v] [O me/pn] [O stories/n] [P from/p a/d book/n of/p fairy/n tales/n] .
+[S Which/d book/n] [V would/m] [S you/pn] [V recommend/v] [P for/p a/d long/adj journey/n] ?
+## 25 | Kino va teatr | Film and theatre
+[S The/d film/n] [V was/aux directed/v] [P by/p a/d young/adj Uzbek/pr director/n] .
+[S We/pn] [V booked/v] [O tickets/n] [P for/p the/d play/n] [A online/adv] .
+[S The/d actors/n] [V were/v] [C brilliant/adj] , [X but/c] [S the/d story/n] [V was/v] [C boring/adj] .
+[S I/pn] [V had/aux already/adv seen/v] [O the/d film/n] , [X but/c] [S I/pn] [V watched/v] [O it/pn] [A again/adv] .
+[S The/d film/n] [V is/aux based/v] [P on/p a/d famous/adj novel/n] .
+[S The/d special/adj effects/n] [V were/v] [C amazing/adj] .
+[S She/pn] [V played/v] [O the/d main/adj role/n] [P in/p the/d school/n play/n] .
+[S I/pn] [V would/m rather/adv watch/v] [O films/n] [P at/p the/d cinema/n] [P than/c at/p home/n] .
+[S The/d audience/n] [V clapped/v] [P for/p five/num minutes/n] [P at/p the/d end/n] .
+[S The/d film/n] [V won/v] [O several/d awards/n] [P at/p international/adj festivals/n] .
+[S I/pn] [V fell/v] [C asleep/adj] [P in/p the/d middle/n of/p the/d film/n] .
+[S Horror/n films/n] [V give/v] [O me/pn] [O bad/adj dreams/n] .
+[S The/d music/n] [P in/p the/d film/n] [V was/aux written/v] [P by/p a/d famous/adj composer/n] .
+[S It/pn] [V was/v] [C the/d funniest/adj comedy/n] [S I/pn] [V had/aux seen/v] [P for/p years/n] .
+[S The/d play/n] [V lasted/v] [O three/num hours/n] [P with/p one/num short/adj break/n] .
+[S Most/d films/n] [V are/aux dubbed/v] [P into/p Uzbek/pr] [P on/p television/n] .
+[S We/pn] [V sat/v] [P in/p the/d front/n row/n] [X so/c] [S we/pn] [V could/m see/v] [A everything/pn] .
+[S The/d sequel/n] [V was/v] [C not/neg as/adv good/adj] [P as/p the/d first/num film/n] .
+[S He/pn] [V has/aux always/adv dreamed/v] [P of/p becoming/v] [O a/d film/n star/n] .
+[S Have/aux] [S you/pn] [V read/v] [O any/d reviews/n] [P of/p the/d new/adj film/n] ?
+## 26 | Ovqat madaniyati | Food and culture
+[S Plov/n] [V is/aux cooked/v] [P in/p a/d large/adj pot/n] [P called/v a/d qozon/n] .
+[S Guests/n] [V are/aux always/adv offered/v] [O tea/n] [X as/c] [S soon/adv] [X as/c] [S they/pn] [V arrive/v] .
+[S In/p our/d culture/n] , [S bread/n] [V is/v] [A never/adv] [V thrown/v away/prt] .
+[S Each/d region/n] [V has/v] [O its/d own/adj way/n] [P of/p cooking/v] [O plov/n] .
+[S Fast/adj food/n] [V has/aux become/v] [C very/adv popular/adj] [P among/p young/adj people/n] .
+[S Traditional/adj dishes/n] [V are/aux usually/adv eaten/v] [P with/p the/d whole/adj family/n] .
+[S I/pn] [V have/aux never/adv tried/v] [O Japanese/pr food/n] , [X but/c] [S I/pn] [V would/m like/v] [V to/to] .
+[S Samsa/n] [V is/aux baked/v] [P in/p a/d special/adj clay/n oven/n] .
+[S Spicy/adj food/n] [V is/v] [C not/neg very/adv common/adj] [P in/p Uzbek/pr cooking/n] .
+[S Fresh/adj bread/n] [V is/aux sold/v] [P at/p every/d market/n] [A early/adv] [P in/p the/d morning/n] .
+[S We/pn] [V eat/v] [O dinner/n] [A together/adv] [P as/p a/d family/n] [A every/d evening/n] .
+[S Melons/n] [P from/p Khorezm/pr] [V are/aux famous/adj] [P for/p being/v very/adv sweet/adj] .
+[S It/pn] [V is/v] [C polite/adj] [V to/to try/v] [O every/d dish/n] [S your/d host/n] [V offers/v] .
+[S Many/d people/n] [V eat/v] [O less/d meat/n] [P than/c they/pn] [V used/v to/to] .
+[S The/d recipe/n] [V has/aux been/aux passed/v down/adv] [P through/p generations/n] .
+[S Street/n food/n] [V is/v] [C cheap/adj] [X and/c] [C usually/adv very/adv tasty/adj] .
+[S Tea/n] [V is/aux served/v] [P in/p small/adj bowls/n] [P called/v piyola/n] .
+[S Every/d country/n] [V has/v] [O its/d own/adj table/n manners/n] .
+[S Cooking/v for/p guests/n] [V is/v] [C a/d way/n] [V to/to show/v] [O respect/n] .
+[S Food/n] [V brings/v] [O people/n] [O together/adv] [P from/p all/d cultures/n] .
+## 27 | An'analar | Customs and traditions
+[S I/pn] [V am/v] [C used/adj to/p getting/v up/prt] [A early/adv] [P on/p holidays/n] .
+[S Navruz/pr] [V is/aux celebrated/v] [A every/d year/n] [P in/p March/pr] .
+[S Weddings/n] [P in/p Uzbekistan/pr] [V are/v] [A usually/adv] [C very/adv big/adj] .
+[S It/pn] [V took/v] [O me/pn] [O a/d long/adj time/n] [V to/to get/v used/adj to/p] [O the/d cold/adj weather/n] .
+[S Young/adj people/n] [V stand/v up/prt] [X when/c] [S an/d older/adj person/n] [V enters/v] [O the/d room/n] .
+[S On/p Navruz/pr] , [S families/n] [V cook/v] [O sumalak/n] [P through/p the/d night/n] .
+[S He/pn] [V is/aux not/neg used/adj to/p eating/v] [P with/p chopsticks/n] .
+[S Guests/n] [V usually/adv take/v off/prt] [O their/d shoes/n] [P before/p entering/v] [O a/d house/n] .
+[S Some/d traditions/n] [V have/aux disappeared/v] [P in/p the/d cities/n] .
+[S We/pn] [V used/v to/to visit/v] [O all/d our/d relatives/n] [P during/p the/d holidays/n] .
+[S Older/adj people/n] [V are/aux always/adv served/v] [O food/n] [A first/num] .
+[S Foreign/adj visitors/n] [V quickly/adv get/v used/adj to/p] [O our/d hospitality/n] .
+[S Many/d customs/n] [V have/aux been/aux kept/v] [P for/p hundreds/n of/p years/n] .
+[S It/pn] [V is/v] [C traditional/adj] [V to/to give/v] [O money/n] [P at/p weddings/n] .
+[S The/d bride/n] [V wears/v] [O a/d traditional/adj dress/n] [P on/p the/d second/num day/n] .
+[S I/pn] [V will/m never/adv get/v used/adj to/p] [V living/v] [A so/adv far/adv from/p my/d family/n] .
+[S Neighbours/n] [V often/adv bring/v] [O food/n] [P to/p each/d other/adj] [P during/p Ramadan/pr] .
+[S In/p some/d countries/n] , [S people/n] [V kiss/v] [P on/p both/d cheeks/n] [X when/c] [S they/pn] [V meet/v] .
+[S She/pn] [V is/v] [C used/adj to/p working/v] [P in/p an/d international/adj team/n] .
+[S Traditions/n] [V help/v] [O us/pn] [V to/to remember/v] [O where/adv] [S we/pn] [V come/v from/p] .
