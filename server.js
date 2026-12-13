@@ -80,6 +80,7 @@ import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
 import { sendVideo as sendGrammarVideo } from './services/GrammarUnits.js';
 import { sendAudio as sendDictationAudio } from './services/Dictation.js';
 import { startPlanContentSync } from './services/PlanContent.js';
+import { tagUntaggedResults } from './services/ParentPortal.js';
 import { ensureLoginCodes } from './services/StudentLogin.js';
 import studyPlanRoutes from './routes/studyPlan.js';
 import typingRoutes from './routes/typing.js';
@@ -307,6 +308,8 @@ mongoose.connect(MONGODB_URI)
     startPlanContentSync();
     // Course students' own 6-digit sign-in codes (2026-12-04).
     ensureLoginCodes().then(n => { if (n) console.log(`Sign-in codes made for ${n} course students`); }).catch(error => console.error('Sign-in codes failed:', error.message));
+    // Old vocabulary results without a book get their level's first book, so they go up with the student (2026-12-13).
+    tagUntaggedResults().then(n => { if (n) console.log(`Vocabulary: book written on old results of ${n} course students`); }).catch(error => console.error('Vocabulary book tagging failed:', error.message));
 
     resumeStuckMarking().catch(err => console.error('Startup marking-resume failed:', err.message));
     setInterval(() => {

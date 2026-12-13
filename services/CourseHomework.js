@@ -1,7 +1,7 @@
 import CourseStudent from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { booksPerLevel, vocabSummary, dayOf } from './ParentPortal.js';
-import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent } from './CourseVocab.js';
+import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent, ofBook } from './CourseVocab.js';
 import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit, applyTestLevel } from './StudyPlan.js';
 import { VOCAB_GATE } from '../content/studyPlan.js';
 
@@ -38,7 +38,7 @@ const addDaysTo = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 8640
 export function bookStatus(student, book, firstBook, today = dayOf()) {
   const missing = book.units.filter(u => currentUnitPercent(student, { unit: u.n, book: book.key, firstBook }) === null).map(u => u.n);
   const lastOnline = (student.vocabTests || [])
-    .filter(t => t.level === student.level && t.via === 'online' && (t.book || firstBook || null) === book.key)
+    .filter(t => t.via === 'online' && ofBook(t, student.level, book.key, firstBook))
     .map(t => t.date).sort().pop() || null;
   const nextDay = lastOnline ? addDaysTo(lastOnline, GENERAL_EVERY_DAYS) : null;
   return {
@@ -70,8 +70,7 @@ export function retakeWindow(today = dayOf()) {
 
 /** Has this unit been resubmitted in weekend `week`? */
 export function retakeUsed(student, { unit, book = null, firstBook = null, week }) {
-  return (student.vocabRetakes || []).some(r => r.level === student.level && r.unit === unit && r.week === week
-    && (r.book || firstBook || null) === (book || null));
+  return (student.vocabRetakes || []).some(r => r.unit === unit && r.week === week && ofBook(r, student.level, book, firstBook));
 }
 
 /**

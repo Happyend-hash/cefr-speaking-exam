@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import CourseStudent, { LEVELS, SKILLS } from '../models/CourseStudent.js';
 import CourseSetting from '../models/CourseSetting.js';
 import { VOCAB_PACKS } from '../content/vocabPacks.js';
+import { ofBook } from './CourseVocab.js';
 
 /**
  * The parents' page: sign in with the family's 6-digit code, see the
@@ -286,6 +287,32 @@ export async function booksPerLevel({ fresh = false } = {}) {
   return booksCache;
 }
 
+/**
+ * Books a level may list (was 8). Jamshid, 2026-12-13: the lists grow with the levels — A1 3 books,
+ * A2 6 (A1's 3 and 3 more), B1 9, B2 12 — so a student's results go up with them.
+ */
+export const MAX_LEVEL_BOOKS = 20;
+
+/**
+ * Results saved before books were recorded (before 2026-10-24) have no book: they belong to the
+ * first book of the level they were taken at. Writing that book on them lets them go up with the
+ * student to the next level (where that book is not first). Safe to run again: only rows
+ * without a book, of a level that has a first book, change. Returns how many students changed.
+ */
+export async function tagUntaggedResults() {
+  await loadCourseSettings(true);
+  let changed = 0;
+  for (const level of LEVELS) {
+    const first = booksCache?.[level]?.[0]?.key;
+    if (!first) continue;
+    const a = await CourseStudent.updateMany({ vocab: { $elemMatch: { level, book: { $exists: false } } } }, { $set: { 'vocab.$[e].book': first } }, { arrayFilters: [{ 'e.level': level, 'e.book': { $exists: false } }] });
+    const b = await CourseStudent.updateMany({ vocabTests: { $elemMatch: { level, book: { $exists: false } } } }, { $set: { 'vocabTests.$[t].book': first } }, { arrayFilters: [{ 't.level': level, 't.book': { $exists: false } }] });
+    const c = await CourseStudent.updateMany({ vocabRetakes: { $elemMatch: { level, book: { $exists: false } } } }, { $set: { 'vocabRetakes.$[r].book': first } }, { arrayFilters: [{ 'r.level': level, 'r.book': { $exists: false } }] });
+    changed += (a.modifiedCount || 0) + (b.modifiedCount || 0) + (c.modifiedCount || 0);
+  }
+  return changed;
+}
+
 /** Save { A1: 20, …, books: { A1: ['destination-b1', 'essential-3'] | [] , … } } (a single key is taken as one book). */
 export async function saveUnitsPerLevel(values) {
   await loadCourseSettings(true);
@@ -303,7 +330,7 @@ export async function saveUnitsPerLevel(values) {
     if (books === undefined) continue;
     if (!Array.isArray(books)) books = books === '' || books === null ? [] : [books];
     books = [...new Set(books.map(String).filter(Boolean))];
-    if (books.length > 8) throw new Error(`${l}: at most 8 books`);
+    if (books.length > MAX_LEVEL_BOOKS) throw new Error(`${l}: at most ${MAX_LEVEL_BOOKS} books`);
     for (const k of books) if (!bookView(k)) throw new Error(`${l}: unknown book`);
     set[`levelBooks.${l}`] = books;
     unset[`booksPerLevel.${l}`] = '';
@@ -380,13 +407,14 @@ function trackSummary(results, testsOfBook, units, book) {
 export function vocabSummary(student, units = DEFAULT_UNITS, level = student.level, books = []) {
   const list = (Array.isArray(books) ? books : books ? [books] : []).filter(Boolean);
   const first = list[0]?.key || null;
-  const results = (student.vocab || []).filter(r => r.level === level).sort(byWhen);
-  const tests = (student.vocabTests || []).filter(t => t.level === level);
+  // A book's results from every level (they go up with the student, 2026-12-13); old ones without a book: this level's first book.
+  const results = [...(student.vocab || [])].sort(byWhen);
+  const tests = student.vocabTests || [];
   const tracks = (list.length ? list : [null]).map(b => {
     const key = b?.key || null;
     return trackSummary(
-      results.filter(r => bookOfResult(r, first) === key),
-      tests.filter(t => bookOfResult(t, first) === key),
+      results.filter(r => ofBook(r, level, key, first)),
+      tests.filter(t => ofBook(t, level, key, first)),
       b ? b.units.length : units,
       b
     );

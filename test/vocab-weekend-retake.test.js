@@ -92,11 +92,12 @@ test('nothing to resubmit: no result yet, or 100%', () => {
   assert.equal(unitRetake(st, { unit: 1, ...WHERE, current: 100 }, '2026-12-12').state, 'full');
 });
 
-test('another book or level does not share the weekend chance', () => {
+test('another book does not share the weekend chance; the same book does at any level (results go up with the student)', () => {
   const st = student();
   st.vocabRetakes.push({ level: 'B1', book: 'other', unit: 1, date: '2026-12-12', week: '2026-12-12', percent: 50, before: 40, raised: true });
-  st.vocabRetakes.push({ level: 'A2', book: 'bk', unit: 1, date: '2026-12-12', week: '2026-12-12', percent: 50, before: 40, raised: true });
   assert.equal(retakeUsed(st, { unit: 1, ...WHERE, week: '2026-12-12' }), false);
+  st.vocabRetakes.push({ level: 'A2', book: 'bk', unit: 1, date: '2026-12-12', week: '2026-12-12', percent: 50, before: 40, raised: true });
+  assert.equal(retakeUsed(st, { unit: 1, ...WHERE, week: '2026-12-12' }), true, 'the same book taken at A2 is the same unit after moving up');
 });
 
 test('the student screen offers the resubmission and shows the weekend rule', () => {

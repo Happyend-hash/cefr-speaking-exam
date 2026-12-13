@@ -133,7 +133,7 @@ export function unitsDue(books, start, today) {
 /** Online attempts at one unit of one book (the student's own submissions), oldest first. */
 function attemptsOf(student, book, unit) {
   return (student.vocab || [])
-    .filter(r => r.level === student.level && r.book === book && r.unit === unit && r.source === 'unit' && r.via === 'online')
+    .filter(r => r.book === book && r.unit === unit && r.source === 'unit' && r.via === 'online')   // any level: results go up with the student
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : new Date(a.createdAt || 0) - new Date(b.createdAt || 0)))
     .map(r => r.percent);
 }

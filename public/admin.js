@@ -3928,14 +3928,22 @@
       <p class="muted" style="margin-top:6px">Parents open <strong>${esc(location.host)}/ota-ona</strong> and type their family's code. Click a group to see its students, then click a student to enter today's homework.</p>
       ${state.csUnitsOpen ? `<form class="cs-units-set" id="cs-units-set">
         <strong>Vocabulary books and units per level</strong>
-        <span class="muted">Choose the books each level studies — one or several. Their units open in your students' accounts under <em>Vocabulary test → Uyga vazifani topshirish</em>, book by book, and the results come here by themselves. Each book has its own general test. With no book, type the number of units yourself.</span>
+        <span class="muted">Choose the books each level studies — up to 20. A student's results stay with each book, so when they move up, a book that is also on the new level's list keeps their results (e.g. A2 = A1's 3 books + 3 new). Their units open in your students' accounts under <em>Vocabulary test → Uyga vazifani topshirish</em>, book by book, and the results come here by themselves. Each book has its own general test. With no book, type the number of units yourself.</span>
         <div class="cs-units-books">${levels.map(l => {
           const chosen = state.csBooksDraft?.[l] ?? (data.books?.[l] || []).map(b => b.key);
           const title = key => (data.bookChoices || []).find(b => b.key === key);
           return `<div class="cs-units-book-row"><span class="tag">${l}</span>
             <span class="cs-book-chips">${chosen.map((k, i) => `<span class="cs-book-chip">${i + 1}. ${esc(title(k)?.title || k)} <small>${title(k)?.units ?? ''} units</small>
               <button type="button" data-cs-bookrm="${l}:${esc(k)}" aria-label="Remove ${esc(title(k)?.title || k)} from ${l}">×</button></span>`).join('')}</span>
-            ${chosen.length < 8 ? `<select data-cs-bookadd="${l}" aria-label="Add a book to ${l}"><option value="">${chosen.length ? '+ Add another book' : '+ Add a book'}</option>${(data.bookChoices || []).filter(b => !chosen.includes(b.key)).map(b => `<option value="${esc(b.key)}">${esc(b.title)} (${b.units} units)</option>`).join('')}</select>` : ''}
+            ${(() => {
+              // Results go up with the student (2026-12-13): a level can take the level below's books, so A2 = A1's books + its own.
+              const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], prev = order[order.indexOf(l) - 1];
+              if (!prev) return '';
+              const below = state.csBooksDraft?.[prev] ?? (data.books?.[prev] || []).map(b => b.key);
+              const missing = below.filter(k => !chosen.includes(k));
+              return missing.length && chosen.length + missing.length <= 20 ? `<button type="button" class="btn btn-ghost btn-sm" data-cs-bookprev="${l}:${prev}" title="Put ${prev}'s books first in ${l}, so students who move up keep their ${prev} results">+ ${prev}'s ${missing.length} book${missing.length === 1 ? '' : 's'}</button>` : '';
+            })()}
+            ${chosen.length < 20 ? `<select data-cs-bookadd="${l}" aria-label="Add a book to ${l}"><option value="">${chosen.length ? '+ Add another book' : '+ Add a book'}</option>${(data.bookChoices || []).filter(b => !chosen.includes(b.key)).map(b => `<option value="${esc(b.key)}">${esc(b.title)} (${b.units} units)</option>`).join('')}</select>` : ''}
             ${chosen.length ? '' : `<label class="cs-units-n">units <input type="number" min="1" max="60" step="1" data-cs-unitsn="${l}" value="${esc(data.unitsPerLevel?.[l] ?? 20)}" required></label>`}</div>`;
         }).join('')}</div>
         <div><button class="btn btn-sm" type="submit">Save</button></div>
@@ -4773,6 +4781,12 @@
       if (!el.value) return;
       const d = booksDraft();
       d[el.dataset.csBookadd] = [...d[el.dataset.csBookadd], el.value];
+      render();
+    }));
+    root.querySelectorAll('[data-cs-bookprev]').forEach(el => el.addEventListener('click', () => {
+      const [l, prev] = el.dataset.csBookprev.split(':');
+      const d = booksDraft();
+      d[l] = [...new Set([...(d[prev] || []), ...d[l]])];
       render();
     }));
     root.querySelectorAll('[data-cs-bookrm]').forEach(el => el.addEventListener('click', () => {
