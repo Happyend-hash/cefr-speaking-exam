@@ -28,6 +28,9 @@ const dictationLessonSchema = new mongoose.Schema({
   },
   sentences: { type: [sentenceSchema], default: [] },
   minPause: { type: Number, default: 0.7 },
+  // The lesson's script, when the teacher uploaded it with the audio: only used to find where the
+  // sentences end. Never sent to students.
+  script: { type: String, default: '', maxlength: 30000 },
   removed: { type: Boolean, default: false },
   by: { type: String, default: '' }
 }, { timestamps: true });

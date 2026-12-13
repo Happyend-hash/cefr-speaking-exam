@@ -17,7 +17,7 @@ import { usesLesley, lesleyMocksFor, teacherKey } from '../services/LesleyMocks.
 import PlanContent from '../models/PlanContent.js';
 import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
-import { findSentences, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
+import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
 import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
@@ -286,6 +286,7 @@ const dictationLesson = async id => {
 };
 const dictationView = l => ({
   id: String(l._id), level: l.level, n: l.n, title: l.title, removed: l.removed, minPause: l.minPause,
+  script: l.script ? scriptSentenceList(l.script) : [],
   source: { name: l.source.name, size: l.source.size, duration: l.source.duration },
   sentences: l.sentences.map(s => ({ start: s.start, end: s.end, url: audioUrl(s.key) }))
 });
@@ -307,19 +308,20 @@ router.post('/dictation', (req, res, next) => dictUpload.single('audio')(req, re
     if (n && await DictationLesson.exists({ level, n })) throw new APIError(`${level} lesson ${n} already exists`, 409);
     if (!n) n = ((await DictationLesson.findOne({ level }).sort({ n: -1 }).select('n').lean())?.n || 0) + 1;
     const minPause = pauseOf(req.body?.minPause);
+    const script = String(req.body?.script || '').slice(0, 30000);
     let found;
-    try { found = await findSentences(tmp, { minPause }); } catch (e) { throw new APIError(e.message || 'The audio could not be read', 400); }
+    try { found = await findSentences(tmp, { minPause, script, expect: Number(req.body?.expect) || null }); } catch (e) { throw new APIError(e.message || 'The audio could not be read', 400); }
     if (!found.sentences.length) throw new APIError('No sentences were found in this audio (is it silent?)', 400);
     const sentences = await cutAll(tmp, found.sentences);
     const title = String(req.body?.title || '').replace(/\s+/g, ' ').trim().slice(0, 120) || `Lesson ${n}`;
     const size = req.file.size;
     const sourceKey = await storeFile(tmp, ext);
     try {
-      await DictationLesson.create({ level, n, title, minPause, sentences, by: req.user?.email || '',
+      await DictationLesson.create({ level, n, title, minPause, script, sentences, by: req.user?.email || '',
         source: { key: sourceKey, ext, name: String(req.file.originalname || '').slice(0, 120), size, duration: found.duration } });
     } catch (e) { await Promise.all([deleteFile(sourceKey, ext), ...sentences.map(s => deleteFile(s.key))]); throw e; }
     forgetDictation();
-    res.status(201).json({ success: true, data: { content: await contentOf(level), n, sentences: sentences.length } });
+    res.status(201).json({ success: true, data: { content: await contentOf(level), n, sentences: sentences.length, expected: found.expect } });
   } catch (e) {
     if (tmp) (await import('fs/promises')).unlink(tmp).catch(() => {});
     next(e);
@@ -353,12 +355,17 @@ router.put('/dictation/:id', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-/** { minPause } → find the sentences again in the lesson's audio (all hand changes are replaced). */
+/**
+ * { minPause } or { sentences: N } or { script: true } → find the sentences again in the lesson's
+ * audio (all hand changes are replaced): at every pause that long, into N pieces, or by the script.
+ */
 router.post('/dictation/:id/resplit', async (req, res, next) => {
   try {
     const l = await dictationLesson(req.params.id);
-    const minPause = pauseOf(req.body?.minPause);
-    const found = await findAgain(l, minPause);
+    const minPause = pauseOf(req.body?.minPause ?? l.minPause);
+    const expect = Number(req.body?.sentences) || null;
+    if (expect !== null && (!Number.isInteger(expect) || expect < 1 || expect > 200)) throw new APIError('The number of sentences must be 1–200', 400);
+    const found = await findAgain(l, { minPause, expect, script: req.body?.script && l.script ? l.script : '' });
     if (!found.sentences.length) throw new APIError('No sentences were found with that pause', 400);
     const r = await recut(l, found.sentences);
     l.sentences = r.list; l.minPause = minPause;

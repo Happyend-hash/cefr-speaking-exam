@@ -82,18 +82,95 @@ export function speechBetween(silences, duration) {
   });
 }
 
-/** Where the sentences are in a lesson's audio: pauses of at least `minPause` seconds split them. */
-export async function findSentences(file, { minPause = 0.7 } = {}) {
+/**
+ * The pauses to cut at: with `expect` (the number of sentences in the lesson's script), the
+ * expect − 1 longest pauses inside the speech; otherwise every pause of at least `minPause` s.
+ */
+export function pickPauses(silences, duration, { minPause = 0.7, expect = null } = {}) {
+  const speech = speechBetween(silences.filter(x => x.end - x.start >= 0.2), duration);
+  if (!expect) return silences.filter(x => x.end - x.start >= minPause);
+  if (!speech.length) return [];
+  const from = speech[0].start, to = speech[speech.length - 1].end;
+  const inner = silences.filter(x => x.start > from && x.end < to && x.end - x.start >= 0.2);
+  const outer = silences.filter(x => !(x.start > from && x.end < to));
+  const chosen = [...inner].sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, Math.max(0, expect - 1));
+  return [...outer, ...chosen].sort((a, b) => a.start - b.start);
+}
+
+/**
+ * With the lesson's script: the sentences' lengths say roughly where each one ends (speech runs at an
+ * even pace), and a sentence end is usually a longer pause than a comma. Picks, in order, one pause
+ * per sentence end, trading distance from the expected time against the pause's length.
+ */
+export function alignPauses(silences, duration, lens, { weight = 1.2, fit = 4 } = {}) {
+  const speech = speechBetween(silences.filter(x => x.end - x.start >= 0.2), duration);
+  const k = lens.length;
+  if (!speech.length || k < 2) return silences.filter(x => x.end - x.start >= 5);
+  const from = speech[0].start, to = speech[speech.length - 1].end;
+  const cand = silences.filter(x => x.start > from && x.end < to && x.end - x.start >= 0.2);
+  const outer = silences.filter(x => !(x.start > from && x.end < to));
+  if (cand.length <= k - 1) return [...outer, ...cand].sort((a, b) => a.start - b.start);
+  // Points a sentence can run between: the start, each pause's middle, the end.
+  const pts = [from, ...cand.map(x => (x.start + x.end) / 2), to];
+  const plen = [0, ...cand.map(x => Math.min(1.5, x.end - x.start)), 0];
+  const rate = (to - from) / (lens.reduce((a, b) => a + b, 0) || 1);   // seconds per letter
+  const m = pts.length - 1;
+  // best[j][i]: sentences 1..j end at point i. Each sentence's length is held against its letters; each cut earns its pause.
+  const segCost = (j, a, b) => { const d = pts[b] - pts[a], e = rate * lens[j]; return fit * Math.log(Math.max(0.05, d) / e) ** 2; };
+  let best = Array(m + 1).fill(Infinity);
+  const back = [];
+  for (let i = 1; i <= m; i++) best[i] = segCost(0, 0, i) - (i < m ? weight * plen[i] : 0);
+  back.push(Array(m + 1).fill(0));
+  for (let j = 1; j < k; j++) {
+    const cur = Array(m + 1).fill(Infinity), bk = Array(m + 1).fill(-1);
+    for (let i = j + 1; i <= m; i++) {
+      if (j === k - 1 && i !== m) continue;
+      for (let a = j; a < i; a++) {
+        if (best[a] === Infinity) continue;
+        const c = best[a] + segCost(j, a, i) - (i < m ? weight * plen[i] : 0);
+        if (c < cur[i]) { cur[i] = c; bk[i] = a; }
+      }
+    }
+    best = cur; back.push(bk);
+  }
+  const picked = [];
+  let i = m;
+  for (let j = k - 1; j > 0; j--) { i = back[j][i]; if (i > 0 && i < m) picked.push(cand[i - 1]); }
+  return [...outer, ...picked].sort((a, b) => a.start - b.start);
+}
+
+/** The sentences of a lesson script (header lines up to "Save audio as:" dropped, <break> tags and [notes] ignored). */
+export function scriptSentenceList(text) {
+  const lines = String(text || '').replace(/\r/g, '').split('\n');
+  const at = lines.findIndex(l => /^save audio as:/i.test(l.trim()));
+  const body = (at >= 0 ? lines.slice(at + 1) : lines).join(' ')
+    .replace(/<[^>]+>/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/\b(Mr|Mrs|Ms|Dr|St)\./g, '$1').replace(/\s+/g, ' ').trim();
+  return (body.match(/[^.!?]+[.!?]+["'”’)]*/g) || []).map(x => x.trim()).filter(x => /[a-z0-9]/i.test(x));
+}
+
+/** Where the sentences are in a lesson's audio: cut at pauses of at least `minPause` s, or into `expect` sentences. */
+export async function findSentences(file, { minPause = 0.7, expect = null, script = '' } = {}) {
   const duration = await audioDuration(file);
   if (!duration) throw fail('This file is not an audio file the site can read');
   const vol = await run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'volumedetect', '-f', 'null', '-']);
   const mean = parseFloat((/mean_volume: (-?[\d.]+) dB/.exec(vol.stderr) || [])[1]);
   // Speech sits around the mean; a pause is well under it. Clamped so very quiet or loud files still split.
   const noise = Math.round(Math.min(-28, Math.max(-55, (Number.isFinite(mean) ? mean : -25) - 16)));
-  const pause = Math.min(5, Math.max(0.3, Number(minPause) || 0.7));
-  const sil = await run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', `silencedetect=noise=${noise}dB:d=${pause}`, '-f', 'null', '-']);
-  return { duration: Math.round(duration * 100) / 100, noise, sentences: speechBetween(parseSilences(sil.stderr, duration), duration) };
+  const pause = Math.min(5, Math.max(0.2, Number(minPause) || 0.7));
+  const want = Number.isInteger(Number(expect)) && Number(expect) > 0 && Number(expect) <= 200 ? Number(expect) : null;
+  // One pass with short pauses; longer ones are picked from it.
+  const sil = await run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', `silencedetect=noise=${noise}dB:d=0.2`, '-f', 'null', '-']);
+  const all = parseSilences(sil.stderr, duration);
+  const lens = script ? scriptSentenceList(script).map(x => x.replace(/[^a-z0-9]/gi, '').length + 3) : [];
+  const used = lens.length > 1 ? alignPauses(all, duration, lens) : pickPauses(all, duration, { minPause: pause, expect: want });
+  const sentences = speechBetween(used, duration);
+  const inner = used.filter(x => x.start > 0.05 && x.end < duration - 0.05).map(x => x.end - x.start);
+  return { duration: Math.round(duration * 100) / 100, noise, sentences, expect: lens.length > 1 ? lens.length : want,
+    shortestPause: inner.length ? Math.round(Math.min(...inner) * 100) / 100 : null };
 }
+
+/** How many sentences a lesson script has. */
+export const scriptSentences = text => scriptSentenceList(text).length;
 
 /** One sentence as a small MP3 (mono, 80 kb/s, a short fade so it never clicks). Returns the temp file. */
 export async function cutClip(src, start, end) {
@@ -190,9 +267,9 @@ export async function recut(lesson, segments) {
 }
 
 /** Find the sentences again in the stored lesson audio, with another pause length. */
-export async function findAgain(lesson, minPause) {
+export async function findAgain(lesson, { minPause, expect = null, script = '' } = {}) {
   const src = await localCopy(lesson.source.key, lesson.source.ext);
-  try { return await findSentences(src.file, { minPause }); } finally { await src.done(); }
+  try { return await findSentences(src.file, { minPause, expect, script }); } finally { await src.done(); }
 }
 
 /** Sentence times from the Admin editor → a clean, ordered list inside the audio, or an error. */
@@ -278,12 +355,19 @@ export const dictationLessonView = l => ({
   sentences: l.sentences.map((s, i) => ({ i: i + 1, url: audioUrl(s.key), seconds: Math.round((s.end - s.start) * 10) / 10 }))
 });
 
-/** "07_Lesson 7 - At school.mp3" → { n: 7, title: 'Lesson 7 - At school' }; no number → { n: null }. */
-export function lessonFromFileName(name) {
-  const base = String(name || '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const m = /(\d+)/.exec(base);
-  const title = base.replace(/^\d+\s*[-.)]?\s*/, '').trim();
-  return { n: m ? Number(m[1]) : null, title: title || (m ? `Lesson ${Number(m[1])}` : base) };
+/** The lesson number in a file name: "Track 07", else a leading number, else the first number that is not a level (A1, B2…). */
+export function lessonNumber(name) {
+  const base = String(name || '');
+  const m = /track\s*0*(\d+)/i.exec(base) || /^\s*0*(\d+)/.exec(base) || /(?:^|[^a-z0-9])0*(\d+)/i.exec(base.replace(/\b[ABC][12]\b/gi, ' '));
+  return m ? Number(m[1]) : null;
 }
 
-export default { findSentences, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, sendAudio, dictationLessonsOf, dictationList, dictationLessonView, lessonFromFileName, forgetDictation };
+/** "A1 Track 07 - At school.mp3" → { n: 7, title: 'At school' }; "07_At school.mp3" → { n: 7, title: 'At school' }. */
+export function lessonFromFileName(name) {
+  const base = String(name || '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const n = lessonNumber(base);
+  const title = base.replace(/^\s*(?:[ABC][12]\s*)?(?:track\s*)?\d+\s*[-.):]?\s*/i, '').trim();
+  return { n, title: title || (n ? `Lesson ${n}` : base) };
+}
+
+export default { findSentences, pickPauses, alignPauses, scriptSentenceList, scriptSentences, lessonNumber, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, sendAudio, dictationLessonsOf, dictationList, dictationLessonView, lessonFromFileName, forgetDictation };

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { parseSilences, speechBetween, findSentences, cutClip, audioDuration, cleanSegments, signAudio, readAudioLink, lessonFromFileName, dictationLessonView, dictationList, storeFile, recut, deleteFile } from '../services/Dictation.js';
+import { parseSilences, speechBetween, alignPauses, pickPauses, scriptSentenceList, scriptSentences, lessonNumber, findSentences, cutClip, audioDuration, cleanSegments, signAudio, readAudioLink, lessonFromFileName, dictationLessonView, dictationList, storeFile, recut, deleteFile } from '../services/Dictation.js';
 
 let ffmpeg = true;
 try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch { ffmpeg = false; }
@@ -92,7 +92,23 @@ test('students get signed links that expire, and no text', () => {
   assert.deepEqual(dictationList([{ n: 3, title: 'Lesson 3', sentences: [{}, {}] }]), [{ n: 3, title: 'Lesson 3', sentences: 2 }]);
 });
 
+test('the lesson script says how many sentences, and roughly where each one ends', () => {
+  const script = 'A1 · Track 01 · Hello\nGrammar: to be\nVoice: a woman\nSave audio as: A1 Track 01 - Hello.mp3\n\nHello! <break time="1.0s" /> My name is Anna. I am from Tashkent, a big city. Mr. Karimov is my teacher. Are you a student?';
+  assert.deepEqual(scriptSentenceList(script), ['Hello!', 'My name is Anna.', 'I am from Tashkent, a big city.', 'Mr Karimov is my teacher.', 'Are you a student?']);
+  assert.equal(scriptSentences(script), 5);
+  // speech 0–10 s; a short comma pause at 3 s, sentence ends at 2, 5 and 8 s (longer pauses)
+  const sil = [{ start: 1.9, end: 2.5 }, { start: 3.0, end: 3.25 }, { start: 5.0, end: 5.6 }, { start: 8.0, end: 8.5 }, { start: 10, end: 11 }];
+  const three = alignPauses(sil, 11, [10, 15, 15, 10]);
+  assert.deepEqual(speechBetween(three, 11).length, 4);
+  assert.ok(!three.some(x => x.start === 3.0), 'the comma pause is not a sentence end');
+  assert.equal(speechBetween(pickPauses(sil, 11, { expect: 4 }), 11).length, 4);
+  assert.equal(speechBetween(pickPauses(sil, 11, { minPause: 0.55 }), 11).length, 3);
+});
+
 test('file names give the lesson number and title', () => {
+  assert.equal(lessonNumber('A2 Track 05 - At the market.mp3'), 5);
+  assert.equal(lessonNumber('B1_Track12_script.txt'), 12);
+  assert.deepEqual(lessonFromFileName("A1 Track 01 - Hello, I'm Anna.mp3"), { n: 1, title: "Hello, I'm Anna" });
   assert.deepEqual(lessonFromFileName('07_At school.mp3'), { n: 7, title: 'At school' });
   assert.deepEqual(lessonFromFileName('Lesson 12.m4a'), { n: 12, title: 'Lesson 12' });
   assert.deepEqual(lessonFromFileName('intro.mp3'), { n: null, title: 'intro' });
