@@ -12,6 +12,7 @@ import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { READING_A1 } from '../content/stories/readingA1.js';
+import { READING_A2 } from '../content/stories/readingA2.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './SpeakingBank.js';
@@ -222,7 +223,7 @@ export function vocabGate(student, books, bookKey, unitN, mistakes = new Map(), 
 
 // ------------------------------------------------------------ reading
 
-const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1, 'A1-ielts': READING_A1 };
+const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1, 'A1-ielts': READING_A1, 'A2-ielts': READING_A2 };
 /**
  * Reading books that replaced a level's stories (Jamshid, 2026-12-13: IELTS Passage 1 style passages):
  * every student starts them fresh — results saved for the old stories (planTests without `key`) do not

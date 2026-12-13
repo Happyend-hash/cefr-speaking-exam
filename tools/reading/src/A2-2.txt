@@ -1,0 +1,611 @@
+# Reading A2, passages 13–24.
+
+## 13 | Health | Fast food and our health
+Burgers, fries, pizza and fried chicken are popular all over the world. Fast food is quick, cheap and tasty, and for busy people it seems like a perfect solution. But doctors are worried about how much of it we eat.
+
+Most fast food contains a lot of fat, salt and sugar, and not much fibre or vitamins. A typical meal of a burger, large fries and a sweet drink can contain more than half of the energy an adult needs in a whole day. The portions have also become bigger. In many restaurants, a "large" drink today is two or three times bigger than a normal drink was fifty years ago.
+
+Eating this kind of food from time to time is not a problem. The problem starts when it becomes a habit. According to the World Health Organization, the number of people with obesity in the world has more than doubled since 1990. Obesity increases the risk of heart disease, diabetes and some kinds of cancer. Doctors are especially worried because more and more children are overweight.
+
+Why do people eat so much fast food? It is everywhere, it is advertised on TV and online, and it is often cheaper than healthy food. Many people also do not have time or energy to cook after a long day at work.
+
+Some countries have tried to change this. In some places, restaurants must show the number of calories on their menus. Some schools have stopped selling fizzy drinks and crisps. A few countries have taxes on sugary drinks, and in the United Kingdom, a tax made many companies put less sugar in their drinks.
+
+At home, cooking simple meals with vegetables, eggs, beans and rice can be quick and cheap too. And when you do eat fast food, choose a smaller portion and drink water.
+
+VOCAB:
+fried = qovurilgan
+tasty = mazali
+solution = yechim
+fat = yog‘
+salt = tuz
+vitamin = vitamin
+typical = odatiy
+portion = porsiya
+habit = odat
+obesity = semizlik
+double = ikki baravar oshmoq
+cancer = saraton
+advertise = reklama qilmoq
+calorie = kaloriya
+menu = menyu
+crisps = chips
+tax = soliq
+beans = loviya
+
+IDEAS:
+Problem: fast food has a lot of fat, salt and sugar; portions are bigger; obesity has more than doubled since 1990.
+Causes: it is everywhere, advertised, cheap; people have no time to cook.
+Solutions by governments: calories on menus, no fizzy drinks in schools, taxes on sugary drinks.
+Personal solutions: simple home cooking; smaller portions; water instead of sweet drinks.
+
+Q:
+TFNG | Fast food usually contains a lot of fibre. | F
+TFNG | Portions in restaurants have become bigger. | T
+TFNG | Children eat more fast food than adults. | NG
+TFNG | Healthy food is often more expensive than fast food. | T
+MC | How much energy can one fast-food meal contain? | about a tenth of a day's energy | *more than half of a day's energy | the energy for two days
+MC | When is eating fast food a problem, according to the writer? | always | *when it becomes a habit | only for children
+MC | What did a tax in the United Kingdom do? | It closed fast-food restaurants. | *It made companies put less sugar in drinks. | It made burgers cheaper.
+GAP | Obesity increases the risk of heart disease, diabetes and some kinds of ___ . | cancer
+GAP | In some places, restaurants must show the number of ___ on their menus. | calories
+GAP | When you eat fast food, choose a smaller ___ . | portion
+
+## 14 | Education | Studying abroad
+Every year, millions of young people leave their home country to study at a university abroad. According to UNESCO, there are now more than six million international students in the world. The most popular countries are the United States, the United Kingdom, Canada, Australia and Germany, but countries like Turkey, Korea and Malaysia are also attracting more students.
+
+Why do students go abroad? Many want a degree from a famous university, which can help them find a good job later. Others want to study a subject that is not taught well in their own country. For many, living abroad is also a chance to improve a foreign language, meet people from all over the world and become more independent.
+
+Studying abroad can change a person. Students learn to cook, manage money and solve problems alone. They learn how people in other cultures think and live. Employers often value these skills.
+
+But it is not always easy. The biggest problem for many students is money. Tuition fees and living costs in some countries are very high, although there are scholarships for good students. Some universities do not charge tuition fees at all; in Germany, for example, most public universities are free. Many students also feel homesick and lonely at first. The food, the weather and the way of teaching can be very different. Some students find it hard to speak in class in a foreign language.
+
+Experts give some advice to students who want to go abroad. Start preparing at least a year before. Improve your English and take the necessary tests. Research scholarships and compare universities carefully. And when you arrive, join clubs and talk to local people, not only to students from your own country.
+
+VOCAB:
+abroad = chet elda
+international = xalqaro
+attract = jalb qilmoq
+degree = ilmiy daraja, diplom
+independent = mustaqil
+manage = boshqarmoq, uddalamoq
+culture = madaniyat
+employer = ish beruvchi
+value = qadrlamoq
+skill = ko‘nikma
+tuition fee = o‘qish to‘lovi
+living costs = yashash xarajatlari
+scholarship = grant, stipendiya
+charge = haq olmoq
+homesick = uyini sog‘ingan
+necessary = zarur
+compare = solishtirmoq
+join = qo‘shilmoq
+
+IDEAS:
+Reasons: a famous degree, better jobs, subjects not taught at home, a foreign language, independence.
+Benefits: life skills (cooking, money, problem-solving), understanding other cultures; employers value them.
+Problems: high tuition fees and living costs, homesickness, loneliness, a different way of teaching.
+Advice: prepare a year before, improve English, research scholarships, talk to local people.
+
+Q:
+TFNG | There are more than six million international students in the world. | T
+TFNG | Most international students study in Canada. | NG
+TFNG | Most public universities in Germany do not charge tuition fees. | T
+TFNG | All international students find it easy to speak in class. | F
+MC | Why do employers often like people who studied abroad? | They have more money. | *They have useful skills like solving problems alone. | They speak only English.
+MC | What is the biggest problem for many students? | the food | *money | the exams
+MC | What do experts advise students to do when they arrive? | Talk only to students from home. | *Join clubs and talk to local people. | Stay in their room.
+GAP | Many students feel ___ and lonely at first. | homesick
+GAP | There are ___ for good students. | scholarships
+GAP | Start preparing at least a ___ before. | year
+
+## 15 | Environment | Power from the sun and the wind
+For more than a hundred years, most of the world's electricity has come from burning coal, oil and gas. These fossil fuels are cheap and reliable, but they have a serious problem: when they burn, they produce carbon dioxide, the main gas that is warming our planet. That is why many countries are now turning to renewable energy, especially solar and wind power.
+
+Solar panels turn sunlight directly into electricity. They can be put on the roofs of houses or built in huge solar farms in deserts. Wind turbines use the wind to turn large blades, which drive a generator. Both sources produce almost no pollution while they work, and the sun and the wind will never run out.
+
+The price of solar and wind power has fallen dramatically. In the last ten years, solar electricity has become many times cheaper, and in many places it is now the cheapest way to make new electricity. Countries with a lot of sunshine have a big advantage. Uzbekistan, for example, has more than three hundred sunny days a year in many regions, and the country is building large solar power stations and wind farms.
+
+But renewable energy also has challenges. The sun does not shine at night, and the wind does not always blow. To have electricity all the time, countries need ways to store energy, such as large batteries, and better electricity networks that can move power from one region to another. Solar and wind farms also need a lot of land, and some people do not like how wind turbines look or sound.
+
+Even so, experts agree that the future of electricity is renewable. The question is not whether the world will change, but how fast.
+
+VOCAB:
+fossil fuel = qazilma yoqilg‘i
+reliable = ishonchli
+produce = ishlab chiqarmoq
+warm = isitmoq
+renewable = qayta tiklanadigan
+solar panel = quyosh paneli
+directly = bevosita
+roof = tom
+wind turbine = shamol turbinasi
+blade = parrak
+generator = generator
+run out = tugab qolmoq
+dramatically = keskin
+sunshine = quyosh nuri
+challenge = qiyinchilik
+shine = porlamoq
+blow = esmoq
+store = saqlamoq
+network = tarmoq
+
+IDEAS:
+Problem: fossil fuels produce carbon dioxide, which warms the planet.
+Advantages of renewables: almost no pollution, never run out, now very cheap; sunny countries like Uzbekistan have an advantage.
+Challenges: no sun at night, no wind sometimes, energy storage, networks, land, looks and noise of turbines.
+Opinion: The future of electricity is renewable; the question is how fast.
+
+Q:
+TFNG | Fossil fuels produce carbon dioxide when they burn. | T
+TFNG | Solar electricity has become more expensive in the last ten years. | F
+TFNG | Wind power is cheaper than solar power in Uzbekistan. | NG
+TFNG | Many regions of Uzbekistan have more than three hundred sunny days a year. | T
+MC | How do wind turbines make electricity? | They store sunlight. | *The wind turns blades, which drive a generator. | They burn gas.
+MC | Why do countries need ways to store energy? | Batteries are cheap. | *The sun does not shine at night and the wind does not always blow. | People use less electricity at night.
+MC | What do experts agree about? | Fossil fuels are the future. | *The future of electricity is renewable. | Wind turbines are ugly.
+GAP | Solar panels can be put on the ___ of houses. | roofs
+GAP | The sun and the wind will never ___ . | run out
+GAP | Countries need better electricity ___ to move power between regions. | networks
+
+## 16 | Technology | Social media and teenagers
+Most teenagers today have at least one social media account. They share photos, watch short videos, follow celebrities and chat with friends. Some spend more than three or four hours a day on these apps. Is this good or bad for them?
+
+Social media has real benefits. It helps teenagers stay in touch with friends and family, even when they live far away. Young people who feel different or alone, for example because of an illness or an unusual hobby, can find others like them. Social media can also be a place to learn, to show creative work like drawings or music, and to find out about the world.
+
+However, many doctors and psychologists are worried. Social media apps are designed to keep people scrolling for as long as possible. Notifications, likes and endless feeds make it hard to stop. Heavy use can take time away from sleep, homework, sport and face-to-face friendships.
+
+Another problem is comparison. On social media, people usually post only the best moments of their lives and photos that have been edited to look perfect. Some teenagers compare themselves with these images and start to feel bad about their bodies or their lives. Research suggests that very heavy users, especially girls, are more likely to feel anxious or unhappy, although scientists still argue about how strong this link is.
+
+Some countries are now discussing age limits for social media, and many apps have added tools to limit screen time. Experts suggest some simple rules: turn off notifications, keep the phone out of the bedroom at night, and follow accounts that make you feel good, not bad. Most importantly, remember that what you see online is not the whole story.
+
+VOCAB:
+account = akkaunt, hisob
+share = ulashmoq
+celebrity = mashhur shaxs
+chat = yozishmoq
+benefit = foyda
+stay in touch = aloqada bo‘lmoq
+unusual = g‘ayrioddiy
+creative = ijodiy
+designed = mo‘ljallangan, loyihalangan
+scroll = aylantirmoq (ekranni)
+notification = bildirishnoma
+endless = cheksiz
+feed = lenta (ijtimoiy tarmoqda)
+comparison = solishtirish
+edit = tahrirlamoq
+image = tasvir
+anxious = xavotirli
+link = bog‘liqlik
+limit = chegara; cheklamoq
+
+IDEAS:
+Benefits: staying in touch, finding people like you, creative work, learning.
+Problems: apps designed to keep you scrolling; less sleep, homework and sport; comparison with perfect images; anxiety.
+Solutions: age limits, screen-time tools; turn off notifications, no phone in the bedroom, follow positive accounts.
+Essay question: Should there be an age limit for social media?
+
+Q:
+TFNG | Some teenagers spend more than three or four hours a day on social media. | T
+TFNG | Social media can help lonely teenagers find people like them. | T
+TFNG | All scientists agree that social media makes girls unhappy. | F
+TFNG | Most teenagers turn off their notifications. | NG
+MC | Why is it hard to stop using social media apps? | They are very expensive. | *They are designed to keep people scrolling. | Friends ask you to use them.
+MC | Why do some teenagers feel bad about their lives? | They have no friends online. | *They compare themselves with perfect images. | They do too much sport.
+MC | Which is one of the experts' rules? | Use the phone in bed. | *Keep the phone out of the bedroom at night. | Follow more celebrities.
+GAP | Social media helps teenagers stay in ___ with friends and family. | touch
+GAP | People usually post only the best ___ of their lives. | moments
+GAP | What you see online is not the whole ___ . | story
+
+## 17 | Work | Starting your own business
+Many young people dream of being their own boss. Instead of working for a company, they want to start a business: a café, an online shop, a design studio or an app. In many countries, small businesses are the biggest source of new jobs.
+
+Starting a business has clear attractions. You can work on something you love, make your own decisions and, if things go well, earn much more than in a normal job. Successful entrepreneurs often say that the freedom is the best part.
+
+But the risks are real. Many new businesses close within their first few years. The most common reasons are simple: there are not enough customers, the money runs out, or the owners did not plan well. Running a business also means long hours. In the first years, many owners work evenings and weekends and take very little money for themselves.
+
+So how can you improve your chances? Business advisers usually recommend a few steps. First, test your idea. Before you spend a lot of money, find out if people really want your product. Make a small version and ask potential customers for their opinion. Second, write a business plan. It should show who your customers are, who your competitors are, how much everything will cost and when you will start making a profit. Third, start small and keep your costs low. Many successful companies started at a kitchen table or in a garage.
+
+Finally, do not be afraid of failure. Many famous entrepreneurs failed several times before they succeeded. What matters is to learn from mistakes and try again.
+
+In Uzbekistan, the number of small businesses has grown quickly in recent years, and there are now special programmes that help young people get loans and training to start their own companies.
+
+VOCAB:
+business = biznes
+attraction = jozibali tomon
+successful = muvaffaqiyatli
+entrepreneur = tadbirkor
+owner = egasi
+adviser = maslahatchi
+potential = bo‘lajak, ehtimoliy
+opinion = fikr
+competitor = raqobatchi
+profit = foyda
+version = varianti, nusxa
+failure = muvaffaqiyatsizlik
+succeed = muvaffaqiyatga erishmoq
+matter = ahamiyatga ega bo‘lmoq
+programme = dastur
+loan = kredit, qarz
+training = o‘qitish, trening
+
+IDEAS:
+Advantages: being your own boss, working on what you love, freedom, possibly higher income; small businesses create jobs.
+Risks: many close within a few years — not enough customers, money runs out, poor planning; long hours.
+Advice: test the idea, write a business plan, start small, learn from failure.
+Essay idea: Governments should help young people start businesses with loans and training.
+
+Q:
+TFNG | Small businesses are the biggest source of new jobs in many countries. | T
+TFNG | Most new businesses become successful in their first year. | F
+TFNG | Online shops are more successful than cafés. | NG
+TFNG | Many famous entrepreneurs failed before they succeeded. | T
+MC | What is the first step advisers recommend? | Borrow a lot of money. | *Test your idea. | Open a big office.
+MC | What should a business plan show? | the owner's hobbies | *customers, competitors, costs and when you will make a profit | only the name of the company
+MC | What does the passage say about programmes in Uzbekistan? | *They help young people get loans and training. | They close small businesses. | They are only for big companies.
+GAP | Many owners work evenings and ___ in the first years. | weekends
+GAP | Many successful companies started at a kitchen table or in a ___ . | garage
+GAP | What matters is to learn from ___ and try again. | mistakes
+
+## 18 | Crime | Cyberbullying
+Bullying is not new. For a long time, some children have been hurt, laughed at or left out by others at school. But with smartphones and social media, bullying has moved online. This is called cyberbullying.
+
+Cyberbullying can take many forms: sending cruel messages, posting embarrassing photos or videos, spreading rumours, creating fake accounts in someone's name, or leaving someone out of group chats on purpose. Surveys in many countries show that a large number of teenagers have experienced it at least once.
+
+In some ways, cyberbullying can be worse than bullying at school. It does not stop when the school day ends; it can follow a child home and continue at night. Messages and photos can be shared with hundreds of people in minutes and can stay online for years. Bullies may also hide behind fake names, so the victim does not know who is attacking them.
+
+The effects can be serious. Victims may feel sad, anxious and alone. They may stop wanting to go to school, and their marks often fall. In the worst cases, cyberbullying has been linked to depression and self-harm.
+
+What can be done? Experts give clear advice to victims: do not reply to the bully, take screenshots as evidence, block the person and tell an adult you trust. Most apps allow users to report bullying, and the posts can be removed. Schools should have clear rules about online behaviour and teach students to respect others online as well as offline.
+
+In many countries, serious cyberbullying, such as threats or sharing private photos, is a crime. Bystanders also have a role: if you see someone being bullied online, do not share or like the posts. Support the victim and report what you see.
+
+VOCAB:
+bullying = haqoratlash, tazyiq
+cyberbullying = kiberbulling (internetda tazyiq)
+cruel = shafqatsiz
+embarrassing = uyatli, noqulay
+spread = tarqatmoq
+rumour = mish-mish
+on purpose = ataylab
+survey = so‘rovnoma
+experience = boshdan kechirmoq
+attack = hujum qilmoq
+mark = baho
+depression = depressiya
+self-harm = o‘ziga zarar yetkazish
+screenshot = skrinshot
+evidence = dalil
+block = bloklamoq
+trust = ishonmoq
+respect = hurmat qilmoq
+threat = tahdid
+private = shaxsiy
+bystander = guvoh, chetdan kuzatuvchi
+support = qo‘llab-quvvatlamoq
+
+IDEAS:
+Forms: cruel messages, embarrassing photos, rumours, fake accounts, leaving someone out.
+Why it can be worse: it follows children home, spreads fast, stays online, bullies hide behind fake names.
+Effects: sadness, anxiety, falling marks, depression.
+Solutions: do not reply, take screenshots, block, tell an adult, report; school rules; bystanders should support victims.
+
+Q:
+TFNG | Cyberbullying can continue at night. | T
+TFNG | Messages and photos online disappear after one day. | F
+TFNG | Boys experience more cyberbullying than girls. | NG
+TFNG | Some kinds of cyberbullying are a crime in many countries. | T
+MC | Why do bullies sometimes hide behind fake names? | to be famous | *so the victim does not know who they are | to share more photos
+MC | What should a victim NOT do? | take screenshots | tell an adult | *reply to the bully
+MC | What should bystanders do? | Like the posts. | Share the posts. | *Support the victim and report the bullying.
+GAP | Victims may stop wanting to go to school, and their ___ often fall. | marks
+GAP | Take screenshots as ___ . | evidence
+GAP | Schools should teach students to ___ others online. | respect
+
+## 19 | Health | How vaccines changed the world
+Two hundred years ago, many children did not live to become adults. Diseases like smallpox, measles and polio killed or disabled millions of people every year. Today, these diseases are rare in most countries. One of the main reasons is vaccines.
+
+The story of vaccines began in England in 1796. A doctor called Edward Jenner noticed that women who milked cows and caught a mild disease called cowpox did not get smallpox. He took some material from a cowpox sore and put it into a small cut on a boy's arm. Later, the boy did not get smallpox. This was the first vaccine; the word comes from "vacca", the Latin word for cow.
+
+How do vaccines work? A vaccine contains a weak or dead form of a germ, or just a part of it. It cannot make you seriously ill, but it teaches your immune system to recognise the germ. If the real germ enters your body later, your immune system remembers it and destroys it quickly.
+
+Vaccines have had enormous success. Smallpox, which killed hundreds of millions of people in history, was completely eradicated in 1980. Polio has disappeared from almost every country in the world. Scientists estimate that vaccines save millions of lives every year.
+
+Vaccines also protect people who cannot be vaccinated, such as newborn babies or people with some illnesses. When most people in a community are vaccinated, a disease cannot spread easily. This is called herd immunity.
+
+Like all medicines, vaccines can have side effects, such as a sore arm or a mild fever for a day. Serious side effects are very rare. Doctors around the world agree that the benefits of vaccines are much bigger than the risks.
+
+VOCAB:
+vaccine = vaksina, emlash
+smallpox = chechak
+measles = qizamiq
+polio = poliomiyelit
+disable = nogiron qilmoq
+rare = kam uchraydigan
+mild = yengil
+cowpox = sigir chechagi
+sore = yara; og‘riyotgan
+germ = mikrob
+immune system = immunitet tizimi
+destroy = yo‘q qilmoq
+enormous = ulkan
+eradicate = butunlay yo‘q qilmoq
+newborn = yangi tug‘ilgan
+community = jamiyat, jamoa
+herd immunity = jamoaviy immunitet
+side effect = nojo‘ya ta’sir
+fever = isitma
+
+IDEAS:
+History: Edward Jenner, 1796, cowpox and smallpox — the first vaccine.
+How they work: a weak or dead germ teaches the immune system to recognise the real one.
+Success: smallpox eradicated in 1980; polio almost gone; millions of lives saved every year.
+Herd immunity: when most people are vaccinated, diseases cannot spread; side effects are usually mild.
+
+Q:
+TFNG | Edward Jenner made the first vaccine in England. | T
+TFNG | The word "vaccine" comes from the Latin word for cow. | T
+TFNG | Smallpox still exists in some countries today. | F
+TFNG | Jenner became rich because of his vaccine. | NG
+MC | What did Jenner notice? | Cows caught smallpox. | *Women with cowpox did not get smallpox. | Boys never got smallpox.
+MC | What does a vaccine teach the body? | to make new germs | *to recognise a germ | to sleep more
+MC | What is herd immunity? | Animals giving us diseases. | *When most people are vaccinated, a disease cannot spread easily. | A vaccine for cows.
+GAP | A vaccine contains a weak or dead form of a ___ . | germ
+GAP | Smallpox was completely ___ in 1980. | eradicated
+GAP | Side effects include a sore arm or a mild ___ . | fever
+
+## 20 | Education | Are exams the best way to test students?
+In most countries, students take important exams at the end of school. The results often decide which university they can go to. But are exams the fairest way to measure what students know and can do?
+
+Supporters of exams have strong arguments. Exams are equal for everyone: all students answer the same questions, in the same time, and their papers are marked by people who do not know them. This makes cheating difficult and the results reliable. Exams also motivate students to study and review a whole subject, not just small parts of it. In many countries, a national exam gives students from poor families or small villages the same chance as students from rich city schools.
+
+Critics point out several problems. An exam shows how a student performs on one day, in a few hours. A student who is ill, tired or very nervous on that day may get a result that does not show their real ability. Exams also test some skills better than others. They are good at testing memory, but weaker at testing creativity, teamwork or the ability to do long projects. And when exams are very important, teachers may "teach to the test", focusing only on what will be in the exam.
+
+Some countries use a mix of methods. Students take exams, but they also get marks for coursework, projects and presentations during the year. In Finland, for example, students do not take a national exam until the end of upper secondary school. Teachers assess them during the year instead.
+
+Most experts agree that there is no perfect system. A good system probably uses different kinds of assessment, so that every student has a chance to show what they can do.
+
+VOCAB:
+fair (fairest) = adolatli (eng adolatli)
+measure = o‘lchamoq
+argument = dalil
+cheating = ko‘chirish, aldash
+reliable = ishonchli
+motivate = rag‘batlantirmoq
+review = takrorlamoq
+national = milliy
+village = qishloq
+perform = natija ko‘rsatmoq
+nervous = asabiy, hayajonli
+ability = qobiliyat
+creativity = ijodkorlik
+project = loyiha
+teach to the test = faqat imtihon uchun o‘qitmoq
+coursework = yil davomidagi topshiriqlar
+presentation = taqdimot
+upper secondary school = yuqori sinflar (litsey)
+assess = baholamoq
+assessment = baholash
+
+IDEAS:
+For exams: equal for everyone, hard to cheat, reliable, motivate review, equal chances for poor students.
+Against exams: one day can be unlucky; they test memory more than creativity or teamwork; teachers "teach to the test".
+Alternatives: coursework, projects, presentations; Finland — teachers assess during the year.
+Conclusion: a good system uses different kinds of assessment.
+
+Q:
+TFNG | In exams, all students answer the same questions. | T
+TFNG | Exams are good at testing creativity. | F
+TFNG | Students from poor families usually get lower exam results. | NG
+TFNG | In Finland, there is no national exam until the end of upper secondary school. | T
+MC | Why are exam results reliable? | Students choose their questions. | *Papers are marked by people who do not know the students. | Teachers help students.
+MC | What does "teach to the test" mean? | teaching very well | *focusing only on what will be in the exam | testing teachers
+MC | What do most experts agree on? | Exams should stop. | *There is no perfect system. | Projects are always better.
+GAP | Exams make ___ difficult. | cheating
+GAP | Some countries give marks for coursework, projects and ___ . | presentations
+GAP | A good system uses different kinds of ___ . | assessment
+
+## 21 | Environment | The snow leopard
+High in the mountains of Central Asia lives one of the most beautiful and mysterious animals in the world: the snow leopard. It has thick grey fur with dark spots, a long tail and large paws that work like snowshoes. It lives in the mountains of twelve countries, including Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan, China, Mongolia and Nepal.
+
+Snow leopards are perfectly adapted to cold, rocky places. Their thick fur keeps them warm at temperatures far below zero. Their long tail helps them to balance on narrow rocks and covers their face like a scarf when they sleep. They can jump up to about fifteen metres, which helps them to catch wild sheep and goats on steep mountain slopes.
+
+Snow leopards are very shy and hard to see. Even people who live in the mountains rarely meet one. For this reason, they are sometimes called "ghosts of the mountains". Scientists now study them with camera traps: cameras that take a photo automatically when an animal walks past.
+
+Unfortunately, snow leopards are in danger. Scientists believe there are only a few thousand left in the wild. They are threatened by hunters who sell their fur and bones, by farmers who kill them when they attack sheep, and by climate change, which is making their mountain habitat smaller. When people hunt too many wild sheep and goats, the leopards also lose their food.
+
+Several countries and organisations are working to protect them. In Uzbekistan, snow leopards live in protected areas such as the Ugam-Chatkal National Park. Some projects pay farmers when a leopard kills their animals, so that they do not kill the leopard. Others train local people as rangers. Protecting the snow leopard also protects the whole mountain ecosystem.
+
+VOCAB:
+snow leopard = qor qoploni (ilbirs)
+mysterious = sirli
+fur = mo‘yna, jun
+spot = dog‘
+tail = dum
+paw = panja
+adapted = moslashgan
+rocky = toshloq
+balance = muvozanat saqlamoq
+narrow = tor
+steep = tik
+slope = yonbag‘ir
+shy = uyatchan
+ghost = arvoh
+camera trap = fotoqopqon
+threaten = tahdid solmoq
+hunter = ovchi
+climate change = iqlim o‘zgarishi
+habitat = yashash muhiti
+protected area = qo‘riqlanadigan hudud
+ranger = qo‘riqchi
+ecosystem = ekotizim
+
+IDEAS:
+Facts: lives in the mountains of twelve countries including Uzbekistan; adapted to cold; very shy — "ghost of the mountains".
+Threats: hunters, farmers who kill them, climate change, less food (wild sheep and goats).
+Protection: protected areas (Ugam-Chatkal National Park), paying farmers for lost animals, local rangers, camera traps.
+Essay idea: Protecting one animal can protect a whole ecosystem.
+
+Q:
+TFNG | Snow leopards live in the mountains of Uzbekistan. | T
+TFNG | Snow leopards are easy to see in the wild. | F
+TFNG | Snow leopards can jump up to about fifteen metres. | T
+TFNG | There are more snow leopards in Mongolia than in any other country. | NG
+MC | How does the snow leopard use its tail? | to catch food | *to balance and to cover its face when it sleeps | to dig in the snow
+MC | What is a camera trap? | a trap for catching leopards | *a camera that takes a photo when an animal walks past | a camera used by hunters
+MC | Why do some projects pay farmers? | to buy their land | *so that they do not kill leopards that kill their animals | to feed the leopards
+GAP | The snow leopard's large paws work like ___ . | snowshoes
+GAP | Climate change is making the snow leopard's ___ smaller. | habitat
+GAP | Some projects train local people as ___ . | rangers
+
+## 22 | Technology | Do we still need cash?
+Not long ago, most people paid for everything with coins and banknotes. Today, in many countries, people pay with bank cards, phones and even watches. In some shops, you only need to scan a QR code. Will cash disappear completely?
+
+In some countries, it almost has. In Sweden, for example, only a small minority of payments in shops are made in cash, and some shops, cafés and even banks do not accept it at all. In China, hundreds of millions of people pay for almost everything with apps on their phones. In Uzbekistan too, card and QR payments have grown very fast in recent years.
+
+Digital payments have clear advantages. They are fast and convenient, and you do not need to carry a heavy wallet. You can see all your spending in an app, which helps you control your money. Shops do not need to count cash or worry about robberies. Digital payments also make it harder to hide income from the tax office.
+
+But many people worry about a world without cash. Not everyone has a bank account or a smartphone; older people, poor people and people in villages may find digital payments difficult. When the internet or the electricity stops, card payments can stop too. There are also questions about privacy: every digital payment leaves a record, so banks and companies know a lot about how we live. And with digital money, there is a risk of fraud and hacking.
+
+Because of these worries, some countries have decided to protect cash. They have made laws that say shops must accept it, or banks must keep cash machines open in small towns. Most experts think that, for many years, cash and digital payments will exist side by side.
+
+VOCAB:
+cash = naqd pul
+coin = tanga
+banknote = qog‘oz pul
+scan = skanerlamoq
+QR code = QR-kod
+minority = ozchilik
+accept = qabul qilmoq
+digital = raqamli
+convenient = qulay
+spending = xarajat
+robbery = talonchilik
+income = daromad
+record = yozuv, qayd
+hacking = xakerlik
+cash machine = bankomat
+exist = mavjud bo‘lmoq
+side by side = yonma-yon
+
+IDEAS:
+Trend: Sweden, China and Uzbekistan — fast growth of card, phone and QR payments.
+Advantages: fast, convenient, easy to control spending, no counting cash, fewer robberies, harder to hide income.
+Disadvantages: not everyone has a bank account or smartphone; no internet or electricity; privacy; fraud and hacking.
+Conclusion: cash and digital payments will exist side by side for many years.
+
+Q:
+TFNG | In Sweden, most payments in shops are made in cash. | F
+TFNG | Some banks in Sweden do not accept cash. | T
+TFNG | Card payments have grown fast in Uzbekistan. | T
+TFNG | Digital payments are cheaper for shops than cash. | NG
+MC | Why can digital payments help people control their money? | They give discounts. | *You can see all your spending in an app. | They stop you from buying things.
+MC | Who may find digital payments difficult? | young people in cities | *older people and people in villages | shop owners
+MC | What have some countries done to protect cash? | banned bank cards | *made laws that say shops must accept cash | closed cash machines
+GAP | Shops do not need to worry about ___ . | robberies
+GAP | Every digital payment leaves a ___ . | record
+GAP | Cash and digital payments will exist side by ___ . | side
+
+## 23 | Work | Volunteering
+A volunteer is someone who works without being paid, usually to help other people, animals or the environment. Volunteers clean parks, teach children, help in hospitals, visit old people, plant trees and work in animal shelters. After natural disasters, thousands of volunteers often arrive to help.
+
+Why would anyone work for free? The most common answer is simple: people want to help. But research shows that volunteering also benefits the volunteers themselves. People who volunteer regularly often feel happier and less lonely. They meet new people from different backgrounds and feel part of their community. Some studies even suggest that older people who volunteer stay healthier for longer.
+
+For young people, volunteering has extra advantages. It is a chance to learn skills that are not taught at school, such as organising events, leading a team or talking to strangers. Volunteers can try a field before choosing a career; for example, a student who volunteers in a hospital can find out if medicine is the right job for them. Many universities and employers also look at volunteering when they choose students or workers, because it shows responsibility and interest in other people.
+
+Volunteering is not always easy. It takes time, and some volunteer work, for example with people who are very ill or after disasters, can be emotionally hard. Good organisations train their volunteers and support them.
+
+How can you start? Think about what you care about and what you are good at. Look for local charities, schools, hospitals or environmental groups, or ask at your mahalla. Even a few hours a month can make a real difference to someone's life, and to your own.
+
+VOCAB:
+volunteer = ko‘ngilli
+animal shelter = hayvonlar boshpanasi
+natural disaster = tabiiy ofat
+regularly = muntazam ravishda
+background = kelib chiqish, muhit
+organise = tashkil qilmoq
+event = tadbir
+lead = boshqarmoq
+field = soha
+career = kasb, martaba
+medicine = tibbiyot
+responsibility = mas’uliyat
+emotionally = hissiy jihatdan
+charity = xayriya tashkiloti
+environmental = ekologik
+mahalla = mahalla
+
+IDEAS:
+What volunteers do: clean parks, teach, help in hospitals, visit old people, plant trees, help after disasters.
+Benefits for volunteers: happiness, less loneliness, new people, feeling part of the community, better health.
+For young people: new skills, trying a career, universities and employers value it.
+Advice: start with what you care about; even a few hours a month help.
+
+Q:
+TFNG | Volunteers are not paid for their work. | T
+TFNG | People who volunteer often feel more lonely. | F
+TFNG | Most volunteers are young people. | NG
+TFNG | Universities sometimes look at volunteering when they choose students. | T
+MC | How can volunteering help a student choose a career? | It pays well. | *The student can try a field first. | It replaces university.
+MC | Why can some volunteer work be hard? | It is very boring. | *It can be emotionally hard. | It needs a lot of money.
+MC | According to the writer, how much time do you need to make a difference? | every day | *even a few hours a month | at least a year
+GAP | Thousands of volunteers often arrive after natural ___ . | disasters
+GAP | Volunteering shows ___ and interest in other people. | responsibility
+GAP | Look for local ___ , schools, hospitals or environmental groups. | charities
+
+## 24 | Crime | Why do young people commit crimes?
+In most countries, crime statistics show a clear pattern: people between the ages of about fifteen and twenty-five commit a large share of crimes such as theft, fighting and damaging property. Most of them stop committing crimes as they get older. Why does this happen, and how can societies prevent it?
+
+Researchers point to several reasons. One is the teenage brain. The part of the brain that controls planning and self-control continues to develop until people are in their mid-twenties. Teenagers are therefore more likely to take risks and act without thinking about the consequences, especially when they are with friends.
+
+Friends are another important factor. Young people want to belong to a group, and if their friends steal or fight, they may do the same. Family problems, such as violence at home or parents who do not care where their children are, also increase the risk. So do poverty, leaving school early and having nothing to do. Boredom, as many youth workers say, is a big reason for trouble.
+
+What works to prevent youth crime? Studies show that harsh punishment alone is not very effective; young people who go to prison often commit more crimes later. Programmes that keep young people busy and give them a future work better: sports clubs, music and art projects, mentoring by older people they respect, and help to finish school and find a job.
+
+Early help for families is also important. When schools, social workers and the police work together, they can notice problems early and help a child before it is too late.
+
+Most young people never commit a serious crime. But for those who do, the right support can turn their lives in a better direction.
+
+VOCAB:
+commit = sodir etmoq (jinoyat)
+statistics = statistika
+share = ulush
+theft = o‘g‘irlik
+society = jamiyat
+prevent = oldini olmoq
+develop = rivojlanmoq
+self-control = o‘zini tuta bilish
+therefore = shuning uchun
+consequence = oqibat
+factor = omil
+violence = zo‘ravonlik
+poverty = qashshoqlik
+boredom = zerikish
+youth worker = yoshlar bilan ishlovchi
+harsh = qattiq, shafqatsiz
+punishment = jazo
+effective = samarali
+prison = qamoqxona
+mentoring = murabbiylik, ustozlik
+direction = yo‘nalish
+
+IDEAS:
+Causes: the teenage brain (risk-taking), friends, family problems, poverty, leaving school, boredom.
+What does not work: harsh punishment alone; prison often leads to more crime.
+What works: sports, music and art, mentoring, help with school and jobs, early help for families.
+Opinion: The right support can turn young lives in a better direction.
+
+Q:
+TFNG | Most young people who commit crimes stop as they get older. | T
+TFNG | The part of the brain that controls planning develops fully by the age of fifteen. | F
+TFNG | Girls commit fewer crimes than boys. | NG
+TFNG | Harsh punishment alone is not very effective. | T
+MC | Why are teenagers more likely to take risks? | They have more money. | *The part of the brain for self-control is still developing. | They do not go to school.
+MC | What do many youth workers say is a big reason for trouble? | homework | *boredom | sport
+MC | Which programme works to prevent youth crime? | longer prison sentences | *mentoring by older people they respect | closing sports clubs
+GAP | Teenagers often act without thinking about the ___ . | consequences
+GAP | Poverty and leaving school early increase the ___ . | risk
+GAP | When schools, social workers and the police work together, they can notice problems ___ . | early

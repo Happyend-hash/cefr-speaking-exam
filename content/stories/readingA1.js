@@ -15,6 +15,7 @@ export const READING_A1 = [
   "week": 1,
   "topic": "Health",
   "title": "Why do we need sleep?",
+  "gapWords": 1,
   "text": [
    "Every night, we go to bed and sleep. But why? Scientists say that sleep is very important for the body and the brain.",
    "When we sleep, the body rests and grows. Children grow when they are asleep. The body also repairs itself at night. This is why people who are ill often sleep a lot.",
@@ -312,6 +313,7 @@ export const READING_A1 = [
   "week": 1,
   "topic": "Education",
   "title": "Schools around the world",
+  "gapWords": 1,
   "text": [
    "All children go to school, but schools are not the same in every country.",
    "In Finland, children start school when they are seven years old. That is late, but Finnish students are some of the best in the world. Their school day is short, and they often have a break after every lesson.",
@@ -623,6 +625,7 @@ export const READING_A1 = [
   "week": 1,
   "topic": "Environment",
   "title": "Plastic in the sea",
+  "gapWords": 1,
   "text": [
    "Look around you. How many plastic things can you see? Bottles, bags, pens, toys... Plastic is cheap and useful, but it is a big problem for our seas.",
    "Every year, millions of tonnes of plastic go into the sea. Some of it comes from ships, but most of it comes from the land. People throw bottles and bags on the ground. Then rain and rivers carry them to the sea.",
@@ -935,6 +938,7 @@ export const READING_A1 = [
   "week": 2,
   "topic": "Technology",
   "title": "The first mobile phone",
+  "gapWords": 1,
   "text": [
    "Today, most people have a mobile phone in their pocket. But fifty years ago, there were no mobile phones at all.",
    "The first call from a mobile phone was in New York in 1973. An engineer called Martin Cooper made the call in the street. He called a man from another company. The two companies wanted to make the first mobile phone, and Cooper's company was first.",
@@ -1247,6 +1251,7 @@ export const READING_A1 = [
   "week": 2,
   "topic": "Work",
   "title": "Working at night",
+  "gapWords": 1,
   "text": [
    "Most people work in the day and sleep at night. But some people work at night. Who are they, and why do they do it?",
    "Some jobs are important twenty-four hours a day. People get ill at night too, so doctors and nurses work in hospitals all night. Police officers and firefighters work at night too, because crime and fires can happen at any time.",
@@ -1550,6 +1555,7 @@ export const READING_A1 = [
   "week": 2,
   "topic": "Crime",
   "title": "The police and 102",
+  "gapWords": 1,
   "text": [
    "If you see a crime or an accident in Uzbekistan, what number do you call? The answer is 102. This is the number for the police. For an ambulance, you call 103, and for the fire service, you call 101.",
    "The police have many jobs. They stop crime and catch criminals. They help people after an accident. They also look after the roads and stop drivers who drive too fast.",
@@ -1844,6 +1850,7 @@ export const READING_A1 = [
   "week": 3,
   "topic": "Health",
   "title": "Water and your body",
+  "gapWords": 1,
   "text": [
    "Your body is about sixty percent water. Water is in your blood, your brain and your muscles. Without water, the body cannot work.",
    "People can live for some weeks without food, but only about three days without water. Every day, we lose water when we breathe, when we go to the toilet and when we sweat. So we need to drink water every day.",
@@ -2156,6 +2163,7 @@ export const READING_A1 = [
   "week": 3,
   "topic": "Education",
   "title": "Learning a new language",
+  "gapWords": 1,
   "text": [
    "There are more than seven thousand languages in the world. Some, like Chinese, Spanish and English, have hundreds of millions of speakers. Others have only a few hundred speakers.",
    "English is the language that most people learn. More than one billion people learn or speak it. Why? English is the language of science, the internet, business and travel. With English, you can read more, study abroad and get a better job.",
@@ -2482,6 +2490,7 @@ export const READING_A1 = [
   "week": 3,
   "topic": "Environment",
   "title": "Why we need trees",
+  "gapWords": 1,
   "text": [
    "Trees are very important for life on Earth. Why? Here are some reasons.",
    "First, trees give us oxygen. We need oxygen to breathe. Trees also take a gas called carbon dioxide from the air. Too much carbon dioxide makes the Earth hotter, so trees help to keep our planet cool.",
@@ -2805,6 +2814,7 @@ export const READING_A1 = [
   "week": 4,
   "topic": "Technology",
   "title": "Robots around us",
+  "gapWords": 1,
   "text": [
    "When we hear the word \"robot\", we often think of a metal man from a film. But real robots look very different, and they are all around us.",
    "Many robots work in factories. In a car factory, robots paint cars and put the parts together. They work day and night, they never get tired and they make very few mistakes.",
@@ -3143,6 +3153,7 @@ export const READING_A1 = [
   "week": 4,
   "topic": "Work",
   "title": "Working from home",
+  "gapWords": 1,
   "text": [
    "Twenty years ago, almost everyone went to an office or a factory every day. Today, many people work from home. They use a computer, the internet and video calls.",
    "This change was very fast in 2020. Because of a dangerous illness, many offices closed, and millions of people started to work from home. After the illness, many of them did not want to go back to the office.",
@@ -3462,6 +3473,7 @@ export const READING_A1 = [
   "week": 4,
   "topic": "Crime",
   "title": "Fingerprints",
+  "gapWords": 1,
   "text": [
    "Look at the end of your fingers. Can you see the small lines? These lines make your fingerprints. Every person in the world has different fingerprints. Even twins who look the same have different fingerprints!",
    "Our fingerprints form before we are born, and they do not change during our life. When we touch something, we often leave a fingerprint on it. Most fingerprints are invisible, but special powder can make them visible.",
@@ -3800,6 +3812,7 @@ export const READING_A1 = [
   "week": 5,
   "topic": "Health",
   "title": "Breakfast: the most important meal?",
+  "gapWords": 1,
   "text": [
    "Many people say that breakfast is the most important meal of the day. Is this true?",
    "At night, we do not eat for ten or twelve hours. In the morning, the body needs energy for the new day. Breakfast gives us this energy. The word \"breakfast\" means \"break the fast\", or stop not eating.",
@@ -4111,6 +4124,7 @@ export const READING_A1 = [
   "week": 5,
   "topic": "Education",
   "title": "Libraries: more than books",
+  "gapWords": 1,
   "text": [
    "A library is a place where you can read and borrow books for free. But modern libraries are much more than books.",
    "Libraries are very old. More than two thousand years ago, the Library of Alexandria in Egypt had thousands of books. In those days, people wrote books by hand, so every book was very valuable.",
@@ -4412,6 +4426,7 @@ export const READING_A1 = [
   "week": 5,
   "topic": "Environment",
   "title": "Why bees are important",
+  "gapWords": 1,
   "text": [
    "When people think of bees, they often think of honey. But bees do something much more important than making honey.",
    "Bees fly from flower to flower. They drink a sweet liquid called nectar, and they carry pollen from one flower to another. Plants need this pollen to make fruit and seeds. This is called pollination.",
@@ -4755,6 +4770,7 @@ export const READING_A1 = [
   "week": 6,
   "topic": "Technology",
   "title": "The internet",
+  "gapWords": 1,
   "text": [
    "Today, we use the internet to study, to shop, to watch films and to talk to friends. But how did it start?",
    "In 1969, scientists in the United States connected four computers in four different cities. This small network was the beginning of the internet. At first, only scientists and the army used it.",
@@ -5060,6 +5076,7 @@ export const READING_A1 = [
   "week": 6,
   "topic": "Work",
   "title": "A farmer's day",
+  "gapWords": 1,
   "text": [
    "Every time you eat bread, rice or fruit, you can thank a farmer. Farmers grow the food that we eat every day.",
    "A farmer's day starts very early. In summer, many farmers get up at five o'clock in the morning, before it is hot. They give water to the plants, feed the animals and check the fields. Work on a farm does not stop at weekends. Animals need food every day!",
@@ -5431,6 +5448,7 @@ export const READING_A1 = [
   "week": 6,
   "topic": "Crime",
   "title": "A strong password",
+  "gapWords": 1,
   "text": [
    "What is your password? Do not tell me! A password is like a key. It opens your email, your social media and sometimes your bank account. If a criminal knows your password, he can steal your information or your money.",
    "Many people use very simple passwords. Every year, lists of the most common passwords show the same ones: \"123456\", \"password\" and \"qwerty\". Criminals know these lists. A computer can guess a simple password in less than one second.",
@@ -5769,6 +5787,7 @@ export const READING_A1 = [
   "week": 7,
   "topic": "Health",
   "title": "Walking: the easiest sport",
+  "gapWords": 1,
   "text": [
    "You do not need a ball, a team or special clothes. You do not need to pay. You only need your feet. Walking is the easiest sport in the world, and it is very good for you.",
    "Doctors say that we should walk at least thirty minutes every day. Walking makes the heart and the lungs stronger. It helps people to keep a healthy weight. It is good for the bones too.",
@@ -6128,6 +6147,7 @@ export const READING_A1 = [
   "week": 7,
   "topic": "Education",
   "title": "Is homework a good idea?",
+  "gapWords": 1,
   "text": [
    "Students all over the world do homework. But how much homework is good, and does it really help?",
    "Homework has many good sides. Students practise what they learnt in class, so they remember it better. They learn to work alone and to plan their time. Parents can also see what their children are learning at school.",
@@ -6441,6 +6461,7 @@ export const READING_A1 = [
   "week": 7,
   "topic": "Environment",
   "title": "Every drop counts",
+  "gapWords": 1,
   "text": [
    "Our planet looks blue from space, because most of it is water. But almost all this water is salty sea water. Only about three percent of the water on Earth is fresh water, and most of it is ice. So the water that we can drink is very valuable.",
    "In many countries, there is not enough water. Central Asia, and Uzbekistan too, is a dry place with very little rain. Rivers bring water from the mountains, and farmers use most of this water for their fields.",
@@ -6813,6 +6834,7 @@ export const READING_A1 = [
   "week": 8,
   "topic": "Technology",
   "title": "Video games: good or bad?",
+  "gapWords": 1,
   "text": [
    "Millions of children and adults play video games every day. Some parents think games are a waste of time. But are they really bad?",
    "Scientists say that some games have good sides. Action games can help players think and react quickly. Puzzle games can help with problem-solving. In team games, players learn to work together and to talk to each other. Some games even teach history, languages or maths.",
@@ -7137,6 +7159,7 @@ export const READING_A1 = [
   "week": 8,
   "topic": "Work",
   "title": "Life as a pilot",
+  "gapWords": 1,
   "text": [
    "Many children dream of becoming a pilot. Flying a plane looks exciting. But what is the job really like?",
    "To become a pilot, you need to study for a long time. Pilots go to a flight school for about two years. They study maths, physics, weather and English, because English is the language of the sky all over the world. Then they fly with a teacher for hundreds of hours.",
@@ -7469,6 +7492,7 @@ export const READING_A1 = [
   "week": 8,
   "topic": "Crime",
   "title": "Cameras in the streets",
+  "gapWords": 1,
   "text": [
    "In many cities, there are cameras in the streets, in shops, in buses and in schools. These cameras are called CCTV. Are they a good idea?",
    "Many people say yes. When there are cameras, people often feel safer. Criminals do not like cameras, because the police can see them. When there is a crime, the police can watch the video and find the criminal. Cameras on the roads also catch drivers who drive too fast or go through red lights.",
@@ -7760,6 +7784,7 @@ export const READING_A1 = [
   "week": 9,
   "topic": "Health",
   "title": "Screens and your eyes",
+  "gapWords": 1,
   "text": [
    "Today, many people look at screens for eight hours a day or more: phones, computers, tablets and TVs. What does this do to our eyes?",
    "When we look at a screen, we blink less. Usually, we blink about fifteen times a minute, but in front of a screen, we sometimes blink only half as often. Our eyes become dry and tired. Some people also get headaches.",
@@ -8105,6 +8130,7 @@ export const READING_A1 = [
   "week": 9,
   "topic": "Education",
   "title": "Learning online",
+  "gapWords": 1,
   "text": [
    "Ten years ago, most students learnt only in a classroom. Today, millions of people learn online. They watch video lessons, do tests on their phones and talk to teachers on video calls.",
    "Online learning has many advantages. You can study at home, so you do not need to travel. You can watch a lesson again and again if you do not understand it. You can study at any time, in the morning or late at night. And you can learn from great teachers in other cities and countries.",
@@ -8393,6 +8419,7 @@ export const READING_A1 = [
   "week": 9,
   "topic": "Environment",
   "title": "Recycling: give rubbish a new life",
+  "gapWords": 1,
   "text": [
    "Every person makes rubbish every day: paper, bottles, cans, food and packaging. In big cities, this is thousands of tonnes a day. Where does it all go?",
    "Much of our rubbish goes to landfills. A landfill is a big hole in the ground, full of rubbish. Landfills are ugly and smell bad, and they can make the soil and water dirty.",
@@ -8715,6 +8742,7 @@ export const READING_A1 = [
   "week": 10,
   "topic": "Technology",
   "title": "Electric cars",
+  "gapWords": 1,
   "text": [
    "More and more people today drive electric cars. These cars do not use petrol. They have a big battery, and you charge it from electricity, like a phone.",
    "Here is a surprise: electric cars are not new. The first electric cars were on the roads more than one hundred years ago. But petrol cars were cheaper and could go further, so people stopped buying electric cars. Today, batteries are much better, and electric cars are back.",
@@ -9025,6 +9053,7 @@ export const READING_A1 = [
   "week": 10,
   "topic": "Work",
   "title": "Teenagers and summer jobs",
+  "gapWords": 1,
   "text": [
    "In many countries, teenagers get a job in the summer holidays. They work in cafés, shops, hotels and on farms. In some families, they help in the family business.",
    "Why do they work? Most of them want to earn their own money. They buy clothes, phones or games, or they save money for university. But a summer job gives them much more than money.",
@@ -9327,6 +9356,7 @@ export const READING_A1 = [
   "week": 10,
   "topic": "Crime",
   "title": "Staying safe in the city",
+  "gapWords": 1,
   "text": [
    "Cities are exciting places, but crowded places can be a good place for thieves. Pickpockets are thieves who take things from people's pockets and bags. They often work in busy places: buses, markets, train stations and tourist streets.",
    "Pickpockets work quickly and quietly. Often, one person makes you look the other way, and another person takes your phone or wallet. You do not feel anything until it is too late.",
@@ -9663,6 +9693,7 @@ export const READING_A1 = [
   "week": 11,
   "topic": "Health",
   "title": "Clean hands, healthy body",
+  "gapWords": 1,
   "text": [
    "Every day, our hands touch many things: doors, phones, money, tables and other people's hands. On these things, there are germs. Germs are very small, so we cannot see them, but some of them make us ill.",
    "When we touch our eyes, nose or mouth with dirty hands, germs go into our body. This is how many illnesses, like colds and flu, go from person to person.",
@@ -9995,6 +10026,7 @@ export const READING_A1 = [
   "week": 11,
   "topic": "Education",
   "title": "Reading for fun",
+  "gapWords": 1,
   "text": [
    "Many students read only for school. But people who read for fun get many benefits.",
    "First, reading helps your language. When you read a lot, you learn new words without trying, and you see how good sentences are made. Students who read every day usually write better too.",
@@ -10293,6 +10325,7 @@ export const READING_A1 = [
   "week": 11,
   "topic": "Environment",
   "title": "The Aral Sea",
+  "gapWords": 1,
   "text": [
    "Sixty years ago, the Aral Sea, between Uzbekistan and Kazakhstan, was the fourth biggest lake in the world. There were fishing towns on its coast, and thousands of people worked there.",
    "Two big rivers, the Amu Darya and the Syr Darya, brought water to the sea. But from the 1960s, people took more and more water from these rivers for cotton fields. Less and less water reached the sea, and it started to dry up.",
@@ -10661,6 +10694,7 @@ export const READING_A1 = [
   "week": 12,
   "topic": "Technology",
   "title": "Should children have smartphones?",
+  "gapWords": 1,
   "text": [
    "Today, many children get their first smartphone when they are ten or eleven years old, and some get one much earlier. Is this a good idea? Parents, teachers and doctors do not agree.",
    "Some people say yes. With a phone, children can call their parents at any time, and parents know where their children are. Phones can also help children learn: there are useful apps for languages, maths and reading. And most of their friends have phones, so children want to be part of the group.",
@@ -10971,6 +11005,7 @@ export const READING_A1 = [
   "week": 12,
   "topic": "Work",
   "title": "Jobs of the future",
+  "gapWords": 1,
   "text": [
    "When your grandparents were young, there were no app designers, no YouTubers and no drone pilots. What jobs will there be when you are an adult?",
    "Computers and robots are changing work very fast. Some jobs are disappearing. For example, many shops now have self-service checkouts, so they need fewer cashiers. Machines can also answer phone calls and translate simple texts.",
@@ -11327,6 +11362,7 @@ export const READING_A1 = [
   "week": 12,
   "topic": "Crime",
   "title": "Road safety",
+  "gapWords": 1,
   "text": [
    "Every year, more than one million people die in road accidents around the world. Many of them are young people. But most accidents do not just happen. Usually, someone made a mistake.",
    "The biggest dangers on the road are speed, phones and not wearing a seat belt. When a car goes fast, the driver needs more time and space to stop. A driver who looks at a phone for two or three seconds does not see the road at all. Seat belts save thousands of lives every year, in the front and in the back of the car.",

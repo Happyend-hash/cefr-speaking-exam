@@ -11356,7 +11356,7 @@
     const res = state.storyResult;
     const ans = state.storyAnswers || {};
     const topic = st.topic || '';
-    const minutes = Math.max(1, Math.round((st.length || 180) / 110));
+    const minutes = Math.max(1, Math.round((st.length || 180) / ({ 1: 110, 2: 130, 3: 150 }[st.gapWords] || 120)));
     const tick = i => (res ? (res.correct[i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '');
     const right = i => (res?.answers ? `<small class="st-right">To‘g‘ri javob: <b>${esc(res.answers[i])}</b></small>` : '');
     const state_ = i => (res ? (res.correct[i] ? 'is-ok' : 'is-no') : '');
@@ -11366,7 +11366,9 @@
     const HEAD = {
       tfng: ['Do the following statements agree with the information in the passage?', 'Matnga ko‘ra: TRUE — to‘g‘ri, FALSE — noto‘g‘ri, NOT GIVEN — matnda aytilmagan.'],
       mc: ['Choose the correct answer, A, B or C.', 'To‘g‘ri javobni tanlang.'],
-      gap: ['Complete the sentences. Write ONE WORD AND/OR A NUMBER from the passage.', 'Matndan bitta so‘z yoki raqam yozing.']
+      gap: st.gapWords >= 3 ? ['Complete the sentences. Write NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage.', 'Matndan ko‘pi bilan uch so‘z yoki raqam yozing.']
+        : st.gapWords === 2 ? ['Complete the sentences. Write NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage.', 'Matndan ko‘pi bilan ikki so‘z yoki raqam yozing.']
+          : ['Complete the sentences. Write ONE WORD AND/OR A NUMBER from the passage.', 'Matndan bitta so‘z yoki raqam yozing.']
     };
     const body = g => g.qs.map(q => {
       if (q.type === 'tfng') {

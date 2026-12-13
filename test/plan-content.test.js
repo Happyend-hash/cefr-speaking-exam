@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { setPlanContent, mergeContent, nextNumber } from '../services/PlanContent.js';
 import { storiesOf, videosOf, videoItems, progress } from '../services/StudyPlan.js';
 import { VIDEOS_A2 } from '../content/videos/videosA2.js';
-import { STORIES_A2 } from '../content/stories/storiesA2.js';
+import { READING_A2 } from '../content/stories/readingA2.js';
 import { youtubeId, cleanItem } from '../routes/studyPlanAdmin.js';
 
 const q5 = Array.from({ length: 5 }, (_, i) => ({ q: `Q${i + 1}?`, options: ['yes', 'no', 'maybe'], answer: i % 3 }));
@@ -16,7 +16,7 @@ const newVideo = { title: 'New one', youtube: 'abcdefghijk', questions: q5 };
 test('with no changes the written lists are used as they are', () => {
   setPlanContent([]);
   assert.equal(videosOf('A2'), VIDEOS_A2);
-  assert.equal(storiesOf('A2'), STORIES_A2);
+  assert.equal(storiesOf('A2'), READING_A2);   // A2 reading: the IELTS-style passages since 2026-12-13
 });
 
 test('removing hides the item and the weeks close up; adding goes at the end with a new number', () => {

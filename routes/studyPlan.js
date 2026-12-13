@@ -114,7 +114,7 @@ router.get('/story/:n', async (req, res, next) => {
       data: {
         n: story.n, title: story.title, week: story.week, text: story.text, words: story.words,
         // IELTS-style passages (2026-12-13): topic, highlighted topic words, a meaning for every word, the idea bank.
-        topic: story.topic || '', marks: story.marks || [], gloss: story.gloss || null, ideas: story.ideas || [], length: story.length || null,
+        topic: story.topic || '', marks: story.marks || [], gloss: story.gloss || null, ideas: story.ideas || [], length: story.length || null, gapWords: story.gapWords || 1,
         best: item.best, attempts: item.attempts.length, passed: item.passed, pass: READING_PASS,
         questions: story.questions.map((q, i) => (q.type === 'mc'
           ? { i, type: 'mc', q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) }

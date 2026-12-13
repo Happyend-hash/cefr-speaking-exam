@@ -14,7 +14,9 @@ import json, re, subprocess, sys, glob, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'tools', 'reading', 'src')
-LEN = {'A1': (140, 220), 'A2': (240, 360), 'B1': (390, 560)}
+LEN = {'A1': (140, 220), 'A2': (240, 360), 'B1': (390, 560), 'B2': (520, 740)}
+# Sentence completion: how many words an answer may have (IELTS: ONE WORD / NO MORE THAN TWO WORDS…).
+GAP_WORDS = {'A1': 1, 'A2': 2, 'B1': 2, 'B2': 3}
 QMIX = {'tfng': 'TFNG', 'mc': 'MC', 'gap': 'GAP'}
 
 def clean_uz(s):
@@ -172,7 +174,10 @@ def build(level, report=False):
                 if name == 'packs': from_packs.setdefault(w, hit)
             else: missing.append(w)
         if missing: problems.append(f"{level} {p['n']} no meaning: {', '.join(missing)}")
-        out.append({'n': p['n'], 'week': (p['n'] + 2) // 3, 'topic': p['topic'], 'title': p['title'], 'text': p['paras'],
+        for q in p['q']:
+            if q['type'] == 'gap' and any(len(a.split()) > GAP_WORDS[level] for a in q['answer'].split('|')):
+                problems.append(f"{level} {p['n']}: gap answer '{q['answer']}' has more than {GAP_WORDS[level]} word(s)")
+        out.append({'n': p['n'], 'week': (p['n'] + 2) // 3, 'topic': p['topic'], 'title': p['title'], 'gapWords': GAP_WORDS[level], 'text': p['paras'],
                     'words': vocab, 'marks': sorted(marks, key=lambda m: -len(m['f'])), 'ideas': p['ideas'], 'gloss': gloss, 'questions': p['q'],
                     'length': len(words)})
         if report:

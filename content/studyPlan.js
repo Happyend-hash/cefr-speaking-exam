@@ -59,7 +59,7 @@ export const STUDY_PLAN = {
     vocab: ['essential-2', 'master-vocabulary-1', 'master-vocabulary-2'],
     grammar: { coming: 'Grammarway 2 — video darslar va testlar' },
     listening: { marks: 'Listen and Write A2', videos: 'A2' },   // content/videos/videosA2.js — Teen Drama English, 3 a week
-    reading: { stories: 'A2' },          // content/stories/storiesA2.js — 36 stories, 3 a week
+    reading: { stories: 'A2-ielts' },    // content/stories/readingA2.js — 36 IELTS Passage 1 style passages, 3 a week (2026-12-13; was storiesA2.js)
     writing: { marks: 'Translate & Write A2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.1 — 100 ta savol' }
   },

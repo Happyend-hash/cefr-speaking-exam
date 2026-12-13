@@ -1,0 +1,581 @@
+# Reading A2 (IELTS Passage 1 style, 2026-12-13). Passages 1–12. Format: see A1-1.txt.
+# A2: 250–350 words; completion answers NO MORE THAN TWO WORDS AND/OR A NUMBER.
+
+## 1 | Health | Sugar: sweet but dangerous
+Sugar makes food taste good, and our brains love it. When we eat something sweet, the brain releases a chemical that makes us feel happy for a short time. This is one reason why it is so hard to stop eating chocolate or biscuits once we have started.
+
+The problem is that most people today eat far too much sugar. The World Health Organization recommends that adults and children should get less than ten percent of their daily energy from added sugar. For an adult, that is about twelve teaspoons a day, and the WHO says that half of that amount is even better. But many people eat much more without knowing it.
+
+Where does all this sugar come from? Some of it is easy to see: sweets, cakes and ice cream. But a lot of sugar is hidden. One can of cola contains about seven to ten teaspoons. There is also sugar in ketchup, breakfast cereals, fruit yoghurts and even bread. Fruit juice from a shop can contain as much sugar as a fizzy drink.
+
+Too much sugar is bad for our health in several ways. It damages our teeth. It can lead to weight gain, and people who are very overweight have a higher risk of diabetes and heart disease. Some studies also show that a lot of sugar can affect our mood and energy: we feel tired after the short "sugar high".
+
+The good news is that small changes help. Drink water instead of sweet drinks. Read the labels on food packets. Eat whole fruit instead of juice, because the fibre in fruit makes the sugar enter the blood more slowly. After two or three weeks with less sugar, most people find that they want sweet things less.
+
+VOCAB:
+release = ajratib chiqarmoq
+recommend = tavsiya qilmoq
+daily = kundalik
+added sugar = qo‘shilgan shakar
+teaspoon = choy qoshiq
+hidden = yashirin
+contain = tarkibida bo‘lmoq
+damage = zarar yetkazmoq
+weight gain = vazn ortishi
+overweight = ortiqcha vaznli
+risk = xavf
+diabetes = qandli diabet
+mood = kayfiyat
+label = yorliq, etiketka
+fibre = kletchatka (tola)
+
+IDEAS:
+Problem: Most people eat far too much sugar, much of it hidden (cola, ketchup, cereals, juice).
+Effects: bad teeth, weight gain, a higher risk of diabetes and heart disease, tiredness after the "sugar high".
+Solutions: water instead of sweet drinks, read labels, eat whole fruit; after two or three weeks people want less sugar.
+Essay idea: Governments should put a special tax on sugary drinks.
+
+Q:
+TFNG | Eating something sweet can make us feel happy for a short time. | T
+TFNG | The WHO says adults should eat at least ten percent of their energy as sugar. | F
+TFNG | Most people know exactly how much sugar they eat. | F
+TFNG | Shop fruit juice is more expensive than fizzy drinks. | NG
+MC | How much sugar is there in one can of cola? | one or two teaspoons | *seven to ten teaspoons | twelve teaspoons
+MC | Why is whole fruit better than juice? | It is cheaper. | *Its fibre makes sugar enter the blood more slowly. | It has no sugar.
+MC | What happens after two or three weeks with less sugar? | People feel tired. | People gain weight. | *Most people want sweet things less.
+GAP | A lot of the sugar we eat is ___ , for example in bread and ketchup. | hidden
+GAP | Very overweight people have a higher risk of diabetes and ___ . | heart disease
+GAP | Read the ___ on food packets. | labels
+
+## 2 | Education | Learning at home
+Most children go to school, but in some countries, a growing number of families choose a different way: homeschooling. In homeschooling, children learn at home, usually with their parents as teachers. In the United States, for example, millions of children are homeschooled.
+
+Why do parents choose homeschooling? Some families live far from a good school. Others travel a lot because of their jobs. Some parents feel that their child is not happy at school, perhaps because of bullying, or because the lessons are too fast or too slow. At home, a child can learn at their own speed, and the lessons can follow the child's interests. A child who loves science can spend more time on experiments.
+
+Homeschooling also has disadvantages. The biggest one, many experts say, is social. At school, children spend every day with others of the same age. They learn to make friends, solve arguments and work in teams. Homeschooled children need to find these chances in other places, such as sports clubs, music groups or meetings with other homeschooling families.
+
+Homeschooling is also hard work for the parents. One parent often has to stay at home and cannot work full-time. Parents also need to know a lot about many subjects, or pay for extra teachers, especially for older children studying physics or foreign languages.
+
+The rules are different in every country. In some countries, homeschooling is completely legal and common. In others, such as Germany, children must normally go to school, and homeschooling is allowed only in special cases. In many countries, homeschooled children must take tests to show that they are learning enough.
+
+VOCAB:
+homeschooling = uyda ta’lim olish
+growing = o‘sib borayotgan
+speed = sur’at, tezlik
+interest = qiziqish
+experiment = tajriba
+social = ijtimoiy
+argument = tortishuv, janjal
+chance = imkoniyat
+full-time = to‘liq stavkada
+subject = fan (maktab fani)
+foreign = chet, xorijiy
+legal = qonuniy
+allowed = ruxsat berilgan
+
+IDEAS:
+Reasons for homeschooling: distance from a good school, travel, bullying, lessons too fast or too slow.
+Advantages: learning at one's own speed; lessons follow the child's interests.
+Disadvantages: fewer chances to make friends and work in teams; hard work for parents; a parent cannot work full-time.
+Essay idea: School is better than homeschooling because children learn social skills.
+
+Q:
+TFNG | Millions of children in the United States are homeschooled. | T
+TFNG | All homeschooled children are taught by professional teachers. | F
+TFNG | Homeschooled children get better exam results than other children. | NG
+TFNG | In Germany, homeschooling is normally not allowed. | T
+MC | According to the passage, what is one advantage of homeschooling? | Children make more friends. | *Children can learn at their own speed. | Parents can work full-time.
+MC | What do experts say is the biggest disadvantage? | the cost | *the social side | the long lessons
+MC | What do homeschooled children have to do in many countries? | go to school once a week | *take tests | learn a foreign language
+GAP | A child who loves science can spend more time on ___ . | experiments
+GAP | Parents may need to pay for ___ for older children. | extra teachers
+GAP | In some countries, homeschooling is completely legal and ___ . | common
+
+## 3 | Environment | The real cost of cheap clothes
+Clothes have never been so cheap. Today, you can buy a T-shirt for the price of a sandwich, and many shops have new designs every few weeks. This is called "fast fashion". But cheap clothes have a high cost for the environment.
+
+First, making clothes uses huge amounts of water. Growing the cotton for just one T-shirt can need about 2,700 litres of water. That is enough drinking water for one person for more than two years. In dry regions, cotton farms take water that rivers, lakes and people need.
+
+Second, factories use chemicals to colour the material. In some countries, these chemicals go into rivers, and the water becomes dangerous for fish and for the people who live nearby.
+
+Third, many clothes today are made of polyester, which is a kind of plastic. When we wash them, tiny pieces of plastic, called microfibres, go into the water and finally into the sea.
+
+The biggest problem may be waste. Because clothes are cheap, people buy more and wear them less. Many clothes are worn only a few times before they are thrown away. Only a very small part of old clothes is recycled into new clothes. Most of it ends up in landfills or is burned.
+
+So what can we do? Buy fewer clothes, but better ones that last longer. Look after your clothes: wash them at lower temperatures and repair them. Buy second-hand clothes, or swap clothes with friends. And when you do not need something any more, give it to someone who does. The most sustainable T-shirt is the one that is already in your wardrobe.
+
+VOCAB:
+fast fashion = tez moda (arzon, tez almashadigan kiyimlar)
+environment = atrof-muhit
+huge = ulkan
+region = mintaqa
+colour = bo‘yamoq
+nearby = yaqinida
+polyester = poliester
+microfibre = mikrotola
+waste = chiqindi; isrof
+thrown away = tashlab yuborilgan
+burn = yoqmoq
+last = uzoq xizmat qilmoq
+temperature = harorat
+second-hand = ishlatilgan, ikkinchi qo‘l
+swap = almashtirmoq
+sustainable = barqaror, tabiatga zarar yetkazmaydigan
+wardrobe = shkaf (kiyim)
+
+IDEAS:
+Problems of fast fashion: huge amounts of water (about 2,700 litres for one T-shirt), chemicals in rivers, plastic microfibres, waste in landfills.
+Cause: cheap clothes, so people buy more and wear them less.
+Solutions: buy fewer but better clothes; repair; second-hand; swap; give away.
+Essay idea: Fashion companies, not only customers, are responsible for the waste they create.
+
+Q:
+TFNG | Some shops have new designs every few weeks. | T
+TFNG | Growing cotton for one T-shirt needs about 270 litres of water. | F
+TFNG | Polyester is a kind of plastic. | T
+TFNG | Most old clothes are recycled into new clothes. | F
+MC | Why is cotton farming a problem in dry regions? | It needs many workers. | *It takes water that rivers, lakes and people need. | It uses polyester.
+MC | What are microfibres? | small pieces of cotton | *tiny pieces of plastic from clothes | a kind of chemical colour
+MC | According to the writer, what is the most sustainable T-shirt? | a cheap one | a second-hand one | *the one you already have
+GAP | Making clothes uses huge amounts of ___ . | water
+GAP | Most old clothes end up in ___ or are burned. | landfills
+GAP | Wash clothes at lower ___ and repair them. | temperatures
+
+## 4 | Technology | How does GPS know where you are?
+When you open a map on your phone, a small blue dot shows exactly where you are. How does your phone know? The answer is GPS, the Global Positioning System.
+
+GPS uses satellites that move around the Earth about twenty thousand kilometres above us. There are around thirty of them, and they are arranged so that, from almost any place on Earth, at least four are always in the sky above you. Each satellite has a very exact clock and sends signals all the time. The signal says what time it is and where the satellite is.
+
+Your phone receives these signals. Because the signals travel at the speed of light, they take a tiny amount of time to arrive. The phone measures this time and calculates how far away each satellite is. When it knows the distance to four satellites, it can calculate its own position. This usually takes a few seconds, and the result is normally correct to within a few metres.
+
+GPS was built by the United States military, and the first satellite went into space in 1978. Today, anyone can use it for free. Other countries and regions have similar systems: Russia has GLONASS, Europe has Galileo and China has BeiDou. Most modern phones use several of these systems together.
+
+GPS is used for much more than maps. Taxi apps use it to find the nearest car. Farmers use it to drive tractors in straight lines. Scientists use it to measure how mountains move. It even helps banks, because their computers use the very exact time from the satellites.
+
+But GPS has limits. It works badly inside buildings, in tunnels and between very tall buildings, because the signals cannot get through walls easily.
+
+VOCAB:
+satellite = sun’iy yo‘ldosh
+global = global, jahon
+arrange = joylashtirmoq
+exact = aniq
+signal = signal
+receive = qabul qilmoq
+speed of light = yorug‘lik tezligi
+measure = o‘lchamoq
+calculate = hisoblamoq
+position = joylashuv
+military = harbiy
+similar = o‘xshash
+nearest = eng yaqin
+straight = to‘g‘ri, tekis
+tunnel = tunnel
+
+IDEAS:
+How it works: about thirty satellites with exact clocks send signals; the phone measures the time and calculates distances to four satellites.
+Uses: maps, taxi apps, farming, science, banks.
+Limits: works badly inside buildings, in tunnels and between tall buildings.
+Essay idea: Modern life depends on technology that most people do not understand.
+
+Q:
+TFNG | GPS satellites are about twenty thousand kilometres above the Earth. | T
+TFNG | A phone needs signals from only one satellite to find its position. | F
+TFNG | GLONASS is more exact than GPS. | NG
+TFNG | People have to pay to use GPS today. | F
+MC | What does each GPS signal say? | the weather and the time | *the time and where the satellite is | the distance to the phone
+MC | Who built GPS? | a group of scientists from Europe | *the United States military | a taxi company
+MC | Why does GPS work badly in tunnels? | The phone is too slow. | *The signals cannot get through walls easily. | There are no satellites there.
+GAP | Each satellite has a very ___ clock. | exact
+GAP | The first GPS satellite went into space in ___ . | 1978
+GAP | Farmers use GPS to drive tractors in ___ lines. | straight
+
+## 5 | Work | A four-day working week
+For about a hundred years, a normal working week in many countries has been five days long. Now some companies are trying something new: the four-day week. Workers work four days instead of five, but they get the same salary.
+
+The most famous experiment took place in the United Kingdom in 2022. About sixty companies, with nearly three thousand workers, tried the four-day week for six months. At the end, most of the companies decided to continue. Workers said they felt less stressed and tired, and they slept better. Many companies said that their workers did as much work as before, or even more, and fewer people left their jobs.
+
+How is this possible? Supporters say that people work better when they are not tired. With only four days, they waste less time in long meetings and concentrate more on important tasks. A three-day weekend also gives people time for family, hobbies and sport, so they come back to work with more energy.
+
+However, the four-day week does not suit every job. In hospitals, schools, shops and factories, someone must be there every day. These places would need more workers, and that costs money. Some workers in the experiment also said that their four days were very busy and stressful, because they had to do five days of work in less time.
+
+Critics also say that the results came from companies that chose to take part. These companies were probably already interested in new ideas, so we cannot be sure that the four-day week would work everywhere.
+
+Still, interest is growing. Several countries and big companies are now running their own experiments.
+
+VOCAB:
+working week = ish haftasi
+salary = maosh
+experiment = tajriba, sinov
+take place (took place) = bo‘lib o‘tmoq
+continue = davom ettirmoq
+supporter = tarafdor
+meeting = yig‘ilish
+task = vazifa
+weekend = dam olish kunlari
+hobby = sevimli mashg‘ulot
+suit = mos kelmoq
+stressful = asabiy, og‘ir
+critic = tanqidchi
+take part = qatnashmoq
+interest = qiziqish
+
+IDEAS:
+For: less stress and tiredness, better sleep, the same or more work, fewer people leave; more time for family and hobbies.
+Against: not possible in hospitals, schools, shops and factories without more workers; four busy, stressful days.
+Doubt: the companies chose to take part, so the results may not work everywhere.
+Essay question: Should a four-day working week become normal?
+
+Q:
+TFNG | In the four-day week, workers get less money. | F
+TFNG | The UK experiment lasted six months. | T
+TFNG | All the companies in the experiment were small. | NG
+TFNG | Most companies in the UK experiment decided to continue. | T
+MC | Why do supporters say the four-day week works? | Workers earn more money. | *People work better when they are not tired. | Meetings are longer.
+MC | Which problem do some workers mention? | They feel lonely. | *Their four days are very busy. | They lose their weekend.
+MC | What do critics say about the results? | They are false. | *The companies chose to take part, so the results may not work everywhere. | The experiment was too long.
+GAP | About sixty companies, with nearly three ___ workers, took part. | thousand
+GAP | With only four days, people waste less time in long ___ . | meetings
+GAP | Schools and shops would need more workers, and that costs ___ . | money
+
+## 6 | Crime | Online shopping scams
+Online shopping is quick and easy, and you can buy almost anything from your sofa. Unfortunately, criminals love online shopping too. Every year, millions of people lose money to online shopping scams.
+
+One common scam is the fake shop. Criminals build a website that looks like a real shop, with nice photos and low prices. You choose a product, pay and wait, but the product never arrives. After a few weeks, the website disappears. Another common trick is the fake seller on a marketplace or social media. The seller asks you to pay by bank transfer "because it is faster", and then stops answering.
+
+How can you recognise a scam? The first warning sign is a price that is too good to be true. A new phone that normally costs one thousand dollars will not cost two hundred. Second, look carefully at the website address. Criminals often use names that are similar to famous brands, with one letter changed. Third, search for reviews of the shop on other websites. If you cannot find any, or the reviews are all very bad, be careful. Fourth, be careful if the seller wants you to pay quickly, by bank transfer or with a gift card.
+
+There are also good habits. Use a bank card or a safe payment system, because banks can sometimes return your money. Never send photos of your card or your passport. Never give a code from an SMS to another person, even if they say they work for a bank.
+
+If you think you are a victim of a scam, act quickly. Call your bank immediately, stop your card and report the crime to the police. Then warn your friends, so that they do not become the next victims.
+
+VOCAB:
+scam = firibgarlik
+unfortunately = afsuski
+fake = soxta
+product = mahsulot
+trick = hiyla
+seller = sotuvchi
+marketplace = savdo maydonchasi
+bank transfer = bank o‘tkazmasi
+warning sign = ogohlantiruvchi belgi
+brand = brend
+review = sharh, fikr
+gift card = sovg‘a kartasi
+habit = odat
+payment = to‘lov
+immediately = darhol
+report = xabar bermoq
+
+IDEAS:
+Common scams: fake shops, fake sellers who ask for bank transfers.
+Warning signs: prices too good to be true, website names similar to famous brands, no reviews, pressure to pay quickly.
+Good habits: pay by card or a safe system; never share card photos, passports or SMS codes.
+If it happens: call the bank, stop the card, report to the police, warn friends.
+
+Q:
+TFNG | Every year, millions of people lose money to online shopping scams. | T
+TFNG | Fake shops usually send cheap products instead of good ones. | F
+TFNG | Most scams happen on social media. | NG
+TFNG | Banks can sometimes return money to people who paid by card. | T
+MC | What do fake sellers often ask buyers to do? | pay by card | *pay by bank transfer | meet in person
+MC | What is the first warning sign of a scam? | a long website address | *a price that is too good to be true | too many photos
+MC | What should you do first if you are a victim? | Write a review. | Wait for the product. | *Call your bank immediately.
+GAP | After a few weeks, the fake website ___ . | disappears
+GAP | Search for ___ of the shop on other websites. | reviews
+GAP | Never give a code from an ___ to another person. | SMS
+
+## 7 | Health | Exam stress
+Many students feel stressed before exams. Their heart beats faster, they cannot sleep well and they worry that they will forget everything. A little stress is normal and can even be useful, because it gives us energy and helps us to focus. But too much stress makes it harder to learn and to remember.
+
+Psychologists who study learning have found several ways to reduce exam stress. The first is to plan. Students who start revising early, a little every day, feel much calmer than students who try to learn everything the night before. A simple timetable on paper can help: which subject, on which day, for how long.
+
+The second is to study actively. Reading your notes again and again feels useful, but research shows that testing yourself is much better. Close the book and try to write down what you remember, or ask a friend to ask you questions. This is called "active recall", and it helps information stay in the memory.
+
+The third is to look after your body. Sleep is very important, because the brain stores new information while we sleep. Staying up all night before an exam usually makes results worse, not better. Short breaks, a walk outside and regular meals also help the brain to work well.
+
+Finally, it helps to talk. Many students feel better when they share their worries with a friend, a parent or a teacher. If stress becomes very strong and lasts for a long time, it is a good idea to talk to a school psychologist or a doctor.
+
+Remember: an exam shows what you know on one day. It does not show who you are or what you can become.
+
+VOCAB:
+stressed = stressda, asabiylashgan
+worry = xavotirlanmoq
+focus = diqqat qaratmoq
+psychologist = psixolog
+reduce = kamaytirmoq
+revise = takrorlamoq (imtihonga)
+calm (calmer) = xotirjam(roq)
+timetable = jadval
+actively = faol tarzda
+research = tadqiqot
+active recall = faol eslash
+memory = xotira
+store = saqlamoq
+regular = muntazam
+share = bo‘lishmoq
+
+IDEAS:
+Problem: too much exam stress makes it harder to learn and remember.
+Solutions: plan and revise early; test yourself (active recall); sleep, breaks and regular meals; talk to someone.
+Important fact: the brain stores new information while we sleep, so staying up all night makes results worse.
+Opinion: An exam shows what you know on one day, not who you are.
+
+Q:
+TFNG | A little stress before an exam can be useful. | T
+TFNG | Students who learn everything the night before feel calmer. | F
+TFNG | Most students use active recall. | NG
+TFNG | Staying up all night before an exam usually makes results worse. | T
+MC | What is "active recall"? | reading your notes many times | *testing yourself on what you remember | studying with music
+MC | Why is sleep important before an exam? | *The brain stores new information while we sleep. | It makes the exam shorter. | It stops students from eating.
+MC | When should a student talk to a school psychologist? | before every exam | *when stress is very strong and lasts a long time | after a bad result
+GAP | A simple ___ on paper can help you plan. | timetable
+GAP | Testing yourself helps information stay in the ___ . | memory
+GAP | Short breaks, a walk outside and regular ___ also help the brain. | meals
+
+## 8 | Education | School uniforms: yes or no?
+In many countries, including the United Kingdom, Japan and Uzbekistan, students wear a school uniform. In others, like the United States or Germany, most students can wear what they like. Which system is better? People have argued about this for years.
+
+Supporters of uniforms give several reasons. First, they say uniforms make everyone equal. When all students wear the same clothes, nobody can see who is rich and who is poor, and there is less bullying about clothes. Second, uniforms save time and stress in the morning, because students do not need to choose what to wear. Third, uniforms can create a feeling of belonging. Students feel part of their school, and visitors can see immediately who belongs there.
+
+Opponents disagree. They say that children should learn to express themselves, and clothes are one way to do it. A uniform, they say, hides who the students really are. Some uniforms are also expensive, and parents must buy new ones every year as children grow. Others point out that uniforms are not always comfortable, especially in hot weather.
+
+What does research say? The answer is not clear. Some studies have found that uniforms improve behaviour and attendance a little, while others have found no real difference in school results. Most experts agree that a uniform alone cannot make a school good. Good teachers, interesting lessons and a friendly atmosphere are much more important.
+
+Many schools now choose a middle way. Students wear a simple, cheap uniform, such as a polo shirt in the school colour, but they can choose their own shoes, bags or jackets.
+
+VOCAB:
+uniform = forma
+including = jumladan
+argue = bahslashmoq
+equal = teng
+poor = kambag‘al
+create = yaratmoq
+belonging = biror joyga mansublik hissi
+visitor = mehmon, tashrif buyuruvchi
+opponent = qarshi tomon, raqib
+express themselves = o‘zini ifoda etmoq
+comfortable = qulay
+improve = yaxshilamoq
+behaviour = xulq-atvor
+attendance = davomat
+atmosphere = muhit
+middle way = o‘rta yo‘l
+
+IDEAS:
+For uniforms: equality (no difference between rich and poor), less bullying, less stress in the morning, a feeling of belonging.
+Against uniforms: no chance to express yourself, cost, not comfortable in hot weather.
+Research: small or no effect; good teachers and a friendly atmosphere matter more.
+Compromise: a simple, cheap uniform with free choice of shoes, bags or jackets.
+
+Q:
+TFNG | Students in Uzbekistan wear a school uniform. | T
+TFNG | Supporters say uniforms make it easier to see who is rich. | F
+TFNG | Uniforms are more expensive in Japan than in the United Kingdom. | NG
+TFNG | Research clearly shows that uniforms improve school results. | F
+MC | Why do supporters say uniforms save time? | Students go to bed earlier. | *Students do not need to choose what to wear. | Uniforms are easy to wash.
+MC | What do opponents say about uniforms? | They are too cheap. | *They hide who the students really are. | They make students equal.
+MC | What do most experts agree on? | Uniforms are the most important thing. | *A uniform alone cannot make a school good. | Uniforms should be banned.
+GAP | Uniforms can create a feeling of ___ . | belonging
+GAP | Some studies found that uniforms improve behaviour and ___ a little. | attendance
+GAP | Students wear a simple uniform, such as a ___ in the school colour. | polo shirt
+
+## 9 | Environment | The air we breathe
+Every day, an adult breathes about eleven thousand litres of air. But in many cities, this air is not clean. According to the World Health Organization, almost everyone in the world breathes air that is more polluted than the WHO's guidelines recommend.
+
+What makes air dirty? In cities, the biggest causes are cars, factories and heating. Car engines produce gases and very small particles. Factories and power stations that burn coal add more. In winter, when people heat their homes with coal or wood, the air can become grey and heavy. Dust from building sites and dry land also adds to the problem.
+
+The smallest particles are the most dangerous. They are so tiny that they go deep into our lungs and even into our blood. Air pollution can cause coughing and asthma, and over many years it increases the risk of heart disease, lung disease and strokes. Children and old people are especially at risk. The WHO estimates that air pollution causes millions of early deaths every year.
+
+Many cities are trying to clean their air. Some have created zones where old, dirty cars cannot drive. Others have improved public transport, built cycle lanes and planted trees, because trees catch some of the dust. Some countries are closing coal power stations and building solar and wind farms instead.
+
+Individuals can help too. Walking, cycling or using public transport instead of driving makes a difference. People can also protect themselves. On days when pollution is high, it is better to do sport indoors, keep windows closed and, for people with breathing problems, wear a mask outdoors. Many phone apps now show the air quality in real time.
+
+VOCAB:
+breathe = nafas olmoq
+polluted = ifloslangan
+guideline = yo‘riqnoma, me’yor
+cause = sabab; sabab bo‘lmoq
+heating = isitish
+engine = dvigatel
+particle = zarra
+power station = elektr stansiyasi
+cough = yo‘tal
+asthma = astma
+stroke = insult
+estimate = taxmin qilmoq
+zone = hudud
+public transport = jamoat transporti
+cycle lane = velosiped yo‘lagi
+individual = alohida shaxs
+indoors = bino ichida
+air quality = havo sifati
+
+IDEAS:
+Causes: cars, factories, coal power stations, heating with coal and wood, dust.
+Effects: coughing, asthma, heart and lung disease, strokes; millions of early deaths every year.
+City solutions: low-emission zones, better public transport, cycle lanes, trees, solar and wind instead of coal.
+Individual action: walk, cycle, use public transport; protect yourself on high-pollution days.
+
+Q:
+TFNG | An adult breathes about eleven thousand litres of air a day. | T
+TFNG | Large particles are more dangerous than small ones. | F
+TFNG | Air pollution is worse in summer than in winter. | NG
+TFNG | Trees can catch some of the dust in the air. | T
+MC | Which group is especially at risk from air pollution? | young adults | *children and old people | sports players
+MC | What have some cities done? | *created zones where old, dirty cars cannot drive | closed all their factories | stopped public transport
+MC | What should people do on days with high pollution? | do sport outside | open the windows | *do sport indoors
+GAP | In winter, people heat their homes with coal or ___ . | wood
+GAP | The smallest particles go deep into our lungs and even into our ___ . | blood
+GAP | Many phone apps show the air ___ in real time. | quality
+
+## 10 | Technology | Artificial intelligence in everyday life
+Many people think that artificial intelligence, or AI, is something from science fiction films. In fact, most of us use AI every day without noticing it.
+
+Artificial intelligence means computer programs that can do tasks that usually need human intelligence, such as understanding language, recognising pictures or making decisions. Most modern AI learns from examples. For instance, to recognise cats in photos, a program is shown millions of photos with and without cats. Slowly, it learns which patterns mean "cat".
+
+Where do we meet AI? When your phone unlocks after seeing your face, that is AI. When a video website suggests what to watch next, AI has studied what you and millions of other people watched before. Online translators, voice assistants and the spam filter in your email all use AI. Banks use it to notice strange payments that may be fraud, and doctors use it to look for signs of illness in X-rays.
+
+Recently, chatbots that can write texts, answer questions and help with homework have become very popular. They can be very useful, but they also make mistakes. Sometimes they give wrong information in a very confident way. That is why experts say we should always check important information from AI in other sources.
+
+AI also raises serious questions. Will it take people's jobs? Some jobs will certainly change, but new jobs will also appear. Is it fair? AI learns from data made by people, so it can repeat human mistakes and prejudices. And who is responsible when AI makes a wrong decision?
+
+Like many technologies, AI is a tool. It can make our lives easier, safer and healthier, but people must decide how to use it.
+
+VOCAB:
+artificial intelligence = sun’iy intellekt
+science fiction = ilmiy fantastika
+notice = sezmoq
+program = dastur
+decision = qaror
+for instance = masalan
+pattern = qonuniyat, naqsh
+unlock = qulfdan ochmoq
+suggest = taklif qilmoq
+voice assistant = ovozli yordamchi
+spam filter = spam filtri
+fraud = firibgarlik
+X-ray = rentgen
+chatbot = chatbot
+confident = ishonchli, o‘ziga ishongan
+source = manba
+raise = (savol) tug‘dirmoq, ko‘tarmoq
+fair = adolatli
+prejudice = xurofot, noxolis fikr
+tool = vosita, qurol
+
+IDEAS:
+How AI works: it learns patterns from millions of examples.
+Everyday uses: face unlock, video suggestions, translators, voice assistants, spam filters, fraud detection, X-rays.
+Problems: chatbots make mistakes confidently; job changes; AI can repeat human prejudices; who is responsible?
+Opinion: AI is a tool — people must decide how to use it.
+
+Q:
+TFNG | Most people use AI every day without noticing it. | T
+TFNG | Modern AI usually learns from examples. | T
+TFNG | Chatbots never give wrong information. | F
+TFNG | Most doctors use AI every day. | NG
+MC | How does a program learn to recognise cats? | Someone describes cats to it. | *It is shown millions of photos with and without cats. | It watches cat videos online.
+MC | What do banks use AI for? | to open accounts | *to notice strange payments that may be fraud | to print money
+MC | Why can AI be unfair? | It is too expensive. | It works too fast. | *It learns from data made by people.
+GAP | A video website suggests what to watch ___ . | next
+GAP | Check important information from AI in other ___ . | sources
+GAP | Like many technologies, AI is a ___ . | tool
+
+## 11 | Work | Working for an app
+A delivery rider waits outside a restaurant with a big box on his back. A driver picks up a passenger who ordered a car on her phone. Neither of them has a boss in an office. Their "boss" is an app. This kind of work is often called the gig economy.
+
+In the gig economy, people do short jobs, or "gigs", which they find through an app or a website. Food delivery, taxi services, cleaning, translation and design are common examples. Millions of people around the world now earn some or all of their money in this way.
+
+For many workers, the biggest advantage is freedom. They can choose when to work and for how long. A student can deliver food in the evenings, a parent can work while the children are at school, and someone who has lost a job can start earning quickly. Many apps pay every week, or even every day.
+
+But there are also serious disadvantages. In many countries, gig workers are not employees; they are self-employed. This means they often do not get holiday pay, sick pay or a pension. If they are ill or the app gives them fewer orders, they earn nothing. They also pay for their own bikes, cars, petrol and phones. Delivery riders work in rain, snow and heat, often on busy roads, and accidents happen.
+
+Some workers also say that the app controls them in a hidden way. It decides how much each job pays, and it can give fewer orders to people who refuse jobs or get low ratings from customers.
+
+Because of these problems, some countries are writing new laws to give gig workers more protection, such as a minimum wage and insurance.
+
+VOCAB:
+delivery rider = yetkazib beruvchi (velosiped/moped)
+passenger = yo‘lovchi
+gig economy = vaqtinchalik ishlar iqtisodiyoti
+translation = tarjima
+freedom = erkinlik
+employee = xodim (shtatdagi)
+self-employed = o‘zini o‘zi band qilgan
+sick pay = kasallik nafaqasi
+pension = pensiya
+order = buyurtma
+control = nazorat qilmoq
+refuse = rad etmoq
+rating = reyting, baho
+protection = himoya
+minimum wage = eng kam ish haqi
+insurance = sug‘urta
+
+IDEAS:
+Advantages: freedom to choose when and how long to work; quick start; weekly or daily pay.
+Disadvantages: no holiday pay, sick pay or pension; workers pay for their own vehicles; dangerous roads; hidden control by the app.
+Solution: new laws — minimum wage and insurance for gig workers.
+Essay question: Should companies that use gig workers give them the same rights as employees?
+
+Q:
+TFNG | Gig workers usually have a boss in an office. | F
+TFNG | Some apps pay workers every day. | T
+TFNG | Most gig workers are students. | NG
+TFNG | Gig workers often pay for their own phones and petrol. | T
+MC | What is the biggest advantage of gig work for many workers? | high pay | *freedom to choose when to work | a pension
+MC | What can happen to workers who refuse jobs? | They lose their bikes. | *The app can give them fewer orders. | They pay a fine.
+MC | What are some countries doing? | closing the apps | *writing new laws to protect gig workers | paying riders' petrol
+GAP | Short jobs found through an app are called ___ . | gigs
+GAP | In many countries, gig workers are ___ , not employees. | self-employed
+GAP | Some laws give gig workers a minimum wage and ___ . | insurance
+
+## 12 | Crime | Graffiti: art or crime?
+In almost every city in the world, you can find graffiti: words and pictures painted on walls, bridges and trains, usually with spray paint. Some people think graffiti is a form of art. Others see it as a crime. Who is right?
+
+Graffiti is very old. People wrote and drew on walls in ancient Egypt and in Roman cities like Pompeii, where you can still read messages that are almost two thousand years old. Modern graffiti started in New York in the 1970s, when young people began to paint their names and large colourful pictures on subway trains.
+
+In most countries, painting on someone else's property without permission is illegal. It is a type of vandalism. Cleaning graffiti costs cities a lot of money every year, and some people say that streets with a lot of graffiti look dirty and feel less safe. Graffiti on historical buildings can cause damage that is very difficult to repair.
+
+However, some graffiti artists have become famous, and their works are sold for huge sums of money. The British artist Banksy is the best-known example. Nobody knows his real name, but his pictures appear on walls around the world, and people travel to see them.
+
+Many cities have now found a middle way. They offer "legal walls" where artists can paint without breaking the law. Some cities invite artists to paint huge murals on the sides of buildings. These murals can make grey areas more colourful, attract tourists and give young people a place to show their talent.
+
+So graffiti can be both art and crime. The difference is often permission: the same picture can be a crime on a neighbour's wall and art on a legal one.
+
+VOCAB:
+graffiti = graffiti (devorga chizilgan yozuv va rasm)
+bridge = ko‘prik
+spray paint = purkagichli bo‘yoq
+art = san’at
+ancient = qadimiy
+Roman = rimlik
+subway = metro
+property = mulk
+permission = ruxsat
+illegal = noqonuniy
+vandalism = vandalizm (mulkni buzish)
+historical = tarixiy
+sum = summa
+mural = devoriy rasm
+attract = jalb qilmoq
+talent = iste’dod
+neighbour = qo‘shni
+
+IDEAS:
+Against graffiti: illegal without permission (vandalism); cleaning costs; streets look dirty and less safe; damage to historical buildings.
+For graffiti: some artists are famous (Banksy); murals make grey areas colourful and attract tourists.
+Solution: legal walls and murals — a place for young people to show their talent.
+Key point: the difference between art and crime is often permission.
+
+Q:
+TFNG | People wrote on walls in ancient Egypt. | T
+TFNG | Modern graffiti started in London. | F
+TFNG | Banksy's real name is known by the police. | NG
+TFNG | Some cities invite artists to paint murals. | T
+MC | Why do some people dislike graffiti? | It is too colourful. | *Streets with a lot of graffiti can feel less safe. | It is always expensive art.
+MC | What is a "legal wall"? | a wall around a city | *a place where artists can paint without breaking the law | a wall with laws written on it
+MC | According to the writer, what is often the difference between art and crime? | the colour | the size | *permission
+GAP | Modern graffiti began on ___ trains in New York. | subway
+GAP | Painting on someone else's property without permission is a type of ___ . | vandalism
+GAP | Murals can make grey areas more colourful and attract ___ . | tourists
