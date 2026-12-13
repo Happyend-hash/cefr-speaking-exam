@@ -1,0 +1,707 @@
+# Reading B1, passages 13–24.
+
+## 13 | Health | Why teenagers cannot get up in the morning
+Parents of teenagers often complain that their children stay up late at night and are almost impossible to wake in the morning. It is easy to blame phones, games or simple laziness. But scientists say that biology also plays an important role.
+
+Our sleep is controlled partly by an internal body clock, known as the circadian rhythm, which runs on a cycle of roughly twenty-four hours. One of its signals is melatonin, a hormone that makes us feel sleepy. In adults and younger children, melatonin is usually released in the evening, at around nine or ten o'clock. During adolescence, however, the body clock shifts later. Research shows that many teenagers do not start producing melatonin until around eleven o'clock at night, or even later. As a result, they do not feel tired at the time their parents think they should go to bed.
+
+At the same time, teenagers need a lot of sleep: about eight to ten hours a night, according to sleep experts. If a teenager falls asleep at midnight and has to get up at half past six for school, they will regularly sleep far less than they need. Over a week, this creates a large "sleep debt". Some students try to catch up at weekends by sleeping until noon, but this can shift their body clock even later, making Monday morning even harder.
+
+The consequences of chronic sleep loss are serious. Tired students find it harder to concentrate, remember information and control their emotions. They are more likely to feel anxious or depressed, to have accidents and, according to some studies, to make unhealthy food choices.
+
+This has led some schools to experiment with later start times. In the United States, the American Academy of Pediatrics recommended that middle and high schools should not start before half past eight. Several studies of schools that moved their start time later found that students slept longer, attended class more regularly and were less sleepy during lessons; some schools also reported better grades. In 2022, California became the first American state to pass a law setting later start times for most public high schools.
+
+Not everyone agrees. Later start times can create problems for school buses, parents' work schedules and after-school activities. Critics also argue that if school starts later, teenagers will simply go to bed even later.
+
+Meanwhile, sleep experts offer advice that teenagers can follow themselves. Bright light in the morning helps to move the body clock earlier, while screens and bright light late in the evening delay it. Keeping a regular schedule, even at weekends, and avoiding caffeine in the afternoon can also help. Biology may make early mornings difficult, but good habits can make them less painful.
+
+VOCAB:
+complain = shikoyat qilmoq
+laziness = dangasalik
+biology = biologiya
+internal = ichki
+circadian rhythm = sirkad ritm (kun-tun maromi)
+cycle = sikl, aylanish
+roughly = taxminan
+melatonin = melatonin (uyqu gormoni)
+hormone = gormon
+adolescence = o‘smirlik davri
+shift = siljimoq
+sleep debt = uyqu qarzi
+catch up = yetib olmoq, o‘rnini to‘ldirmoq
+chronic = surunkali
+depressed = tushkun
+attend = qatnashmoq
+state = shtat
+schedule = jadval
+delay = kechiktirmoq
+caffeine = kofein
+
+IDEAS:
+Cause: in adolescence the body clock shifts later — melatonin is released around eleven o'clock or later.
+Problem: teenagers need eight to ten hours but often sleep much less; a "sleep debt" builds up.
+Effects: poor concentration and memory, anxiety, accidents, unhealthy food choices.
+Solutions: later school start times (California, 2022); morning light, fewer screens at night, a regular schedule, no afternoon caffeine.
+
+Q:
+TFNG | The circadian rhythm runs on a cycle of roughly twenty-four hours. | T
+TFNG | In teenagers, melatonin is usually released earlier than in adults. | F
+TFNG | Sleeping until noon at weekends can make Monday morning harder. | T
+TFNG | California was the first American state to pass a law on later school start times. | T
+TFNG | Most schools in Europe start after half past eight. | NG
+MC | What did several studies of schools with later start times find? | Students went to bed much later. | *Students slept longer and attended class more regularly. | Grades fell.
+MC | What do critics say about later start times? | They are too expensive for students. | *They create problems for buses, parents' schedules and activities. | They make students too sleepy.
+GAP | Melatonin is a ___ that makes us feel sleepy. | hormone
+GAP | Teenagers who sleep too little create a large sleep ___ . | debt
+GAP | Bright light in the ___ helps to move the body clock earlier. | morning
+
+## 14 | Education | Should university be free?
+In some countries, going to university costs almost nothing. In others, students finish their studies with debts that can take decades to repay. This difference reflects a basic question that societies answer in different ways: who should pay for higher education — the student or the state?
+
+Germany is a well-known example of the first approach. Most public universities there charge no tuition fees, even for international students, although students pay a small fee each semester for administration and public transport. Norway, Finland and several other European countries also offer free or nearly free higher education to many students. Supporters of this model argue that education is a public good. A society with many well-educated people benefits as a whole: graduates usually earn more and therefore pay more tax, they are healthier, and they contribute more to science, culture and the economy. Free education also means that talented young people from poor families are not prevented from studying by the cost.
+
+Other countries, such as the United States and the United Kingdom, rely heavily on tuition fees. In England, many students borrow money from a government loan scheme to pay their fees and living costs. They only start repaying when their income reaches a certain level, and part of the debt may be cancelled after many years. Supporters of fees argue that graduates are the main winners from a degree, so it is fair that they pay at least part of the cost, rather than taxpayers who may never have gone to university themselves. They also say that fees give universities more money, which can improve quality, and encourage students to choose their courses carefully.
+
+The evidence is mixed. Free university does not automatically mean that more poor students study. In some countries with free tuition, students from wealthy families are still much more likely to go to university, because inequality starts much earlier, in schools. Living costs, not only fees, are also a major barrier; many students cannot afford rent and food without working. On the other hand, high fees and large debts can discourage students from lower-income families, and they may influence which careers graduates choose, pushing them towards well-paid jobs rather than teaching or nursing.
+
+Many countries therefore combine different tools: low or no fees, grants for students from poorer families, scholarships for excellent students and loans that are repaid only when graduates can afford it. In Uzbekistan, for example, universities offer both state-funded places, awarded on the basis of entrance exam results, and paid contract places.
+
+There is no perfect model. But most experts agree on one principle: no talented student should be unable to study simply because of money.
+
+VOCAB:
+debt = qarz
+repay = qaytarib to‘lamoq
+reflect = aks ettirmoq
+higher education = oliy ta’lim
+semester = semestr
+administration = ma’muriyat
+public good = jamoat ne’mati
+graduate = bitiruvchi
+rely = tayanmoq
+borrow = qarz olmoq
+scheme = dastur, tizim
+cancel = bekor qilmoq
+taxpayer = soliq to‘lovchi
+wealthy = boy
+barrier = to‘siq
+discourage = ruhini tushirmoq, qaytarmoq
+nursing = hamshiralik
+grant = grant
+state-funded = davlat hisobidan
+award = bermoq, taqdirlamoq
+entrance exam = kirish imtihoni
+contract = kontrakt, shartnoma
+principle = tamoyil
+
+IDEAS:
+Free university (Germany, Norway, Finland): education is a public good; graduates pay more tax; poor students can study.
+Fees (USA, UK): graduates benefit most, so they should pay; more money for universities; careful course choices.
+Evidence: free tuition does not end inequality; living costs are a big barrier; debts can push graduates away from teaching or nursing.
+Mixed solutions: low fees, grants, scholarships, income-based loans; Uzbekistan — state-funded and contract places.
+
+Q:
+TFNG | Most public universities in Germany do not charge tuition fees. | T
+TFNG | In England, students must start repaying their loans immediately after graduating. | F
+TFNG | Supporters of free education say graduates usually pay more tax. | T
+TFNG | Free university always means that more poor students study. | F
+TFNG | Most students in Uzbekistan study on contract places. | NG
+MC | Why, according to supporters of fees, is it fair for graduates to pay? | They have more free time. | *They are the main winners from a degree. | They want better teachers.
+MC | How can high debts influence graduates? | They choose to study longer. | *They may push them towards well-paid jobs rather than teaching or nursing. | They make them work abroad.
+GAP | German students pay a small fee each ___ for administration and transport. | semester
+GAP | Living costs are also a major ___ for many students. | barrier
+GAP | In Uzbekistan, state-funded places are awarded on the basis of ___ results. | entrance exam
+
+## 15 | Environment | Why cities are hotter
+On a summer afternoon, the centre of a big city can be several degrees hotter than the countryside around it. At night, the difference can be even greater. This phenomenon is known as the urban heat island effect, and as climate change brings more frequent heatwaves, it is becoming a serious problem for millions of people.
+
+Several factors make cities hotter. Dark surfaces such as asphalt roads and roofs absorb a large amount of sunlight during the day and release the heat slowly at night, so cities do not cool down properly. Concrete and brick buildings store heat in the same way. Cities also have fewer trees and less open soil. In the countryside, plants release water vapour through their leaves, which cools the air, a little like sweat cools our skin. Tall buildings can block the wind, and cars, air conditioners and factories produce additional heat. Ironically, air conditioners make the street outside hotter while they cool the room inside.
+
+High temperatures are not just uncomfortable; they can be deadly. During heatwaves, hospitals see more patients with heatstroke, heart problems and breathing difficulties. Old people, small children, people with chronic illnesses and those who work outdoors are most at risk. In some cities, heat also increases air pollution, because certain pollutants form more quickly in hot, sunny weather. Poorer neighbourhoods often suffer most, because they tend to have fewer parks and trees and more people living in buildings that are hard to cool.
+
+Fortunately, there are many ways to cool cities. The most effective is often to plant more trees. Trees provide shade and cool the air through evaporation; a street with large trees can be noticeably cooler than a similar street without them. Parks and green spaces create "cool islands" within the city. Green roofs, covered with plants, and green walls can reduce the temperature of buildings. Painting roofs and pavements in light colours, which reflect more sunlight, is a cheap and simple solution; some cities have painted thousands of roofs white.
+
+Water helps too. Fountains, canals and lakes cool the surrounding air. Traditional architecture often offers clever ideas. In Central Asia, old cities were built with narrow streets that stay in shade, courtyards with trees, and thick walls that keep houses cool during the day. Some modern architects are rediscovering these techniques.
+
+Cities such as Medellín in Colombia have created "green corridors" of trees and plants along busy roads, and reported significant falls in temperature. As cities continue to grow, designing them to stay cool will be one of the most important tasks for planners in the coming decades.
+
+VOCAB:
+countryside = qishloq joylar
+phenomenon = hodisa
+urban = shaharga oid
+heat island = issiqlik oroli
+heatwave = jazirama to‘lqini
+surface = sirt
+asphalt = asfalt
+brick = g‘isht
+water vapour = suv bug‘i
+additional = qo‘shimcha
+ironically = kinoyali tarzda
+heatstroke = issiq urishi
+pollutant = ifloslantiruvchi modda
+fortunately = baxtga
+evaporation = bug‘lanish
+noticeably = sezilarli darajada
+green roof = yashil tom
+pavement = piyodalar yo‘lagi
+reflect = qaytarmoq (nur)
+fountain = favvora
+canal = kanal
+architecture = me’morchilik
+courtyard = hovli
+architect = me’mor
+corridor = yo‘lak
+significant = sezilarli
+planner = rejalashtiruvchi (shaharsozlik)
+
+IDEAS:
+Causes: dark surfaces, concrete and brick, few trees, tall buildings block wind, cars and air conditioners.
+Effects: heatstroke, heart and breathing problems; old people, children, outdoor workers and poor neighbourhoods suffer most.
+Solutions: trees, parks, green roofs and walls, light-coloured roofs, water, traditional Central Asian architecture.
+Example: green corridors in Medellín; designing cool cities is a key task for the future.
+
+Q:
+TFNG | City centres can be several degrees hotter than the countryside. | T
+TFNG | Dark surfaces cool down quickly at night. | F
+TFNG | Air conditioners make the street outside hotter. | T
+TFNG | Medellín has the most trees of any city in South America. | NG
+TFNG | Old cities in Central Asia had narrow streets that stayed in shade. | T
+MC | Why do poorer neighbourhoods often suffer most from heat? | They are further from the sea. | *They have fewer parks and trees. | They have more air conditioners.
+MC | Which is described as a cheap and simple solution? | building fountains | *painting roofs and pavements in light colours | moving to the countryside
+GAP | Plants release water ___ through their leaves, which cools the air. | vapour
+GAP | Parks and green spaces create cool ___ within the city. | islands
+GAP | Medellín has created green ___ of trees along busy roads. | corridors
+
+## 16 | Technology | Deepfakes: seeing is no longer believing
+A video shows a famous politician saying something shocking. The voice is his, the face is his, and his lips move perfectly with the words. But he never said them. The video is a deepfake: a fake image, video or audio recording created with artificial intelligence.
+
+The word "deepfake" comes from "deep learning", a type of artificial intelligence, and "fake". To create one, a program is trained on many examples of a person's face or voice. It learns to copy their expressions, movements and way of speaking, and then it can make them appear to say or do almost anything. A few years ago, this required powerful computers and technical skills. Today, apps and websites can create convincing fakes in minutes, and voice cloning can copy a person's voice from just a short recording.
+
+Deepfake technology has some positive uses. Film studios use it to make actors look younger or to translate films so that actors' lips match the new language. It can bring historical figures to life in museums and education. People who have lost their voice through illness can use voice cloning to speak again in a voice that sounds like their own.
+
+But the risks are serious. Criminals have used cloned voices to trick people into sending money; in some cases, a "relative" calls in panic asking for urgent help, or a fake "boss" tells an employee to transfer funds. Deepfakes can be used to spread false information during elections or to damage someone's reputation. A large number of harmful deepfakes are fake intimate images of real people, especially women, made without their consent, which can cause enormous distress.
+
+There is also a less obvious danger. As people learn that videos can be faked, they may start to doubt everything, including real evidence. A politician caught on camera doing something wrong could simply claim that the video is a deepfake. Researchers call this the "liar's dividend".
+
+How can society respond? Technology companies are developing tools to detect deepfakes and to add invisible "watermarks" to AI-generated content. Some countries have made laws against creating harmful deepfakes, particularly intimate images and election fraud. But detection is a constant race: as detection improves, so do the fakes.
+
+For ordinary people, the best defence is critical thinking. Be suspicious of shocking videos, especially if they come from unknown sources. Check whether reliable news organisations are reporting the same story. If someone calls asking urgently for money, hang up and call the person back on a number you know. Some families now agree on a secret word to confirm that a call is genuine. In an age of deepfakes, a healthy amount of doubt is not paranoia; it is common sense.
+
+VOCAB:
+deepfake = dipfeyk (sun’iy intellektda yasalgan soxta video)
+lips = lablar
+audio recording = audio yozuv
+deep learning = chuqur o‘rganish (sun’iy intellekt turi)
+expression = ifoda
+technical = texnik
+voice cloning = ovozni klonlash
+actor = aktyor
+historical figure = tarixiy shaxs
+relative = qarindosh
+urgent = shoshilinch
+funds = mablag‘
+election = saylov
+reputation = obro‘
+intimate = shaxsiy, intim
+consent = rozilik
+distress = iztirob
+doubt = shubhalanmoq; shubha
+liar = yolg‘onchi
+dividend = foyda, dividend
+watermark = suv belgisi
+detection = aniqlash
+defence = himoya
+critical thinking = tanqidiy fikrlash
+suspicious = shubhali
+hang up = go‘shakni qo‘ymoq
+genuine = haqiqiy
+paranoia = paranoya (haddan ortiq shubha)
+common sense = sog‘lom fikr
+
+IDEAS:
+What: fake images, videos or audio made with AI; now possible in minutes with apps.
+Positive uses: films, education and museums, voice cloning for people who lost their voice.
+Risks: fraud with cloned voices, election disinformation, damaged reputations, intimate images without consent, the "liar's dividend".
+Responses: detection tools, watermarks, laws; critical thinking, checking sources, calling back, family secret words.
+
+Q:
+TFNG | The word "deepfake" comes from "deep learning" and "fake". | T
+TFNG | Creating a deepfake today still needs powerful computers and technical skills. | F
+TFNG | Voice cloning can help people who have lost their voice through illness. | T
+TFNG | Most deepfakes are made for films. | NG
+TFNG | Detection tools have now completely solved the deepfake problem. | F
+MC | What is the "liar's dividend"? | money earned from deepfakes | *people claiming that real evidence is a deepfake | a law against liars
+MC | What should you do if someone calls urgently asking for money? | Send the money quickly. | *Hang up and call the person back on a number you know. | Ask them to send a video.
+GAP | Some countries have laws against harmful deepfakes, particularly intimate images and election ___ . | fraud
+GAP | Companies add invisible ___ to AI-generated content. | watermarks
+GAP | Some families agree on a secret ___ to confirm a call is genuine. | word
+
+## 17 | Work | The gender pay gap
+In almost every country in the world, women earn less than men. According to the International Labour Organization, women globally are paid roughly twenty percent less than men on average. This difference is known as the gender pay gap. But what exactly does it measure, and why does it exist?
+
+First, it is important to understand what the gap is not. In most countries, it is already illegal to pay a woman less than a man for doing the same job. The gender pay gap usually compares the average earnings of all working women with the average earnings of all working men. Part of the difference can be explained by measurable factors, such as the kinds of jobs men and women do, the hours they work and their experience. But even when researchers take into account these factors, a gap usually remains.
+
+One major cause is what researchers call occupational segregation: men and women tend to work in different sectors. Jobs that are traditionally done by women, such as care work, teaching young children and nursing, are often paid less than jobs dominated by men, such as engineering or finance, even when they require similar levels of education and responsibility. Women are also under-represented in senior positions: in most countries, only a small proportion of company directors and top managers are women.
+
+Another important factor is what some economists call the "motherhood penalty". Studies from several countries show that women's earnings fall sharply after the birth of their first child and often never fully recover, while men's earnings are hardly affected — fathers sometimes even earn more. Women still do most unpaid care work, such as looking after children and elderly relatives, which can push them towards part-time jobs or careers with fewer opportunities for promotion. The American economist Claudia Goldin, who won the Nobel Prize in Economics in 2023, showed that a large part of the modern gap is linked to jobs that pay much more for long and inflexible working hours.
+
+Discrimination and stereotypes play a role too. Research shows that, in some experiments, identical applications are judged differently depending on whether the name is a man's or a woman's.
+
+Many countries are trying to close the gap. Some require large companies to publish their pay gap figures. Iceland, for example, has a law that requires employers to prove that they pay men and women equally for work of equal value. Other policies include affordable childcare, paid leave for both parents and flexible working arrangements. Countries with generous leave for fathers often see a smaller motherhood penalty, because care responsibilities are shared more equally.
+
+Closing the gap is not only a question of fairness. When women's skills are fully used, economies grow and families become more financially secure.
+
+VOCAB:
+gender = jins
+pay gap = ish haqidagi farq
+labour = mehnat
+earnings = daromad
+measurable = o‘lchab bo‘ladigan
+take into account = hisobga olmoq
+occupational segregation = kasbiy ajralish
+sector = soha
+care work = parvarish ishi
+dominated = ustunlik qilgan
+finance = moliya
+under-represented = kam vakillik qilgan
+senior position = yuqori lavozim
+proportion = ulush
+director = direktor
+motherhood penalty = onalik "jarimasi"
+promotion = lavozim ko‘tarilishi
+inflexible = moslashuvchan bo‘lmagan
+discrimination = kamsitish
+stereotype = stereotip
+application = ariza
+policy = siyosat, qoida
+childcare = bolalar parvarishi
+paid leave = haq to‘lanadigan ta’til
+flexible = moslashuvchan
+generous = saxiy
+financially secure = moliyaviy barqaror
+
+IDEAS:
+Facts: women earn roughly twenty percent less than men on average worldwide (ILO).
+Causes: different sectors (care work paid less), few women in senior positions, the "motherhood penalty", unpaid care work, long inflexible hours (Claudia Goldin), discrimination.
+Solutions: publishing pay gaps, Iceland's equal pay law, affordable childcare, paid leave for both parents, flexible work.
+Benefits: fairness, stronger economies, financially secure families.
+
+Q:
+TFNG | In most countries, it is illegal to pay women less for the same job. | T
+TFNG | The gender pay gap only compares men and women in the same job. | F
+TFNG | Women's earnings often fall sharply after the birth of their first child. | T
+TFNG | Claudia Goldin won the Nobel Prize in Economics in 2023. | T
+TFNG | Iceland has the smallest gender pay gap in the world. | NG
+MC | What is "occupational segregation"? | paying women less for the same job | *men and women tending to work in different sectors | women working part-time
+MC | Why do countries with generous leave for fathers often see a smaller motherhood penalty? | Fathers earn more. | *Care responsibilities are shared more equally. | Mothers stop working.
+GAP | Women are under-represented in ___ positions. | senior
+GAP | Women still do most ___ care work. | unpaid
+GAP | Some countries require large companies to publish their pay gap ___ . | figures
+
+## 18 | Crime | Identity theft
+Imagine discovering that someone has taken out a loan in your name, opened a bank account using your details or bought expensive items with your card — and that you are expected to pay. This is identity theft: the use of another person's personal information, without permission, usually to commit fraud. It is one of the fastest-growing crimes in the digital age.
+
+Criminals are interested in many types of personal data: names, dates of birth, addresses, phone numbers, passport and ID numbers, bank card details and passwords. With enough pieces of information, they can pretend to be someone else, both online and in the real world.
+
+How do they get this information? One of the most common methods is phishing. Criminals send emails or text messages that look as if they come from a bank, a delivery company or a government office. The message often creates a sense of urgency — "Your account will be blocked", "You have a parcel waiting", "You are due a refund" — and contains a link to a fake website where the victim is asked to enter their details. Other methods include data breaches, in which hackers steal millions of customer records from companies, and social engineering, in which criminals call victims and trick them into revealing codes or passwords. Some information is surprisingly easy to find: people often post their birthday, their school, their pet's name and photos of documents on social media.
+
+The consequences for victims can be severe. Apart from financial losses, victims may spend months correcting their records, dealing with debt collectors and repairing their credit history. Many feel anxious and violated, as if their home had been burgled.
+
+Protecting yourself requires a few consistent habits. Never click on links in unexpected messages; instead, open the bank's app or type the official website address yourself. Remember that banks will never ask you to share your full password or a confirmation code. Use different, strong passwords for important accounts, and turn on two-factor authentication wherever possible. Be careful about what you share online, and never post photos of your ID card or bank card. Check your bank statements regularly, and contact your bank immediately if you notice a payment you do not recognise. Shred or destroy documents that contain personal information before throwing them away.
+
+Organisations have responsibilities too. Companies must protect the data they collect, and in many countries, they can be heavily fined if they fail to do so. Banks are increasingly using technology to detect unusual activity and block suspicious transactions.
+
+In the digital world, your identity is one of your most valuable possessions. Like your wallet or your keys, it deserves to be guarded carefully.
+
+VOCAB:
+identity theft = shaxsni o‘g‘irlash (shaxsiy ma’lumotdan firibgarlik)
+details = ma’lumotlar, rekvizitlar
+ID = shaxsiy guvohnoma
+pretend = o‘zini …dek ko‘rsatmoq
+phishing = fishing (aldov xabarlar orqali ma’lumot olish)
+urgency = shoshilinchlik
+parcel = posilka
+refund = pulni qaytarish
+hacker = xaker
+social engineering = ijtimoiy muhandislik (aldab ma’lumot olish)
+reveal = oshkor qilmoq
+severe = jiddiy, og‘ir
+debt collector = qarz undiruvchi
+credit history = kredit tarixi
+violated = haqi poymol qilingan
+burgle = uyni o‘marmoq
+consistent = doimiy, izchil
+confirmation code = tasdiqlash kodi
+two-factor authentication = ikki bosqichli autentifikatsiya
+bank statement = bank ko‘chirmasi
+shred = maydalab yirtmoq
+transaction = tranzaksiya, operatsiya
+possession = mulk, egalik
+deserve = munosib bo‘lmoq
+
+IDEAS:
+What: using someone's personal information without permission to commit fraud — a fast-growing crime.
+Methods: phishing with urgent messages, data breaches, social engineering, information people post themselves.
+Effects: financial loss, months of repairing records, anxiety.
+Protection: no links in unexpected messages, never share codes, strong passwords and two-factor authentication, check statements, shred documents; companies must protect data.
+
+Q:
+TFNG | Identity theft is one of the fastest-growing crimes in the digital age. | T
+TFNG | Phishing messages often create a sense of urgency. | T
+TFNG | Banks sometimes ask customers to share their confirmation code by phone. | F
+TFNG | Most identity theft victims are older people. | NG
+TFNG | Companies in many countries can be fined if they fail to protect data. | T
+MC | What is social engineering? | building social networks | *calling victims and tricking them into revealing codes or passwords | stealing data from companies
+MC | What should you do instead of clicking a link in an unexpected message? | Reply to the message. | *Open the bank's app or type the official address yourself. | Forward it to friends.
+GAP | Criminals send messages saying "You have a ___ waiting". | parcel
+GAP | Victims may spend months repairing their credit ___ . | history
+GAP | ___ or destroy documents with personal information before throwing them away. | Shred
+
+## 19 | Health | Exercise for the mind
+When people think about the benefits of exercise, they usually think about the body: stronger muscles, a healthier heart, a lower weight. But a growing body of research shows that physical activity is also one of the most powerful tools we have for mental health.
+
+Several large studies have found that regular exercise reduces the symptoms of depression and anxiety. In a major review published in 2023, researchers analysed nearly a hundred earlier reviews involving more than a hundred thousand participants. They concluded that physical activity was effective for improving symptoms of depression and anxiety, and that its effects were comparable to, or in some cases even larger than, those of talking therapy or medication. Walking, running, cycling, yoga and strength training all seemed to help. Interestingly, shorter and more intense programmes often showed stronger effects than very long ones.
+
+How does exercise affect the mind? Scientists believe several mechanisms are involved. Physical activity increases blood flow to the brain and stimulates the release of chemicals such as endorphins, which reduce pain and create a sense of well-being, and serotonin and dopamine, which affect mood and motivation. Exercise also encourages the growth of new connections between brain cells, particularly in the hippocampus, an area important for memory and learning. Over time, regular exercise appears to reduce the body's response to stress.
+
+There are psychological benefits too. Completing a workout gives a sense of achievement and control, which can be especially valuable for someone who feels helpless. Team sports and group classes provide social contact and support. Exercising outdoors, in parks or near trees, seems to bring additional benefits for mood, and exposure to daylight helps to regulate sleep.
+
+The benefits are not limited to people with mental health problems. Students who are physically active tend to concentrate better and perform better in tests. Even a single session of moderate exercise — a brisk twenty-minute walk, for example — can improve mood and attention for several hours.
+
+Of course, exercise is not a cure for everything. People with serious depression may find it very hard to start exercising, because lack of energy and motivation are symptoms of the illness itself. Experts stress that exercise should be part of a wider treatment plan, not a replacement for professional help when it is needed.
+
+For most people, the message is encouraging: you do not need expensive equipment or hours in a gym. Finding an activity you enjoy and doing it regularly, even for short periods, can make a real difference to how you feel.
+
+VOCAB:
+mental health = ruhiy salomatlik
+symptom = alomat
+depression = depressiya
+review = sharh (tadqiqotlar sharhi)
+conclude = xulosa qilmoq
+comparable = solishtirsa bo‘ladigan
+therapy = terapiya
+medication = dori-darmon
+strength training = kuch mashqlari
+intense = jadal, kuchli
+mechanism = mexanizm
+stimulate = rag‘batlantirmoq
+endorphin = endorfin
+well-being = farovonlik, yaxshi his
+serotonin = serotonin
+dopamine = dofamin
+motivation = motivatsiya
+hippocampus = gippokamp (miya qismi)
+workout = mashg‘ulot
+achievement = yutuq
+helpless = ojiz
+daylight = kunduzgi yorug‘lik
+regulate = tartibga solmoq
+session = mashg‘ulot, seans
+brisk = tez, jadal
+stress = ta’kidlamoq
+replacement = o‘rnini bosuvchi
+equipment = jihozlar
+gym = sport zali
+
+IDEAS:
+Evidence: a 2023 review of nearly a hundred reviews — exercise improves depression and anxiety, comparable to therapy or medication.
+How: blood flow, endorphins, serotonin, dopamine, new brain connections, less stress response; achievement, social contact, daylight.
+Everyone benefits: better concentration and test results; even one brisk walk helps.
+Limits: not a cure for everything; part of a wider treatment plan.
+
+Q:
+TFNG | The 2023 review involved more than a hundred thousand participants. | T
+TFNG | Only long exercise programmes showed strong effects. | F
+TFNG | Exercise increases blood flow to the brain. | T
+TFNG | Yoga is more effective than running for depression. | NG
+TFNG | Experts say exercise should replace professional help for serious depression. | F
+MC | What is the hippocampus important for? | sleep | *memory and learning | blood flow
+MC | Why may people with serious depression find it hard to start exercising? | Gyms are too expensive. | *Lack of energy and motivation are symptoms of the illness. | Exercise makes depression worse.
+GAP | Endorphins reduce pain and create a sense of ___ . | well-being
+GAP | Exposure to daylight helps to ___ sleep. | regulate
+GAP | You do not need expensive equipment or hours in a ___ . | gym
+
+## 20 | Education | The myth of learning styles
+"I am a visual learner." "I learn best by listening." "I need to move to learn." Many students and teachers believe that each person has a preferred learning style, and that people learn better when teaching matches that style. Surveys in several countries have found that the large majority of teachers agree with this idea. It sounds sensible, it is flattering, and it seems to respect individual differences. There is just one problem: there is very little scientific evidence to support it.
+
+The most popular version of the theory divides learners into visual, auditory and kinaesthetic types, sometimes called VAK. According to this model, visual learners should learn from pictures and diagrams, auditory learners from listening and discussion, and kinaesthetic learners from movement and hands-on activities. Some schools have tested students to find out their "style", and some teachers have tried to plan lessons for each group.
+
+To test the theory properly, researchers need to do a specific kind of experiment. They must identify students' preferred styles, teach some students in their preferred style and others in a different style, and then test everyone. If the theory is correct, students taught in their own style should do better. In 2008, a group of psychologists reviewed the research and found that very few studies used this design, and those that did generally found no such benefit. Later studies reached similar conclusions. Students often have preferences — some enjoy diagrams more than lectures, for instance — but matching teaching to these preferences does not seem to improve learning.
+
+Why does this matter? Critics argue that the myth wastes time and money on testing and planning. More seriously, it can limit students. A child labelled as a "kinaesthetic learner" might believe they cannot learn from reading, and avoid it.
+
+What does research suggest instead? The best method often depends on the content rather than the learner. Geography is best learned with maps, pronunciation by listening and speaking, and swimming by actually swimming. Combining words and pictures — explaining a process while showing a diagram — helps most learners, a principle known as dual coding. Other strategies with strong evidence include retrieval practice (testing yourself), spacing study sessions over time instead of cramming, and explaining ideas in your own words.
+
+Individual differences do matter: students differ in prior knowledge, interest, motivation and ability, and good teachers adapt to them. But the idea that everyone has a fixed learning style is, according to most researchers, a myth. The good news is that all of us can learn in many different ways.
+
+VOCAB:
+myth = afsona, noto‘g‘ri tasavvur
+visual = ko‘rish orqali
+preferred = afzal ko‘rilgan
+majority = ko‘pchilik
+sensible = mantiqli
+flattering = xushomadli, yoqimli
+auditory = eshitish orqali
+kinaesthetic = harakat orqali
+diagram = sxema, diagramma
+hands-on = amaliy
+properly = to‘g‘ri, lozim darajada
+design = tuzilish, dizayn (tadqiqot)
+conclusion = xulosa
+preference = afzal ko‘rish
+label = yorliq yopishtirmoq
+geography = geografiya
+pronunciation = talaffuz
+dual coding = ikki tomonlama kodlash
+retrieval practice = eslash mashqi
+spacing = vaqt bo‘yicha taqsimlash
+cramming = shoshilib yodlash
+prior knowledge = avvalgi bilim
+adapt = moslashmoq
+
+IDEAS:
+The belief: everyone has a learning style (visual, auditory, kinaesthetic) and learns better when teaching matches it.
+The evidence: a 2008 review and later studies — matching teaching to styles does not improve learning.
+Problems: wasted time and money; students may limit themselves.
+Better strategies: match the method to the content, dual coding, retrieval practice, spacing, explaining in your own words.
+
+Q:
+TFNG | Most teachers in several countries believe in learning styles. | T
+TFNG | VAK stands for visual, auditory and kinaesthetic. | T
+TFNG | The 2008 review found strong evidence for learning styles. | F
+TFNG | Students have no preferences about how they learn. | F
+TFNG | Most schools no longer test students' learning styles. | NG
+MC | According to the passage, what often decides the best teaching method? | the learner's style | *the content | the teacher's preference
+MC | What is "dual coding"? | testing yourself twice | *combining words and pictures | studying with a partner
+GAP | A child labelled as a kinaesthetic learner might avoid ___ . | reading
+GAP | Spacing study sessions over time is better than ___ . | cramming
+GAP | Students differ in prior ___ , interest and motivation. | knowledge
+
+## 21 | Environment | Are electric cars really cleaner?
+Electric cars are often presented as the green alternative to petrol and diesel cars. They produce no exhaust fumes, which improves air quality in cities. But critics point out that making electric cars, and especially their batteries, also harms the environment, and that the electricity they use may come from burning coal. So are they really cleaner?
+
+To answer this question fairly, scientists use a method called life-cycle assessment. Instead of looking only at what comes out of the exhaust pipe, they calculate all the emissions from a car's whole life: extracting raw materials, manufacturing the car and its battery, producing the fuel or electricity, driving for many years and finally recycling or disposing of the vehicle.
+
+When this is done, the results are clear in most of the world. Manufacturing an electric car usually produces more greenhouse gas emissions than manufacturing a comparable petrol car, mainly because battery production requires a lot of energy. An electric car therefore starts its life with a "carbon debt". However, because electric motors are much more efficient than engines, and electricity is usually cleaner than petrol, the electric car gradually pays back this debt as it is driven. Studies by independent research organisations have found that, over its lifetime, a typical electric car in Europe, the United States or China produces significantly lower emissions than a petrol car — often less than half — and the advantage grows as more electricity comes from renewable sources.
+
+The size of the advantage depends on where the electricity comes from. In a country that relies heavily on coal, the benefit is smaller, though in most studies electric cars still come out ahead. Where electricity comes mainly from hydropower, solar or wind, electric cars are much cleaner.
+
+Batteries raise other concerns. They require minerals such as lithium, nickel and cobalt. Mining these can damage landscapes, use large amounts of water and, in some places, involve poor working conditions; a large share of the world's cobalt comes from the Democratic Republic of the Congo, where child labour in mining has been reported. Battery makers are responding by reducing the amount of cobalt they use and developing new chemistries. Recycling is also improving: most of the valuable metals in old batteries can be recovered and used again, and many batteries can have a "second life" storing electricity for buildings.
+
+Experts point out that electric cars are not a complete solution. They still cause traffic jams, need roads and parking, and produce particles from tyres and brakes. The cleanest options remain walking, cycling and public transport. But for journeys that require a car, the evidence suggests that an electric one is, in most cases, the better choice for the climate.
+
+VOCAB:
+diesel = dizel
+exhaust fumes = chiqindi gazlar
+life-cycle assessment = hayotiy sikl bahosi
+exhaust pipe = chiqindi quvuri
+emissions = chiqindilar (gaz)
+extract = qazib olmoq
+raw material = xomashyo
+manufacture = ishlab chiqarmoq
+dispose of = yo‘q qilmoq, tashlab yubormoq
+carbon debt = uglerod qarzi
+efficient = samarali
+gradually = asta-sekin
+lifetime = xizmat muddati
+come out ahead = ustun chiqmoq
+hydropower = gidroenergiya
+lithium = litiy
+cobalt = kobalt
+mining = kon qazish
+landscape = landshaft, manzara
+chemistry = kimyoviy tarkib
+recover = qayta tiklamoq (ajratib olmoq)
+traffic jam = tirbandlik
+
+IDEAS:
+Method: life-cycle assessment — emissions from raw materials, manufacturing, fuel or electricity, driving and recycling.
+Results: electric cars start with a "carbon debt" from batteries but produce much lower lifetime emissions in most places.
+Concerns: coal-based electricity reduces the benefit; mining lithium, nickel and cobalt; child labour in cobalt mining.
+Responses: less cobalt, new chemistries, recycling and "second life" batteries; walking, cycling and public transport are still cleanest.
+
+Q:
+TFNG | Electric cars produce no exhaust fumes. | T
+TFNG | Manufacturing an electric car usually produces fewer emissions than manufacturing a petrol car. | F
+TFNG | In most studies, electric cars come out ahead even where electricity relies on coal. | T
+TFNG | Most electric cars sold in Uzbekistan use batteries made in China. | NG
+TFNG | Most of the valuable metals in old batteries can be recovered. | T
+MC | What does life-cycle assessment look at? | only what comes out of the exhaust pipe | *all the emissions from a car's whole life | only the price of a car
+MC | According to experts, what are the cleanest options? | electric cars | hybrid cars | *walking, cycling and public transport
+GAP | Battery production requires a lot of ___ . | energy
+GAP | A large share of the world's cobalt comes from the Democratic Republic of the ___ . | Congo
+GAP | Many old batteries can have a second ___ storing electricity for buildings. | life
+
+## 22 | Technology | The digital divide
+For many people, the internet is so much a part of daily life that it is easy to forget that a large part of humanity is still offline. According to the International Telecommunication Union, about a third of the world's population — more than two billion people — had never used the internet in 2024. The gap between those who have access to digital technology and those who do not is called the digital divide.
+
+The divide exists between countries and within them. In rich countries, more than nine out of ten people are online. In the poorest countries, the figure is often below a third. Within countries, internet use is usually lower in rural areas than in cities, lower among older people than younger people, and lower among people with less education and income. In many places, women are less likely to be online than men.
+
+Access is not only about having a network. Many people live in areas covered by mobile internet but do not use it, because devices and data plans are too expensive for them, because they lack the skills to use them, or because there is little useful content in their language. Electricity is another barrier: you cannot charge a phone without it.
+
+The consequences of the divide grew dramatically during the COVID-19 pandemic. When schools closed, students with computers and fast internet continued learning online, while many children without them lost months of education. Job applications, banking, government services and even healthcare increasingly happen online. People who are not connected risk being left behind, which can deepen existing inequalities.
+
+There is also a second level of the divide: not just whether people are online, but how well they can use the internet. Digital skills — finding reliable information, protecting yourself from scams, creating content, using online services — vary enormously. Two people with the same smartphone may have very different opportunities.
+
+Governments, companies and organisations are trying various solutions. Some countries are building fibre-optic and mobile networks in rural areas, sometimes with public funding. Others offer cheap data plans or devices for students and low-income families. Libraries, schools and community centres provide free internet access and digital skills training, including courses for older people. Satellite internet services are beginning to reach remote areas where cables are too expensive to lay. Uzbekistan, for example, has invested in extending broadband to villages and digitalising public services.
+
+Closing the digital divide is not only a technical challenge. It requires affordable prices, education, useful local content and trust. In a world where opportunities increasingly depend on being connected, internet access is becoming less of a luxury and more of a basic need.
+
+VOCAB:
+digital divide = raqamli tafovut
+humanity = insoniyat
+telecommunication = telekommunikatsiya
+rural = qishloq (hududi)
+device = qurilma
+data plan = internet tarifi
+lack = …ga ega bo‘lmaslik
+deepen = chuqurlashtirmoq
+existing = mavjud
+vary = farq qilmoq
+fibre-optic = optik tolali
+funding = moliyalashtirish
+community centre = jamoat markazi
+cable = kabel
+broadband = keng polosali internet
+digitalise = raqamlashtirmoq
+luxury = hashamat
+basic need = asosiy ehtiyoj
+
+IDEAS:
+Facts: about a third of the world's population had never used the internet in 2024; gaps between rich and poor countries, cities and villages, old and young, men and women.
+Barriers: cost of devices and data, skills, lack of local content, electricity.
+Effects: lost education during the pandemic; jobs, banking and services move online — inequality deepens.
+Solutions: rural networks, cheap data and devices, free access and training in libraries and schools, satellite internet; access is becoming a basic need.
+
+Q:
+TFNG | More than two billion people had never used the internet in 2024. | T
+TFNG | Internet use is usually higher in rural areas than in cities. | F
+TFNG | In many places, women are less likely to be online than men. | T
+TFNG | Most people without internet live in Africa. | NG
+TFNG | During the pandemic, some children without computers lost months of education. | T
+MC | What is the "second level" of the digital divide? | the cost of electricity | *how well people can use the internet | the speed of networks
+MC | Why do some people in areas with mobile internet not use it? | They do not like phones. | *Devices and data plans are too expensive, or they lack skills. | The government does not allow it.
+GAP | Satellite internet is reaching remote areas where ___ are too expensive to lay. | cables
+GAP | Uzbekistan has invested in extending ___ to villages. | broadband
+GAP | Internet access is becoming less of a luxury and more of a basic ___ . | need
+
+## 23 | Work | Ending child labour
+According to the International Labour Organization and UNICEF, about one hundred and sixty million children around the world were in child labour at the start of the 2020s — almost one in ten children. Around half of them were doing hazardous work that could harm their health, safety or development. After two decades of steady progress, the number had stopped falling, partly because of poverty, conflicts and the economic effects of the pandemic.
+
+Child labour does not mean any work done by children. Helping parents at home for a short time or doing a light part-time job that does not interfere with school can be positive. Child labour refers to work that is too heavy or dangerous for a child's age, that takes them away from school, or that harms their physical and mental development.
+
+Most child labourers work in agriculture: on family farms and plantations, harvesting crops such as cocoa, coffee and cotton, herding animals or fishing. Others work in mines, factories, markets and homes, often for very low pay or no pay at all. The main cause is poverty. When families cannot survive on adults' wages, children's income becomes necessary. A lack of schools, especially in rural areas, and the low value some families place on education also play a role.
+
+The consequences are long-lasting. Children who work instead of going to school often remain poor as adults, because they lack the education to get better jobs. In this way, child labour passes poverty from one generation to the next.
+
+Uzbekistan offers an important example of change. For many years, international organisations criticised the country's cotton industry for using forced labour, including children, during the annual harvest. Under international pressure and through reforms, the government ended the systematic use of child labour and later of forced adult labour, working closely with the International Labour Organization, which monitored the harvests. In 2022, the ILO reported that Uzbek cotton was free of systemic child and forced labour, and an international campaign of brands and organisations ended its long-running call to boycott Uzbek cotton. This opened new export opportunities for Uzbek textile producers.
+
+Experts say that ending child labour requires action on several fronts. Free, good-quality education must be available to every child, and some countries pay families a small amount of money if their children attend school regularly. Adults need decent wages, so that families do not depend on children's income. Laws against child labour must be enforced through inspections. And companies have a responsibility to check their supply chains, so that the clothes, chocolate and phones we buy are not produced by children.
+
+Consumers can play a part too, by choosing products from companies that take these responsibilities seriously. Every child has the right to learn and to play, not to work.
+
+VOCAB:
+child labour = bolalar mehnati
+UNICEF = YuNISEF (BMTning bolalar jamg‘armasi)
+hazardous = xavfli
+development = rivojlanish
+steady = barqaror
+progress = taraqqiyot
+conflict = mojaro
+interfere with = halaqit bermoq
+agriculture = qishloq xo‘jaligi
+plantation = plantatsiya
+harvest = hosil yig‘moq; hosil
+crop = ekin
+cocoa = kakao
+herd = boqmoq (podani)
+long-lasting = uzoq davom etadigan
+forced labour = majburiy mehnat
+annual = yillik
+reform = islohot
+systematic = tizimli
+campaign = kampaniya
+boycott = boykot
+export = eksport
+front = yo‘nalish (front)
+decent = munosib
+enforce = ijro etilishini ta’minlamoq
+inspection = tekshiruv
+supply chain = ta’minot zanjiri
+consumer = iste’molchi
+
+IDEAS:
+Facts: about 160 million children in child labour; half in hazardous work; progress stopped.
+Causes: poverty, few rural schools, low value placed on education; most work in agriculture.
+Uzbekistan: reforms with the ILO ended systematic child and forced labour in cotton; in 2022 the boycott ended and exports grew.
+Solutions: free quality education, payments for school attendance, decent adult wages, enforced laws, responsible supply chains, careful consumers.
+
+Q:
+TFNG | About one in ten children were in child labour at the start of the 2020s. | T
+TFNG | All work done by children counts as child labour. | F
+TFNG | Most child labourers work in agriculture. | T
+TFNG | In 2022, the ILO reported that Uzbek cotton was free of systemic child and forced labour. | T
+TFNG | Uzbek cotton exports doubled after 2022. | NG
+MC | How does child labour pass poverty to the next generation? | Children earn too much money. | *Children who work instead of studying often remain poor as adults. | Parents stop working.
+MC | What do some countries pay families for? | for working children | *if their children attend school regularly | for cotton
+GAP | Around half of child labourers were doing ___ work. | hazardous
+GAP | The ILO ___ the harvests in Uzbekistan. | monitored
+GAP | Companies have a responsibility to check their supply ___ . | chains
+
+## 24 | Crime | Restorative justice
+In a traditional criminal justice system, a crime is seen mainly as an offence against the state. The police investigate, a court decides whether the accused person is guilty, and if so, a punishment is given, such as a fine or a prison sentence. The victim usually plays a small role: they may give evidence as a witness, but they rarely have a chance to say how the crime affected them, ask questions or take part in deciding what should happen next.
+
+Restorative justice takes a different approach. It sees crime primarily as harm done to people and relationships, and asks: who has been hurt, what do they need, and whose responsibility is it to repair the harm? In practice, it often involves a carefully prepared meeting, led by a trained facilitator, between the offender, the victim and sometimes family members or members of the community. The victim can explain the impact of the crime and ask questions — "Why did you choose my house?" "Were you watching us?" — that a court case would never answer. The offender must listen, accept responsibility and, ideally, agree on ways to make amends, such as apologising, repairing damage, paying compensation or doing community work.
+
+Participation is voluntary for both sides, and the process is not suitable for every case. Facilitators must make sure that victims are not put under pressure or hurt again, and in cases of serious violence, especially domestic abuse, many experts are cautious.
+
+Supporters point to promising results. Many victims who take part report that they feel less fear and anger and more satisfied with the justice process than victims whose cases go only through the courts. Meeting the offender can help them understand that the crime was not personal and regain a sense of safety. For offenders, facing the real person they harmed can be much harder than standing in front of a judge, and it may help them to change. Several studies, including a large review of trials in the United Kingdom, Australia and the United States, have found that restorative justice can reduce reoffending, particularly for violent crimes, and that it can be cost-effective.
+
+Critics raise concerns. Some argue that it can be too soft and does not give a strong enough punishment. Others worry that offenders may pretend to be sorry to receive a lighter sentence, or that victims could feel pressure to forgive. There are also questions about consistency: two people who commit similar crimes might receive very different outcomes.
+
+In many countries, restorative justice is now used alongside the traditional system, not instead of it — in schools for bullying, in youth justice and sometimes as part of a sentence. Its central idea is simple but powerful: justice is not only about punishing what someone did wrong, but also about repairing the harm.
+
+VOCAB:
+restorative justice = tiklovchi odil sudlov
+criminal justice system = jinoiy odil sudlov tizimi
+offence = huquqbuzarlik
+accused = ayblanuvchi
+sentence = hukm, jazo muddati
+witness = guvoh
+primarily = asosan
+relationship = munosabat
+facilitator = moderator, vositachi
+impact = ta’sir
+make amends = aybini yuvmoq
+apologise = kechirim so‘ramoq
+compensation = tovon puli
+voluntary = ixtiyoriy
+domestic abuse = oilaviy zo‘ravonlik
+cautious = ehtiyotkor
+promising = umidli
+satisfied = qoniqqan
+regain = qayta tiklamoq
+judge = sudya
+trial = sinov
+cost-effective = tejamkor
+forgive = kechirmoq
+consistency = izchillik
+outcome = natija
+alongside = yonida, bilan birga
+
+IDEAS:
+Traditional justice: crime as an offence against the state; victims play a small role.
+Restorative justice: meetings between victim and offender; explaining the impact; making amends.
+Benefits: victims feel less fear and anger; offenders face the real harm; reduced reoffending; cost-effective.
+Concerns: too soft, false apologies, pressure on victims, inconsistent outcomes; used alongside courts, not instead.
+
+Q:
+TFNG | In traditional justice, victims rarely take part in deciding what happens next. | T
+TFNG | Restorative justice meetings are led by a trained facilitator. | T
+TFNG | Victims must take part in restorative justice. | F
+TFNG | Restorative justice is used for most crimes in Australia. | NG
+TFNG | Some studies found that restorative justice can reduce reoffending. | T
+MC | Why are many experts cautious about cases of domestic abuse? | They are too expensive. | *Victims could be put under pressure or hurt again. | Courts do not allow it.
+MC | How is restorative justice used in many countries today? | instead of courts | *alongside the traditional system | only for children
+GAP | The offender may pay ___ or do community work. | compensation
+GAP | Participation is ___ for both sides. | voluntary
+GAP | Justice is also about ___ the harm. | repairing

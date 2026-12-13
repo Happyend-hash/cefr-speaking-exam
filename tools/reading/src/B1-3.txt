@@ -1,0 +1,723 @@
+# Reading B1, passages 25–36.
+
+## 25 | Health | The hidden health risk of loneliness
+We usually think of loneliness as a feeling, not a health problem. But in 2023, the Surgeon General of the United States, the country's top public health official, published a report describing an "epidemic of loneliness and isolation". In the same year, the World Health Organization launched a commission on social connection, calling loneliness a pressing global health threat.
+
+Loneliness and social isolation are not the same thing. Social isolation is objective: it means having few relationships or little contact with other people. Loneliness is subjective: it is the painful feeling that our relationships are not as close or as many as we want. A person can live alone and feel perfectly content, while another person can feel lonely in a crowded classroom or even in a marriage.
+
+Why should loneliness affect our health? Researchers believe that, for most of human history, being part of a group was essential for survival. Being alone meant being in danger, so the brain treats isolation as a threat. Lonely people often have higher levels of stress hormones, sleep less well and have weaker immune systems. Over time, this can contribute to heart disease, stroke, depression and dementia. One widely quoted analysis of many studies suggested that the effect of weak social connections on the risk of early death is comparable to that of smoking up to fifteen cigarettes a day.
+
+Loneliness is often associated with old age, and older people who have lost a partner or have limited mobility are certainly at risk. But surveys in many countries show that young adults also report high levels of loneliness. Moving to a new city for study or work, spending more time online than face to face, and the decline of community groups may all play a part.
+
+Some governments now treat loneliness as a public issue. In 2018, the United Kingdom appointed a minister for loneliness, and Japan created a similar position in 2021. Some doctors practise "social prescribing": instead of only giving medicine, they connect patients with local activities such as walking groups, choirs, gardening clubs or volunteering.
+
+There are also things individuals can do. Experts suggest small, regular actions: calling a friend instead of only sending a message, joining a club based on an interest, volunteering, or simply talking to neighbours. Helping others is particularly effective, because it gives a sense of purpose as well as contact. Technology can help too, for example by keeping families in touch across distances, but most researchers believe it works best as a bridge to real meetings, not a replacement for them.
+
+In traditional Uzbek mahallas, neighbours know each other, celebrate together and help in difficult times. Such communities may offer an important lesson for the modern world: strong social ties are not a luxury, but a basic part of good health.
+
+VOCAB:
+loneliness = yolg‘izlik
+official = mansabdor shaxs
+epidemic = epidemiya
+isolation = yakkalanish
+launch = boshlamoq, ishga tushirmoq
+commission = komissiya
+pressing = dolzarb
+objective = obyektiv
+subjective = subyektiv
+content = mamnun
+marriage = nikoh
+essential = juda zarur
+survival = omon qolish
+immune system = immunitet tizimi
+stroke = insult
+dementia = demensiya (xotira susayishi)
+associated with = …bilan bog‘liq
+mobility = harakatchanlik
+decline = pasayish
+appoint = tayinlamoq
+minister = vazir
+social prescribing = ijtimoiy "retsept" (faoliyatga yo‘llash)
+choir = xor
+volunteering = ko‘ngillilik
+purpose = maqsad
+ties = aloqalar, rishtalar
+
+IDEAS:
+Problem: loneliness is called an "epidemic"; weak social connections affect health as much as heavy smoking.
+Effects: stress hormones, poor sleep, weak immune system, heart disease, depression, dementia.
+Who: old people and, increasingly, young adults (moving cities, time online, fewer community groups).
+Solutions: ministers for loneliness (UK, Japan), social prescribing, clubs, volunteering; mahalla communities as a model.
+
+Q:
+TFNG | Social isolation and loneliness mean exactly the same thing. | F
+TFNG | A person can feel lonely even in a crowded classroom. | T
+TFNG | Lonely people often have weaker immune systems. | T
+TFNG | Young adults are lonelier than old people in every country. | NG
+TFNG | The United Kingdom appointed a minister for loneliness in 2018. | T
+MC | Why, according to researchers, does the brain treat isolation as a threat? | Because lonely people sleep too much. | *Because being part of a group was essential for survival. | Because of modern technology.
+MC | What do most researchers say about technology and loneliness? | It causes all loneliness. | *It works best as a bridge to real meetings. | It is a good replacement for friends.
+GAP | Some doctors practise social ___ . | prescribing
+GAP | Helping others gives a sense of ___ as well as contact. | purpose
+GAP | Strong social ___ are a basic part of good health. | ties
+
+## 26 | Education | Taking a gap year
+In many countries, students go straight from school to university. But in the United Kingdom, Australia, Scandinavia and some other places, a significant number of young people take a "gap year": a break of several months or a year between school and higher education, or sometimes between university and a first job.
+
+People spend their gap year in different ways. Some work to save money for their studies. Others travel, volunteer for environmental or community projects, learn a language, or do an internship to find out whether they really like a particular career. Some simply need time to recover after the stress of final exams and think about what they want from life.
+
+Supporters argue that a well-planned gap year has many benefits. Young people who live away from home, manage their own money and deal with unfamiliar situations often become more independent and confident. Working or volunteering gives them practical skills, such as communication, teamwork and problem-solving, that employers value. Travelling can broaden their understanding of other cultures. Perhaps most importantly, a gap year can help students choose the right course. Many students start a university degree, realise that it is not right for them and drop out, wasting time and money. Some research, for example studies in Australia, has found that students who took a gap year arrived at university with higher motivation and achieved slightly better results than similar students who did not.
+
+However, critics point out several risks. A gap year without a plan can easily become a year of doing nothing, and some students lose the habit of studying and find it hard to return to education. Students may forget knowledge they need, especially in subjects like mathematics. Organised gap year programmes abroad can be very expensive, which means that the most impressive experiences are often available only to students from wealthy families. There have also been concerns about "voluntourism": short, expensive volunteering trips in poorer countries that may benefit the volunteers more than the local communities, especially when untrained young people do work, such as teaching or building, that local professionals could do better.
+
+There are ways to reduce these risks. Many universities allow students to accept a place and then defer it for a year, so they know exactly where they will study afterwards. Experts suggest setting clear goals for the year, combining work and travel, and choosing volunteer projects run by responsible local organisations. A gap year does not have to involve travelling to the other side of the world: a year of working, taking an online course or helping in a local community can be just as valuable.
+
+Whether a gap year is a good idea depends on the student. For some, it is a waste of time. For others, it is the year in which they finally discover what they want to do.
+
+VOCAB:
+gap year = gap year (o‘qishdan oldingi tanaffus yili)
+straight = to‘g‘ridan-to‘g‘ri
+break = tanaffus
+internship = amaliyot (stajirovka)
+career = kasb, karyera
+recover = o‘ziga kelmoq
+unfamiliar = notanish
+independent = mustaqil
+confident = o‘ziga ishongan
+teamwork = jamoaviy ish
+problem-solving = muammolarni hal qilish
+employer = ish beruvchi
+broaden = kengaytirmoq
+realise = anglamoq
+drop out = o‘qishni tashlab ketmoq
+impressive = ta’sirli
+voluntourism = volontyorlik turizmi
+untrained = tayyorgarliksiz
+defer = kechiktirmoq
+afterwards = keyin
+goal = maqsad
+
+IDEAS:
+What: a break between school and university (or a first job): working, travelling, volunteering, internships.
+Benefits: independence and confidence, practical skills, wider understanding, choosing the right course, higher motivation.
+Risks: doing nothing, losing study habits, high cost for poor families, "voluntourism".
+Advice: defer a university place, set clear goals, choose responsible projects; a local gap year can be just as valuable.
+
+Q:
+TFNG | A gap year can also be taken between university and a first job. | T
+TFNG | Students who drop out of university waste time and money. | T
+TFNG | Studies in Australia found that gap year students achieved much worse results. | F
+TFNG | Most British students take a gap year. | NG
+TFNG | A gap year must involve travelling abroad. | F
+MC | What is "voluntourism"? | working in a hotel abroad | *short, expensive volunteering trips that may benefit volunteers more than local communities | free travel for students
+MC | Why do many universities allow students to defer their place? | to make more money | *so students know exactly where they will study afterwards | to reduce the number of students
+GAP | Some students do an ___ to find out whether they like a career. | internship
+GAP | Students may lose the habit of ___ . | studying
+GAP | Experts suggest setting clear ___ for the year. | goals
+
+## 27 | Environment | What we eat and the planet
+When people think about climate change, they usually think of cars, planes and power stations. Fewer people think about their dinner. Yet the food system is responsible for a large share of human-caused greenhouse gas emissions, and much of this comes from producing meat and dairy products.
+
+According to the Food and Agriculture Organization of the United Nations, livestock — mainly cattle, sheep, goats, pigs and chickens — are responsible for around fourteen and a half percent of human-caused greenhouse gas emissions. Cattle are the biggest contributors. When cows and sheep digest grass, they produce methane, a greenhouse gas that is far more powerful than carbon dioxide in the short term. Emissions also come from manure, from growing animal feed and from clearing forests to create pasture.
+
+Land use is another major issue. A large study published in 2018 by researchers at the University of Oxford, which analysed data from about forty thousand farms around the world, found that livestock uses most of the world's farmland but provides only around eighteen percent of the calories we eat. This is because animals use most of the energy in their food to live and move; only a small part becomes meat or milk. Growing plants for people to eat directly is generally a much more efficient use of land. The researchers concluded that avoiding meat and dairy products is one of the biggest ways an individual can reduce their environmental impact.
+
+Not all foods are equal. Beef and lamb have by far the highest emissions per kilogram of protein. Chicken, pork and eggs are much lower, and beans, lentils, peas and nuts are lower still. Even within one food, there are differences: beef from a farm that destroyed rainforest has a much larger footprint than beef from well-managed land.
+
+This does not mean that everyone must become vegetarian or vegan. Animals can be important in places where crops cannot grow, such as dry grasslands and mountains, and for millions of herders, meat and milk are an essential source of food and income. In Central Asia, livestock has been central to life and culture for thousands of years. Meat also provides important nutrients, such as iron and vitamin B12.
+
+What many experts recommend is a shift towards more plant-based diets, especially in rich countries where people eat large amounts of meat. Eating smaller portions of meat, having some meat-free days, choosing chicken or beans instead of beef and wasting less food can all make a difference. Food waste matters because, if food is thrown away, all the land, water and energy used to produce it is wasted too.
+
+Such changes can also benefit health. Diets rich in vegetables, fruit, whole grains and pulses are associated with lower risks of heart disease and some cancers. What is good for our bodies, it seems, can also be good for the planet.
+
+VOCAB:
+dairy products = sut mahsulotlari
+livestock = chorva mollari
+cattle = qoramol
+goat = echki
+contributor = hissa qo‘shuvchi
+digest = hazm qilmoq
+methane = metan
+carbon dioxide = karbonat angidrid
+manure = go‘ng
+animal feed = hayvon ozuqasi
+pasture = yaylov
+farmland = ekin maydoni
+calorie = kaloriya
+beef = mol go‘shti
+lamb = qo‘zi go‘shti
+protein = oqsil
+lentils = yasmiq
+footprint = iz (ekologik iz)
+vegetarian = vegetarian
+vegan = vegan
+herder = chorvador
+nutrient = ozuqa moddasi
+plant-based = o‘simlikka asoslangan
+portion = porsiya
+whole grains = to‘liq donli mahsulotlar
+pulses = dukkaklilar
+
+IDEAS:
+Facts: livestock causes around 14.5% of human-caused emissions (FAO); cattle produce methane.
+Land: livestock uses most farmland but gives only about 18% of calories (Oxford, 2018).
+Balance: animals matter where crops cannot grow and for herders' incomes; meat gives iron and B12.
+Solutions: more plant-based diets, smaller portions, meat-free days, chicken or beans instead of beef, less food waste — better for health too.
+
+Q:
+TFNG | Livestock is responsible for around fourteen and a half percent of human-caused greenhouse gas emissions. | T
+TFNG | Methane is less powerful than carbon dioxide in the short term. | F
+TFNG | The Oxford study analysed data from about forty thousand farms. | T
+TFNG | Chicken has higher emissions than beef. | F
+TFNG | Most people in Central Asia eat less meat than people in Europe. | NG
+MC | Why does livestock provide few calories compared with the land it uses? | Animals eat only grass. | *Animals use most of the energy in their food to live and move. | Farmers waste most of the meat.
+MC | What do many experts recommend? | Everyone must become vegan. | *A shift towards more plant-based diets, especially in rich countries. | Stopping all farming.
+GAP | Cows produce ___ when they digest grass. | methane
+GAP | Beef and lamb have the highest emissions per kilogram of ___ . | protein
+GAP | Diets rich in whole grains and ___ are associated with lower risks of heart disease. | pulses
+
+## 28 | Technology | Can robots care for the elderly?
+In a care home in Japan, a robot that looks like a baby seal makes soft sounds and moves its head when residents stroke it. Another robot leads a group of older people in exercises, while a third, a large machine with strong arms, helps staff lift residents out of bed. These scenes may look like science fiction, but they are a response to a very real problem.
+
+Japan has one of the oldest populations in the world: almost three in ten people are aged sixty-five or over. As people live longer and fewer babies are born, the number of older people who need care is rising, while the number of young workers available to provide it is falling. Care work is physically and emotionally demanding and often poorly paid, so many care homes struggle to find staff. The Japanese government has therefore invested in developing care robots, and similar problems are appearing in South Korea, China, Europe and, in the future, in many other countries.
+
+Care robots come in several types. Some, like lifting robots and robotic suits, help human carers with heavy physical tasks and reduce back injuries. Others monitor residents, for example by detecting if someone has fallen at night. Social robots, such as the seal, are designed to provide company and comfort. Studies suggest that such robots can reduce stress and improve mood in some people with dementia, in a similar way to animal therapy, but without the need to look after a real animal.
+
+Supporters believe robots can make care better, not just cheaper. If machines do repetitive and physically exhausting tasks, human carers may have more time for conversation and personal attention. Robots can also help older people live independently at home for longer, by reminding them to take medicine or calling for help in an emergency.
+
+However, many people feel uncomfortable with the idea. Critics worry that robots could be used to save money by reducing human contact, leaving older people even more isolated. They ask whether it is honest to give people with dementia a robot that seems to show emotions it does not have. There are also practical problems: robots are expensive, they can break down, and many older people find new technology confusing. Researchers who have studied care homes in Japan found that some robots were used for a short time and then left in a cupboard, because staff did not have time to learn how to use them.
+
+Most experts agree that the key question is not whether robots will be used in care, but how. Used well, they can support human carers and give older people more independence and dignity. Used badly, they could replace the human warmth that care is supposed to provide. In many cultures, including in Uzbekistan, looking after elderly parents is seen as a family duty — a reminder that no machine can fully replace love and respect.
+
+VOCAB:
+care home = qariyalar uyi
+seal = tyulen
+resident = yashovchi
+stroke = silamoq
+staff = xodimlar
+lift = ko‘tarmoq
+population = aholi
+demanding = mashaqqatli
+robotic suit = robot kostyum
+carer = parvarishlovchi
+injury = jarohat
+monitor = kuzatmoq
+company = hamroh, hamrohlik
+comfort = taskin
+repetitive = takroriy
+exhausting = toliqtiradigan
+emergency = favqulodda holat
+isolated = yakkalangan
+break down = buzilmoq
+confusing = chalkash
+cupboard = shkaf
+dignity = qadr-qimmat
+duty = burch
+
+IDEAS:
+Problem: ageing populations (almost 3 in 10 Japanese are 65+) and too few care workers.
+Types: lifting robots and robotic suits, monitoring, social robots like the robot seal.
+Benefits: less heavy work for carers, more time for conversation, independence at home, lower stress in dementia.
+Concerns: less human contact, false emotions, cost, breakdowns, confusing technology; robots should support people, not replace love and respect.
+
+Q:
+TFNG | Almost three in ten people in Japan are aged sixty-five or over. | T
+TFNG | Care work in Japan is usually very well paid. | F
+TFNG | Some robots can detect if someone has fallen at night. | T
+TFNG | The robot seal is the most popular care robot in Europe. | NG
+TFNG | Some robots in Japanese care homes were left unused in a cupboard. | T
+MC | What do studies suggest about social robots? | They can cure dementia. | *They can reduce stress and improve mood in some people with dementia. | They make people more isolated.
+MC | According to most experts, what is the key question? | whether robots will be used in care | *how robots will be used in care | how much robots cost
+GAP | Lifting robots help reduce back ___ . | injuries
+GAP | Used well, robots can give older people more independence and ___ . | dignity
+GAP | In many cultures, looking after elderly parents is seen as a family ___ . | duty
+
+## 29 | Work | Why soft skills matter
+Two candidates apply for the same job. Both have excellent degrees and the same technical knowledge. One explains her ideas clearly, listens carefully, works well in a team and stays calm when things go wrong. The other is brilliant but finds it hard to cooperate and reacts badly to criticism. Most employers know which one they would choose.
+
+The difference between them is soft skills. Hard skills are specific, technical abilities that can be taught and measured, such as accounting, programming, speaking a foreign language or operating a machine. Soft skills are personal and social qualities that affect how we work with other people and handle challenges: communication, teamwork, problem-solving, adaptability, time management, leadership and emotional intelligence, which is the ability to understand and manage our own emotions and those of others.
+
+Employers increasingly say that soft skills are just as important as hard skills, and sometimes more important. In surveys of employers, communication, teamwork and problem-solving regularly appear among the most wanted qualities in new employees. The World Economic Forum's reports on the future of jobs have listed abilities such as analytical thinking, creative thinking, resilience and flexibility among the core skills that workers will need.
+
+There are good reasons for this. Most modern jobs involve working with other people — colleagues, customers, partners — and many projects fail not because of technical mistakes but because of poor communication or conflict. Technology is also changing the picture. As computers and artificial intelligence take over routine technical tasks, the skills that machines find hardest to copy, such as empathy, persuasion, creativity and the ability to deal with unexpected situations, become more valuable. And technical knowledge can go out of date quickly, while the ability to learn and adapt remains useful throughout a career.
+
+Can soft skills be learned? Many people believe they are simply part of our personality, but research and experience suggest they can be developed with practice, like any other skill. Schools and universities are increasingly including group projects, presentations and debates in their courses. Volunteering, part-time jobs, sports teams and student clubs are also excellent places to practise teamwork, responsibility and communication. Asking for feedback and reflecting on it is one of the most effective ways to improve.
+
+Soft skills do not replace hard skills; a friendly doctor who does not know medicine is no use to anyone. But the most successful people usually combine both. When writing a CV or attending an interview, it is not enough to say that you are "a good team player". Employers want examples: a time you solved a conflict, led a project or learned from a mistake. Like hard skills, soft skills need evidence.
+
+VOCAB:
+soft skills = yumshoq ko‘nikmalar
+candidate = nomzod
+brilliant = juda aqlli
+cooperate = hamkorlik qilmoq
+criticism = tanqid
+hard skills = qattiq (texnik) ko‘nikmalar
+accounting = buxgalteriya
+programming = dasturlash
+handle = uddalamoq
+adaptability = moslashuvchanlik
+time management = vaqtni boshqarish
+leadership = yetakchilik
+emotional intelligence = emotsional intellekt
+analytical = tahliliy
+resilience = chidamlilik
+flexibility = moslashuvchanlik
+colleague = hamkasb
+empathy = hamdardlik
+persuasion = ishontirish
+out of date = eskirgan
+personality = shaxsiyat
+presentation = taqdimot
+debate = munozara
+feedback = fikr-mulohaza
+reflect on = …haqida mulohaza qilmoq
+CV = rezyume
+interview = suhbat (ish uchun)
+
+IDEAS:
+Definition: hard skills are technical (accounting, programming); soft skills are personal and social (communication, teamwork, adaptability).
+Why they matter: most jobs involve people; projects fail because of poor communication; AI takes routine tasks, so empathy and creativity become more valuable.
+How to develop them: group projects, presentations, debates, volunteering, clubs, feedback.
+Advice: combine both kinds; give real examples in a CV or interview.
+
+Q:
+TFNG | Accounting and programming are examples of hard skills. | T
+TFNG | Emotional intelligence is the ability to understand and manage emotions. | T
+TFNG | Most projects fail because of technical mistakes. | F
+TFNG | The World Economic Forum was founded in Switzerland. | NG
+TFNG | Research suggests soft skills can be developed with practice. | T
+MC | Why are skills like empathy and creativity becoming more valuable? | They are easy to measure. | *Machines find them hardest to copy. | Universities no longer teach them.
+MC | What do employers want when candidates talk about soft skills? | a certificate | *examples | a long list of skills
+GAP | Technical knowledge can go out of ___ quickly. | date
+GAP | Asking for ___ and reflecting on it helps you improve. | feedback
+GAP | Like hard skills, soft skills need ___ . | evidence
+
+## 30 | Crime | The cost of corruption
+A driver is stopped by a police officer and pays a small sum to avoid a fine. A company gives a gift to an official to win a government contract. A parent pays to get their child into a good school. All these are examples of corruption: the abuse of entrusted power for private gain. It may seem like a small thing in each individual case, but together it has enormous costs for society.
+
+Corruption takes many forms. Bribery means offering or accepting money or gifts in exchange for a favour. Embezzlement means stealing money that a person has been trusted to manage, for example public funds. Nepotism means giving jobs or contracts to relatives or friends instead of the best candidates. Corruption can be "petty", involving small sums in daily life, or "grand", involving powerful politicians and huge amounts of money.
+
+Why is it so harmful? First, it wastes public money. When contracts go to companies that pay bribes rather than those that offer the best quality, roads are built badly, hospitals lack equipment and schools lack teachers. Second, it increases inequality, because poor people, who cannot afford bribes, are excluded from services they are entitled to. Third, it discourages investment: foreign companies are less willing to invest in a country where rules can be bought. Finally, and perhaps most seriously, it destroys trust. When people believe that officials, judges and police are corrupt, they lose faith in the law and in the state itself.
+
+Corruption is difficult to measure, because it happens in secret. The organisation Transparency International publishes the Corruption Perceptions Index every year, ranking countries from zero (highly corrupt) to one hundred (very clean) according to how corrupt experts and business people believe their public sector is. Countries such as Denmark, Finland and New Zealand usually score highest. No country achieves a perfect score.
+
+What works against corruption? Experience suggests that several measures are needed together. Independent courts and a free press help to expose and punish corrupt behaviour. Transparency makes it harder to hide: publishing government budgets and contracts online allows citizens and journalists to check how money is spent. Digital services reduce face-to-face contact between citizens and officials, removing opportunities for bribes. Georgia is often cited as an example: in 2004, it dismissed its entire traffic police force, which was widely seen as corrupt, and replaced it with a new, better-paid force, quickly changing public opinion.
+
+Uzbekistan has also taken steps in this direction. In 2020, it created an Anti-Corruption Agency, and many public services, from registering a business to applying for documents, can now be accessed online through government portals.
+
+Laws and technology are important, but in the end, corruption only disappears when ordinary people refuse to pay or accept bribes, and when honesty becomes a normal expectation rather than an exception.
+
+VOCAB:
+corruption = korrupsiya
+sum = summa
+entrusted = ishonib topshirilgan
+gain = manfaat
+bribery = poraxo‘rlik
+bribe = pora
+in exchange for = evaziga
+favour = yaxshilik, iltifot
+embezzlement = o‘zlashtirish (davlat pulini)
+nepotism = qarindosh-urug‘chilik
+petty = mayda
+grand = yirik
+excluded = chetlatilgan
+entitled to = …ga haqli
+investment = sarmoya
+faith = ishonch
+transparency = shaffoflik
+perception = tasavvur, idrok
+public sector = davlat sektori
+expose = fosh qilmoq
+budget = byudjet
+citizen = fuqaro
+journalist = jurnalist
+cite = misol keltirmoq
+dismiss = ishdan bo‘shatmoq
+agency = agentlik
+register = ro‘yxatdan o‘tkazmoq
+portal = portal
+honesty = halollik
+exception = istisno
+
+IDEAS:
+Definition: the abuse of entrusted power for private gain — bribery, embezzlement, nepotism; petty and grand.
+Harms: wasted public money, inequality, less investment, lost trust in the law and the state.
+Measures: independent courts, free press, transparency, digital services; Georgia's police reform (2004).
+Uzbekistan: Anti-Corruption Agency (2020), online public services; honesty must become normal.
+
+Q:
+TFNG | Nepotism means giving jobs to relatives or friends instead of the best candidates. | T
+TFNG | Corruption is easy to measure because it happens openly. | F
+TFNG | In the Corruption Perceptions Index, zero means very clean. | F
+TFNG | Denmark has always had the highest score in the index. | NG
+TFNG | Georgia dismissed its entire traffic police force in 2004. | T
+MC | How does corruption increase inequality? | It gives poor people more money. | *Poor people who cannot afford bribes are excluded from services. | It creates more jobs.
+MC | How do digital services help against corruption? | They make services more expensive. | *They reduce face-to-face contact between citizens and officials. | They punish corrupt officials.
+GAP | Embezzlement means stealing money such as public ___ . | funds
+GAP | Corruption destroys ___ in the law and the state. | trust/faith
+GAP | Uzbekistan created an Anti-Corruption ___ in 2020. | Agency
+
+## 31 | Health | The power of the placebo
+In a medical trial, a group of patients is given a pill that contains no active ingredient — just sugar or starch. Yet many of them report that they feel better: their pain decreases, they sleep better, their mood improves. This is the placebo effect, one of the most fascinating puzzles in medicine.
+
+The word "placebo" comes from Latin and means "I shall please". Doctors have long known that patients sometimes improve simply because they believe they are being treated. In 1955, the American doctor Henry Beecher published an influential paper, "The Powerful Placebo", which argued that a substantial proportion of patients responded to placebos. Although some of his figures were later criticised, the idea changed medical research.
+
+Today, new medicines are usually tested in randomised controlled trials. Patients are randomly divided into two groups: one receives the real drug, the other a placebo that looks exactly the same. Ideally, neither the patients nor the doctors know who has received which — a design known as "double-blind". A medicine is considered effective only if it works clearly better than the placebo. This is necessary because the placebo effect can be surprisingly strong.
+
+How can a sugar pill make someone feel better? Part of the explanation is expectation. When we expect to feel better, the brain can release natural painkillers, such as endorphins, and reduce the feeling of pain. Brain scans have shown real changes in brain activity in people responding to placebos. Conditioning also plays a role: if we have often felt better after taking a pill, the body may learn to respond to the act of taking a pill itself. The doctor's manner matters too. Patients who receive warm, confident and caring treatment often report better results. Even details such as price and colour can influence the effect: in some studies, more expensive placebos worked better than cheap ones.
+
+There is a dark side as well. The nocebo effect is the opposite: when people expect negative effects, they may experience them. Patients warned about possible side effects of a drug sometimes report those effects even when they are taking a placebo.
+
+Placebos work best for symptoms that the brain strongly influences, such as pain, nausea, tiredness and anxiety. They cannot cure infections, shrink tumours or repair broken bones. That is why it would be dangerous to replace real treatment with placebos.
+
+Surprisingly, placebos may work even when patients know they are taking them. In a 2010 study at Harvard, patients with irritable bowel syndrome who were openly given "placebo pills" reported greater improvement than patients who received no treatment. Researchers are now exploring how doctors can use the power of expectation honestly, for example by explaining treatments in a positive, encouraging way. The placebo effect reminds us that the mind and the body are more closely connected than we often think.
+
+VOCAB:
+placebo = platsebo
+trial = sinov
+active ingredient = faol modda
+starch = kraxmal
+fascinating = maftunkor, juda qiziq
+puzzle = jumboq
+Latin = lotin tili
+influential = ta’sirli
+substantial = ancha katta
+randomised controlled trial = tasodifiy nazoratli sinov
+randomly = tasodifan
+double-blind = ikki tomonlama yashirin
+expectation = kutish, umid
+painkiller = og‘riq qoldiruvchi
+brain scan = miya tasviri (skan)
+conditioning = shartli refleks hosil qilish
+manner = muomala, uslub
+nocebo = notsebo
+side effect = nojo‘ya ta’sir
+nausea = ko‘ngil aynishi
+infection = infeksiya
+shrink = kichraytirmoq
+tumour = o‘sma
+irritable bowel syndrome = ta’sirlangan ichak sindromi
+
+IDEAS:
+What: patients feel better after a pill with no active ingredient because they expect to.
+Research: Henry Beecher (1955); randomised controlled, double-blind trials compare drugs with placebos.
+How: expectation releases natural painkillers; conditioning; the doctor's manner; price and colour.
+Limits: works for pain, nausea, anxiety — not infections or tumours; the nocebo effect; open-label placebos (Harvard, 2010).
+
+Q:
+TFNG | A placebo contains no active ingredient. | T
+TFNG | Henry Beecher published "The Powerful Placebo" in 1955. | T
+TFNG | In a double-blind trial, the doctors know which patients receive the real drug. | F
+TFNG | Placebos can cure infections. | F
+TFNG | Most new medicines fail because of the placebo effect. | NG
+MC | What is the nocebo effect? | a stronger placebo | *experiencing negative effects because you expect them | a new type of medicine
+MC | What did the 2010 study at Harvard find? | Placebos only work when patients do not know. | *Patients openly given placebo pills reported greater improvement than patients with no treatment. | Placebos made patients worse.
+GAP | The word "placebo" comes from ___ . | Latin
+GAP | In some studies, more ___ placebos worked better than cheap ones. | expensive
+GAP | Placebos work best for symptoms such as pain, ___ and anxiety. | nausea
+
+## 32 | Education | Boys and girls: together or apart?
+In many countries, most children attend mixed schools, where boys and girls learn together. But single-sex schools, for only boys or only girls, still exist in many places, from private schools in the United Kingdom and Australia to state schools in South Korea and parts of the Middle East. Parents and educators have argued for decades about which system is better.
+
+Supporters of single-sex education make several arguments. They say that boys and girls develop at different speeds and may learn in different ways, so teaching can be adapted to them. Without the other sex in the classroom, they argue, students feel less pressure to impress others and can concentrate better on their studies. Some supporters believe that girls, in particular, benefit: in girls' schools, they may be more confident to speak in class and more likely to choose subjects such as physics, engineering and computer science, which are traditionally dominated by men. Similarly, boys in boys' schools may feel freer to choose art, music or languages without worrying about stereotypes.
+
+Supporters of mixed schools disagree. They argue that the real world is mixed, and that school should prepare young people to work and live with people of all genders. Learning together, they say, helps boys and girls develop respect, communication skills and healthy friendships. Some critics also worry that separating the sexes can actually strengthen stereotypes rather than reduce them, by suggesting that boys and girls are fundamentally different.
+
+What does the evidence say? Many single-sex schools appear near the top of league tables. But this does not prove that single-sex education causes better results. Many such schools are private or selective: they choose their students, often from wealthier families, and have more resources. When researchers compare similar students — with the same family background and previous results — the differences usually become very small or disappear. A large analysis published in 2014, which combined the results of studies involving more than 1.6 million students in twenty-one countries, found little or no advantage for single-sex schooling in most areas once these factors were taken into account.
+
+This suggests that what matters most is not whether a school is mixed or single-sex, but the quality of teaching, the expectations teachers have of their students and the culture of the school. A mixed school in which teachers encourage girls in science and boys in reading, and in which bullying and stereotypes are challenged, may offer the benefits that supporters of single-sex schools are looking for.
+
+The debate is unlikely to end soon, partly because it involves values as well as results. For some families, religious or cultural beliefs make single-sex schools the obvious choice. For others, a mixed environment is an essential part of education. Perhaps the best answer is that both types of school can succeed — or fail — depending on how they are run.
+
+VOCAB:
+mixed school = aralash maktab
+single-sex school = alohida jinsdagi maktab
+educator = pedagog
+impress = taassurot qoldirmoq
+physics = fizika
+computer science = informatika
+separate = ajratmoq
+strengthen = kuchaytirmoq
+fundamentally = tubdan
+league table = reyting jadvali
+selective = tanlab oladigan
+resources = resurslar
+background = kelib chiqish
+previous = avvalgi
+bullying = bezorilik
+challenge = qarshi chiqmoq
+values = qadriyatlar
+religious = diniy
+succeed = muvaffaqiyatga erishmoq
+
+IDEAS:
+For single-sex schools: less pressure, better concentration, girls choose science and engineering, boys choose arts more freely.
+For mixed schools: the real world is mixed; respect, communication and friendships; separation may strengthen stereotypes.
+Evidence: top results often come from selective, wealthy schools; a 2014 analysis of 1.6 million students found little or no advantage.
+Conclusion: teaching quality, expectations and school culture matter most; values also shape the choice.
+
+Q:
+TFNG | Single-sex schools exist in South Korea. | T
+TFNG | Supporters of mixed schools say school should prepare students for a mixed world. | T
+TFNG | The 2014 analysis found a large advantage for single-sex schools. | F
+TFNG | Most parents in the United Kingdom prefer single-sex schools. | NG
+TFNG | Many single-sex schools are private or selective. | T
+MC | Why does a high place in league tables not prove that single-sex education is better? | League tables are always wrong. | *Many such schools choose their students and have more resources. | Mixed schools do not take exams.
+MC | According to the passage, what matters most? | whether a school is mixed or single-sex | *the quality of teaching, expectations and school culture | the size of the school
+GAP | Some critics worry that separating the sexes can strengthen ___ . | stereotypes
+GAP | The 2014 analysis involved students in twenty-one ___ . | countries
+GAP | For some families, ___ or cultural beliefs make single-sex schools the obvious choice. | religious
+
+## 33 | Environment | Stopping the desert
+Every year, millions of hectares of land around the world lose their ability to grow plants. Soil becomes dry and poor, vegetation disappears and dust storms become more frequent. This process, known as desertification, does not mean that deserts are simply moving forward like waves of sand. It means that dry but productive land is being degraded, mainly by human activity and climate change.
+
+Drylands cover around forty percent of the Earth's land surface and are home to around two billion people. In these areas, the balance between people and nature is delicate. When forests are cut down for firewood, when too many animals graze the same pastures, when farmland is ploughed and irrigated badly, the soil loses its protective cover of plants. Wind and rain then carry the fertile top layer away. Higher temperatures and longer droughts make the problem worse. The consequences include food shortages, poverty and migration, as people are forced to leave land that can no longer feed them.
+
+Central Asia knows these dangers well. The Aral Sea, once one of the largest lakes in the world, shrank dramatically after the rivers that fed it were used to irrigate huge cotton fields during the Soviet period. Its dried seabed became a new desert, the Aralkum, and storms carry salt and dust from it across the region. Uzbekistan has responded by planting drought-resistant plants, especially saxaul, on large areas of the former seabed to hold the soil in place and reduce dust storms.
+
+In Africa, one of the most ambitious projects is the Great Green Wall, launched by the African Union in 2007. The original idea was to plant a wall of trees about eight thousand kilometres long across the Sahel, the dry region south of the Sahara, from Senegal in the west to Djibouti in the east. Over time, the project has become a broader programme to restore degraded land with trees, grasses and better farming, with the aim of restoring a hundred million hectares by 2030. Progress has been slower than hoped, partly because of conflict and limited funding, and many planted trees died because they were not cared for.
+
+Some of the greatest successes have come from simple, local methods. In Niger, farmers began to protect and manage the tree roots and young trees that grew naturally on their fields, instead of clearing them. This method, known as farmer-managed natural regeneration, has helped to bring trees back to millions of hectares at very low cost. In Burkina Faso, a farmer revived a traditional technique of digging small pits, called zaï, which collect rainwater and organic matter around seeds.
+
+These examples show that desertification is not inevitable. When local communities have the rights, knowledge and support to manage their land, they can turn degraded land green again. Stopping the desert is less about building walls and more about changing how people use the land.
+
+VOCAB:
+hectare = gektar
+vegetation = o‘simliklar
+dust storm = chang bo‘roni
+desertification = cho‘llanish
+productive = hosildor
+degrade = yaroqsiz holga keltirmoq
+drylands = qurg‘oqchil hududlar
+delicate = nozik
+firewood = o‘tin
+graze = o‘tlamoq
+plough = haydamoq (yerni)
+irrigate = sug‘ormoq
+fertile = unumdor
+drought = qurg‘oqchilik
+shortage = tanqislik
+migration = ko‘chish, migratsiya
+seabed = dengiz tubi
+drought-resistant = qurg‘oqchilikka chidamli
+saxaul = saksovul
+ambitious = katta maqsadli
+restore = tiklamoq
+regeneration = qayta tiklanish
+revive = qayta tiklamoq
+pit = chuqurcha
+organic matter = organik modda
+inevitable = muqarrar
+
+IDEAS:
+What: productive dry land degraded by human activity and climate change; drylands are home to about two billion people.
+Causes: cutting trees, overgrazing, poor irrigation and ploughing, droughts and heat.
+Effects: food shortages, poverty, migration; the Aral Sea and the Aralkum desert.
+Solutions: saxaul planting in Uzbekistan, the Great Green Wall, farmer-managed natural regeneration in Niger, zaï pits; local communities are the key.
+
+Q:
+TFNG | Desertification means that deserts are moving forward like waves of sand. | F
+TFNG | Drylands are home to around two billion people. | T
+TFNG | The Great Green Wall was launched by the African Union in 2007. | T
+TFNG | All the trees planted for the Great Green Wall survived. | F
+TFNG | Saxaul is the fastest-growing tree in the world. | NG
+MC | Why did the Aral Sea shrink? | because of a long drought | *because its rivers were used to irrigate cotton fields | because of an earthquake
+MC | What is farmer-managed natural regeneration? | planting imported trees | *protecting and managing trees that grow naturally on fields | building walls against sand
+GAP | When too many animals ___ the same pastures, the soil loses its cover. | graze
+GAP | The dried seabed of the Aral Sea became a new desert, the ___ . | Aralkum
+GAP | Small pits called zaï collect rainwater and organic ___ around seeds. | matter
+
+## 34 | Technology | Is space exploration worth the money?
+Every time a country launches an expensive space mission, the same question is asked: with so many problems on Earth — poverty, disease, climate change — should we really spend billions on exploring space? It is a question that divides opinion and makes a popular essay topic.
+
+Critics have a strong case. Space programmes are very expensive. A single large mission can cost billions of dollars, and the money could instead be used to build hospitals, schools or clean energy. Some critics point out that private space companies are now spending huge sums partly on prestige projects and space tourism for the very rich. There are also environmental concerns: rocket launches produce emissions, and the growing number of satellites is creating space debris.
+
+Supporters reply that the costs are smaller than many people think. NASA's budget, for example, is usually less than half of one percent of the total federal budget of the United States. More importantly, they argue, space exploration brings enormous practical benefits on Earth.
+
+Many of these benefits are so familiar that we forget they come from space. Weather satellites allow forecasters to predict storms and hurricanes days in advance, saving countless lives. Satellite navigation guides planes, ships, delivery drivers and smartphones. Earth observation satellites monitor deforestation, melting ice, crops, floods and droughts, providing much of the data scientists use to understand climate change. Satellites also carry television, internet and telephone signals to remote areas.
+
+Research for space missions has also led to technologies used in everyday life. The camera sensors in most mobile phones are based on technology developed at NASA's Jet Propulsion Laboratory. Memory foam, used in mattresses and pillows, was developed through research funded by NASA to improve aircraft seats. Water purification systems, scratch-resistant lens coatings and advances in medical imaging are among other examples. Because space is such a difficult environment, it forces engineers to invent lighter, stronger and more efficient solutions.
+
+There are less tangible benefits too. Space exploration inspires young people to study science and engineering. Images of the Earth from space, small and fragile against the darkness, have helped many people understand that we share one planet. International projects, such as the International Space Station, where astronauts from many countries have worked together for over two decades, show what cooperation can achieve.
+
+Some people also argue that, in the very long term, humanity may need to become able to live beyond the Earth, or at least to protect it from dangers such as asteroids. In 2022, NASA's DART mission deliberately crashed a spacecraft into a small asteroid and successfully changed its orbit — the first test of planetary defence.
+
+Perhaps the question is not whether we should explore space or solve problems on Earth, but how to make sure that space exploration helps us solve them. Most experts would agree that the choice is not "either, or" but a question of balance.
+
+VOCAB:
+exploration = tadqiq qilish
+mission = missiya
+divide opinion = fikrlarni ikkiga bo‘lmoq
+prestige = obro‘
+space tourism = kosmik turizm
+debris = chiqindilar, qoldiqlar
+federal = federal
+forecaster = ob-havo bashoratchisi
+hurricane = dovul
+countless = son-sanoqsiz
+navigation = navigatsiya
+observation = kuzatuv
+deforestation = o‘rmonlarni kesish
+sensor = sensor
+propulsion = harakatlantirish (dvigatel)
+memory foam = xotirali ko‘pik
+mattress = matras
+purification = tozalash
+scratch-resistant = tirnalishga chidamli
+coating = qoplama
+imaging = tasvirlash
+tangible = moddiy, sezilarli
+inspire = ilhomlantirmoq
+fragile = mo‘rt
+astronaut = astronavt
+asteroid = asteroid
+deliberately = ataylab
+orbit = orbita
+planetary defence = sayyorani himoya qilish
+
+IDEAS:
+Against: very expensive; money could fund hospitals, schools, clean energy; space tourism for the rich; emissions and debris.
+For: NASA spends under 0.5% of the US federal budget; weather forecasts, navigation, climate monitoring, communications.
+Spin-offs: phone camera sensors, memory foam, water purification, medical imaging.
+Wider benefits: inspiring young scientists, seeing one fragile planet, international cooperation, planetary defence (DART, 2022).
+
+Q:
+TFNG | NASA's budget is usually less than half of one percent of the US federal budget. | T
+TFNG | Weather satellites help forecasters predict storms days in advance. | T
+TFNG | Memory foam was first developed to improve mattresses. | F
+TFNG | Most astronauts on the International Space Station have been American. | NG
+TFNG | The DART mission changed the orbit of a small asteroid. | T
+MC | What do critics say about private space companies? | They are cheaper than governments. | *They spend huge sums partly on prestige projects and space tourism. | They produce no emissions.
+MC | What is the writer's conclusion? | Space exploration should stop. | *It is a question of balance, not "either, or". | Space is more important than Earth.
+GAP | Camera sensors in mobile phones are based on technology from NASA's Jet ___ Laboratory. | Propulsion
+GAP | Images of the Earth from space show it is small and ___ . | fragile
+GAP | The DART mission was the first test of planetary ___ . | defence
+
+## 35 | Work | Free money for everyone?
+Imagine that every month, the government sent every adult a fixed amount of money, whether they were rich or poor, working or unemployed, with no conditions attached. This is the idea of a universal basic income, or UBI. Once a utopian dream, it has become a serious subject of debate among economists and politicians around the world.
+
+Supporters give several reasons for a basic income. First, it could reduce poverty more simply than existing welfare systems, which are often complicated, expensive to run and full of gaps. Many people who are entitled to support never receive it because the process is too difficult, while others feel ashamed to ask. Second, a basic income could give people security in a changing job market. As automation and artificial intelligence replace some jobs, and more people work on short-term contracts, a regular income could protect them between jobs. Third, it would recognise valuable unpaid work, such as caring for children or elderly relatives. Finally, supporters argue that it would give people freedom: to retrain, start a business, or refuse a job with unfair conditions.
+
+Critics raise serious objections. The most obvious is cost. Paying a meaningful amount to every adult would be extremely expensive and would require much higher taxes or cuts to other public services. Critics also question the fairness of giving money to millionaires as well as to the poor. And many worry that people would stop working: if money comes without conditions, why take a difficult or boring job?
+
+Several experiments have tried to answer these questions. In Finland, from 2017 to 2018, two thousand unemployed people, chosen at random, received five hundred and sixty euros a month without conditions, even if they found a job. The results showed that participants worked slightly more days than a comparison group, and they reported significantly better well-being, less stress and more trust in other people and institutions. In Kenya, the charity GiveDirectly has been running a long-term study in which villagers receive regular cash payments; early results suggest that people used the money mainly for food, education and small businesses. Alaska has paid all residents an annual dividend from its oil revenues since 1982, and studies have found no significant fall in overall employment.
+
+However, these experiments have limits. Most were small, short or limited to certain groups, so they cannot show what would happen if a whole country introduced a permanent basic income, including how it would affect taxes, prices and the economy.
+
+For now, no country has introduced a full universal basic income. Some experts prefer related ideas, such as cash transfers targeted at poor families or a "negative income tax", which tops up low earnings. The debate is likely to grow as technology continues to change the world of work. At its heart is a fundamental question: what does a society owe its members, and what do they owe in return?
+
+VOCAB:
+fixed = belgilangan
+unemployed = ishsiz
+conditions attached = shartlar qo‘yilgan
+universal basic income = umumiy asosiy daromad
+utopian = utopik, xayoliy
+welfare = ijtimoiy ta’minot
+ashamed = uyalgan
+automation = avtomatlashtirish
+short-term = qisqa muddatli
+retrain = qayta o‘qimoq
+objection = e’tiroz
+meaningful = salmoqli
+cuts = qisqartirishlar
+millionaire = millioner
+at random = tasodifiy tarzda
+comparison group = taqqoslash guruhi
+institution = muassasa
+charity = xayriya tashkiloti
+cash = naqd pul
+dividend = dividend
+revenue = daromad
+overall = umumiy
+permanent = doimiy
+cash transfer = pul o‘tkazmasi
+targeted = maqsadli
+negative income tax = salbiy daromad solig‘i
+top up = to‘ldirmoq
+owe = qarzdor bo‘lmoq
+
+IDEAS:
+What: a fixed monthly payment to every adult, with no conditions.
+For: simpler poverty reduction, security as automation grows, recognition of unpaid care, freedom to retrain or start a business.
+Against: huge cost, higher taxes, money for millionaires, fear that people stop working.
+Evidence: Finland 2017–18 (slightly more work, better well-being), Kenya (GiveDirectly), Alaska's oil dividend since 1982; experiments are small and short.
+
+Q:
+TFNG | A universal basic income is paid only to poor people. | F
+TFNG | In Finland, participants kept receiving the money even if they found a job. | T
+TFNG | Finnish participants worked much less than the comparison group. | F
+TFNG | Alaska has paid residents an annual dividend since 1982. | T
+TFNG | Most economists support a universal basic income. | NG
+MC | Why do many people entitled to support never receive it? | They are too rich. | *The process is too difficult, or they feel ashamed. | They live abroad.
+MC | Why can the experiments not show what a national UBI would do? | They were too expensive. | *They were small, short or limited to certain groups. | Nobody reported the results.
+GAP | In Finland, two thousand unemployed people were chosen at ___ . | random
+GAP | In Kenya, the charity ___ runs a long-term study. | GiveDirectly
+GAP | A negative income tax tops up low ___ . | earnings
+
+## 36 | Crime | Ransomware: when data is held hostage
+On a Friday in May 2017, staff in hospitals across England turned on their computers and saw a red message: their files had been encrypted, and they would only get them back if they paid a ransom in Bitcoin. Operations were cancelled, ambulances were diverted and thousands of appointments had to be rescheduled. The National Health Service was one of many victims of WannaCry, a ransomware attack that infected more than two hundred thousand computers in around one hundred and fifty countries within a few days.
+
+Ransomware is malicious software that holds a victim's data hostage: it blocks access to the data, usually by encrypting it, and demands payment to unlock it. Victims are typically given a deadline; if they do not pay, the price increases or the data is deleted. Many modern gangs use "double extortion": before encrypting files, they steal them and threaten to publish sensitive information unless the victim pays.
+
+Attackers usually get into systems in a few common ways. Phishing emails trick employees into opening an infected attachment or entering their password on a fake website. Weak or stolen passwords allow criminals to log in to remote access systems. Software vulnerabilities — security weaknesses that have not been fixed — allow malware to spread automatically. WannaCry spread so quickly because it exploited a weakness in older versions of Windows; Microsoft had released a security update two months earlier, but many organisations had not installed it.
+
+The targets range from individuals to entire cities. Hospitals, schools, local governments and companies are attractive because they depend heavily on their data and cannot afford long interruptions. In 2021, an attack on Colonial Pipeline, which carries fuel along the east coast of the United States, caused the company to shut down its pipeline for several days, leading to fuel shortages and panic buying. The company paid a ransom of several million dollars, though part of it was later recovered by the authorities.
+
+Should victims pay? Law enforcement agencies generally advise against it. Payment does not guarantee that the data will be returned, and it funds criminal groups, encouraging further attacks. However, when lives or entire businesses are at risk, some organisations feel they have no choice. Many cybercriminals operate from countries where they are unlikely to be arrested, which makes them difficult to catch.
+
+The best defence is prevention. Organisations should install security updates promptly, use strong passwords and two-factor authentication, and train staff to recognise phishing. Most importantly, they should make regular backups and store copies offline, so that if an attack happens, they can restore their data without paying. The same advice applies to individuals: update your phone and computer, be careful with attachments and keep copies of important files.
+
+WannaCry was eventually slowed down when a young security researcher discovered a "kill switch" in its code almost by accident. But the lesson remains: in a connected world, cybersecurity is not only a technical issue but a responsibility for everyone.
+
+VOCAB:
+ransomware = to‘lov talab qiluvchi zararli dastur
+hostage = garov
+encrypt = shifrlamoq
+ransom = to‘lov (garov puli)
+Bitcoin = Bitkoyn
+divert = yo‘nalishini o‘zgartirmoq
+appointment = qabul (uchrashuv vaqti)
+reschedule = vaqtini ko‘chirmoq
+malicious = zararli
+deadline = muddat
+gang = to‘da
+extortion = tovlamachilik
+sensitive = maxfiy, nozik
+attachment = ilova fayl
+remote access = masofaviy kirish
+vulnerability = zaiflik
+malware = zararli dastur
+exploit = foydalanmoq (zaiflikdan)
+security update = xavfsizlik yangilanishi
+install = o‘rnatmoq
+interruption = uzilish
+pipeline = quvur liniyasi
+panic buying = vahimali xarid
+authorities = hokimiyat organlari
+law enforcement = huquqni muhofaza qilish
+guarantee = kafolatlamoq
+cybercriminal = kiberjinoyatchi
+prevention = oldini olish
+promptly = darhol
+backup = zaxira nusxa
+offline = oflayn
+kill switch = o‘chirish tugmasi
+cybersecurity = kiberxavfsizlik
+
+IDEAS:
+What: malicious software that encrypts data and demands a ransom; "double extortion" also threatens to publish data.
+How: phishing, weak passwords, unfixed software vulnerabilities (WannaCry, 2017 — 200,000+ computers, NHS).
+Targets: hospitals, schools, cities, companies; Colonial Pipeline (2021) caused fuel shortages.
+Response: police advise not paying; prevention — updates, strong passwords, two-factor authentication, staff training, offline backups.
+
+Q:
+TFNG | WannaCry infected more than two hundred thousand computers. | T
+TFNG | Microsoft had released a security update before the WannaCry attack. | T
+TFNG | In double extortion, criminals only encrypt files. | F
+TFNG | Most ransomware victims pay the ransom. | NG
+TFNG | Law enforcement agencies generally advise victims to pay. | F
+MC | Why are hospitals and schools attractive targets? | They have the most money. | *They depend heavily on their data and cannot afford long interruptions. | They never use passwords.
+MC | What is described as the most important protection? | buying new computers | *making regular backups and storing copies offline | paying quickly
+GAP | Victims are typically given a ___ to pay. | deadline
+GAP | WannaCry exploited a weakness in older versions of ___ . | Windows
+GAP | A security researcher discovered a ___ in WannaCry's code. | kill switch

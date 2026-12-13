@@ -1,0 +1,695 @@
+# Reading B1 (IELTS Passage 1 style, 2026-12-13). Passages 1–12. Format: see A1-1.txt.
+# B1: 400–550 words; 5 True/False/Not Given, 2 multiple choice, 3 completion (NO MORE THAN TWO WORDS AND/OR A NUMBER).
+
+## 1 | Health | How habits are made
+Around forty percent of what we do every day is not the result of a conscious decision, according to some researchers, but of habit. We brush our teeth, check our phones and take the same route to school without really thinking about it. Habits save the brain a great deal of energy, but they can also trap us in behaviour we would like to change.
+
+Scientists describe a habit as a loop with three parts. First comes a cue: a trigger that tells the brain to start the behaviour, such as a time of day, a place, a feeling or the people around us. Then comes the routine, the behaviour itself. Finally, there is a reward, something pleasant that makes the brain want to repeat the loop. For example, feeling bored (cue) may lead us to open social media (routine), where we get a little burst of entertainment (reward). After many repetitions, the cue alone is enough to start the routine automatically.
+
+How long does it take to form a new habit? A popular claim says twenty-one days, but research does not support it. In a well-known study at University College London, volunteers chose a simple healthy behaviour, such as drinking a glass of water after breakfast or going for a run before dinner, and repeated it every day. On average, it took sixty-six days before the behaviour felt automatic, but the range was huge: from eighteen days for some people to more than two hundred for others. The study also found that missing a single day did not seriously damage the process.
+
+Understanding the loop helps us to change habits. Experts suggest several strategies. To build a good habit, make the cue obvious: if you want to read more, put a book on your pillow. Make the routine easy at first: read just two pages. Attach the new habit to an old one, a technique sometimes called "habit stacking": "After I make my morning tea, I will write three sentences in English." And reward yourself, even with something small.
+
+To break a bad habit, do the opposite. Make the cue invisible, for instance by keeping your phone in another room while you study. Make the routine harder: log out of apps, so that opening them takes effort. Many experts also recommend replacing a bad habit rather than simply trying to stop it, because the cue and the need for a reward remain. Someone who snacks when stressed might go for a short walk instead.
+
+Finally, researchers emphasise identity. People who say "I am a reader" or "I am someone who exercises" tend to keep their habits longer than people who say "I am trying to read more". Every small action, repeated, becomes a vote for the kind of person we want to be.
+
+VOCAB:
+conscious = ongli
+habit = odat
+route = yo‘nalish, yo‘l
+trap = tuzoqqa tushirmoq
+loop = halqa, aylana
+cue = signal, turtki
+trigger = qo‘zg‘atuvchi
+routine = odatiy harakat
+reward = mukofot
+burst = qisqa portlash, to‘lqin
+repetition = takror
+claim = da’vo
+range = oraliq, diapazon
+process = jarayon
+strategy = strategiya
+obvious = aniq, ko‘zga tashlanadigan
+attach = biriktirmoq
+technique = usul
+emphasise = ta’kidlamoq
+identity = shaxsiyat, o‘zlik
+
+IDEAS:
+How habits work: cue → routine → reward; after many repetitions the cue alone starts the routine.
+Research: on average sixty-six days to make a habit automatic (range eighteen to more than two hundred); missing one day is not a disaster.
+Building good habits: obvious cue, easy routine, habit stacking, small rewards.
+Breaking bad habits: hide the cue, make the routine harder, replace the habit; think of your identity.
+
+Q:
+TFNG | Some researchers say around forty percent of our daily actions are habits. | T
+TFNG | The cue is the last part of the habit loop. | F
+TFNG | Research supports the idea that a habit takes twenty-one days to form. | F
+TFNG | Missing one day seriously damaged the process of forming a habit. | F
+TFNG | Most volunteers in the London study chose to exercise. | NG
+MC | What is "habit stacking"? | doing many habits at the same time | *attaching a new habit to an old one | breaking a bad habit
+MC | Why do experts recommend replacing a bad habit instead of just stopping it? | It is quicker. | *The cue and the need for a reward remain. | It needs no effort.
+GAP | On average, it took ___ days before the behaviour felt automatic. | sixty-six/66
+GAP | To read more, put a book on your ___ . | pillow
+GAP | Researchers emphasise the importance of ___ . | identity
+
+## 2 | Education | The flipped classroom
+In a traditional lesson, the teacher explains new material in class, and students practise at home through homework. In a "flipped classroom", this order is reversed. Students watch short video lectures or read materials at home before the lesson, and class time is used for activities that would normally be homework: solving problems, discussing ideas and working on projects, with the teacher there to help.
+
+The idea became popular in the late 2000s, when two chemistry teachers in the United States, Jonathan Bergmann and Aaron Sams, began recording their lessons for students who had missed classes. They noticed that all their students found the videos useful, and they started to wonder: if students could watch the explanation at home, what could they do with the extra time in class?
+
+Supporters argue that the flipped model makes better use of the most valuable resource in a school: the teacher's time with students. In a traditional class, the teacher talks and many students listen passively, while the difficult part, applying the knowledge, happens at home, often when nobody can help. In a flipped class, students can pause and replay a video as many times as they need, learning at their own speed. Then, in class, the teacher can move around the room, see exactly who is struggling and give individual help. Many teachers say that their lessons become more active and that they get to know their students better.
+
+Research on flipped classrooms has generally been positive, though not dramatic. Several reviews of many studies have found that students in flipped classes perform slightly better on average than students in traditional classes, especially in subjects such as maths and science. The benefits seem greatest when teachers combine the videos with short quizzes and well-designed group activities.
+
+However, the model has weaknesses. It depends on students actually doing the preparation at home; if they do not watch the videos, the class activities fail. Not every student has a computer and a reliable internet connection at home, which can increase inequality. Making good videos also takes teachers a lot of time, at least in the first year. Some students simply prefer a teacher explaining things live, where they can ask questions immediately.
+
+Because of these problems, many schools use a partly flipped approach: they flip some lessons, often those where students need a lot of practice, and teach others in the traditional way. As one teacher put it, the flipped classroom is not about videos; it is about using class time for the things that students cannot do alone.
+
+VOCAB:
+flipped classroom = teskari sinf (ag‘darilgan dars modeli)
+material = material, o‘quv materiali
+reverse = teskari qilmoq
+lecture = ma’ruza
+chemistry = kimyo
+record = yozib olmoq
+wonder = o‘ylab qolmoq
+passively = passiv tarzda
+apply = qo‘llamoq
+knowledge = bilim
+pause = to‘xtatib turmoq
+struggle = qiynalmoq
+individual = alohida, shaxsiy
+positive = ijobiy
+slightly = biroz
+inequality = tengsizlik
+live = jonli (efirda)
+partly = qisman
+
+IDEAS:
+What it is: students watch explanations at home; class time is used for practice, discussion and projects.
+Advantages: better use of the teacher's time; students learn at their own speed; individual help in class; more active lessons.
+Research: slightly better results on average, especially in maths and science, with quizzes and good group work.
+Disadvantages: depends on home preparation; not all students have internet (inequality); videos take time to make.
+
+Q:
+TFNG | In a flipped classroom, students watch explanations before the lesson. | T
+TFNG | Bergmann and Sams were maths teachers. | F
+TFNG | Bergmann and Sams first made videos for students who had missed classes. | T
+TFNG | Most schools in the United States now use flipped classrooms. | NG
+TFNG | Research shows that flipped classes produce dramatically better results. | F
+MC | Why can teachers give more individual help in a flipped classroom? | They have fewer students. | *They can move around the room while students practise. | They do not need to prepare.
+MC | What is one weakness of the flipped model? | Students cannot pause videos. | *It depends on students doing the preparation at home. | It is only useful for science.
+GAP | Supporters say the teacher's time is the school's most valuable ___ . | resource
+GAP | The benefits seem greatest with short quizzes and well-designed group ___ . | activities
+GAP | Not every student has a reliable internet ___ at home. | connection
+
+## 3 | Environment | The wolves that changed a river
+In 1995, scientists released fourteen grey wolves into Yellowstone National Park in the United States. Wolves had lived there for thousands of years, but by the 1920s people had hunted them until none were left. Almost seventy years later, their return became one of the most famous experiments in modern ecology, and it showed how much one species can shape an entire ecosystem.
+
+Without wolves, the number of elk, a large kind of deer, had grown enormously. The elk ate young trees and bushes, especially along the rivers, where willows and aspens struggled to grow. With fewer plants, many birds lost places to nest, and beavers, which depend on willows for food and for building their dams, almost disappeared from parts of the park.
+
+When the wolves came back, they began to hunt elk. But researchers believe that the wolves changed the elk's behaviour as well as their numbers. Elk started to avoid open valleys and river banks, where they could easily be attacked, and spent less time eating in one place. In some areas, young trees began to grow again. With more willows, beavers returned and built new dams, which created ponds and wetlands for fish, frogs and birds. Wolves also left the remains of their prey, which fed bears, eagles and ravens.
+
+This chain of effects, starting from a predator at the top of the food chain, is called a trophic cascade. Some writers even claimed that the wolves "changed the rivers", because healthier plants held the riverbanks in place and reduced erosion.
+
+Scientists now warn that the story is more complicated than the popular version. Other factors also affected the elk population, including hunting by people outside the park, harsh winters and bears and cougars, which also hunt elk calves. In many places, the trees recovered only partly. Still, most ecologists agree that bringing back wolves played an important role in making Yellowstone's ecosystem more balanced.
+
+The Yellowstone experiment encouraged a wider movement called rewilding: restoring natural processes by bringing back missing species, from beavers in Britain to bison in Europe. Rewilding is not always popular. Farmers worry that wolves will kill their sheep and cattle, and some local people fear the animals. Successful projects usually involve paying farmers for lost animals and finding ways for people and wildlife to share the land.
+
+The lesson from Yellowstone is that nature is a network. When we remove one important piece, the effects can spread in ways nobody expected, and sometimes putting that piece back can begin to heal the whole system.
+
+VOCAB:
+release = qo‘yib yubormoq
+ecology = ekologiya
+species = tur (biologik)
+shape = shakllantirmoq
+entire = butun
+elk = bug‘u (katta kiyik)
+bush = buta
+willow = tol
+beaver = qunduz
+avoid = qochmoq, chetlab o‘tmoq
+pond = hovuz, ko‘lmak
+wetland = botqoqlik
+remains = qoldiqlar
+prey = o‘lja
+predator = yirtqich
+trophic cascade = trofik kaskad (oziq zanjiri ta’siri)
+erosion = eroziya
+population = populyatsiya, son
+recover = tiklanmoq
+rewilding = yovvoyilikni tiklash
+restore = tiklamoq
+cattle = qoramol
+wildlife = yovvoyi tabiat
+heal = davolamoq, tuzatmoq
+
+IDEAS:
+Story: wolves returned to Yellowstone in 1995; elk changed behaviour; trees, beavers, birds and fish came back — a trophic cascade.
+Complication: hunting, winters, bears and cougars also affected elk; the recovery was only partial.
+Rewilding: bringing back missing species (beavers in Britain, bison in Europe).
+Problems and solutions: farmers fear losses — pay for lost animals, help people and wildlife share land.
+
+Q:
+TFNG | Fourteen wolves were released in Yellowstone in 1995. | T
+TFNG | Wolves had disappeared from Yellowstone by the 1920s. | T
+TFNG | Without wolves, the number of elk fell sharply. | F
+TFNG | Beavers returned because there were more willows. | T
+TFNG | Most farmers near Yellowstone support the wolves. | NG
+MC | What do scientists now say about the popular story? | It is completely false. | *It is more complicated, because other factors also affected the elk. | Wolves were the only reason trees grew.
+MC | What do successful rewilding projects usually involve? | moving farmers away | *paying farmers for lost animals | keeping wolves in cages
+GAP | A chain of effects starting from a top predator is called a trophic ___ . | cascade
+GAP | Healthier plants held the riverbanks in place and reduced ___ . | erosion
+GAP | In Europe, rewilding has brought back ___ . | bison
+
+## 4 | Technology | Cars without drivers
+In several cities in the United States and China, you can now order a taxi that arrives with nobody in the driver's seat. The car drives itself through traffic, stops at red lights, lets pedestrians cross and takes you to your destination. Self-driving cars, once science fiction, have become a real, if still limited, part of city life.
+
+Autonomous vehicles use a combination of sensors to understand the world around them. Cameras recognise traffic lights, signs and road markings. Radar measures the distance and speed of other vehicles, even in rain or fog. Many cars also use lidar, which sends out millions of laser pulses per second and creates a detailed three-dimensional map of the surroundings. Powerful computers running artificial intelligence combine all this information and decide, many times every second, how to steer, accelerate and brake.
+
+Engineers often describe self-driving technology in six levels, from level 0, where a human does everything, to level 5, where the car can drive anywhere, in any conditions, without a human. Most new cars today have level 1 or 2 features, such as cruise control that keeps a safe distance or systems that help keep the car in its lane, but the driver must still pay attention at all times. The robotaxis operating in some cities are level 4: they drive completely on their own, but only in specific areas that have been carefully mapped.
+
+The main argument for self-driving cars is safety. More than a million people die on the world's roads every year, and most crashes are caused by human error: drivers who are tired, distracted, drunk or simply driving too fast. A computer never gets tired or checks its phone. Supporters also point to other benefits: elderly and disabled people who cannot drive could travel independently, and cities might need fewer parking spaces if cars could drive away and serve other passengers.
+
+But many challenges remain. Self-driving cars still struggle with unusual situations: roadworks, police officers directing traffic by hand, heavy snow or a child running after a ball. When accidents do happen, difficult questions arise: who is responsible — the passenger, the car company or the software developer? There are also concerns about hacking, about the data the cars collect, and about the millions of people who earn a living as drivers.
+
+Experts disagree about how fast the change will come. Some believe self-driving taxis will be common in big cities within ten years; others think that full self-driving everywhere is still decades away. What is clear is that the question is no longer whether cars can drive themselves, but how well, where, and under what rules.
+
+VOCAB:
+self-driving = o‘zi boshqariladigan
+destination = manzil
+autonomous vehicle = avtonom transport vositasi
+sensor = sensor, datchik
+road marking = yo‘l chizig‘i
+radar = radar
+fog = tuman
+lidar = lidar (lazerli masofa o‘lchagich)
+laser pulse = lazer impulsi
+three-dimensional = uch o‘lchamli
+surroundings = atrof-muhit
+steer = rul burmoq
+accelerate = tezlashmoq
+brake = tormozlamoq
+cruise control = kruiz-nazorat
+lane = qator, yo‘lak
+human error = inson xatosi
+elderly = keksa
+disabled = nogironligi bor
+roadworks = yo‘l ta’miri
+arise = paydo bo‘lmoq
+software developer = dasturchi
+concern = xavotir
+decade = o‘n yillik
+
+IDEAS:
+How they work: cameras, radar and lidar + artificial intelligence; six levels of automation; robotaxis are level 4.
+For: safety (most crashes are human error), independence for elderly and disabled people, fewer parking spaces.
+Against: unusual situations, responsibility in accidents, hacking and data, jobs of drivers.
+Opinion: the question is no longer whether, but how well, where and under what rules.
+
+Q:
+TFNG | Self-driving taxis already operate in some cities in the United States and China. | T
+TFNG | Radar stops working in rain or fog. | F
+TFNG | Most new cars today are level 4. | F
+TFNG | Robotaxis can only drive in areas that have been carefully mapped. | T
+TFNG | Self-driving cars are cheaper to buy than normal cars. | NG
+MC | Why do supporters say self-driving cars are safer? | They drive more slowly. | *Most crashes are caused by human error. | They have more airbags.
+MC | Which situation do self-driving cars still find difficult? | driving on a motorway | *a police officer directing traffic by hand | stopping at red lights
+GAP | Lidar creates a detailed three-dimensional ___ of the surroundings. | map
+GAP | More than a ___ people die on the world's roads every year. | million
+GAP | Some experts think full self-driving everywhere is still ___ away. | decades
+
+## 5 | Work | Digital nomads
+Imagine working on your laptop from a café in Lisbon in the morning, a beach in Bali in the afternoon, or a mountain village in Georgia for a few months. For a growing number of people, this is not a holiday dream but everyday life. They are called digital nomads: people who use technology to work remotely while travelling from place to place.
+
+Digital nomads were a small group until the early 2020s, when the pandemic forced millions of office workers to work from home. Many companies discovered that remote work was possible, and many employees discovered that if they could work from home, they could also work from anywhere with a good internet connection. Today, digital nomads include software developers, designers, writers, online teachers, marketers and people who run their own online businesses.
+
+Countries have noticed. Dozens of governments, from Estonia and Portugal to Indonesia and the United Arab Emirates, now offer special "digital nomad visas" that allow foreigners to live in the country for a year or more while working for companies abroad. Their reasoning is simple: nomads usually earn foreign salaries but spend their money locally, on rent, food, transport and entertainment.
+
+The lifestyle has obvious attractions: freedom, adventure, new cultures and often a lower cost of living than at home. Nomads often say they feel more creative and motivated when their surroundings change.
+
+However, the reality is not always as glamorous as the photos on social media. Working across time zones can mean meetings at midnight. Reliable internet is not available everywhere. Moving frequently can be lonely; friendships are often short, and it is hard to build a community. Many nomads struggle with practical issues such as health insurance, taxes and banking, because the rules of different countries do not always fit their situation.
+
+There are also concerns about the effect on local people. In some popular destinations, such as Lisbon or Mexico City, the arrival of many well-paid foreigners has pushed up rents, making it harder for local residents to afford housing in their own neighbourhoods. Some cities are now discussing how to balance the economic benefits with the needs of the people who live there permanently.
+
+For most nomads, the lifestyle is a stage rather than a permanent choice. Surveys suggest that many travel for a few years and then settle in one place, often keeping the habit of working remotely. The digital nomad trend may be most important not because of the beach photos, but because it has shown how much our idea of "the workplace" has changed.
+
+VOCAB:
+digital nomad = raqamli ko‘chmanchi
+remotely = masofadan turib
+pandemic = pandemiya
+force = majburlamoq
+marketer = marketolog
+dozens = o‘nlab
+visa = viza
+foreigner = chet ellik
+reasoning = mulohaza, asos
+rent = ijara haqi
+lifestyle = turmush tarzi
+adventure = sarguzasht
+motivated = rag‘batlangan
+glamorous = jozibali, hashamatli
+time zone = vaqt mintaqasi
+frequently = tez-tez
+issue = masala, muammo
+resident = aholi, yashovchi
+afford = qurbi yetmoq
+neighbourhood = mahalla, tuman
+permanently = doimiy
+stage = bosqich
+settle = o‘rnashmoq
+trend = tendensiya
+
+IDEAS:
+What: people who work remotely while travelling; the number grew after the pandemic.
+Governments: digital nomad visas (Estonia, Portugal, Indonesia, UAE) because nomads spend foreign salaries locally.
+Advantages: freedom, adventure, cultures, lower cost of living, creativity.
+Problems: time zones, internet, loneliness, insurance and taxes; higher rents for local residents.
+
+Q:
+TFNG | Digital nomads use technology to work while travelling. | T
+TFNG | The number of digital nomads fell after the pandemic. | F
+TFNG | Portugal offers a digital nomad visa. | T
+TFNG | Most digital nomads are software developers. | NG
+TFNG | Many digital nomads travel for a few years and then settle in one place. | T
+MC | Why do governments offer digital nomad visas? | Nomads pay high local taxes. | *Nomads earn foreign salaries but spend money locally. | Nomads replace local workers.
+MC | What problem have some popular destinations had? | too few cafés | *higher rents for local residents | slow internet
+GAP | Working across time ___ can mean meetings at midnight. | zones
+GAP | Many nomads struggle with health ___ , taxes and banking. | insurance
+GAP | Rising rents make it harder for local residents to afford ___ . | housing
+
+## 6 | Crime | How DNA solves crimes
+On a cold morning in 1984, a British scientist named Alec Jeffreys was looking at an X-ray image in his laboratory at the University of Leicester when he noticed something remarkable. The pattern of bands on the image, which came from the DNA of a member of his team's family, was different from everyone else's. He realised that he had found a way to identify individuals from their genetic material. He called it DNA fingerprinting.
+
+DNA is the molecule inside almost every cell of our body that carries the instructions for building and running it. More than ninety-nine percent of human DNA is the same in all people, but certain short sections vary greatly from person to person. By comparing these sections, scientists can tell whether two samples came from the same person. Except for identical twins, the chance of two unrelated people having the same DNA profile is extremely small.
+
+The technique was first used in a criminal case only a few years later. In 1986 and 1987, police in Leicestershire were investigating the murders of two teenage girls. A young man had confessed to one of the crimes, but DNA tests proved that he could not have committed it. The police then took blood samples from thousands of local men. The real killer tried to avoid the test by asking a friend to give a sample in his place, but the trick was discovered, and he was convicted in 1988 — the first person found guilty with the help of DNA evidence.
+
+Since then, DNA analysis has transformed criminal investigations. Tiny amounts of biological material, such as a drop of blood, a hair or skin cells left on a cup, can now be enough to create a profile. Many countries keep national DNA databases of convicted criminals, which allow police to match samples from crime scenes to known offenders.
+
+DNA evidence has also freed innocent people. In the United States, hundreds of prisoners who had been convicted of serious crimes have later been released after DNA tests proved they were innocent. Some had spent decades in prison.
+
+However, DNA is not perfect evidence. Samples can be contaminated if they are not handled carefully. Finding someone's DNA at a crime scene shows that the person, or their DNA, was there at some time, but not necessarily that they committed the crime; DNA can be transferred, for example, by a handshake. There are also debates about privacy: who should be included in national databases, and how long should the information be kept?
+
+For these reasons, courts usually treat DNA as one important piece of evidence among others, not as automatic proof of guilt.
+
+VOCAB:
+laboratory = laboratoriya
+remarkable = ajoyib, e’tiborga molik
+band = chiziq, tasma
+identify = aniqlamoq, tanib olmoq
+genetic = genetik
+molecule = molekula
+cell = hujayra
+section = bo‘lak
+vary = farq qilmoq
+sample = namuna
+identical twins = bir xil egizaklar
+unrelated = qarindosh bo‘lmagan
+investigate = tergov qilmoq
+murder = qotillik
+confess = tan olmoq
+convict = aybdor deb topmoq
+guilty = aybdor
+transform = tubdan o‘zgartirmoq
+crime scene = jinoyat joyi
+offender = huquqbuzar
+contaminated = ifloslangan, buzilgan
+necessarily = albatta, majburiy ravishda
+debate = munozara
+court = sud
+proof = dalil, isbot
+
+IDEAS:
+History: Alec Jeffreys discovered DNA fingerprinting in 1984; the first conviction with DNA evidence was in 1988.
+Uses: tiny samples (blood, hair, skin cells); national databases; matching crime scenes to offenders.
+Justice: DNA has freed hundreds of innocent prisoners.
+Limits: contamination, transfer of DNA, privacy questions — DNA is one piece of evidence, not automatic proof.
+
+Q:
+TFNG | Alec Jeffreys discovered DNA fingerprinting in 1984. | T
+TFNG | Human DNA is completely different in every person. | F
+TFNG | The man who first confessed in the Leicestershire case was the real killer. | F
+TFNG | The real killer asked a friend to give a blood sample for him. | T
+TFNG | Most countries keep DNA samples from every citizen. | NG
+MC | Why can DNA at a crime scene NOT prove that a person committed the crime? | DNA tests are often wrong. | *DNA can be transferred, for example by a handshake. | DNA changes over time.
+MC | How do courts usually treat DNA evidence? | as automatic proof of guilt | *as one important piece of evidence among others | as unimportant
+GAP | Except for identical ___ , two people almost never have the same DNA profile. | twins
+GAP | Skin cells left on a ___ can be enough to create a profile. | cup
+GAP | Samples can be ___ if they are not handled carefully. | contaminated
+
+## 7 | Health | When antibiotics stop working
+In 1928, the Scottish scientist Alexander Fleming returned from holiday to find something strange in his laboratory. Mould had grown on one of his dishes of bacteria, and around the mould, the bacteria had died. The mould produced a substance that Fleming called penicillin. About fifteen years later, penicillin was being mass-produced, and it saved thousands of soldiers' lives in the Second World War. It was the first of many antibiotics, medicines that kill bacteria or stop them from growing.
+
+Antibiotics transformed medicine. Infections that were often deadly, such as pneumonia, tuberculosis and infected wounds, could suddenly be cured. Modern surgery, cancer treatment and the care of premature babies all depend on antibiotics to prevent and treat infections.
+
+But Fleming himself gave a warning. Bacteria, he said, could learn to resist penicillin if it was used carelessly. He was right. Bacteria reproduce very quickly, and through random changes in their genes, a few may survive an antibiotic. If the antibiotic kills all the others, these resistant bacteria multiply and spread. This is natural selection, happening in hours rather than millions of years.
+
+Today, antimicrobial resistance is considered one of the biggest threats to global health. Researchers estimate that drug-resistant infections are already directly responsible for more than a million deaths a year, and contribute to millions more. Some bacteria, sometimes called "superbugs", are resistant to almost every antibiotic available.
+
+Human behaviour is speeding up the problem. Antibiotics are often prescribed for colds and flu, which are caused by viruses, not bacteria, so the medicine does nothing except help resistance develop. Patients sometimes stop taking antibiotics early when they feel better, or keep leftover pills and take them later without a doctor's advice. In many countries, antibiotics can be bought without a prescription. A huge share of antibiotics worldwide is used in farming, often to make healthy animals grow faster rather than to treat sick ones.
+
+At the same time, very few new antibiotics are being developed. Creating a new antibiotic is expensive and takes many years, and because new antibiotics are kept in reserve for the most serious cases, companies earn little money from them.
+
+The solution requires action at every level. Governments can limit antibiotics in farming and fund research. Doctors can prescribe them only when necessary. Hospitals can improve hygiene to stop infections spreading. And individuals can help by never demanding antibiotics for a cold, taking them exactly as prescribed and never sharing them. Without these changes, experts warn, we may return to a world where a simple cut can kill.
+
+VOCAB:
+antibiotic = antibiotik
+Scottish = shotland
+mould = mog‘or
+bacteria = bakteriyalar
+penicillin = penitsillin
+mass-produced = ommaviy ishlab chiqarilgan
+infection = infeksiya
+pneumonia = zotiljam
+tuberculosis = sil kasalligi
+wound = yara
+cure = davolamoq
+surgery = jarrohlik
+premature = muddatidan oldin tug‘ilgan
+resist = qarshilik ko‘rsatmoq
+reproduce = ko‘paymoq
+gene = gen
+survive = omon qolmoq
+multiply = ko‘paymoq
+natural selection = tabiiy tanlanish
+antimicrobial resistance = antimikrob chidamlilik
+contribute = hissa qo‘shmoq, sabab bo‘lmoq
+superbug = o‘ta chidamli bakteriya
+prescribe = (dori) yozib bermoq
+virus = virus
+prescription = retsept
+in reserve = zaxirada
+fund = moliyalashtirmoq
+hygiene = gigiyena
+
+IDEAS:
+History: Fleming discovered penicillin in 1928; antibiotics transformed medicine.
+Problem: bacteria become resistant through natural selection; more than a million deaths a year already.
+Causes: antibiotics for viruses, stopping early, no prescriptions, huge use in farming, few new antibiotics.
+Solutions: limits in farming, research funding, careful prescribing, hospital hygiene, responsible patients.
+
+Q:
+TFNG | Penicillin was discovered by accident when mould grew on a dish of bacteria. | T
+TFNG | Penicillin was first mass-produced in the 1920s. | F
+TFNG | Fleming warned that bacteria could learn to resist penicillin. | T
+TFNG | Antibiotics are effective against colds and flu. | F
+TFNG | Superbugs are more common in hospitals than in farms. | NG
+MC | Why are companies not very interested in developing new antibiotics? | They are not allowed to. | *They earn little money, because new antibiotics are kept for serious cases. | Bacteria are no longer a problem.
+MC | What can individuals do, according to the passage? | Keep leftover pills for later. | *Take antibiotics exactly as prescribed. | Ask for antibiotics for a cold.
+GAP | Resistant bacteria multiply through natural ___ . | selection
+GAP | In many countries, antibiotics can be bought without a ___ . | prescription
+GAP | Hospitals can improve ___ to stop infections spreading. | hygiene
+
+## 8 | Education | Can you grow your intelligence?
+Some students believe that intelligence is something you are born with: either you are "good at maths" or you are not. Others believe that abilities can be developed through effort, good strategies and help from others. According to the American psychologist Carol Dweck, these two beliefs, which she calls a "fixed mindset" and a "growth mindset", can strongly influence how people learn.
+
+In her research, Dweck observed that students with a fixed mindset often avoid challenges. If intelligence cannot change, then a difficult task is a threat, because failing might prove that you are not clever. These students may give up quickly, ignore useful criticism and feel threatened by the success of others. Students with a growth mindset, on the other hand, are more likely to see challenges as opportunities to learn. For them, effort is the path to improvement, mistakes are information, and other people's success can be inspiring.
+
+Dweck's ideas are supported by what we know about the brain. Neuroscientists have shown that the brain is far more "plastic" than was once believed: when we learn and practise new skills, connections between brain cells become stronger, and new connections form, throughout our lives.
+
+Her work became extremely popular in the 2000s and 2010s. Schools around the world introduced growth-mindset lessons, and teachers were encouraged to praise effort and strategies ("You worked really hard on this, and your new method helped") rather than talent ("You are so clever").
+
+However, recent research has produced a more modest picture. Several large studies have found that short growth-mindset programmes have only small effects on average on school grades. The effects seem larger for students who were struggling at school, and almost zero for others. Some researchers have also criticised the way the ideas were applied. Dweck herself has warned against a "false growth mindset", in which teachers simply praise effort even when it is not working, or tell students that "anyone can do anything" without giving them better strategies and support.
+
+So what can students take from this debate? A belief that you can improve is a helpful starting point, but it is not magic. Improvement comes from effective practice, honest feedback and the willingness to try different approaches when one does not work. Saying "I cannot do this yet" — and then finding out how — is perhaps the most useful lesson of all.
+
+VOCAB:
+intelligence = aql, intellekt
+ability = qobiliyat
+belief = e’tiqod, ishonch
+fixed mindset = qotib qolgan fikrlash
+growth mindset = o‘sishga yo‘naltirilgan fikrlash
+observe = kuzatmoq
+challenge = qiyin vazifa, sinov
+give up = taslim bo‘lmoq
+ignore = e’tiborsiz qoldirmoq
+criticism = tanqid
+opportunity = imkoniyat
+inspiring = ilhomlantiruvchi
+neuroscientist = neyrolog olim
+plastic = egiluvchan, o‘zgaruvchan
+connection = bog‘lanish
+praise = maqtamoq
+modest = kamtarona, kichikroq
+grade = baho
+criticise = tanqid qilmoq
+willingness = tayyorlik, xohish
+
+IDEAS:
+Two mindsets: fixed (intelligence cannot change) and growth (abilities develop through effort and strategies).
+Brain science: the brain is "plastic" — connections grow when we practise.
+Limits: short programmes have small effects on average; bigger for struggling students; "false growth mindset".
+Conclusion: belief helps, but improvement needs effective practice, honest feedback and new strategies.
+
+Q:
+TFNG | Carol Dweck is an American psychologist. | T
+TFNG | Students with a fixed mindset usually enjoy difficult challenges. | F
+TFNG | The brain can form new connections throughout our lives. | T
+TFNG | Large studies show that growth-mindset programmes greatly improve the grades of all students. | F
+TFNG | Dweck's ideas are taught in most schools in Uzbekistan. | NG
+MC | What kind of praise is recommended? | praise for talent | *praise for effort and strategies | no praise at all
+MC | What is a "false growth mindset"? | believing intelligence is fixed | *praising effort even when it is not working, without better strategies | studying too much
+GAP | For students with a growth mindset, mistakes are ___ . | information
+GAP | The effects were larger for students who were ___ at school. | struggling
+GAP | Improvement comes from effective practice and honest ___ . | feedback
+
+## 9 | Environment | Microplastics everywhere
+Plastic does not simply disappear. Over time, sunlight, waves and friction break larger pieces of plastic into smaller and smaller fragments. Pieces smaller than five millimetres are called microplastics. Some are even tinier, too small to see without a microscope. Today, scientists find them almost everywhere they look.
+
+Microplastics have been found in the deepest part of the ocean, the Mariana Trench, and in snow near the top of Mount Everest. They have been found in Arctic ice, in remote mountain lakes, in the stomachs of fish and seabirds, in table salt, in honey and in bottled water. In recent years, researchers have also detected microplastics in human blood, lungs and other organs.
+
+Where do they come from? Some are made small on purpose, such as the tiny beads once used in face scrubs and toothpaste; many countries have now banned these. But most come from the breakdown of larger items: plastic bags, bottles and packaging, fishing nets and car tyres, which release particles as they wear down on the road. Synthetic clothes are another major source. Each time polyester or nylon clothes are washed, thousands of tiny fibres can be released into the water, and many pass through treatment plants into rivers and the sea.
+
+Because microplastics are so small, they move easily through the environment. Wind carries them across continents, and rivers carry them to the sea. They can also absorb harmful chemicals from the water around them, and animals that eat them may take these chemicals into their bodies.
+
+What does this mean for human health? The honest answer is that scientists do not yet know. Research is still at an early stage, and measuring microplastics accurately is difficult. Some laboratory studies suggest that they could cause inflammation or other damage, but it is not yet clear what levels people are exposed to or what effects these levels have. Many scientists argue that, while we wait for more evidence, it makes sense to reduce exposure as much as possible.
+
+Solutions focus on stopping plastic at the source. Governments have banned some single-use plastics and microbeads. Engineers are developing filters for washing machines that catch fibres before they leave the house. Researchers are testing better ways to clean water. Individuals can help by using fewer single-use plastics, choosing natural fabrics when possible, washing synthetic clothes less often and at lower temperatures, and making sure rubbish is properly recycled.
+
+The story of microplastics shows that "throwing something away" is an illusion. On a closed planet, there is no "away".
+
+VOCAB:
+microplastic = mikroplastik
+friction = ishqalanish
+fragment = parcha, bo‘lak
+millimetre = millimetr
+microscope = mikroskop
+ocean = okean
+trench = chuqurlik, botiq
+remote = olis, chekka
+detect = aniqlamoq
+organ = a’zo (tana a’zosi)
+bead = munchoq, mayda zarra
+scrub = skrab
+breakdown = parchalanish
+fishing net = baliq to‘ri
+tyre = shina
+synthetic = sintetik
+nylon = neylon
+treatment plant = tozalash inshooti
+continent = qit’a
+absorb = shimib olmoq
+inflammation = yallig‘lanish
+exposed = ta’sirga uchragan
+exposure = ta’sir
+single-use = bir martalik
+fabric = mato
+illusion = xayol, illyuziya
+
+IDEAS:
+What: plastic pieces smaller than five millimetres, found from the Mariana Trench to Mount Everest and in human blood.
+Sources: breakdown of bags, bottles, nets, tyres; synthetic clothes; microbeads (now banned in many countries).
+Health: effects not yet clear — reduce exposure while research continues.
+Solutions: bans on single-use plastics, washing-machine filters, natural fabrics, less washing, recycling.
+
+Q:
+TFNG | Microplastics are pieces of plastic smaller than five millimetres. | T
+TFNG | Microplastics have been found in snow near the top of Mount Everest. | T
+TFNG | Most microplastics are made small on purpose. | F
+TFNG | Polyester clothes release more fibres than nylon clothes. | NG
+TFNG | Scientists know exactly how microplastics affect human health. | F
+MC | How do car tyres create microplastics? | They are burned. | *They release particles as they wear down on the road. | They are thrown into rivers.
+MC | What do many scientists argue while we wait for more evidence? | Plastic is safe. | *It makes sense to reduce exposure as much as possible. | We should stop all research.
+GAP | Microplastics have been found in the deepest part of the ocean, the Mariana ___ . | Trench
+GAP | Engineers are developing ___ for washing machines that catch fibres. | filters
+GAP | On a closed planet, there is no ___ . | away
+
+## 10 | Technology | Space junk
+Look up at the night sky and you might see a small moving light: a satellite. There are now thousands of working satellites in orbit around the Earth, providing internet, navigation, weather forecasts and television. But they share the sky with something much less useful: millions of pieces of space junk.
+
+Space junk, or orbital debris, includes old satellites that no longer work, used rocket stages, and fragments from explosions and collisions. Space agencies track more than thirty thousand objects larger than about ten centimetres. Scientists estimate that there are around a million pieces between one and ten centimetres, and hundreds of millions of even smaller particles.
+
+Even tiny objects are dangerous, because they travel at extremely high speeds — around twenty-eight thousand kilometres per hour in low orbit, many times faster than a bullet. At that speed, a fragment the size of a coin can hit with the energy of a small car on a motorway. The International Space Station has special shielding and has had to change its orbit many times to avoid larger pieces of debris. Astronauts have occasionally had to shelter in their spacecraft when a collision was possible.
+
+Some of the worst debris was created on purpose. In 2007, China destroyed one of its own old weather satellites with a missile, creating thousands of trackable fragments. Russia did something similar in 2021. Accidental collisions also happen: in 2009, an active American communications satellite crashed into a dead Russian satellite, breaking both into clouds of fragments.
+
+Scientists fear a chain reaction known as the Kessler syndrome, named after the NASA scientist Donald Kessler, who described it in 1978. If there is enough debris, one collision creates fragments that cause more collisions, which create even more fragments. In the worst case, some orbits could become so crowded with junk that they would be too dangerous to use for generations.
+
+The problem is growing quickly because launches have become much cheaper. Private companies are launching thousands of small satellites to provide internet from space, and the number of objects in orbit has risen sharply in just a few years.
+
+Solutions exist, but they are difficult and expensive. New satellites can be designed to fall back into the atmosphere and burn up within a few years of the end of their mission. Engineers are testing ways to remove debris, using nets, harpoons, magnets and robotic arms. International guidelines encourage countries and companies to avoid creating new debris, but there is no global law that forces them to clean up.
+
+Space has often been seen as limitless. Space junk is a reminder that even the area above our heads can be polluted if we do not take care of it.
+
+VOCAB:
+orbit = orbita
+navigation = navigatsiya
+weather forecast = ob-havo ma’lumoti
+space junk = kosmik chiqindi
+debris = qoldiqlar, siniq bo‘laklar
+rocket stage = raketa bosqichi
+explosion = portlash
+collision = to‘qnashuv
+space agency = kosmik agentlik
+bullet = o‘q
+motorway = avtomagistral
+shielding = himoya qatlami
+astronaut = kosmonavt
+shelter = panoh topmoq
+spacecraft = kosmik kema
+missile = raketa (harbiy)
+trackable = kuzatib bo‘ladigan
+chain reaction = zanjir reaksiyasi
+generation = avlod
+launch = uchirish
+atmosphere = atmosfera
+mission = missiya, vazifa
+harpoon = garpun
+magnet = magnit
+limitless = cheksiz
+reminder = eslatma
+
+IDEAS:
+Problem: thousands of working satellites share orbit with millions of pieces of junk at very high speeds.
+Causes: dead satellites, rocket stages, explosions, collisions, anti-satellite missile tests, cheap launches.
+Danger: the Kessler syndrome — a chain reaction of collisions that could make orbits unusable.
+Solutions: satellites that burn up after their mission, debris-removal technology, international rules — but no global law.
+
+Q:
+TFNG | Space agencies track more than thirty thousand objects larger than about ten centimetres. | T
+TFNG | Small pieces of space junk are not dangerous. | F
+TFNG | The International Space Station has changed its orbit to avoid debris. | T
+TFNG | China and Russia have both destroyed their own satellites with missiles. | T
+TFNG | Most space junk will fall to Earth within ten years. | NG
+MC | What is the Kessler syndrome? | a disease of astronauts | *a chain reaction of collisions creating more and more debris | a law about space junk
+MC | Why is the problem growing quickly? | Satellites are bigger. | *Launches have become much cheaper. | Old satellites are returning.
+GAP | In 2009, an American satellite crashed into a ___ Russian satellite. | dead
+GAP | New satellites can be designed to burn up in the ___ . | atmosphere
+GAP | There is no global ___ that forces countries to clean up. | law
+
+## 11 | Work | Will machines take our jobs?
+In the early nineteenth century, groups of English textile workers broke into factories at night and smashed the new machines that were replacing them. They were called Luddites, and their name is still used for people who resist new technology. Their fear — that machines would take away jobs — has returned with every wave of technological change, and today it is stronger than ever because of artificial intelligence and robotics.
+
+History offers some reassurance. Technology has destroyed many jobs, but it has also created new ones, often more than it destroyed. In 1900, around forty percent of American workers were employed in farming; today the figure is less than two percent, yet most people are employed. Tractors and other machines replaced farm workers, but new jobs appeared in factories, offices, shops, hospitals and schools. More recently, computers removed many typists and telephone operators, but created software developers, web designers and data analysts, jobs that nobody could have imagined in 1950.
+
+Economists explain that technology often changes jobs rather than simply eliminating them. Machines usually automate particular tasks, not whole occupations. When cash machines appeared in banks, many people expected bank clerks to disappear. Instead, because each branch needed fewer clerks, banks opened more branches, and clerks spent more time on advice and customer service.
+
+But some experts believe that this time may be different. Earlier machines mostly replaced physical, routine work. Modern artificial intelligence can perform cognitive tasks such as writing texts, translating, analysing documents and even producing images and computer code. This means that office workers, not only factory workers, may be affected. Studies have estimated that a large share of tasks in many jobs could, in theory, be automated with existing technology.
+
+Even if total employment remains high, the transition can be painful. Workers whose skills are replaced may struggle to find equally good jobs, especially older workers and those in regions that depend on a single industry. New jobs may require different skills or be located in different places. Inequality may increase if the benefits of automation go mainly to the companies that own the technology.
+
+Most experts agree that education and training are the key. Skills that machines find hard — creativity, complex problem-solving, communication, empathy and the ability to work with others — are likely to remain valuable. Many argue that learning should not stop at school or university: workers will need to update their skills throughout their careers. Governments can help by supporting retraining programmes and by designing social protection for people during periods of change.
+
+The Luddites were right that machines would destroy their jobs. They were wrong to think that work itself would disappear. The challenge for our generation is to make sure that the change is fair.
+
+VOCAB:
+textile = to‘qimachilik
+smash = sindirmoq, mayda-mayda qilmoq
+Luddite = luddit (texnologiyaga qarshi odam)
+wave = to‘lqin
+robotics = robototexnika
+reassurance = taskin, xotirjamlik
+figure = raqam, ko‘rsatkich
+typist = mashinkachi
+telephone operator = telefonchi
+data analyst = ma’lumotlar tahlilchisi
+economist = iqtisodchi
+eliminate = yo‘q qilmoq
+automate = avtomatlashtirmoq
+occupation = kasb
+bank clerk = bank xodimi
+branch = filial
+cognitive = aqliy, kognitiv
+in theory = nazariy jihatdan
+transition = o‘tish davri
+complex = murakkab
+empathy = hamdardlik
+retraining = qayta tayyorlash
+social protection = ijtimoiy himoya
+
+IDEAS:
+History: Luddites; farming jobs fell from 40% to under 2% in the US, but new jobs appeared.
+How it works: technology automates tasks rather than whole jobs (cash machines and bank clerks).
+This time may be different: AI can do cognitive office work.
+Solutions: lifelong learning, skills machines find hard (creativity, empathy), retraining, social protection.
+
+Q:
+TFNG | The Luddites broke machines that were replacing them. | T
+TFNG | Around forty percent of American workers were farmers in 1900. | T
+TFNG | Cash machines made bank clerks disappear completely. | F
+TFNG | Modern artificial intelligence can only do physical work. | F
+TFNG | Most economists believe all office jobs will disappear within twenty years. | NG
+MC | What happened after cash machines appeared? | Banks closed their branches. | *Banks opened more branches and clerks gave more advice. | Clerks earned less money.
+MC | Which skills are likely to remain valuable? | typing quickly | *creativity, communication and empathy | routine physical work
+GAP | Machines usually automate particular tasks, not whole ___ . | occupations
+GAP | Inequality may increase if benefits go to the companies that own the ___ . | technology
+GAP | Governments can support ___ programmes. | retraining
+
+## 12 | Crime | Do violent video games cause violence?
+After violent crimes, especially shootings by young people, politicians and journalists often ask the same question: did violent video games play a role? The question is understandable. Many popular games involve shooting, fighting and killing, often with realistic graphics, and many teenagers play them for hours every week. But what does the research actually say?
+
+The debate has been running for more than thirty years. Some early laboratory studies found that after playing violent games, participants behaved slightly more aggressively in experiments — for example, by choosing to blast a partner with a louder noise or by adding more hot sauce to food that another person would have to eat. These studies were often used to argue that games make people violent.
+
+However, critics pointed out serious problems with this research. Laboratory "aggression" is very different from real violence; adding hot sauce is not the same as hurting someone. Some studies used small samples or measured aggression in inconsistent ways. When researchers looked at the bigger picture, the results were less dramatic. Large studies that followed young people over several years generally found very small or no links between playing violent games and real-world violence.
+
+Crime statistics also do not support the fear. In many countries, video games became much more popular and more violent between the 1990s and the 2010s, yet youth violence fell during the same period. Countries where young people play a lot of video games, such as South Korea and Japan, have some of the lowest rates of violent crime in the world.
+
+In 2020, the American Psychological Association stated that there is insufficient scientific evidence to support a link between violent video games and violent behaviour, and it urged politicians and the media to stop blaming games for mass shootings. Researchers emphasise that serious violence is caused by a complex mix of factors, such as mental health problems, family violence, social problems and easy access to weapons.
+
+That does not mean that games have no effects at all. Some studies suggest that violent games can make players feel more aggressive for a short time, and like any activity, excessive gaming can take time away from sleep, school and friendships. Age ratings exist for a reason: some content is clearly not suitable for young children, and parents should know what their children are playing.
+
+So, do violent video games cause violence? According to most current research, the answer is: not in any meaningful way. The more important questions may be about how much young people play, what else is happening in their lives, and how adults support them.
+
+VOCAB:
+shooting = otishma
+politician = siyosatchi
+journalist = jurnalist
+understandable = tushunarli
+realistic = haqqoniy, real
+graphics = grafika
+participant = ishtirokchi
+aggressively = tajovuzkorona
+blast = qattiq ovoz bilan urmoq
+aggression = tajovuzkorlik
+inconsistent = izchil bo‘lmagan, nomuvofiq
+insufficient = yetarli bo‘lmagan
+urge = chaqirmoq, undamoq
+blame = ayblamoq
+mass shooting = ommaviy otishma
+access = kirish imkoniyati, foydalanish
+excessive = haddan ortiq
+age rating = yosh chegarasi
+content = mazmun, kontent
+suitable = mos
+meaningful = jiddiy, ahamiyatli
+
+IDEAS:
+Claim: violent games make young people violent — supported by some early laboratory studies.
+Criticism: lab "aggression" is not real violence; long-term studies find very small or no links.
+Statistics: youth violence fell while games became more popular; South Korea and Japan have low violent crime.
+Conclusion: the APA (2020) — insufficient evidence; violence has complex causes; still, use age ratings and limit time.
+
+Q:
+TFNG | The debate about violent games has been running for more than thirty years. | T
+TFNG | Adding hot sauce in an experiment is the same as real violence. | F
+TFNG | Youth violence increased while video games became more popular. | F
+TFNG | South Korea and Japan have low rates of violent crime. | T
+TFNG | Most parents check what games their children play. | NG
+MC | What did the American Psychological Association say in 2020? | Violent games cause mass shootings. | *There is insufficient evidence of a link between violent games and violent behaviour. | Video games should be banned.
+MC | According to the passage, what can excessive gaming do? | cause mass shootings | *take time away from sleep, school and friendships | improve school results
+GAP | Serious violence is caused by a complex mix of ___ . | factors
+GAP | Age ___ exist because some content is not suitable for young children. | ratings
+GAP | Large studies found very small or no ___ between violent games and real violence. | links
