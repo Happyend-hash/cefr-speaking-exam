@@ -1,0 +1,759 @@
+# Reading B2, passages 13–24.
+
+## 13 | Health | Why do some people fear vaccines?
+Vaccines are among the greatest achievements in the history of medicine. Smallpox, which killed hundreds of millions of people in the twentieth century alone, was eradicated through vaccination. Polio, once a disease that paralysed thousands of children every year, has been eliminated from most of the world. A study published by the World Health Organization in 2024 estimated that vaccination programmes had saved around one hundred and fifty-four million lives over the previous fifty years, most of them young children. Yet in 2019, the WHO listed "vaccine hesitancy" — the delay in acceptance or refusal of vaccines despite their availability — as one of the ten biggest threats to global health.
+
+Vaccine hesitancy is not the same as being strongly "anti-vaccine". Most hesitant people are not opposed to all vaccines; they may simply have questions, worry about side effects, prefer to delay a vaccination or accept some vaccines but not others. Understanding their reasons is essential, because treating them as ignorant or foolish tends to increase resistance rather than reduce it.
+
+Researchers have identified several factors that influence people's decisions. One is confidence: trust in the safety and effectiveness of vaccines, in the health professionals who give them and in the governments and companies behind them. Where trust in institutions is low, for example because of corruption or past scandals, vaccine hesitancy is often higher. A second factor is complacency. Ironically, vaccines are victims of their own success: because most parents today have never seen a child die of measles or diphtheria, these diseases no longer seem dangerous, while the rare side effects of vaccines seem more real. A third factor is convenience: if vaccines are expensive, clinics are far away or appointments are difficult to arrange, people may not get vaccinated even if they intend to.
+
+Misinformation plays a major role too. In 1998, a British doctor published a small study in a medical journal suggesting a link between the measles, mumps and rubella vaccine and autism. The study was later found to be fraudulent, the journal retracted it in 2010, and the author was removed from the medical register. Dozens of large studies involving millions of children have found no link between vaccines and autism. Nevertheless, the claim spread widely and is still repeated today, particularly on social media, where emotional personal stories often travel faster than scientific evidence.
+
+The consequences are measurable. Measles is one of the most contagious diseases known: one infected person can infect up to nine out of ten unprotected people around them. To prevent outbreaks, around ninety-five percent of a population needs to be immune. When vaccination rates fall below this level, the disease returns. In recent years, measles outbreaks have occurred in many countries where the disease had previously been under control, causing deaths that could have been prevented.
+
+How can hesitancy be addressed? Research suggests that simply presenting facts is often not enough, and that aggressive arguments can backfire. Health workers are usually the most trusted source of information, so training them to listen to parents' concerns respectfully and answer questions honestly is one of the most effective strategies. Making vaccination easy — free, nearby and with reminders — removes practical barriers. Some countries make certain vaccines a requirement for attending school, although such policies are debated. Communication campaigns work best when they come from trusted local voices, such as community and religious leaders, and when they explain not only the risks of vaccines, which are real but very small, but also the much larger risks of the diseases they prevent.
+
+Ultimately, vaccination is not only an individual choice but a collective one. When enough people are vaccinated, they also protect those who cannot be, such as newborn babies and people with weakened immune systems. This "herd immunity" is a reminder that public health depends on trust — between patients and doctors, citizens and institutions, and neighbours.
+
+VOCAB:
+vaccine = vaksina
+smallpox = chechak
+eradicate = butunlay yo‘q qilmoq
+polio = poliomiyelit
+paralyse = falaj qilmoq
+eliminate = yo‘q qilmoq
+vaccine hesitancy = vaksinadan ikkilanish
+refusal = rad etish
+availability = mavjudlik
+opposed = qarshi
+ignorant = johil, bexabar
+foolish = ahmoqona
+scandal = janjal, mojaro
+complacency = beparvolik, o‘zidan mamnunlik
+measles = qizamiq
+diphtheria = difteriya
+mumps = tepki (parotit)
+rubella = qizilcha
+autism = autizm
+fraudulent = soxta
+retract = qaytarib olmoq (maqolani)
+register = reyestr, ro‘yxat
+contagious = yuqumli
+outbreak = epidemiya avj olishi
+immune = immunitetga ega
+backfire = teskari natija bermoq
+respectfully = hurmat bilan
+requirement = talab
+ultimately = oxir-oqibat
+newborn = yangi tug‘ilgan
+herd immunity = jamoaviy immunitet
+
+IDEAS:
+Success: smallpox eradicated, polio nearly gone; about 154 million lives saved in 50 years (WHO, 2024).
+Hesitancy: not the same as anti-vaccine; factors — confidence, complacency, convenience.
+Misinformation: the fraudulent 1998 autism study, retracted in 2010; spread on social media; measles returns below 95% coverage.
+Solutions: trusted health workers who listen, easy free access, local voices, explaining disease risks; herd immunity protects the vulnerable.
+
+Q:
+TFNG | The WHO listed vaccine hesitancy as one of the ten biggest threats to global health in 2019. | T
+TFNG | Most vaccine-hesitant people are opposed to all vaccines. | F
+TFNG | The 1998 study was retracted in 2010. | T
+TFNG | Large studies have found a weak link between vaccines and autism. | F
+TFNG | Measles outbreaks have increased most in Europe. | NG
+MC | Why are vaccines described as "victims of their own success"? | They are too expensive to produce. | *Because most parents have never seen the diseases, these no longer seem dangerous. | Too many people want them.
+MC | Who is usually the most trusted source of information about vaccines? | politicians | *health workers | journalists
+GAP | Around ___ percent of a population needs to be immune to prevent measles outbreaks. | ninety-five/95
+GAP | Aggressive arguments can ___ . | backfire
+GAP | Vaccination protects people who cannot be vaccinated through herd ___ . | immunity
+
+## 14 | Education | Artificial intelligence in the classroom
+When ChatGPT was released to the public in November 2022, it reached a hundred million users within about two months, faster than any consumer application before it. Teachers were among the first to feel the impact. Almost overnight, students had access to a tool that could write essays, solve maths problems, summarise books and produce computer code in seconds. Some schools and universities responded by banning it; others rushed to rewrite their assignments. A few years later, generative artificial intelligence has become a permanent part of education, and the debate has shifted from whether it should be used to how.
+
+The most immediate concern was cheating. If an AI can produce a competent essay on almost any topic, how can teachers know whether students have done their own work? Detection tools were quickly developed, but they proved unreliable: they missed AI-generated text and, more worryingly, sometimes falsely accused students, particularly those writing in a second language, whose writing can appear more predictable. Many educators concluded that trying to catch AI use was a losing battle, and that assessment itself needed to change. Some have returned to handwritten exams and oral presentations; others ask students to submit drafts, notes and reflections that show their thinking process, or design tasks that require personal experience, local knowledge or class discussions that an AI cannot easily reproduce.
+
+A deeper concern is learning itself. Writing an essay is not only a way of showing knowledge but a way of developing it: struggling to organise ideas, find evidence and express an argument clearly is precisely how students learn to think. Psychologists call this kind of challenge "desirable difficulty". If students hand over the struggle to a machine, they may produce better-looking work while learning less. Some early studies have found that students who used AI to complete practice exercises performed better during practice but worse in later tests taken without it, unless the AI was designed to guide them rather than simply give answers.
+
+Yet the same technology also offers remarkable opportunities. Used well, AI can act as a patient tutor available at any time, explaining a concept in different ways, giving instant feedback on a draft or generating practice questions at exactly the right level. For students who cannot afford private tutoring, this could reduce inequality. Language learners can practise conversation, ask for explanations of grammar or vocabulary and receive corrections without embarrassment. Teachers can use AI to prepare materials, adapt texts for different levels and reduce time spent on administration, freeing them to focus on their students.
+
+There are other risks as well. AI systems sometimes produce "hallucinations" — confident statements that are completely false, including invented facts and sources. They can reflect biases present in their training data. Questions of privacy arise when students enter personal information into commercial systems. And access is unequal: students with fast internet and paid subscriptions may benefit far more than others.
+
+Many education systems are therefore focusing on AI literacy: teaching students how these tools work, what they can and cannot do, how to check their output and when using them is appropriate. UNESCO, the United Nations' education organisation, published guidance in 2023 calling for a human-centred approach, including age limits and teacher training. Some schools now set clear rules for each task, explaining whether AI is forbidden, allowed for brainstorming only, or allowed with acknowledgement.
+
+The arrival of AI may ultimately force schools to reconsider a fundamental question: what is education for? If machines can produce information and even polished writing, the most valuable human skills may be the ability to ask good questions, judge the quality of answers, think critically, communicate with others and take responsibility for one's own ideas. These are not skills that AI makes unnecessary. They are skills it makes more important than ever.
+
+VOCAB:
+release = chiqarmoq (ommaga)
+consumer = iste’molchi
+summarise = qisqacha bayon qilmoq
+assignment = topshiriq
+generative = generativ (yaratuvchi)
+competent = malakali, yaxshi darajadagi
+unreliable = ishonchsiz
+falsely = noto‘g‘ri, nohaq
+accuse = ayblamoq
+predictable = oldindan aytsa bo‘ladigan
+handwritten = qo‘lda yozilgan
+oral = og‘zaki
+submit = topshirmoq
+draft = qoralama
+reflection = mulohaza
+desirable difficulty = foydali qiyinchilik
+hand over = topshirib qo‘ymoq
+remarkable = ajoyib
+instant = bir zumda
+embarrassment = xijolat
+hallucination = gallyutsinatsiya (to‘qima javob)
+subscription = obuna
+literacy = savodxonlik
+appropriate = o‘rinli, mos
+guidance = yo‘riqnoma
+human-centred = insonga yo‘naltirilgan
+forbidden = taqiqlangan
+brainstorming = aqliy hujum
+acknowledgement = e’tirof etish
+reconsider = qayta ko‘rib chiqmoq
+polished = sayqallangan
+
+IDEAS:
+Change: ChatGPT (November 2022) reached 100 million users in two months; the debate moved from whether to how.
+Problems: cheating, unreliable detectors, losing "desirable difficulty", hallucinations, bias, privacy, unequal access.
+Opportunities: a patient tutor, instant feedback, practice for language learners, less administration for teachers.
+Responses: new kinds of assessment, AI literacy, UNESCO guidance (2023), clear rules; human skills become more important.
+
+Q:
+TFNG | ChatGPT reached a hundred million users within about two months. | T
+TFNG | AI detection tools proved to be very reliable. | F
+TFNG | Detection tools sometimes falsely accused students writing in a second language. | T
+TFNG | All schools banned ChatGPT in 2023. | F
+TFNG | Most teachers now use AI to prepare materials. | NG
+MC | What did some early studies find about students who used AI for practice exercises? | They did better in later tests. | *They did better during practice but worse in later tests without AI. | They stopped doing homework.
+MC | According to the writer, which skills become more important because of AI? | typing quickly and memorising facts | *asking good questions, judging answers and thinking critically | using many apps
+GAP | Struggling to organise ideas is a kind of desirable ___ . | difficulty
+GAP | Confident false statements produced by AI are called ___ . | hallucinations
+GAP | UNESCO called for a ___ approach. | human-centred
+
+## 15 | Environment | The water we do not see
+How much water do you use in a day? Most people think of the water they drink, cook with and use for washing — perhaps one or two hundred litres. But this is only a small part of the story. Almost everything we eat, wear and buy required water to produce. The water used to make a product is known as its "virtual water", and when it is counted, the average person's daily water footprint rises to several thousand litres.
+
+The concept of virtual water was developed in the 1990s by the British geographer John Anthony Allan, who later won the Stockholm Water Prize for his work. The numbers can be surprising. According to estimates by the Water Footprint Network, producing a kilogram of beef requires, on average, around fifteen thousand litres of water, most of it used to grow animal feed. A cotton T-shirt can require more than two thousand litres, and a cup of coffee about one hundred and thirty litres. These figures vary greatly depending on climate, farming methods and whether the water comes from rain or from irrigation, which matters most in dry regions.
+
+Agriculture is by far the largest user of fresh water, accounting for around seventy percent of all withdrawals worldwide. As the global population grows and diets change, demand for water is increasing, while climate change is making rainfall less predictable in many regions. According to the United Nations, around two billion people still lack access to safely managed drinking water, and billions experience water scarcity for at least part of the year. Many of the world's great rivers, including the Colorado, the Yellow River and the Amu Darya, now carry far less water to their mouths than they once did, and in some years barely reach the sea at all.
+
+Virtual water also reveals hidden connections between countries. When a dry country imports wheat, it is effectively importing the water used to grow it, saving its own scarce supplies. Some researchers argue that this trade has helped to prevent water conflicts, as countries in the Middle East and North Africa, for example, rely on imported grain. On the other hand, exporting water-intensive crops from dry regions can be risky. Central Asia offers a clear example: the expansion of irrigated cotton in the Soviet era drew enormous volumes of water from the Amu Darya and Syr Darya rivers and contributed directly to the shrinking of the Aral Sea, one of the worst environmental disasters of the twentieth century.
+
+There are many ways to use water more wisely. In agriculture, drip irrigation, which delivers water directly to plant roots through pipes, can use far less water than traditional flood irrigation, in which fields are covered with water. Uzbekistan has been expanding drip irrigation and other water-saving technologies in recent years, and farmers are being encouraged to grow crops that need less water. Repairing leaking canals, which can lose a large share of their water before it reaches fields, is another important step. In cities, fixing leaks in pipes, reusing treated wastewater and pricing water so that it reflects its real value can reduce waste.
+
+Individuals can make a difference too, often more through what they buy than how long they spend in the shower. Wasting less food, eating less water-intensive meat, buying fewer but longer-lasting clothes and repairing rather than replacing products all reduce our hidden water footprint.
+
+Water has long been treated as cheap and unlimited. The idea of virtual water reminds us that it is neither. Every product carries a story of the rivers, aquifers and rain that made it possible — and understanding that story is the first step towards a future in which there is enough water for everyone.
+
+VOCAB:
+virtual water = virtual suv (yashirin suv sarfi)
+water footprint = suv izi
+geographer = geograf
+withdrawal = olish (suv)
+rainfall = yog‘ingarchilik
+scarcity = tanqislik
+mouth = (daryo) quyilish joyi
+barely = zo‘rg‘a
+import = import qilmoq
+effectively = amalda
+scarce = kam, tanqis
+grain = don
+water-intensive = ko‘p suv talab qiladigan
+expansion = kengayish
+volume = hajm
+shrinking = qisqarish
+disaster = falokat
+drip irrigation = tomchilatib sug‘orish
+flood irrigation = bostirib sug‘orish
+leaking = oqadigan
+wastewater = oqova suv
+treated = tozalangan
+aquifer = yer osti suv qatlami
+unlimited = cheksiz
+
+IDEAS:
+Concept: virtual water — the water used to make products (J. A. Allan); beef about 15,000 litres per kg, a T-shirt over 2,000.
+Scale: agriculture uses about 70% of fresh water; about two billion people lack safe drinking water; great rivers barely reach the sea.
+Trade: importing food saves water in dry countries; exporting thirsty crops is risky — cotton and the Aral Sea.
+Solutions: drip irrigation, repairing canals, reusing wastewater, fair water prices; individuals — less waste, less meat, fewer clothes.
+
+Q:
+TFNG | The concept of virtual water was developed in the 1990s. | T
+TFNG | Most of the water used to produce beef is used to grow animal feed. | T
+TFNG | Agriculture accounts for around seventy percent of fresh water withdrawals. | T
+TFNG | Drip irrigation uses more water than flood irrigation. | F
+TFNG | Uzbekistan has stopped growing cotton. | NG
+MC | How can importing wheat help a dry country? | It makes bread cheaper. | *It effectively imports the water used to grow the wheat. | It creates more farms.
+MC | According to the writer, how can individuals reduce their water footprint most? | by taking shorter showers only | *through what they buy, such as less meat and fewer clothes | by drinking less water
+GAP | A cotton T-shirt can require more than two ___ litres. | thousand
+GAP | Repairing ___ canals is another important step. | leaking
+GAP | Rivers, ___ and rain make every product possible. | aquifers
+
+## 16 | Technology | Smartphones and the teenage mind
+Around the early 2010s, something changed in the lives of teenagers. Smartphones with front-facing cameras and fast mobile internet became common, and social media platforms built around images, likes and endless scrolling became central to young people's social lives. At roughly the same time, in the United States, the United Kingdom and several other countries, rates of anxiety, depression and self-harm among adolescents — particularly girls — began to rise sharply. Were the two trends connected?
+
+Some prominent researchers believe they were. They argue that smartphones and social media have "rewired" childhood, replacing face-to-face play, physical activity and sleep with hours of screen time. Social media, in this view, exposes young people to constant social comparison with idealised images, to cyberbullying and to pressure to perform for an audience, while notifications fragment their attention. Girls may be especially affected because their online lives often centre on appearance and relationships. Supporters of this view point to surveys showing that heavy users report worse mental health than light users, and to some experiments in which adults who reduced their social media use reported feeling better.
+
+Other researchers are more sceptical. They point out that the association between screen time and well-being in large datasets is generally small — in one widely discussed analysis, comparable to the association between well-being and eating potatoes. Correlation does not prove causation: teenagers who are already unhappy may use social media more, rather than social media making them unhappy. Mental health has also been affected by many other factors during the same period, including academic pressure, economic insecurity and changes in how distress is diagnosed and discussed. And in many countries, the trends do not fit the smartphone explanation neatly. Critics warn that focusing on phones may distract attention from other causes and from the needs of young people who find valuable support and community online, including those who feel isolated where they live.
+
+Despite this scientific disagreement, governments have increasingly acted. Many countries, including France, the Netherlands and several others, have restricted or banned mobile phones in schools, with the aim of improving concentration and encouraging face-to-face interaction during breaks. In late 2024, Australia passed a law requiring social media platforms to take reasonable steps to prevent children under sixteen from having accounts, which came into effect at the end of 2025. Elsewhere, regulators have demanded that platforms change their design for young users, for example by turning off autoplay, limiting notifications at night and making accounts private by default.
+
+These policies raise practical and ethical questions. How can age be verified without collecting large amounts of personal data? Will teenagers simply move to less regulated platforms or use their parents' accounts? Is it right to restrict young people's access to information and communication? Supporters respond that societies already set age limits for driving, alcohol and many other activities, and that the burden of proof should lie with technology companies to show their products are safe for children.
+
+For families, many experts recommend a balanced approach rather than panic. Practical steps include keeping phones out of bedrooms at night, since sleep is one of the factors most clearly linked to mental health; agreeing on screen-free times, such as meals; delaying the age at which children get their first smartphone; and, perhaps most importantly, talking openly with young people about what they do online and how it makes them feel. Parents' own behaviour matters too: children notice when adults cannot put their own phones down.
+
+The full story of smartphones and the teenage mind is still being written. What seems clear is that technology is not neutral, and that young people deserve digital environments designed with their well-being, not just their attention, in mind.
+
+VOCAB:
+front-facing = old tomondagi
+endless = cheksiz
+scrolling = sahifani aylantirish
+self-harm = o‘ziga zarar yetkazish
+prominent = taniqli
+rewire = qayta "ulamoq", tubdan o‘zgartirmoq
+social comparison = o‘zini boshqalar bilan solishtirish
+idealised = ideallashtirilgan
+cyberbullying = kiberbezorilik
+notification = bildirishnoma
+fragment = bo‘laklarga bo‘lmoq
+appearance = tashqi ko‘rinish
+sceptical = shubhali, ishonqiramaydigan
+dataset = ma’lumotlar to‘plami
+insecurity = ishonchsizlik
+distress = ruhiy iztirob
+diagnose = tashxis qo‘ymoq
+neatly = aniq, tartibli
+interaction = o‘zaro muloqot
+reasonable = oqilona
+come into effect (came into effect) = kuchga kirmoq
+regulator = tartibga soluvchi organ
+autoplay = avtomatik ijro
+by default = standart holatda
+burden of proof = isbotlash majburiyati
+screen-free = ekransiz
+
+IDEAS:
+Trend: since the early 2010s, smartphones and image-based social media spread while teenage anxiety and depression rose.
+Argument for a link: less sleep and play, social comparison, cyberbullying, fragmented attention; girls most affected.
+Sceptics: small associations, correlation not causation, other causes, online support for isolated young people.
+Responses: school phone bans, Australia's under-16 law (in effect 2025), safer design; families — no phones at night, screen-free meals, later first phones, open talk.
+
+Q:
+TFNG | Rates of anxiety and depression among adolescents rose sharply in several countries from the early 2010s. | T
+TFNG | Supporters of the link say girls may be especially affected. | T
+TFNG | In large datasets, the association between screen time and well-being is generally very strong. | F
+TFNG | Australia's law applies to children under sixteen. | T
+TFNG | Phone bans in French schools improved exam results. | NG
+MC | Why do sceptics say the link may be misleading? | Teenagers do not use phones much. | *Unhappy teenagers may use social media more, rather than social media causing unhappiness. | Phones improve mental health.
+MC | Which factor does the writer say is most clearly linked to mental health? | music | *sleep | homework
+GAP | Notifications ___ young people's attention. | fragment
+GAP | Supporters say the burden of ___ should lie with technology companies. | proof
+GAP | Some regulators demand that accounts are private by ___ . | default
+
+## 17 | Work | The minimum wage debate
+Few economic policies are as widely discussed — or as politically charged — as the minimum wage: a legal lower limit on what employers may pay workers per hour, day or month. Today, most countries in the world have some form of minimum wage. Supporters see it as a basic protection against exploitation and poverty; opponents fear that it destroys the very jobs it is supposed to improve. For decades, economists have tried to settle the argument with evidence.
+
+The traditional economic argument against minimum wages is straightforward in theory. If the price of labour is pushed above the level that the market would set, employers will demand less of it. They may hire fewer workers, cut hours, replace staff with machines or, in extreme cases, close their businesses. Those most likely to lose out are young and low-skilled workers, precisely the people the policy aims to help. For much of the twentieth century, this view was widely accepted among economists.
+
+In the 1990s, however, the debate was transformed by a famous study. The economists David Card and Alan Krueger compared fast-food restaurants in New Jersey, which raised its minimum wage in 1992, with similar restaurants just across the border in eastern Pennsylvania, which did not. Contrary to the traditional prediction, they found no evidence that employment fell in New Jersey; if anything, it rose slightly. The study was heavily criticised and debated, but it encouraged a new generation of research using similar "natural experiments". Card later shared the Nobel Prize in Economics in 2021, partly for this work.
+
+Why might a higher minimum wage not destroy jobs? One explanation is that, in many labour markets, employers have more power than the traditional model assumes. If there are few employers in an area, or if workers find it difficult to change jobs, companies can pay less than the value of workers' output. Economists call this "monopsony". In such conditions, a moderate minimum wage can raise pay without reducing employment. Higher wages can also reduce staff turnover, saving employers the cost of recruiting and training new workers, and they can motivate employees to work harder. In addition, low-paid workers tend to spend most of their extra income, which increases demand in the local economy.
+
+Most economists today would agree on a more nuanced conclusion: the effects depend on the level. A moderate minimum wage, set in relation to typical local wages, appears to have small or no negative effects on employment in many studies. A very high minimum wage, however, is more likely to reduce jobs, particularly in poorer regions where average wages are low. That is why some countries set different rates for different regions or age groups, and why many governments rely on independent commissions to recommend increases based on evidence. The United Kingdom's Low Pay Commission, created when the national minimum wage was introduced in 1999, is often cited as a model. Germany introduced a national minimum wage only in 2015, and early fears of large job losses did not come true.
+
+The minimum wage is also not the only tool for helping low-paid workers. Some economists prefer tax credits, which top up the incomes of low-earning families through the tax system, arguing that they target poverty more precisely, since not all minimum-wage workers live in poor households. Others argue that the two policies work best together, because tax credits alone can allow employers to keep wages low while the state pays the difference.
+
+In developing economies, where many people work in the informal sector without contracts, a minimum wage may reach only part of the workforce. Even so, it can act as a reference point for wages more generally.
+
+The debate has not ended, but it has matured. Instead of asking simply whether minimum wages are good or bad, economists now ask more useful questions: how high, for whom, where, and alongside what other policies?
+
+VOCAB:
+minimum wage = eng kam ish haqi
+politically charged = siyosiy jihatdan keskin
+exploitation = ekspluatatsiya
+opponent = raqib, qarshi chiquvchi
+settle = hal qilmoq
+straightforward = sodda, oddiy
+low-skilled = malakasi past
+contrary to = …ga zid ravishda
+prediction = bashorat
+natural experiment = tabiiy tajriba
+output = mahsulot, natija
+monopsony = monopsoniya (yagona xaridor/ish beruvchi)
+recruit = ishga yollamoq
+nuanced = nozik farqlarni hisobga olgan
+in relation to = …ga nisbatan
+tax credit = soliq imtiyozi
+informal sector = norasmiy sektor
+reference point = mo‘ljal nuqtasi
+mature = yetilmoq
+
+IDEAS:
+Traditional view: wages above the market level reduce jobs, especially for young and low-skilled workers.
+New evidence: Card and Krueger (New Jersey, 1992) found no fall in employment; Card shared the Nobel Prize in 2021.
+Explanations: monopsony power, lower turnover, motivation, local spending.
+Conclusion: the level matters; independent commissions (UK, 1999), Germany (2015); tax credits as a complement; informal sectors limit reach.
+
+Q:
+TFNG | Most countries in the world have some form of minimum wage. | T
+TFNG | Card and Krueger found that employment fell sharply in New Jersey. | F
+TFNG | David Card shared the Nobel Prize in Economics in 2021. | T
+TFNG | Germany introduced a national minimum wage in 1999. | F
+TFNG | The UK's Low Pay Commission has more members than any similar commission. | NG
+MC | What is "monopsony"? | a market with many employers | *a situation in which employers have power to pay less than the value of workers' output | a type of tax credit
+MC | What do most economists today conclude? | Minimum wages always destroy jobs. | *The effects depend on the level. | Minimum wages should be abolished.
+GAP | Higher wages can reduce staff ___ . | turnover
+GAP | Tax credits top up the incomes of ___ families. | low-earning
+GAP | In developing economies, many people work in the ___ sector. | informal
+
+## 18 | Crime | Broken windows
+In 1982, the American social scientists James Q. Wilson and George Kelling published an article in The Atlantic magazine with a memorable title: "Broken Windows". Their argument was simple. If a broken window in a building is left unrepaired, the rest of the windows will soon be broken too, because the damage signals that no one cares and no one is in charge. In the same way, they suggested, visible signs of disorder in a neighbourhood — graffiti, litter, public drinking, aggressive begging — create an atmosphere in which more serious crime can flourish. Residents become fearful, withdraw from public spaces and stop watching out for one another, and criminals conclude that they are unlikely to be challenged.
+
+The theory had a powerful influence on policing. Its best-known application was in New York City in the 1990s, when the police department focused heavily on minor offences such as fare evasion on the subway, vandalism and public disorder. During the same decade, crime in New York fell dramatically: the number of murders dropped by around three-quarters. Supporters of the approach, including the city's leaders at the time, credited "broken windows policing" with much of this success, and the strategy was copied by police forces around the world.
+
+Researchers, however, have questioned this explanation. Crime fell sharply across the United States in the 1990s, including in cities that did not adopt broken windows policing. Many other factors were changing at the same time: the decline of the crack cocaine epidemic, a growing economy with more jobs, an ageing population, larger police forces and changes in technology and policing methods. Separating the effect of one strategy from all these influences is extremely difficult, and studies have produced mixed results.
+
+Experimental research has provided some support for the basic idea. In a series of field experiments published in 2008, researchers in the Netherlands found that people were more likely to drop litter, ignore signs or even steal an envelope visibly containing money when the surrounding environment showed signs of disorder, such as graffiti or uncollected rubbish. Disorder, it seems, can encourage further rule-breaking.
+
+The way the theory was put into practice has been heavily criticised. In some cities, it was associated with aggressive "zero tolerance" policing and large numbers of stops and searches, which fell disproportionately on young men from ethnic minorities. In New York, a federal court ruled in 2013 that the way the police had used stop-and-frisk tactics violated constitutional rights. Critics argue that such tactics damaged trust between police and communities, without which effective policing is impossible, and that arresting large numbers of people for minor offences gave them criminal records that harmed their future employment.
+
+Kelling himself argued that his ideas had often been misunderstood. In his view, the goal was not mass arrests but order maintenance through a range of tools, many of which involved no punishment at all: repairing damage quickly, cleaning up streets, improving lighting and working closely with residents to identify the problems that mattered most to them.
+
+This broader interpretation has influenced a different approach, sometimes called problem-oriented or community policing. Some of the strongest evidence comes from studies in which vacant lots were cleaned and planted with grass and trees: in Philadelphia, a large experiment found that this simple, inexpensive intervention significantly reduced gun violence in the surrounding area, and residents reported feeling safer.
+
+The lesson of the broken windows debate may be that environment matters, but that the way we respond to disorder matters even more. Fixing the window is not the same as arresting the person who broke it — and sometimes, it is more effective.
+
+VOCAB:
+memorable = esda qolarli
+unrepaired = tuzatilmagan
+in charge = mas’ul
+disorder = tartibsizlik
+graffiti = graffiti (devorga yozuv)
+litter = axlat; axlat tashlamoq
+begging = tilanchilik
+flourish = gullab-yashnamoq
+withdraw = chekinmoq
+policing = politsiya faoliyati
+minor offence = kichik huquqbuzarlik
+fare evasion = yo‘l haqini to‘lamaslik
+subway = metro
+vandalism = vandalizm
+credit = …ga bog‘lamoq (muvaffaqiyatni)
+crack cocaine = krek kokain
+ageing = qariyotgan
+field experiment = dala tajribasi
+envelope = konvert
+rule-breaking = qoidabuzarlik
+zero tolerance = murosasizlik siyosati
+disproportionately = nomutanosib ravishda
+minority = ozchilik
+stop-and-frisk = to‘xtatib tintuv qilish
+tactics = taktika
+violate = buzmoq
+constitutional = konstitutsiyaviy
+criminal record = sudlanganlik
+order maintenance = tartibni saqlash
+interpretation = talqin
+community policing = jamoatchilik bilan politsiya ishi
+vacant lot = bo‘sh yer uchastkasi
+intervention = aralashuv, chora
+
+IDEAS:
+Theory: visible disorder (broken windows, graffiti, litter) signals no one cares and invites serious crime (Wilson and Kelling, 1982).
+New York: focus on minor offences in the 1990s; murders fell by about three-quarters — but crime fell everywhere for many reasons.
+Evidence and criticism: Dutch experiments (2008) support the idea; zero tolerance and stop-and-frisk harmed minorities and trust (court ruling, 2013).
+Better practice: repair and clean quickly, community policing; greening vacant lots in Philadelphia reduced gun violence.
+
+Q:
+TFNG | "Broken Windows" was published in 1982. | T
+TFNG | Murders in New York fell by around three-quarters in the 1990s. | T
+TFNG | Crime fell only in cities that used broken windows policing. | F
+TFNG | A federal court ruled in 2013 that stop-and-frisk tactics in New York violated constitutional rights. | T
+TFNG | The Dutch experiments were repeated in New York. | NG
+MC | What did the Dutch field experiments find? | Graffiti had no effect on behaviour. | *People broke more rules when the environment showed disorder. | People stole less money in dirty streets.
+MC | How did Kelling describe the real goal of his ideas? | mass arrests | *order maintenance through a range of tools | more police officers
+GAP | The New York police focused on minor offences such as fare ___ . | evasion
+GAP | Arrests for minor offences gave people criminal ___ . | records
+GAP | In Philadelphia, cleaning and planting ___ reduced gun violence. | vacant lots
+
+## 19 | Health | The weight of the world
+For most of human history, the main nutritional problem was not having enough food. Today, the world faces a strange double burden: while hundreds of millions of people still suffer from hunger, more than a billion are living with obesity. According to the World Health Organization, in 2022 around one in eight people in the world were obese. Adult obesity has more than doubled worldwide since 1990, and obesity among children and adolescents has quadrupled. The problem is no longer limited to rich countries; some of the fastest increases are now occurring in low- and middle-income countries, including in Central Asia.
+
+Obesity is usually defined using the body mass index, or BMI, calculated by dividing a person's weight in kilograms by the square of their height in metres. Adults with a BMI of thirty or more are classified as obese. BMI is a crude measure — it does not distinguish between muscle and fat, or show where fat is stored — so doctors increasingly also measure waist size, because fat around the abdomen is particularly associated with health risks. Obesity significantly increases the risk of type 2 diabetes, heart disease, stroke, several types of cancer, joint problems and depression.
+
+Why has obesity risen so fast? Our genes cannot have changed significantly in a few decades, so the main explanation must lie in our environment. Researchers often describe modern societies as "obesogenic": environments that make it easy to gain weight and hard to lose it. Ultra-processed foods — industrially produced products such as packaged snacks, sweetened drinks, instant noodles and many ready meals — are cheap, convenient, heavily advertised and engineered to be extremely tasty. In a carefully controlled 2019 experiment at the US National Institutes of Health, volunteers who were offered an ultra-processed diet ate around five hundred more calories a day than when they were offered an unprocessed diet, even though the meals were matched for sugar, fat and fibre, and they gained weight. Portion sizes have grown, and people eat out more often.
+
+At the same time, physical activity has declined. Many jobs that once involved physical work are now done sitting at a desk; cars have replaced walking and cycling; and leisure time is increasingly spent in front of screens. Lack of sleep, stress and certain medications can also contribute to weight gain.
+
+Because obesity is so often seen as a matter of personal willpower, people living with it frequently face stigma and discrimination, including from health professionals. Experts warn that this blame is not only unfair but counterproductive: weight stigma is linked to stress, avoidance of medical care and further weight gain. Genetics also influences how easily individuals gain weight, which helps to explain why people living in the same environment can be very different in size. Many medical organisations now describe obesity as a chronic disease that requires long-term management, rather than simply a lifestyle choice.
+
+Treatment has changed dramatically in recent years. A new class of medicines that mimic the hormone GLP-1, originally developed for diabetes, reduces appetite and can help patients lose a substantial proportion of their body weight. These drugs have been hailed as a breakthrough, but they are expensive, can cause side effects, and many patients regain weight when they stop taking them. They cannot, on their own, solve a problem rooted in how societies produce, sell and consume food.
+
+That is why public health experts emphasise prevention at the level of whole populations: taxes on sugary drinks, clear front-of-pack food labels, restrictions on marketing unhealthy food to children, healthier school meals, and cities designed for walking and cycling, with safe parks and playgrounds. Traditional diets based on fresh vegetables, fruit, bread, pulses and modest amounts of meat, along with daily physical activity, offer valuable lessons. Tackling obesity, in the end, is less about individual blame and more about building a world in which the healthy choice is the easy choice.
+
+VOCAB:
+nutritional = ovqatlanishga oid
+double burden = ikki tomonlama yuk
+obesity = semizlik
+obese = semiz
+quadruple = to‘rt baravar oshmoq
+body mass index = tana massasi indeksi
+square = kvadrat
+crude = qo‘pol, taxminiy
+waist = bel
+abdomen = qorin
+joint = bo‘g‘in
+obesogenic = semirishga olib keluvchi
+ultra-processed = o‘ta qayta ishlangan
+packaged = qadoqlangan
+instant noodles = tez tayyorlanadigan makaron
+ready meal = tayyor taom
+engineered = maxsus ishlab chiqilgan
+unprocessed = qayta ishlanmagan
+leisure = bo‘sh vaqt
+willpower = iroda kuchi
+stigma = tamg‘a, kamsitish
+counterproductive = teskari natija beradigan
+avoidance = qochish
+lifestyle = turmush tarzi
+mimic = taqlid qilmoq
+appetite = ishtaha
+hail = olqishlamoq
+breakthrough = katta yutuq
+regain = qayta orttirmoq
+rooted = ildiz otgan
+front-of-pack = qadoq old tomonidagi
+playground = o‘yin maydonchasi
+tackle = hal qilishga kirishmoq
+
+IDEAS:
+Scale: about one in eight people obese (WHO, 2022); adult obesity doubled since 1990, child obesity quadrupled.
+Causes: obesogenic environments — ultra-processed food (2019 NIH experiment: +500 calories a day), bigger portions, less activity, poor sleep.
+Stigma: blame is unfair and counterproductive; genetics matters; obesity as a chronic disease.
+Solutions: GLP-1 medicines help but are not enough; prevention — taxes, labels, marketing limits, school meals, walkable cities.
+
+Q:
+TFNG | In 2022, around one in eight people in the world were obese. | T
+TFNG | Obesity is now limited to rich countries. | F
+TFNG | BMI distinguishes between muscle and fat. | F
+TFNG | In the 2019 experiment, volunteers on the ultra-processed diet ate around five hundred more calories a day. | T
+TFNG | GLP-1 medicines are cheaper than most other treatments. | NG
+MC | Why does the writer say weight stigma is counterproductive? | It makes people exercise too much. | *It is linked to stress, avoidance of medical care and further weight gain. | It reduces the price of food.
+MC | What do public health experts emphasise? | new medicines only | *prevention at the level of whole populations | individual willpower
+GAP | Adults with a BMI of ___ or more are classified as obese. | thirty/30
+GAP | Environments that make it easy to gain weight are called ___ . | obesogenic
+GAP | The aim is a world in which the healthy choice is the ___ choice. | easy
+
+## 20 | Education | Learning at home
+In most countries, sending children to school is so normal that it is rarely questioned. Yet a growing number of families choose a different path: homeschooling, in which parents take responsibility for their children's education at home, sometimes with the help of tutors, online courses or groups of other homeschooling families. In the United States, where homeschooling is legal in every state, estimates suggest that several percent of school-age children are educated at home, and the number rose sharply during and after the COVID-19 pandemic, when many parents experienced home-based learning for the first time.
+
+Families choose homeschooling for many reasons. Some are dissatisfied with the quality of local schools or concerned about bullying, violence or negative peer pressure. Others want to give their children an education based on their own religious or philosophical values. Parents of children with special educational needs, or of children who are exceptionally gifted, sometimes feel that schools cannot meet their needs. And some families simply value flexibility: the freedom to travel, to follow a child's interests in depth or to learn at a pace that suits the individual child rather than a class of thirty.
+
+Supporters highlight several advantages. One-to-one teaching allows lessons to be tailored precisely to a child's level and learning speed. Children can spend more time on subjects they find difficult and move quickly through those they master. Learning can take place outside the classroom — in museums, nature, workshops and everyday life. Some studies have found that homeschooled students perform as well as or better than their peers on standardised tests and do well at university. However, researchers caution that these studies often rely on volunteers from highly motivated, well-educated families, so they may not represent homeschoolers as a whole.
+
+Critics raise a number of concerns. The most common is socialisation: school is not only a place for academic learning but a community where children learn to get along with people from different backgrounds, deal with conflict, work in teams and follow shared rules. Homeschooling families respond that their children often take part in sports, clubs, cooperative classes and community activities, and that real life is not divided into groups of children of exactly the same age. Nevertheless, the quality of social experience varies greatly from family to family.
+
+A second concern is quality. Teaching a full curriculum, especially advanced subjects such as chemistry, physics or foreign languages at higher levels, requires knowledge, time and resources that not all parents have. Homeschooling usually requires one parent to reduce or give up paid work, which is not possible for many families. A third, more serious concern is child protection. Schools are places where teachers can notice signs of neglect or abuse; children who are educated at home and rarely seen by professionals may be more vulnerable if something is wrong at home.
+
+These concerns explain why countries regulate homeschooling very differently. In some places, parents need only to inform the authorities; in others, they must follow a curriculum, submit learning plans or have their children assessed regularly. In Germany, compulsory school attendance means that homeschooling is generally not permitted, with only rare exceptions, a position that has been upheld by the European Court of Human Rights. Supporters of strict rules argue that the state has a duty to guarantee every child an adequate education and contact with the wider society; opponents see them as an unjustified restriction on parents' rights.
+
+The debate touches on a fundamental question: who is ultimately responsible for a child's education — the family or the state? Most societies answer that it is a shared responsibility. As online learning, hybrid models and flexible schooling become more common, the line between learning at school and learning at home may become less clear, offering families more choices while raising new questions about how to ensure that every child receives a good education.
+
+VOCAB:
+homeschooling = uyda ta’lim olish
+tutor = repetitor, murabbiy
+dissatisfied = norozi
+peer pressure = tengdoshlar bosimi
+philosophical = falsafiy
+special educational needs = alohida ta’lim ehtiyojlari
+exceptionally = alohida darajada
+gifted = iqtidorli
+in depth = chuqur
+pace = sur’at
+highlight = alohida ta’kidlamoq
+tailor = moslashtirmoq
+workshop = ustaxona; seminar
+peer = tengdosh
+caution = ogohlantirmoq
+socialisation = ijtimoiylashuv
+get along with = …bilan chiqishmoq
+cooperative = hamkorlikdagi
+curriculum = o‘quv dasturi
+child protection = bolalarni himoya qilish
+neglect = qarovsiz qoldirish
+inform = xabardor qilmoq
+compulsory = majburiy
+permit = ruxsat bermoq
+uphold (upheld) = qo‘llab-quvvatlamoq (qarorni)
+adequate = yetarli, munosib
+unjustified = asossiz
+hybrid = aralash (gibrid)
+
+IDEAS:
+What: parents educate children at home; growing after the pandemic (several percent of US children).
+Reasons: unhappy with schools, bullying, values, special needs, giftedness, flexibility.
+For: tailored one-to-one learning, learning outside the classroom; good results — but studies may be biased.
+Against: socialisation, quality, one parent's lost income, child protection; regulation varies (Germany generally bans it); a shared family–state responsibility.
+
+Q:
+TFNG | Homeschooling is legal in every American state. | T
+TFNG | The number of homeschooled children rose after the COVID-19 pandemic. | T
+TFNG | Studies of homeschooled students always use representative samples. | F
+TFNG | Homeschooling is generally not permitted in Germany. | T
+TFNG | Most homeschooling families in the United States are religious. | NG
+MC | Why do researchers caution about studies showing good results for homeschoolers? | The tests were too easy. | *They often rely on volunteers from highly motivated, well-educated families. | They were done before the pandemic.
+MC | What is the "more serious" third concern? | cost | *child protection | the lack of sports
+GAP | One-to-one teaching allows lessons to be ___ to a child's level. | tailored
+GAP | Homeschooling usually requires one parent to reduce or give up paid ___ . | work
+GAP | Most societies answer that education is a ___ responsibility. | shared
+
+## 21 | Environment | Nuclear power: friend or foe of the climate?
+Few energy sources divide opinion as sharply as nuclear power. To its supporters, it is a reliable source of large amounts of low-carbon electricity that the world urgently needs to tackle climate change. To its critics, it is dangerous, expensive and leaves behind waste that will remain hazardous for thousands of years. As countries try to reduce their dependence on fossil fuels, the debate has returned with new intensity.
+
+Nuclear power stations generate electricity by splitting atoms of uranium in a process called fission, which releases heat used to produce steam and drive turbines. Crucially, this process does not burn fuel and produces almost no carbon dioxide. Over their entire life cycle, including mining and construction, nuclear plants have emissions comparable to wind power and lower than solar. Unlike wind and solar, nuclear plants can produce electricity continuously, regardless of the weather or time of day. France, which built a large fleet of reactors after the oil crisis of the 1970s, generates the majority of its electricity from nuclear power and has one of the lowest-carbon electricity systems among large economies.
+
+Safety is the issue that most shapes public opinion. The disaster at Chernobyl in Soviet Ukraine in 1986, caused by a flawed reactor design and serious operator errors during a test, released large amounts of radiation across Europe and forced the permanent evacuation of a wide area. In 2011, a huge earthquake and tsunami in Japan disabled the cooling systems at the Fukushima Daiichi plant, leading to meltdowns in three reactors and the evacuation of more than a hundred thousand people. These events left deep fears. Yet when deaths per unit of electricity are calculated, including accidents and the effects of air pollution, nuclear power is among the safest energy sources, far safer than coal, oil and gas, whose pollution causes millions of premature deaths every year.
+
+Waste remains a difficult problem. Spent nuclear fuel is highly radioactive and must be isolated for many thousands of years. Most is currently stored at power stations in cooling pools or sealed steel and concrete containers. Finland is building the world's first permanent deep geological repository, called Onkalo, where waste will be sealed in copper canisters hundreds of metres underground in stable rock. The volume of waste is relatively small, but finding communities willing to host such sites is politically challenging in many countries.
+
+Cost and time are perhaps the strongest arguments against new nuclear plants. Several recent projects in Europe and the United States have been completed years late and billions of dollars over budget. Meanwhile, the costs of wind and solar power have fallen dramatically, making them the cheapest sources of new electricity in many parts of the world. Critics argue that money spent on nuclear plants would reduce emissions faster if invested in renewables, storage and energy efficiency.
+
+Countries have reached very different conclusions. After Fukushima, Germany decided to phase out nuclear power and closed its last three reactors in April 2023. Others, including France, the United Kingdom, China and India, plan to build new reactors. A growing number of countries are interested in small modular reactors — smaller, factory-built designs that supporters hope will be cheaper and faster to construct, though few have yet been built. Uzbekistan, which currently depends heavily on natural gas for electricity, has signed agreements to build its first nuclear power plant, including small modular reactors, as part of its plans to diversify its energy supply.
+
+The question may not be whether nuclear or renewable energy is better, but what combination of low-carbon sources each country needs, given its resources, geography, finances and public opinion. Most climate scenarios from international bodies include some role for nuclear power, though the size of that role varies widely. What is clear is that the decision involves difficult trade-offs, with no option entirely free of risks or costs.
+
+VOCAB:
+low-carbon = kam uglerodli
+urgently = shoshilinch ravishda
+hazardous = xavfli
+dependence = qaramlik
+fossil fuels = qazilma yoqilg‘ilar
+intensity = shiddat
+atom = atom
+uranium = uran
+fission = bo‘linish (yadro)
+steam = bug‘
+turbine = turbina
+crucially = eng muhimi
+life cycle = hayotiy sikl
+reactor = reaktor
+flawed = nuqsonli
+operator = operator
+radiation = radiatsiya
+evacuation = evakuatsiya
+earthquake = zilzila
+tsunami = tsunami
+meltdown = (reaktor) erib ketishi
+premature = bevaqt
+spent nuclear fuel = ishlatilgan yadro yoqilg‘isi
+radioactive = radioaktiv
+seal = muhrlamoq, germetik yopmoq
+geological = geologik
+repository = ombor, saqlash joyi
+canister = konteyner, idish
+host = joylashtirmoq, mezbonlik qilmoq
+renewables = qayta tiklanuvchi energiya manbalari
+phase out = bosqichma-bosqich to‘xtatmoq
+modular = modulli
+diversify = diversifikatsiya qilmoq
+scenario = ssenariy
+trade-off = murosa, kelishuv
+
+IDEAS:
+For: low-carbon (comparable to wind), continuous power; France's low-carbon system; among the safest sources per unit of electricity.
+Against: Chernobyl (1986) and Fukushima (2011) fears, long-lived waste (Finland's Onkalo), high costs and delays, cheaper renewables.
+Choices: Germany closed its last reactors (April 2023); France, UK, China, India build; small modular reactors; Uzbekistan's first plant plans.
+Conclusion: each country needs its own low-carbon mix; every option has trade-offs.
+
+Q:
+TFNG | Nuclear power stations produce electricity by splitting atoms of uranium. | T
+TFNG | Nuclear plants have higher life-cycle emissions than coal. | F
+TFNG | The Fukushima disaster was caused by an earthquake and tsunami. | T
+TFNG | Germany closed its last three reactors in April 2023. | T
+TFNG | Onkalo will be completed in 2030. | NG
+MC | Why are cost and time strong arguments against new nuclear plants? | Uranium is very expensive. | *Recent projects were years late and billions over budget, while renewables became cheaper. | Workers refuse to build them.
+MC | What are small modular reactors? | old reactors that have been repaired | *smaller, factory-built designs that supporters hope will be cheaper and faster | reactors that use wind
+GAP | Nuclear fission releases heat used to produce ___ . | steam
+GAP | Spent fuel in Finland will be sealed in copper ___ . | canisters
+GAP | The decision involves difficult ___ . | trade-offs
+
+## 22 | Technology | The right to repair
+When a washing machine breaks down, a smartphone screen cracks or a laptop battery stops holding its charge, many people face a frustrating choice: pay a high price for an official repair, or throw the device away and buy a new one. Increasingly, the second option wins. Electronic waste has become one of the fastest-growing waste streams in the world: according to the United Nations, more than sixty million tonnes were generated in 2022, and less than a quarter was documented as properly collected and recycled. In response, a movement known as "right to repair" has gained momentum, arguing that consumers and independent repairers should be able to fix the products they own.
+
+Why have many products become so difficult to repair? Critics point to several practices by manufacturers. Some devices are glued together or use special screws that require unusual tools. Spare parts and repair manuals may be unavailable or extremely expensive. In some cases, software prevents replacement parts from working unless they are installed by an authorised technician, a practice known as "parts pairing". Farmers in the United States became some of the most active campaigners after discovering that they could not repair their own tractors without access to software controlled by the manufacturer. Critics also accuse some companies of "planned obsolescence": designing products to wear out or become outdated quickly so that customers buy replacements.
+
+Manufacturers have defended their approach. They argue that restricting repairs protects consumers' safety — for example, poorly replaced lithium batteries can catch fire — as well as data security and intellectual property. They also say that compact, sealed designs allow devices to be thinner, lighter and more water-resistant, which consumers want. And they warn that badly performed independent repairs could damage their brand reputation.
+
+Nevertheless, the movement has achieved significant legal victories. France introduced a "repairability index" in 2021, requiring manufacturers of certain products, such as smartphones, laptops and washing machines, to display a score from one to ten indicating how easy they are to repair. The European Union has introduced rules requiring manufacturers to make spare parts available for many years for products such as washing machines, dishwashers and refrigerators, and in 2024 it adopted a directive on the right to repair, which obliges manufacturers to repair certain products at a reasonable price and prohibits practices that prevent independent repair. The EU also requires that many phones sold from 2027 have batteries that users can remove and replace. In the United States, several states, including New York, Minnesota and California, have passed laws requiring manufacturers to provide parts, tools and information to consumers and independent repair shops.
+
+Some companies have changed their policies in response, launching self-service repair programmes or designing more modular products. A few smaller manufacturers have built their entire brands around repairability, selling phones and laptops that can be opened with a simple screwdriver and upgraded part by part.
+
+The benefits of repair are not only environmental. Extending the life of products reduces the demand for raw materials, including minerals whose extraction can harm communities and ecosystems. Repair can save consumers money and supports local jobs in repair shops, which often provide employment to people with practical skills. In many countries, including Uzbekistan, small repair workshops for phones, televisions and household appliances have long been a familiar part of every neighbourhood, keeping devices working far beyond the time when people in richer countries might have replaced them.
+
+The right to repair movement raises a broader question about ownership in the digital age. When we buy a product whose software, parts and repair are controlled by the manufacturer, do we really own it? Supporters believe that the answer should be yes — and that a more sustainable economy will depend on products that are built to last and designed to be fixed.
+
+VOCAB:
+right to repair = ta’mirlash huquqi
+crack = yorilmoq
+frustrating = asabni buzadigan
+electronic waste = elektron chiqindi
+waste stream = chiqindi oqimi
+documented = qayd etilgan
+momentum = tezlik, kuch (harakatning)
+repairer = ta’mirlovchi usta
+glue = yelimlamoq
+screw = vint
+spare parts = ehtiyot qismlar
+manual = qo‘llanma
+authorised = vakolatli
+technician = texnik usta
+parts pairing = qismlarni bog‘lash (dasturiy)
+campaigner = kampaniya tashkilotchisi
+tractor = traktor
+planned obsolescence = rejalashtirilgan eskirish
+wear out = eskirmoq, yeyilmoq
+outdated = eskirgan
+intellectual property = intellektual mulk
+compact = ixcham
+water-resistant = suv o‘tkazmaydigan
+repairability = ta’mirlanuvchanlik
+dishwasher = idish yuvish mashinasi
+refrigerator = muzlatkich
+oblige = majbur qilmoq
+self-service = o‘z-o‘ziga xizmat
+screwdriver = otvertka
+upgrade = yangilamoq, yaxshilamoq
+extraction = qazib olish
+household appliance = maishiy texnika
+ownership = egalik
+built to last = uzoq xizmat qilishga mo‘ljallangan
+
+IDEAS:
+Problem: over 60 million tonnes of e-waste (2022), under a quarter properly recycled; devices hard to repair.
+Practices: glue, special screws, no parts or manuals, parts pairing, planned obsolescence (US farmers and tractors).
+Manufacturers' view: safety, data security, intellectual property, thin water-resistant designs.
+Laws and benefits: France's repairability index (2021), EU right to repair directive (2024), US state laws; less waste and mining, savings, local jobs — and real ownership.
+
+Q:
+TFNG | More than sixty million tonnes of electronic waste were generated in 2022. | T
+TFNG | Most electronic waste is properly collected and recycled. | F
+TFNG | France introduced a repairability index in 2021. | T
+TFNG | The EU requires many phones sold from 2027 to have replaceable batteries. | T
+TFNG | Repair shops in Uzbekistan are cheaper than those in Europe. | NG
+MC | What is "parts pairing"? | selling parts in pairs | *software preventing replacement parts from working unless installed by an authorised technician | repairing two devices together
+MC | Why do manufacturers say they restrict repairs? | to sell more screwdrivers | *to protect safety, data security and intellectual property | because repair is illegal
+GAP | Designing products to wear out quickly is called planned ___ . | obsolescence
+GAP | Some small manufacturers sell devices that can be opened with a simple ___ . | screwdriver
+GAP | A sustainable economy depends on products that are built to ___ . | last
+
+## 23 | Work | Brain drain or brain gain?
+Every year, millions of skilled people leave their home countries in search of better opportunities abroad: doctors and nurses moving to wealthier health systems, engineers and programmers attracted by higher salaries, researchers seeking better-equipped laboratories, and students who complete their studies overseas and never return. For the countries they leave, this movement is often described as a "brain drain" — a loss of talent, skills and investment in education.
+
+The concern is easy to understand. When a country trains a doctor, it invests years of public resources in that person's education. If the doctor then emigrates, the country loses not only the investment but also the services the doctor would have provided. The effects can be severe in small or low-income countries. In some African and Caribbean countries, a large proportion of doctors and nurses trained locally are working abroad, while their home health systems struggle with shortages. The World Health Organization has published a list of countries facing the most serious health workforce shortages and has called on richer countries to avoid actively recruiting health workers from them.
+
+Several forces drive skilled migration. Push factors include low salaries, poor working conditions, limited career prospects, political instability and corruption. Pull factors include higher pay, better equipment and research funding, opportunities for professional development, and a better quality of life for families. Many richer countries actively attract skilled migrants through special visas, partly because their own populations are ageing and they face labour shortages.
+
+Yet the picture is more complex than a simple story of loss. Economists increasingly speak of "brain circulation" and even "brain gain". First, migrants send money home. Remittances to low- and middle-income countries amount to hundreds of billions of dollars a year — more than foreign aid — and support families' spending on education, healthcare and small businesses. In Central Asia, remittances from workers abroad, many of them in Russia, have been a major source of income for households and a significant share of national income in Uzbekistan, Tajikistan and Kyrgyzstan.
+
+Second, the prospect of working abroad can encourage more people to invest in education at home. If only some of them eventually leave, the country may end up with more educated people than it would otherwise have had. Third, migrants who return — sometimes after years abroad — bring back knowledge, experience, savings and international contacts. Return migrants have played important roles in the growth of technology industries in countries such as India, China and Taiwan. Even those who stay abroad can contribute through diaspora networks, investing in businesses at home, sharing expertise and building trade links.
+
+Governments have tried various strategies to make the most of migration. Some offer incentives for professionals to return, such as research grants or tax benefits. Others build partnerships with countries that recruit their workers, for example by training extra nurses specifically so that some can work abroad while others stay. Uzbekistan's El-Yurt Umidi Foundation, established in 2018, funds talented young people to study at leading universities abroad and encourages them to bring their skills back home, and it also works to engage Uzbek professionals living abroad.
+
+Ultimately, many experts argue that the most effective way to reduce harmful brain drain is not to restrict people's freedom to move, which is both unfair and usually ineffective, but to address the reasons they leave: improving pay and working conditions, investing in universities and research, fighting corruption and creating an environment where talented people can build successful careers at home. When people choose to stay — or to return — because the opportunities at home are good, brain drain can turn into brain gain.
+
+VOCAB:
+brain drain = intellektual salohiyatning chetga ketishi
+brain gain = intellektual salohiyat orttirish
+skilled = malakali
+overseas = chet elda
+emigrate = boshqa mamlakatga ko‘chib ketmoq
+Caribbean = Karib (dengizi mamlakatlari)
+push factor = itaruvchi omil
+pull factor = tortuvchi omil
+instability = beqarorlik
+visa = viza
+circulation = aylanish
+remittances = pul o‘tkazmalari (muhojirlardan)
+foreign aid = xorijiy yordam
+prospect = istiqbol
+diaspora = diaspora
+expertise = mutaxassislik bilimi
+partnership = hamkorlik
+foundation = jamg‘arma
+engage = jalb qilmoq
+ineffective = samarasiz
+
+IDEAS:
+Problem: skilled people leave; countries lose investment and services (doctors and nurses in Africa and the Caribbean; WHO list).
+Drivers: push factors (low pay, corruption, instability) and pull factors (higher pay, research funding, ageing rich countries).
+Gains: remittances larger than foreign aid (important in Central Asia), more education at home, returnees, diaspora networks.
+Policy: return incentives, partnerships, Uzbekistan's El-Yurt Umidi Foundation (2018); fix the reasons people leave instead of restricting movement.
+
+Q:
+TFNG | The WHO has called on richer countries to avoid actively recruiting health workers from countries with serious shortages. | T
+TFNG | Remittances to low- and middle-income countries are smaller than foreign aid. | F
+TFNG | Many richer countries attract skilled migrants partly because their populations are ageing. | T
+TFNG | Most Uzbek students who study abroad return home. | NG
+TFNG | The El-Yurt Umidi Foundation was established in 2018. | T
+MC | How can the prospect of working abroad lead to "brain gain"? | Migrants never return. | *It encourages more people to invest in education, and not all of them leave. | It makes education free.
+MC | According to many experts, what is the most effective way to reduce harmful brain drain? | restricting people's freedom to move | *addressing the reasons people leave | paying migrants to stay abroad
+GAP | Low salaries and corruption are examples of ___ factors. | push
+GAP | Return migrants helped technology industries grow in India, China and ___ . | Taiwan
+GAP | Migrants abroad can contribute through ___ networks. | diaspora
+
+## 24 | Crime | How young is too young to be a criminal?
+In every legal system, there is an age below which a child cannot be prosecuted for a crime, no matter how serious. This is known as the minimum age of criminal responsibility. Below this age, children who break the law are dealt with through welfare, education or family support rather than criminal courts. But the age itself varies remarkably from country to country, and it is one of the most emotionally charged questions in criminal justice.
+
+In England and Wales, the age of criminal responsibility is ten — one of the lowest in Europe. In Scotland, it was raised from eight to twelve in 2019. In most European countries, it is fourteen or fifteen, and in some it is higher still. In the United States, it varies by state, and some states have no set minimum age at all. The United Nations Committee on the Rights of the Child has recommended that countries set the age at no lower than fourteen.
+
+The debate rests on a basic principle of criminal law: to be held responsible for a crime, a person must be capable of understanding that what they are doing is wrong and of controlling their behaviour. Supporters of a higher age argue that young children simply lack this capacity in a mature form. Research in neuroscience has added weight to their argument. The prefrontal cortex, the part of the brain associated with planning, impulse control and weighing consequences, continues to develop throughout adolescence and into the mid-twenties. Adolescents are also more sensitive to peer influence and to immediate rewards, which helps to explain why they take more risks, especially in groups.
+
+Supporters of a higher age also point to evidence about outcomes. Children who are drawn into the criminal justice system at a young age are more likely, not less, to commit further crimes, partly because of contact with older offenders, interrupted education and the stigma of a criminal record. Many children who offend have experienced abuse, neglect, poverty, learning difficulties or mental health problems. Responding to these underlying problems through specialist welfare services, they argue, is both more humane and more effective at preventing future crime.
+
+Opponents of raising the age raise different concerns. Some argue that even young children know that serious acts such as violence are wrong, and that a low age of responsibility allows the justice system to intervene early and hold young offenders accountable. They worry that, without criminal consequences, some children could be exploited by adult criminals who use them to carry drugs or commit crimes, knowing that they cannot be prosecuted. Victims and their families may also feel that justice has not been done when serious harm goes unpunished. Cases in which very young children have committed terrible crimes have strongly shaped public opinion in some countries.
+
+Many systems try to balance these views with special procedures for young people. Juvenile courts are usually less formal than adult courts, and their proceedings are often closed to the public to protect children's privacy. Sentences emphasise education and rehabilitation, and records may be removed after a period of time so that a mistake made in childhood does not ruin a person's adult life. Some countries also use family group conferences, which bring together the young offender, their family, victims and professionals to agree on a plan to repair the harm and prevent reoffending. New Zealand introduced this approach for young people in 1989, inspired partly by Māori traditions.
+
+In the end, the question of age reflects deeper beliefs about childhood, responsibility and the purpose of justice. Is a child who commits a crime primarily an offender to be punished, or a young person in difficulty who needs help? Most experts would say that the answer is often both — and that society's response should be designed with the child's future, as well as public safety, in mind.
+
+VOCAB:
+prosecute = jinoiy javobgarlikka tortmoq
+criminal responsibility = jinoiy javobgarlik
+remarkably = sezilarli darajada
+emotionally charged = hissiyotga boy
+capacity = qobiliyat
+neuroscience = neyrobiologiya
+prefrontal cortex = peshona oldi po‘stlog‘i (miya)
+impulse control = o‘zini tiyish
+weigh = o‘lchab ko‘rmoq
+peer influence = tengdoshlar ta’siri
+interrupted = to‘xtatilgan, uzilgan
+underlying = asosiy, yashirin (sabab)
+specialist = ixtisoslashgan
+intervene = aralashmoq
+exploit = foydalanmoq (yomon niyatda)
+unpunished = jazosiz
+juvenile court = voyaga yetmaganlar sudi
+proceedings = sud jarayoni
+family group conference = oila guruhi kengashi
+Māori = maori (xalqi)
+
+IDEAS:
+Facts: age of criminal responsibility — 10 in England and Wales, 12 in Scotland (since 2019), 14–15 in most of Europe; the UN recommends at least 14.
+For a higher age: brains still developing (prefrontal cortex), peer influence, early prosecution increases reoffending, underlying problems need welfare.
+For a lower age: children know violence is wrong, early accountability, exploitation by adult criminals, justice for victims.
+Balance: juvenile courts, privacy, removable records, family group conferences (New Zealand, 1989).
+
+Q:
+TFNG | The age of criminal responsibility in England and Wales is ten. | T
+TFNG | Scotland raised its age of criminal responsibility from eight to twelve in 2019. | T
+TFNG | The UN recommends an age of no lower than twelve. | F
+TFNG | The prefrontal cortex is fully developed by the age of twelve. | F
+TFNG | Most crimes by children are committed in groups. | NG
+MC | Why might children drawn into the justice system early commit more crimes? | They become more mature. | *Contact with older offenders, interrupted education and the stigma of a record. | Courts are too friendly.
+MC | What is one concern of opponents of raising the age? | Children will stop going to school. | *Adult criminals could use children to commit crimes. | Courts will become too expensive.
+GAP | The part of the brain associated with impulse control is the prefrontal ___ . | cortex
+GAP | Juvenile court proceedings are often closed to protect children's ___ . | privacy
+GAP | New Zealand introduced family group ___ in 1989. | conferences

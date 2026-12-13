@@ -124,17 +124,29 @@ test('reading (A1, IELTS-style passages since 2026-12-13): 36, 3 a week; T/F/NG,
   assert.equal(items[2].state, 'locked');
 });
 
-test('reading (A2 and B1): 36 stories each, 3 a week, the same 10-question tests', async () => {
-  const { storiesOf, markStory } = await import('../services/StudyPlan.js');
-  for (const level of ['A2', 'B1']) {
+test('reading (A2, B1, B2: IELTS-style passages since 2026-12-13): 36 each, 3 a week, 10 questions, every word glossed; B2 averages with the mock marks', async () => {
+  const { storiesOf, markStory, storyBookOf } = await import('../services/StudyPlan.js');
+  const words = { A2: [240, 360], B1: [390, 560], B2: [520, 740] };
+  for (const level of ['A2', 'B1', 'B2']) {
+    assert.equal(storyBookOf(level), `${level}-ielts`);
     const S = storiesOf(level);
     assert.equal(S.length, 36, level);
+    assert.deepEqual(S.slice(0, 4).map(st => st.week), [1, 1, 1, 2], `${level}: 3 a week`);
     for (const st of S) {
-      assert.equal(st.questions.length, 10, `${level} story ${st.n}`);
-      assert.equal(markStory(st, st.questions.map(q => q.answer)).percent, 100, `${level} story ${st.n}`);
+      assert.equal(st.questions.length, 10, `${level} passage ${st.n}`);
+      assert.ok(st.length >= words[level][0] && st.length <= words[level][1], `${level} passage ${st.n}: ${st.length} words`);
+      assert.ok(st.marks.length && st.ideas.length && st.topic, `${level} passage ${st.n}: topic words, idea bank`);
+      for (const w of st.text.join(' ').match(/\p{L}+(?:['’]\p{L}+)?/gu)) assert.ok(st.gloss[w.toLowerCase()], `${level} passage ${st.n}: "${w}" has a meaning`);
+      const answers = st.questions.map(q => (q.type === 'gap' ? q.answer.split('|')[0] : q.answer));
+      assert.equal(markStory(st, answers).percent, 100, `${level} passage ${st.n}`);
     }
   }
-  assert.equal(storiesOf('B2').length, 0, 'B2 reading is a class mock (teacher %)');
+  const st = { ...student(), level: 'B2', planStart: '2026-11-01', planTests: [], planPassed: [],
+    planMarks: [{ level: 'B2', section: 'reading', date: '2026-11-03', percent: 80, label: 'CEFR mock — Reading' }] };
+  const p = await progress(st, { now: at('2026-11-05'), bank: [] });
+  const reading = p.sections.find(s => s.key === 'reading');
+  assert.equal(reading.pct, 40, 'passages 1–3 due and not read (0) averaged with the 80% mock');
+  assert.equal(reading.marks.length, 1, 'the mock marks are still listed');
 });
 
 test('the Kurs space (2026-12-06): off for everyone but the test profile until COURSE_SPACE_ALL=1', async () => {

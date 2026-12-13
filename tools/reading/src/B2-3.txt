@@ -1,0 +1,770 @@
+# Reading B2, passages 25–36.
+
+## 25 | Health | The air we breathe
+In December 1952, a thick, yellow-black fog settled over London for five days. Cold, still weather trapped smoke from millions of coal fires and factories close to the ground, and visibility fell so low that buses had to be guided by people walking in front with torches. At the time, the deaths of around four thousand people were linked to the smog; later estimates suggest the true figure may have been considerably higher. The disaster led to the Clean Air Act of 1956, one of the first modern laws to control air pollution, and it showed the world that the air we breathe can kill.
+
+Seventy years later, air pollution remains one of the greatest environmental threats to human health. According to the World Health Organization, almost the entire global population breathes air that exceeds its recommended limits for at least one major pollutant, and the combined effects of outdoor and household air pollution are associated with around seven million premature deaths every year — more than many well-known diseases.
+
+The most harmful pollutant is fine particulate matter, known as PM2.5: particles smaller than two and a half micrometres in diameter, roughly thirty times thinner than a human hair. These tiny particles come from vehicle exhausts, power stations, industry, the burning of wood, coal and waste, and natural sources such as desert dust. Because they are so small, they can travel deep into the lungs and even enter the bloodstream. Long-term exposure increases the risk of heart attacks, strokes, lung cancer, chronic respiratory diseases and asthma, and researchers are finding links with diabetes, low birth weight and dementia. Other important pollutants include nitrogen dioxide, produced mainly by road traffic, and ground-level ozone, which forms when pollutants react in sunlight.
+
+The burden is not shared equally. Most deaths occur in low- and middle-income countries, where cities are growing rapidly and regulation may be weak. Household air pollution is a particular problem: more than two billion people still cook using open fires or simple stoves burning wood, charcoal, crop waste or kerosene, filling their homes with smoke. Women and young children, who spend most time near the fire, are most exposed. Within cities, poorer neighbourhoods are often located closer to busy roads and industrial areas.
+
+Central Asian cities face their own challenges. In winter, when heating demand is high and cold, still air traps pollution near the ground, residents of cities such as Tashkent have experienced periods of poor air quality, and concerns about dust from construction sites, older vehicles and the drying Aral Sea have increased. Authorities have responded by expanding air quality monitoring, planting trees and introducing measures to control dust and emissions.
+
+The good news is that air pollution is a problem with known solutions, and history shows they work. Since the 1970s, laws in Europe and North America have greatly reduced emissions of many pollutants, even as economies grew. Many cities have introduced low-emission zones, where the most polluting vehicles must pay a charge or are banned; London's Ultra Low Emission Zone, introduced in 2019 and later expanded, was followed by significant falls in nitrogen dioxide levels in central areas. China's action plans since 2013, including closing coal plants near cities and replacing coal heating, led to large reductions in PM2.5 in many cities within a few years.
+
+Effective measures include cleaner public transport, safe routes for walking and cycling, stricter standards for vehicles and industry, a shift from coal to cleaner energy, and access to clean cooking fuels for households. Individuals can reduce their own exposure by checking air quality forecasts, avoiding exercise next to busy roads on polluted days and ventilating homes when cooking.
+
+Air pollution is often invisible, and its victims rarely appear in headlines, because its effects build up slowly over years. But the lesson of London's great smog still holds: clean air is not a luxury. It is a basic condition for a healthy life, and it can be achieved when societies decide it matters.
+
+VOCAB:
+settle = cho‘kmoq, o‘rnashmoq
+visibility = ko‘rinish masofasi
+torch = mash’al, fonar
+smog = smog (tutunli tuman)
+considerably = ancha
+exceed = oshib ketmoq
+particulate matter = mayda zarrachalar
+micrometre = mikrometr
+diameter = diametr
+bloodstream = qon oqimi
+respiratory = nafas olish (ga oid)
+asthma = astma
+birth weight = tug‘ilgandagi vazn
+nitrogen dioxide = azot dioksidi
+ozone = ozon
+regulation = tartibga solish
+stove = pechka
+charcoal = pista ko‘mir
+kerosene = kerosin
+heating = isitish
+low-emission zone = kam chiqindili zona
+charge = to‘lov
+standard = standart, me’yor
+ventilate = shamollatmoq
+headline = sarlavha (yangilik)
+
+IDEAS:
+History: the 1952 London smog killed thousands and led to the Clean Air Act (1956).
+Scale: almost everyone breathes air above WHO limits; about 7 million premature deaths a year.
+Causes and harms: PM2.5 from traffic, industry, burning and dust; heart disease, stroke, cancer, asthma; household smoke from cooking; poorer areas most exposed.
+Solutions: clean air laws, low-emission zones (London 2019), China's plans since 2013, clean transport and cooking fuels, personal precautions.
+
+Q:
+TFNG | The London smog of 1952 lasted for five days. | T
+TFNG | PM2.5 particles are roughly thirty times thinner than a human hair. | T
+TFNG | Most deaths from air pollution occur in high-income countries. | F
+TFNG | More than two billion people still cook using open fires or simple stoves. | T
+TFNG | Tashkent has the worst air quality in Central Asia. | NG
+MC | Why are PM2.5 particles especially dangerous? | They smell bad. | *They can travel deep into the lungs and enter the bloodstream. | They are only produced in winter.
+MC | What happened after China's action plans from 2013? | Emissions rose. | *PM2.5 fell substantially in many cities within a few years. | Coal heating increased.
+GAP | The disaster led to the Clean Air ___ of 1956. | Act
+GAP | In low-emission zones, the most polluting vehicles must pay a ___ or are banned. | charge
+GAP | Individuals can reduce exposure by checking air quality ___ . | forecasts
+
+## 26 | Education | The case for reading for pleasure
+In an age of endless scrolling, short videos and instant messages, the habit of sitting down with a book for its own sake can seem old-fashioned. International surveys suggest that the proportion of young people who read for enjoyment has fallen in many countries over the past two decades. In the OECD's PISA assessments, many fifteen-year-olds now report that they read only if they have to. Does this matter, as long as students can find the information they need?
+
+A growing body of research suggests that it does. One of the most frequently cited studies was carried out by researchers at the Institute of Education in London, who analysed data from a large British study that has followed thousands of people born in 1970 throughout their lives. They found that children who read for pleasure at the ages of ten and sixteen made significantly more progress between these ages in vocabulary, spelling and even mathematics than those who rarely read, even after accounting for their parents' education and social background. The effect on vocabulary was particularly strong.
+
+Why should reading novels or comics improve mathematics? Researchers suggest that strong reading skills help students understand complex information in every subject, including written problems. More broadly, reading exposes young people to a far richer vocabulary than everyday conversation or most television. Books contain many words that rarely appear in speech, and readers meet them in meaningful contexts, gradually absorbing their meanings and grammatical patterns. Sustained reading also builds concentration — the ability to follow a long, complex argument or story without distraction — which is increasingly rare and valuable.
+
+There may be social and emotional benefits too. Several studies have found that people who read fiction perform slightly better on tests of empathy and understanding other people's thoughts and feelings, perhaps because stories allow us to experience the world from perspectives very different from our own. While the size of these effects is debated, many readers recognise the experience of being transported into another life, place or time.
+
+Does the format matter? Many young people now read mostly on screens, and digital texts bring real advantages: they are cheap or free, portable and searchable. However, research comparing reading on paper and on screens has produced a consistent finding for certain kinds of reading. A large meta-analysis published in 2018, which combined dozens of studies, found that readers understood informational texts better on paper than on screens, especially when they were under time pressure. Researchers have suggested that people tend to read more quickly and superficially on screens, skimming rather than reading deeply, and that they are often overconfident about how much they have understood. For short or simple texts, the difference is small, and for reading for pleasure, the most important thing may simply be that young people read at all.
+
+What encourages young people to read? Research consistently highlights the importance of choice: children are more likely to enjoy reading when they can choose what to read, including comics, graphic novels, magazines and books about their own interests, rather than only texts selected by adults. Access matters too; homes and schools with plenty of books, and well-stocked libraries, make a difference. Adults' example is powerful: children who see their parents and teachers reading for enjoyment, and who are read to when they are young, are more likely to become readers themselves. Some schools set aside time every day for silent reading, during which everyone, including teachers, reads a book of their choice.
+
+For language learners, the benefits are even greater. Extensive reading — reading large quantities of easy, enjoyable material — is one of the most effective ways to build vocabulary and fluency in a foreign language. Graded readers, written specially for learners at different levels, make this possible from an early stage.
+
+Reading for pleasure, in other words, is not a luxury or a waste of study time. It may be one of the most powerful educational tools available — and one of the simplest.
+
+VOCAB:
+for its own sake = o‘zi uchun
+old-fashioned = eskicha
+OECD = IHTT (Iqtisodiy hamkorlik va taraqqiyot tashkiloti)
+PISA = PISA (xalqaro baholash dasturi)
+frequently = tez-tez
+spelling = imlo
+account for = hisobga olmoq
+novel = roman
+comic = komiks
+absorb = o‘zlashtirmoq, singdirmoq
+grammatical = grammatik
+sustained = uzluksiz
+perspective = nuqtai nazar
+transported = (xayolan) olib ketilgan
+format = shakl, format
+meta-analysis = meta-tahlil
+informational = axborot beruvchi
+superficially = yuzaki
+skim = ko‘z yugurtirib chiqmoq
+overconfident = o‘ziga haddan ortiq ishongan
+graphic novel = grafik roman
+well-stocked = boy (kitoblarga)
+set aside = ajratmoq
+extensive reading = keng (ko‘p) o‘qish
+fluency = ravonlik
+graded reader = darajalangan kitob
+
+IDEAS:
+Trend: fewer young people read for enjoyment (PISA).
+Evidence: a British cohort study — reading for pleasure at 10 and 16 linked to more progress in vocabulary, spelling and maths.
+Why: rich vocabulary in context, concentration, empathy and new perspectives.
+Format and advice: paper beats screens for informational texts under time pressure (2018 meta-analysis); choice, access, adult example, daily silent reading, extensive reading for language learners.
+
+Q:
+TFNG | The British study followed people born in 1970. | T
+TFNG | Children who read for pleasure made more progress in mathematics. | T
+TFNG | The effect on vocabulary was weaker than on mathematics. | F
+TFNG | The 2018 meta-analysis found that readers understood informational texts better on screens. | F
+TFNG | Most schools set aside time every day for silent reading. | NG
+MC | Why might people understand less when reading on screens? | Screens are too small. | *They tend to read quickly and superficially and are overconfident. | Digital texts contain more mistakes.
+MC | According to research, what is especially important in encouraging children to read? | reading only classic books | *choice | long tests after reading
+GAP | Sustained reading builds ___ . | concentration
+GAP | On screens, people tend to read quickly, ___ rather than reading deeply. | skimming
+GAP | Graded ___ are written specially for learners at different levels. | readers
+
+## 27 | Environment | The true cost of fast fashion
+Clothes have never been cheaper or more plentiful. Large retailers now introduce new designs every few weeks, and online companies add thousands of new items daily. Between 2000 and 2014, global clothing production roughly doubled, while the average number of times a garment was worn before being thrown away declined. This model, known as fast fashion, has made fashion accessible to millions, but its environmental and human costs are increasingly difficult to ignore.
+
+The fashion industry has a heavy environmental footprint. Estimates of its share of global greenhouse gas emissions vary widely, from around two to eight percent, but even the lower figures are significant. Most emissions come from producing fibres and fabrics, processes that often rely on electricity from coal. Textile production also uses huge amounts of water: growing cotton is thirsty work, and dyeing and finishing fabrics can release toxic chemicals into rivers in producing countries. More than half of all clothing is now made from synthetic fibres such as polyester, which are derived from fossil fuels. When synthetic clothes are washed, they shed tiny plastic fibres, a significant source of the microplastics found in oceans.
+
+The end of a garment's life is equally problematic. According to the Ellen MacArthur Foundation, the equivalent of one rubbish truck of textiles is landfilled or burned every second, and less than one percent of the material used to make clothing is recycled into new clothing. Much of what people donate to charity in rich countries is exported to poorer ones, where it can overwhelm local markets and end up in dumps. In the Atacama Desert in Chile, mountains of discarded clothing have become a symbol of the problem.
+
+The human cost is just as serious. Much of the world's clothing is made in countries where wages are low and labour protections are weak. On 24 April 2013, the Rana Plaza building near Dhaka in Bangladesh, which housed several garment factories, collapsed, killing more than eleven hundred workers. Cracks had appeared in the building the day before, but workers were ordered to return. The disaster led to the Bangladesh Accord on Fire and Building Safety, a legally binding agreement between brands and trade unions that has carried out thousands of factory inspections. Nevertheless, low wages, long hours and unsafe conditions remain common in parts of the industry.
+
+The industry is under pressure to change. Some brands are investing in recycled and organic materials, offering repair services or creating second-hand platforms. New technologies aim to recycle old textiles into new fibres. The European Union has introduced rules requiring member states to collect textiles separately and is moving towards making producers responsible for the waste their products create, as well as banning the destruction of unsold clothing. Critics warn, however, of "greenwashing": marketing that presents products as environmentally friendly without real evidence, or highlights a small sustainable collection while the overall business model remains unchanged.
+
+Uzbekistan, one of the world's major cotton producers, has been transforming its textile industry, moving from exporting raw cotton towards producing yarn, fabric and finished garments within the country. This creates jobs and value, but it also raises the same questions faced by producers everywhere: how to use water efficiently, reduce chemical pollution and ensure decent working conditions. After the international boycott of Uzbek cotton ended in 2022, some producers have pursued international sustainability certifications to reassure foreign buyers.
+
+For consumers, the most sustainable garment is usually the one already in the wardrobe. Buying fewer, better-quality clothes and wearing them for longer, repairing, swapping and buying second-hand, and washing synthetic items less often and at lower temperatures can all reduce the impact. Fashion will always be about change and self-expression. The challenge is to find ways of enjoying it that do not cost the earth.
+
+VOCAB:
+fast fashion = tezkor moda (arzon, tez almashadigan kiyimlar)
+retailer = chakana savdogar
+garment = kiyim
+accessible = hamma uchun ochiq, arzon
+fibre = tola
+fabric = mato
+thirsty = ko‘p suv talab qiladigan
+dye = bo‘yamoq
+synthetic = sintetik
+polyester = poliester
+derive = olinmoq (…dan)
+shed = to‘kmoq, tashlamoq
+landfill = axlatxonaga ko‘mmoq
+overwhelm = to‘lib-toshirmoq
+dump = axlatxona
+discarded = tashlab yuborilgan
+symbol = ramz
+labour protection = mehnatni muhofaza qilish
+house = joylashtirmoq
+accord = kelishuv
+legally binding = yuridik majburiy
+trade union = kasaba uyushmasi
+second-hand = ishlatilgan
+greenwashing = "yashil" niqob (soxta ekologik reklama)
+yarn = ip
+pursue = intilmoq
+reassure = ishontirmoq, tinchlantirmoq
+wardrobe = kiyim javoni
+swap = almashtirmoq
+self-expression = o‘zini ifoda etish
+
+IDEAS:
+Scale: clothing production roughly doubled (2000–2014); garments worn fewer times.
+Environment: 2–8% of emissions, water and toxic dyes, synthetic microfibres; less than 1% recycled into new clothing; Atacama dumps.
+People: Rana Plaza (2013, over 1,100 deaths) and the Bangladesh Accord; low wages remain.
+Change: recycled materials, EU rules, warnings about greenwashing; Uzbekistan's textile industry and certifications; buy less, wear longer, repair, second-hand.
+
+Q:
+TFNG | Global clothing production roughly doubled between 2000 and 2014. | T
+TFNG | Most clothing is now made from natural fibres such as cotton. | F
+TFNG | Less than one percent of clothing material is recycled into new clothing. | T
+TFNG | The Rana Plaza building collapsed in 2013. | T
+TFNG | Uzbekistan is the world's largest producer of cotton. | NG
+MC | What is "greenwashing"? | washing clothes in cold water | *marketing that presents products as environmentally friendly without real evidence | recycling old clothes
+MC | According to the writer, what is usually the most sustainable garment? | a new organic one | *the one already in the wardrobe | a synthetic one
+GAP | When synthetic clothes are washed, they shed tiny plastic ___ . | fibres
+GAP | The Bangladesh Accord is a legally ___ agreement. | binding
+GAP | Uzbekistan is moving from exporting raw cotton towards producing yarn, ___ and garments. | fabric
+
+## 28 | Technology | Editing the code of life
+In 2012, the scientists Jennifer Doudna and Emmanuelle Charpentier published a paper describing how a system that bacteria use to defend themselves against viruses could be turned into a precise tool for editing DNA. The system, known as CRISPR-Cas9, works a little like a pair of molecular scissors guided by a GPS. A short piece of genetic material directs an enzyme to a specific location in the genome, where it cuts the DNA, allowing scientists to disable a gene, correct an error or insert new genetic information. Eight years later, Doudna and Charpentier were awarded the Nobel Prize in Chemistry. Rarely has a discovery moved from the laboratory to the clinic so quickly.
+
+Scientists had been able to modify genes before, but earlier methods were slow, expensive and difficult. CRISPR is cheap, relatively easy to use and remarkably versatile. Within a few years, laboratories around the world were using it to study diseases, develop new crops and create animal models for research.
+
+The most dramatic progress has been in medicine. In 2023, regulators in the United Kingdom and the United States approved the first therapy based on CRISPR, for sickle cell disease and a related blood disorder called beta thalassaemia. These inherited conditions, caused by mutations in a single gene, can cause severe pain, organ damage and early death. In the treatment, doctors remove stem cells from the patient's bone marrow, edit them in the laboratory so that they produce a healthy form of haemoglobin, and return them to the body. Many patients in clinical trials became free of the painful crises that had dominated their lives. However, the treatment is extremely expensive and requires intensive hospital care, raising questions about who will be able to access it.
+
+In agriculture, gene editing offers the possibility of crops that are more resistant to drought, heat and disease, or more nutritious, developed faster than through conventional breeding. Some countries regulate gene-edited crops less strictly than older genetically modified organisms when no foreign DNA is added, while others treat them in the same way, reflecting continuing public debate.
+
+The most controversial use of gene editing concerns human embryos. Editing an embryo's genes would affect not only the individual but all their descendants, because the changes would be present in eggs and sperm. This is known as germline editing, in contrast to somatic editing, which affects only the treated patient. In 2018, a Chinese researcher shocked the world by announcing the birth of twin girls whose genes he had edited as embryos in an attempt to make them resistant to HIV. The experiment was widely condemned as unethical and medically unjustified, and he was sentenced to three years in prison. The case prompted calls for an international moratorium on heritable human gene editing.
+
+The objections to germline editing are both practical and ethical. Practically, CRISPR can sometimes make unintended "off-target" cuts in the wrong places, and the long-term effects of changes passed down through generations cannot be predicted. Ethically, critics fear a slide from preventing serious diseases towards "designer babies", in which wealthy parents select traits such as height or intelligence, potentially increasing inequality and changing how society views people with disabilities. Others argue that, if the technology becomes safe, it would be wrong to deny families the chance to avoid passing on devastating inherited diseases.
+
+Gene editing also raises questions beyond human health. "Gene drives" could spread a genetic change rapidly through a wild population — for example, to reduce the number of mosquitoes that transmit malaria, a disease that kills hundreds of thousands of people every year. But releasing such organisms could have unpredictable effects on ecosystems and would affect countries far beyond those that made the decision.
+
+CRISPR has given humanity an extraordinary power: the ability to rewrite the code of life. How that power is used will depend not only on scientists, but on public discussion, international agreements and careful regulation that balances the enormous potential benefits against the risks.
+
+VOCAB:
+molecular = molekulyar
+scissors = qaychi
+genetic = genetik
+disable = o‘chirib qo‘ymoq
+insert = qo‘shmoq, kiritmoq
+award = topshirmoq (mukofot)
+modify = o‘zgartirmoq
+versatile = ko‘p qirrali
+therapy = davolash usuli
+sickle cell disease = o‘roqsimon hujayrali kamqonlik
+disorder = kasallik, buzilish
+inherited = irsiy
+mutation = mutatsiya
+stem cell = o‘zak hujayra
+bone marrow = ilik
+haemoglobin = gemoglobin
+clinical trial = klinik sinov
+nutritious = to‘yimli
+genetically modified organism = genetik modifikatsiyalangan organizm
+embryo = embrion
+descendant = avlod
+germline = jinsiy hujayra liniyasi
+somatic = somatik
+condemn = qoralamoq
+unethical = axloqsiz
+moratorium = moratoriy (vaqtinchalik taqiq)
+heritable = nasldan naslga o‘tadigan
+off-target = noto‘g‘ri nishonga
+designer baby = "buyurtma" chaqaloq
+trait = belgi, xususiyat
+disability = nogironlik
+devastating = vayronkor
+gene drive = gen drayvi
+mosquito = chivin
+transmit = yuqtirmoq
+malaria = bezgak
+extraordinary = favqulodda
+
+IDEAS:
+Discovery: CRISPR-Cas9 (Doudna and Charpentier, 2012) — molecular scissors; Nobel Prize 2020.
+Medicine: first CRISPR therapy approved in 2023 for sickle cell disease and beta thalassaemia — life-changing but very expensive.
+Agriculture: crops resistant to drought and disease; different regulations.
+Ethics: germline editing and the 2018 twins case, off-target cuts, designer babies, inequality; gene drives against malaria and ecosystem risks; need for regulation.
+
+Q:
+TFNG | Doudna and Charpentier described the CRISPR-Cas9 tool in 2012. | T
+TFNG | The first CRISPR therapy was approved in 2023. | T
+TFNG | The sickle cell treatment is cheap and easy to access. | F
+TFNG | Somatic editing affects all the patient's descendants. | F
+TFNG | Most countries have banned gene-edited crops. | NG
+MC | Why is germline editing especially controversial? | It is cheaper than somatic editing. | *The changes would be passed on to all future descendants. | It only works in animals.
+MC | What could gene drives be used for? | making crops taste better | *reducing the number of mosquitoes that transmit malaria | curing sickle cell disease
+GAP | CRISPR works a little like a pair of molecular ___ . | scissors
+GAP | Doctors remove stem cells from the patient's bone ___ . | marrow
+GAP | Critics fear a slide towards designer ___ . | babies
+
+## 29 | Work | The right to switch off
+For most of the twentieth century, work had clear physical and time boundaries. People left the office or factory at the end of the day, and unless there was an emergency, their employer could not easily reach them until the next morning. Smartphones, laptops and messaging apps have dissolved these boundaries. Today, many employees receive work emails late at night, answer messages from their managers at weekends and check their inbox on holiday. The COVID-19 pandemic, which moved millions of people to working from home, blurred the line even further.
+
+This "always-on" culture has costs. Research has linked frequent out-of-hours contact with higher stress, poorer sleep, emotional exhaustion and conflicts between work and family life. Even the expectation of having to respond can be harmful: one study found that employees experienced anxiety simply because they felt they might be contacted, whether or not messages actually arrived. Psychologists stress the importance of "psychological detachment" — mentally switching off from work during free time — for recovering energy and avoiding burnout. Paradoxically, constant availability may reduce productivity, because tired employees make more mistakes and find it harder to concentrate.
+
+In response, several countries have introduced a legal "right to disconnect". France was a pioneer: since 2017, companies with fifty or more employees have been required to negotiate with staff about how and when digital tools may be used outside working hours, and to put in place measures to protect rest time. Portugal went further in 2021, making it generally unlawful for employers to contact workers outside working hours except in cases of force majeure. In 2024, Australia gave employees the right to refuse to monitor, read or respond to contact from their employer outside working hours, unless refusing is unreasonable, taking into account factors such as the reason for the contact, the employee's role and whether they are paid for being available. Other countries, including Belgium, Ireland and Spain, have introduced their own rules or codes of practice.
+
+Some companies have taken action voluntarily. A well-known example is the German car manufacturer that, in 2011, configured its servers to stop forwarding emails to many employees' phones in the evenings and at weekends. Other organisations automatically delete emails sent to employees on holiday, inform senders that the message will not be read and suggest alternative contacts, or encourage managers to schedule messages to arrive only during working hours.
+
+The right to disconnect is not without critics. Some employers argue that rigid rules are unsuitable for global businesses that operate across time zones, for senior roles with high responsibility, or for jobs in which flexibility is essential. Many employees themselves value flexibility: a parent may prefer to leave work early to collect children and then finish tasks in the evening. A strict ban on evening emails could make such arrangements harder. Others point out that laws are difficult to enforce, and that in competitive workplaces, employees may feel pressure to remain available regardless of their legal rights.
+
+For these reasons, many experts argue that culture matters as much as legislation. If managers send messages at midnight, employees will feel obliged to respond, whatever the law says. Clear agreements within teams about response times, the use of urgent channels only for genuine emergencies, and managers who model healthy behaviour by switching off themselves can make a significant difference. Technology can help too, through features that pause notifications or delay sending.
+
+The debate over the right to disconnect reflects a broader question about the place of work in our lives. Technology has given us the ability to work anywhere, at any time. The challenge now is to ensure that "anywhere, any time" does not become "everywhere, all the time".
+
+VOCAB:
+switch off = (xayolan) o‘chirmoq, dam olmoq
+dissolve = eritib yubormoq, yo‘q qilmoq
+inbox = kiruvchi xatlar qutisi
+blur = xiralashtirmoq
+always-on = doim aloqada
+out-of-hours = ish vaqtidan tashqari
+psychological detachment = ruhiy uzilish (ishdan)
+paradoxically = paradoksal tarzda
+availability = mavjudlik, aloqada bo‘lish
+pioneer = kashshof
+negotiate = muzokara olib bormoq
+unlawful = noqonuniy
+force majeure = fors-major
+code of practice = amaliyot qoidalari
+configure = sozlamoq
+server = server
+forward = yo‘naltirmoq (xatni)
+schedule = rejalashtirmoq
+rigid = qat’iy, egiluvchan bo‘lmagan
+time zone = vaqt mintaqasi
+competitive = raqobatli
+legislation = qonunchilik
+obliged = majbur
+genuine = haqiqiy
+model = namuna ko‘rsatmoq
+
+IDEAS:
+Problem: smartphones and remote work blur boundaries; out-of-hours contact raises stress and lowers productivity; psychological detachment matters.
+Laws: France (2017), Portugal (2021), Australia (2024), Belgium, Ireland, Spain.
+Company action: servers that stop forwarding emails, auto-deleting holiday emails, scheduled messages.
+Criticism and culture: time zones, valued flexibility, enforcement; managers' example and team agreements matter as much as laws.
+
+Q:
+TFNG | France's rules apply to companies with fifty or more employees. | T
+TFNG | Portugal's 2021 law allows employers to contact workers at any time. | F
+TFNG | Australia gave employees the right to disconnect in 2024. | T
+TFNG | The German car manufacturer's policy reduced employee burnout by half. | NG
+TFNG | Some employees value the flexibility of finishing tasks in the evening. | T
+MC | What is "psychological detachment"? | leaving a job permanently | *mentally switching off from work during free time | working without a manager
+MC | Why do many experts say culture matters as much as legislation? | Laws are too expensive. | *If managers send messages at midnight, employees will feel obliged to respond. | Employees never read the law.
+GAP | Since 2017, French companies have had to ___ with staff about digital tools. | negotiate
+GAP | Some employers say rigid rules are unsuitable for businesses across time ___ . | zones
+GAP | Managers can ___ healthy behaviour by switching off themselves. | model
+
+## 30 | Crime | The death penalty: a debate without end
+For most of human history, execution was a common punishment, not only for murder but for crimes such as theft, forgery or rebellion. Over the past century, however, the world has moved steadily away from capital punishment. According to Amnesty International, more than two-thirds of the world's countries have now abolished the death penalty in law or in practice. Uzbekistan abolished it from 1 January 2008, replacing it with life imprisonment or long-term imprisonment, and neighbouring Kazakhstan completed its abolition in 2021. Yet the death penalty remains in use in a number of countries, including some of the most populous in the world, and the debate over it continues.
+
+The case for the death penalty rests on several arguments. The first is retribution: the belief that people who commit the most terrible crimes, such as deliberate murder, deserve the most severe punishment, and that justice requires the punishment to match the crime. For some victims' families, an execution represents justice being done. The second argument is deterrence: supporters claim that the fear of death will discourage potential murderers more effectively than imprisonment. A third argument is incapacitation: an executed criminal can never harm anyone again.
+
+Opponents respond to each point. On deterrence, the evidence is weak. In 2012, a committee of the United States National Research Council reviewed decades of research and concluded that studies claiming to show a deterrent effect, or the absence of one, were fundamentally flawed and should not be used to inform policy. Comparisons between countries and between American states with and without the death penalty have not shown that it reduces murder rates. Criminologists suggest that many murders are committed in moments of extreme emotion, under the influence of drugs or alcohol, or by people who do not expect to be caught, so the severity of the punishment plays little role in their decisions.
+
+The strongest argument against the death penalty, for many people, is the risk of executing the innocent. No justice system is perfect. In the United States, nearly two hundred people who had been sentenced to death have later been exonerated since 1973, sometimes after spending decades on death row, often thanks to DNA evidence or the discovery of police or prosecution misconduct. It is impossible to know how many innocent people may have been executed. Unlike imprisonment, an execution cannot be reversed or compensated.
+
+Critics also point to unequal application. Studies in several countries have found that the poor, members of ethnic minorities and people with intellectual disabilities or mental illness are over-represented among those sentenced to death, often because they cannot afford good lawyers. In addition, the long appeals process, which is necessary to reduce the risk of errors, makes the death penalty very expensive — in the United States, generally more expensive than life imprisonment.
+
+Beyond these practical concerns lies a moral question about the power of the state. Opponents argue that execution violates the right to life and the prohibition of cruel and inhuman punishment, both recognised in international human rights law, and that a state which kills to show that killing is wrong sends a contradictory message. Supporters reply that the state already uses force in many ways to protect citizens, and that some crimes are so terrible that society has the right to respond with the ultimate penalty.
+
+Public opinion is complex. Surveys in some countries show majority support for capital punishment in principle, but support often falls when people are offered the alternative of life imprisonment without parole or are informed about the risk of wrongful convictions. The global trend is clear: each decade, more countries abandon the death penalty. Yet as long as terrible crimes occur, the question of how societies should respond to them will continue to divide opinion.
+
+VOCAB:
+execution = qatl
+forgery = qalbakilashtirish
+rebellion = qo‘zg‘olon
+capital punishment = o‘lim jazosi
+abolish = bekor qilmoq
+abolition = bekor qilinishi
+life imprisonment = umrbod qamoq
+populous = aholisi ko‘p
+retribution = qasos, jazo
+incapacitation = zararsizlantirish
+deterrent = qaytaruvchi (vosita)
+absence = yo‘qligi
+severity = og‘irlik
+exonerate = oqlamoq
+death row = o‘lim jazosini kutayotganlar
+prosecution = ayblov tomoni
+misconduct = noto‘g‘ri xatti-harakat
+reverse = bekor qilmoq, qaytarmoq
+intellectual disability = aqliy nogironlik
+over-represented = ortiqcha vakil bo‘lgan
+appeal = apellyatsiya
+prohibition = taqiq
+inhuman = g‘ayriinsoniy
+contradictory = qarama-qarshi
+ultimate = oliy, eng og‘ir
+parole = shartli ozod qilish
+wrongful = noto‘g‘ri, adolatsiz
+abandon = voz kechmoq
+
+IDEAS:
+Trend: more than two-thirds of countries have abolished the death penalty in law or practice; Uzbekistan (2008), Kazakhstan (2021).
+For: retribution, deterrence, incapacitation.
+Against: weak evidence of deterrence (US National Research Council, 2012), nearly 200 US death row exonerations since 1973, unequal application, high cost, human rights.
+Public opinion: support falls when life without parole is offered or wrongful convictions are explained.
+
+Q:
+TFNG | Uzbekistan abolished the death penalty from 1 January 2008. | T
+TFNG | Kazakhstan completed its abolition in 2021. | T
+TFNG | The National Research Council concluded that the death penalty clearly deters murder. | F
+TFNG | In the United States, the death penalty is generally cheaper than life imprisonment. | F
+TFNG | Most countries that abolished the death penalty did so after 2000. | NG
+MC | Why do criminologists think the severity of punishment plays little role in many murders? | Murderers do not know the law. | *Many murders happen in extreme emotion, under drugs or alcohol, or by people who do not expect to be caught. | Prisons are too comfortable.
+MC | When does public support for capital punishment often fall? | when crime rises | *when people are offered life imprisonment without parole or told about wrongful convictions | when executions are public
+GAP | The belief that terrible crimes deserve the most severe punishment is called ___ . | retribution
+GAP | Nearly two hundred people sentenced to death in the US have been ___ since 1973. | exonerated
+GAP | Unlike imprisonment, an execution cannot be ___ . | reversed
+
+## 31 | Health | An ounce of prevention
+In the early 1970s, the people of North Karelia, a rural region in eastern Finland, had one of the highest rates of death from heart disease in the world. Men in their forties and fifties were dying of heart attacks at alarming rates. The local diet was rich in butter, fatty meat and salt and poor in vegetables, and many men smoked heavily. In 1972, after local people petitioned the government for help, a public health project was launched with an ambitious aim: to change the lifestyle of an entire region.
+
+The North Karelia Project worked on many levels at once. Health workers organised education campaigns about diet and smoking, and community organisations, schools, workplaces and local media were involved. The project worked with food producers to develop lower-fat and lower-salt products, and with farmers to encourage the production of berries and vegetable oils instead of dairy fat. Shops promoted healthier options. Doctors and nurses were trained to measure blood pressure and cholesterol and to advise patients. Over time, the approach was extended across Finland and supported by national policies, including strict tobacco controls.
+
+The results were remarkable. Over the following decades, deaths from heart disease among working-age men in North Karelia fell by around eighty percent, and life expectancy rose significantly. Studies showed that most of the decline could be explained by falling levels of the main risk factors: cholesterol, blood pressure and smoking. The project became a model studied by public health experts around the world, demonstrating that changing the behaviour of whole populations can be more powerful than treating individuals after they become ill.
+
+The North Karelia story illustrates a principle that public health experts repeat often: prevention is better than cure. Many of the leading causes of death in the world today — heart disease, stroke, type 2 diabetes, many cancers and chronic lung disease — are strongly influenced by a small number of risk factors, including tobacco use, unhealthy diets, physical inactivity, harmful use of alcohol and air pollution. The World Health Organization estimates that a large proportion of premature deaths from these non-communicable diseases could be prevented.
+
+Yet health systems in most countries spend only a small fraction of their budgets on prevention — according to the OECD, typically less than five percent — while the vast majority goes on treating illness. There are several reasons for this imbalance. The benefits of prevention are often invisible: a heart attack that does not happen is not reported in the news. They also take years or decades to appear, while politicians and budgets work in much shorter cycles. Treatment, by contrast, produces visible results and has powerful supporters, including hospitals and pharmaceutical companies. And some preventive measures, such as taxes on tobacco or rules on food marketing, face opposition from industries whose profits are affected.
+
+Prevention can take different forms. Primary prevention aims to stop disease from developing at all, for example through vaccination, clean water, tobacco control or healthier environments. Secondary prevention aims to detect diseases early, when they are easier to treat, through screening programmes such as blood pressure checks or cancer screening. Tertiary prevention aims to reduce the impact of an existing disease, for example through rehabilitation after a heart attack.
+
+Tobacco control is perhaps the clearest global example of successful primary prevention. The WHO Framework Convention on Tobacco Control, which came into force in 2005, has been ratified by most countries in the world. Measures such as high taxes, bans on advertising, smoke-free public places and graphic warnings on packets have helped to reduce smoking rates in many countries.
+
+In Uzbekistan and across Central Asia, where heart disease is a leading cause of death, the lessons of North Karelia are highly relevant. Reducing salt intake, encouraging physical activity, controlling blood pressure and discouraging smoking could save many lives at relatively low cost. As the old saying goes, an ounce of prevention is worth a pound of cure.
+
+VOCAB:
+ounce = unsiya (o‘lchov birligi)
+prevention = oldini olish
+petition = iltimosnoma bilan murojaat qilmoq
+cholesterol = xolesterin
+blood pressure = qon bosimi
+life expectancy = umr ko‘rish davomiyligi
+risk factor = xavf omili
+inactivity = kamharakatlik
+non-communicable disease = yuqumli bo‘lmagan kasallik
+imbalance = nomutanosiblik
+pharmaceutical = farmatsevtika
+preventive = profilaktik
+primary prevention = birlamchi profilaktika
+screening = skrining (tekshiruv)
+tertiary = uchlamchi
+convention = konvensiya
+smoke-free = chekilmaydigan
+graphic = yaqqol, dahshatli (tasvir)
+intake = iste’mol miqdori
+pound = funt (o‘lchov birligi)
+
+IDEAS:
+Example: North Karelia (1972) — community campaigns, food industry and farmers, trained health workers; heart disease deaths among working-age men fell by about 80%.
+Principle: most leading causes of death come from a few risk factors — tobacco, diet, inactivity, alcohol, air pollution.
+Imbalance: less than 5% of health budgets on prevention; benefits invisible and slow; opposition from industries.
+Types and lessons: primary, secondary, tertiary prevention; the WHO tobacco convention (2005); salt, activity, blood pressure and smoking in Central Asia.
+
+Q:
+TFNG | The North Karelia Project was launched in 1972. | T
+TFNG | The project focused only on treating patients in hospitals. | F
+TFNG | Deaths from heart disease among working-age men in North Karelia fell by around eighty percent. | T
+TFNG | Most health systems spend more than half of their budgets on prevention. | F
+TFNG | Smoking rates in Uzbekistan have fallen since 2005. | NG
+MC | Why is prevention often underfunded? | It is more expensive than treatment. | *Its benefits are invisible and slow to appear, and some industries oppose it. | Doctors do not believe in it.
+MC | What is secondary prevention? | stopping disease from developing at all | *detecting diseases early through screening | rehabilitation after a heart attack
+GAP | The project worked with farmers to encourage the production of berries and vegetable ___ . | oils
+GAP | Diseases such as heart disease and diabetes are called non-___ diseases. | communicable
+GAP | The WHO Framework Convention on Tobacco Control came into force in ___ . | 2005
+
+## 32 | Education | Learning a trade
+In many societies, going to university is seen as the natural route to a successful career, while vocational education — training for a specific trade or occupation, such as electrician, mechanic, chef or nurse — is often regarded as a second-best option for students who did not do well at school. Yet some of the world's most successful economies take a very different view, and growing numbers of economists and employers argue that the prestige gap between academic and vocational education is both unfair and economically damaging.
+
+Germany and Switzerland are the best-known examples of strong vocational systems. In their "dual system", young people typically spend part of the week at a vocational school and the rest working in a company as apprentices, earning a wage while they learn. Apprenticeships usually last two to four years and lead to nationally recognised qualifications in hundreds of occupations, from banking and IT to plumbing and hotel management. In Switzerland, around two-thirds of young people choose a vocational path after compulsory schooling, and many later continue to higher professional education or even university. Employers play a central role: they help design training programmes, assess apprentices and often hire them after they qualify.
+
+The benefits are visible in the labour market. Countries with strong apprenticeship systems tend to have low youth unemployment, because young people gain experience and contacts with employers while still in training, and the transition from education to work is smoother. Employers, for their part, gain workers whose skills match their needs. Because training combines theory and practice, it can also suit students who learn better through doing than through purely academic study.
+
+In contrast, in many countries, the expansion of university education has produced a different set of problems. A significant proportion of graduates work in jobs that do not require a degree, while employers report shortages of skilled technicians, builders, electricians and care workers. Graduates may finish their studies with debts and without practical experience, while some trades offer good wages, job security and the possibility of starting a business. Demand for many skilled trades is likely to grow, for example in installing solar panels, heat pumps and electric vehicle charging points, as countries move towards cleaner energy.
+
+Why, then, does vocational education still suffer from low prestige in many places? Part of the reason is history and culture: in many societies, office work and academic titles have long been associated with higher social status than manual work. In some countries, vocational schools have been underfunded and poorly connected to employers, so that their qualifications have little value in the labour market. And once students enter a vocational track, it can be difficult to switch to an academic route later, which makes families reluctant to choose it.
+
+Reformers suggest several solutions. Vocational programmes need strong links with employers, so that training reflects real needs and leads to jobs. Qualifications should be clearly recognised and allow progression to higher levels, including university, so that choosing a trade does not close any doors. Career guidance in schools should present vocational options fairly, with accurate information about wages and prospects. Public campaigns and competitions such as WorldSkills, an international championship in which young people compete in trades from welding to web development, can help to raise the status of skilled work.
+
+Uzbekistan has reorganised its system of vocational schools and colleges in recent years, creating new types of institutions and short training courses intended to teach skills in demand, and many young people also seek skills that allow them to work abroad. The challenge, as in many countries, is to ensure that training is of high quality, connected to employers and respected by society.
+
+Ultimately, a modern economy needs both academic and practical skills. As many advocates of vocational education put it, the goal should not be to send everyone to university, but to give every young person a valuable route to a meaningful career.
+
+VOCAB:
+trade = kasb, hunar
+vocational education = kasbiy ta’lim
+occupation = kasb
+electrician = elektrik
+mechanic = mexanik
+chef = oshpaz
+second-best = ikkinchi darajali
+prestige = nufuz
+dual system = dual tizim (o‘qish va ish birga)
+apprentice = shogird
+apprenticeship = shogirdlik (amaliy o‘qish)
+qualification = malaka
+plumbing = santexnika
+qualify = malaka olmoq
+transition = o‘tish
+heat pump = issiqlik nasosi
+charging point = quvvatlash nuqtasi
+status = maqom
+manual work = qo‘l mehnati
+underfunded = yetarli moliyalashtirilmagan
+track = yo‘nalish
+reluctant = istamaydigan
+progression = rivojlanish, yuqoriga o‘tish
+career guidance = kasbga yo‘naltirish
+championship = chempionat
+welding = payvandlash
+advocate = tarafdor
+
+IDEAS:
+Problem: vocational education is often seen as second-best; a prestige gap.
+Model: the dual system in Germany and Switzerland (about two-thirds of Swiss young people) — school plus paid apprenticeship; employers involved.
+Benefits: low youth unemployment, smooth transitions, skills that match needs; graduates in non-graduate jobs; growing green trades.
+Solutions: employer links, recognised qualifications with progression, fair career guidance, WorldSkills; Uzbekistan's reforms; every young person needs a valuable route.
+
+Q:
+TFNG | In the dual system, apprentices earn a wage while they learn. | T
+TFNG | In Switzerland, around two-thirds of young people choose a vocational path after compulsory schooling. | T
+TFNG | Countries with strong apprenticeship systems tend to have high youth unemployment. | F
+TFNG | WorldSkills is held every year in Germany. | NG
+TFNG | Demand for some skilled trades is likely to grow with the move to cleaner energy. | T
+MC | Why are some families reluctant to choose vocational education? | It is more expensive than university. | *It can be difficult to switch to an academic route later. | Vocational schools are too far away.
+MC | According to advocates, what should the goal be? | to send everyone to university | *to give every young person a valuable route to a meaningful career | to close vocational schools
+GAP | In the dual system, young people work in a company as ___ . | apprentices
+GAP | Employers often hire apprentices after they ___ . | qualify
+GAP | Qualifications should allow ___ to higher levels. | progression
+
+## 33 | Environment | Too many tourists?
+In the summer of 2024, residents of Barcelona marched through the city's tourist areas carrying water pistols, playfully spraying visitors as they ate in restaurants. Their message was serious: "Tourists go home." A few months earlier, Venice had become the first city in the world to charge day-trippers an entry fee on its busiest days. In Amsterdam, Kyoto and on the Greek island of Santorini, authorities have introduced measures to limit cruise ships, restrict new hotels or control crowds. A new word has entered the vocabulary of travel: overtourism.
+
+International tourism has grown enormously. According to UN Tourism, the number of international tourist arrivals rose from about twenty-five million in 1950 to around 1.5 billion before the COVID-19 pandemic, and by 2024 it had largely recovered to that level. Cheaper flights, a growing middle class in countries such as China and India, online booking platforms and social media have made travel accessible to more people than ever. Instagram has turned certain viewpoints, streets and beaches into destinations that thousands of visitors want to photograph in exactly the same way.
+
+Tourism brings enormous benefits. It accounts for a significant share of global economic output and employment, and for many countries and regions it is a major source of income and foreign currency. It can fund the preservation of historic monuments and natural areas, support local crafts and cuisine, and encourage understanding between cultures. For a country like Uzbekistan, whose cities of Samarkand, Bukhara and Khiva contain some of the most remarkable architecture on the ancient Silk Road, tourism has become an important part of economic development, especially since visa requirements were relaxed for many countries from 2019.
+
+But when visitors become too concentrated in particular places and seasons, the costs can outweigh the benefits for local people. Popular historic centres become overcrowded, making daily life difficult for residents. Housing is a major issue: as more apartments are rented to tourists through short-term rental platforms, rents rise and long-term residents, including young families, are forced out of central neighbourhoods. Traditional shops are replaced by souvenir stores and fast-food outlets, and some historic centres risk becoming theme parks rather than living communities. Large cruise ships can bring thousands of passengers who spend a few hours in a city, add to crowds and pollution, and spend relatively little money.
+
+The environmental impact is also significant. Tourism is responsible for a substantial share of global greenhouse gas emissions, mainly from aviation. Popular natural sites can suffer from erosion, litter, pressure on water supplies and damage to wildlife. In Thailand, Maya Bay, made famous by a film, was closed to visitors from 2018 to 2022 to allow its coral reefs and beaches to recover after years of mass tourism.
+
+Governments and cities are experimenting with different solutions. Some use pricing: Bhutan, a small Himalayan kingdom, has long followed a policy of "high value, low volume" tourism, charging visitors a daily sustainable development fee. Others limit numbers, for example through timed tickets for popular attractions or caps on cruise ship visits. Regulating short-term rentals, encouraging visitors to travel outside peak seasons and promoting lesser-known destinations can spread tourists more evenly. Some argue that more of the money from tourism should stay in local communities, through locally owned businesses and fair wages.
+
+Travellers can also make a difference: staying longer in one place rather than rushing between many, visiting in the off-season, choosing locally owned accommodation and restaurants, respecting local customs and rules, and remembering that a famous destination is also someone's home.
+
+Tourism need not be the enemy of the places it loves. Managed well, it can protect heritage, support communities and connect people across the world. Managed badly, it risks destroying the very qualities that made those places worth visiting in the first place.
+
+VOCAB:
+water pistol = suv to‘pponcha
+playfully = o‘ynoqi tarzda
+spray = sepmoq
+day-tripper = bir kunlik sayyoh
+entry fee = kirish to‘lovi
+cruise ship = kruiz kemasi
+overtourism = haddan tashqari turizm
+arrival = kelish
+booking = bron qilish
+viewpoint = manzara nuqtasi
+foreign currency = xorijiy valyuta
+preservation = saqlab qolish
+monument = yodgorlik
+craft = hunarmandchilik
+cuisine = oshxona (milliy taomlar)
+Silk Road = Buyuk ipak yo‘li
+relax = yumshatmoq (qoidani)
+outweigh = ustun kelmoq
+overcrowded = haddan tashqari gavjum
+short-term rental = qisqa muddatli ijara
+souvenir = esdalik sovg‘a
+outlet = savdo shoxobchasi
+theme park = attraksionlar bog‘i
+aviation = aviatsiya
+erosion = eroziya
+reef = rif
+Himalayan = Himolay
+timed ticket = vaqti belgilangan chipta
+cap = cheklov
+peak season = mavsum avji
+accommodation = turar joy
+custom = urf-odat
+off-season = mavsumdan tashqari
+heritage = meros
+
+IDEAS:
+Signs: protests in Barcelona (2024), Venice's day-tripper fee, limits in Amsterdam, Kyoto, Santorini.
+Growth: from about 25 million arrivals (1950) to about 1.5 billion; cheap flights, middle classes, social media.
+Benefits and costs: income, jobs, heritage funding (Samarkand, Bukhara, Khiva; visa changes from 2019) versus crowds, rising rents, souvenir shops, cruise ships, aviation emissions, damaged nature (Maya Bay).
+Solutions: pricing (Bhutan), caps and timed tickets, rental rules, off-season travel, local ownership, respectful travellers.
+
+Q:
+TFNG | Venice was the first city in the world to charge day-trippers an entry fee. | T
+TFNG | International tourist arrivals were about twenty-five million in 1950. | T
+TFNG | Large cruise ship passengers usually spend a lot of money in cities. | F
+TFNG | Maya Bay was closed to visitors from 2018 to 2022. | T
+TFNG | Bhutan receives more tourists than Uzbekistan. | NG
+MC | How do short-term rentals affect residents? | They make rents cheaper. | *Rents rise and long-term residents are forced out of central neighbourhoods. | They create more parks.
+MC | What does Bhutan's policy of "high value, low volume" involve? | free entry for all | *charging visitors a daily sustainable development fee | banning foreign tourists
+GAP | Tourism's greenhouse gas emissions come mainly from ___ . | aviation
+GAP | Some popular attractions use ___ tickets to limit numbers. | timed
+GAP | Managed well, tourism can protect ___ and support communities. | heritage
+
+## 34 | Technology | Will we still need to learn languages?
+Point your phone at a menu in Japanese, and the text appears in Uzbek. Speak into an app in English, and it answers aloud in Spanish. Put on a pair of earbuds, and a conversation in a language you do not know is translated into your ear almost as it happens. Machine translation, once a source of jokes because of its absurd mistakes, has improved so dramatically that many people now ask a question that would have seemed fanciful twenty years ago: is there still any point in learning foreign languages?
+
+The progress has been remarkable. Early translation systems, developed from the 1950s onwards, relied on hand-written rules and dictionaries and struggled with ambiguity and idiom. Later statistical systems, including the first versions of Google Translate launched in 2006, learned from huge collections of texts that had already been translated by humans. From around 2016, systems based on neural networks produced far more fluent translations, and today's large language models can translate, summarise and adapt the tone of texts in dozens of languages, often with impressive quality.
+
+There are obvious benefits. Travellers can read signs and order food in unfamiliar countries. Migrants can communicate with doctors, teachers and government offices. Businesses can reach international customers cheaply, and researchers can read scientific papers published in languages they do not speak. For people who speak less widely used languages, translation tools can open access to information that was previously available only in English or other major languages.
+
+Yet machine translation still has important limitations. Quality is much higher for languages with vast amounts of digital text, such as English, Spanish or Chinese, than for "low-resource" languages, which include many of the world's roughly seven thousand languages. Systems can produce fluent sentences that are subtly or seriously wrong, and because the output sounds natural, users who do not know the language may not notice. In high-stakes situations, such as medical instructions, legal contracts or asylum interviews, such errors can have grave consequences. Machines also struggle with humour, irony, cultural references, poetry and the precise tone appropriate to a particular relationship, all of which depend on deep cultural knowledge.
+
+More fundamentally, many linguists and teachers argue that the question misunderstands why people learn languages. A language is not only a code for transferring information; it is a way of understanding the world and connecting with people. Speaking someone's language, even imperfectly, builds trust and relationships in a way that talking through a device cannot. It allows you to understand jokes, songs, films and conversations that you overhear, and to experience a culture from the inside. Many employers value language skills not only for communication but because they indicate intercultural competence, adaptability and the discipline required to learn them.
+
+Language learning also brings personal benefits. It trains memory and attention, improves understanding of one's own language and can be a lifelong source of pleasure. And despite the advances of technology, people who rely entirely on translation tools are dependent on batteries, internet connections and the reliability of software they cannot check.
+
+Perhaps the most realistic answer is that machine translation will change the reasons and ways we learn languages rather than eliminate the need. Fewer people may learn a language simply to read a menu or a website. But for those who want to work closely with people from other countries, study abroad, build friendships or truly understand another culture, language skills will remain valuable. Translation tools may even help learners, by providing instant explanations, examples and conversation practice.
+
+For students in Uzbekistan learning English, Russian or other languages, the lesson is encouraging. Technology can be a powerful assistant, but it cannot replace the human ability to understand and be understood in someone else's language.
+
+VOCAB:
+earbuds = quloqchinlar
+machine translation = mashina tarjimasi
+absurd = bema’ni
+fanciful = xayoliy
+onwards = …dan boshlab
+ambiguity = noaniqlik, ikki ma’nolilik
+idiom = ibora (idioma)
+statistical = statistik
+neural network = neyron tarmoq
+fluent = ravon
+large language model = katta til modeli
+tone = ohang
+low-resource = resursi kam
+subtly = nozik tarzda
+asylum = boshpana
+grave = jiddiy, og‘ir
+irony = kinoya
+cultural reference = madaniy ishora
+linguist = tilshunos
+imperfectly = mukammal bo‘lmagan tarzda
+overhear = tasodifan eshitib qolmoq
+intercultural competence = madaniyatlararo kompetensiya
+discipline = intizom
+lifelong = umrbod
+dependent on = …ga qaram
+
+IDEAS:
+Progress: rule-based systems, statistical Google Translate (2006), neural networks (2016), large language models.
+Benefits: travel, migrants' access to services, business, research, access for speakers of smaller languages.
+Limits: weaker for low-resource languages, fluent but wrong output, risky in medicine and law, humour and culture.
+Why still learn: trust and relationships, culture from the inside, valued by employers, mental benefits, independence from devices; technology changes how we learn, not whether.
+
+Q:
+TFNG | The first version of Google Translate was launched in 2006. | T
+TFNG | Translation quality is the same for all languages. | F
+TFNG | Fluent machine translations are always correct. | F
+TFNG | Most employers now prefer translation apps to staff with language skills. | NG
+TFNG | The writer believes translation tools can help language learners. | T
+MC | Why can errors in machine translation be hard to notice? | They are written in capital letters. | *The output sounds natural to users who do not know the language. | Machines hide their errors on purpose.
+MC | What is the writer's most realistic answer to the question in the title? | Nobody will need to learn languages. | *Machine translation will change the reasons and ways we learn rather than eliminate the need. | Everyone must learn at least five languages.
+GAP | Early systems struggled with ambiguity and ___ . | idiom/idioms
+GAP | Many of the world's languages are called low-___ languages. | resource
+GAP | Employers see language skills as a sign of intercultural ___ . | competence
+
+## 35 | Work | Working longer: the retirement age debate
+In 2023, millions of people in France took to the streets in months of strikes and protests. The cause was a reform raising the minimum state pension age from sixty-two to sixty-four. Two years later, Denmark's parliament approved a plan to raise its retirement age gradually to seventy by 2040, which would make it one of the highest in the world. Across the developed world and beyond, governments are grappling with the same difficult question: at what age should people be able to stop working and receive a pension?
+
+The pressure comes mainly from demographics. People are living much longer than when most pension systems were designed. When Germany introduced one of the first state pension systems in the 1880s, few workers lived long enough to claim it for many years. Today, in many countries, a person who reaches sixty-five can expect to live for around twenty more years. At the same time, birth rates have fallen below the level needed to replace the population in most developed countries and many developing ones. As a result, the ratio of retired people to people of working age — known as the old-age dependency ratio — is rising rapidly.
+
+This matters because most state pension systems are "pay-as-you-go": the pensions of today's retirees are paid largely from the taxes and contributions of today's workers. When there are fewer workers for each pensioner, the system comes under strain. Governments have three basic options: increase contributions or taxes on workers, reduce the value of pensions, or raise the age at which people can receive them. Each option is unpopular, but raising the pension age is often seen by economists as the fairest way to adjust to longer lives, especially when it is linked automatically to life expectancy, as in Denmark and several other countries.
+
+Opponents raise important objections. Average life expectancy hides large differences between groups. People with lower incomes and less education tend to die earlier and spend more years in poor health than wealthier, better-educated people. A higher pension age can therefore take proportionally more from those who have the least. Workers in physically demanding jobs — construction workers, nurses, factory workers — may simply be unable to continue working into their late sixties. And older workers who lose their jobs often struggle to find new ones because of age discrimination, so a higher pension age may push them into unemployment or disability benefits rather than work.
+
+Supporters of reform respond that pension systems can be designed to address these concerns, for example by allowing earlier retirement for people with long careers or in particularly demanding occupations, and by investing in retraining and health programmes for older workers. They also point out that many older people want to keep working, at least part-time, for financial, social or psychological reasons, and that experienced older workers are a valuable resource for employers facing labour shortages. Japan, which has one of the oldest populations in the world, encourages companies to employ people up to the age of seventy, and a high proportion of Japanese people in their late sixties are still in work.
+
+Some countries in Central Asia face a different situation, with relatively young populations. In Uzbekistan, the retirement age is sixty for men and fifty-five for women, and the population is growing. However, life expectancy is rising and birth rates are gradually falling, so pension systems in the region will face similar pressures in the coming decades. The gap between men's and women's retirement ages, which exists in several countries, is also a subject of debate, since women generally live longer but often have lower pensions because of lower wages and career breaks for childcare.
+
+There is no perfect answer. The retirement age debate involves economics, fairness between generations and between social groups, and personal ideas about what a good later life should look like. What is clear is that, as societies age, the question of how to support people in old age while keeping pension systems sustainable will be one of the defining policy challenges of the century.
+
+VOCAB:
+retirement = nafaqaga chiqish
+strike = ish tashlash
+state pension age = davlat pensiyasi yoshi
+parliament = parlament
+grapple with = …bilan kurashmoq
+demographics = demografiya
+birth rate = tug‘ilish darajasi
+old-age dependency ratio = keksalar yuklama koeffitsiyenti
+pay-as-you-go = joriy to‘lovlar asosidagi tizim
+retiree = nafaqaxo‘r
+pensioner = pensioner
+strain = zo‘riqish
+adjust = moslashmoq
+proportionally = mutanosib ravishda
+age discrimination = yoshga ko‘ra kamsitish
+disability benefits = nogironlik nafaqasi
+career break = ishdagi tanaffus
+defining = belgilovchi
+
+IDEAS:
+Events: France raised the pension age from 62 to 64 (2023, protests); Denmark plans 70 by 2040.
+Cause: longer lives and low birth rates — a rising old-age dependency ratio strains pay-as-you-go systems.
+For raising: fairest way to adjust, link to life expectancy, many older people want to work (Japan).
+Against: poorer people die earlier, physically demanding jobs, age discrimination; Uzbekistan (60 men, 55 women) will face similar pressures; gender gap debate.
+
+Q:
+TFNG | France raised the minimum state pension age from sixty-two to sixty-four. | T
+TFNG | Denmark plans to raise its retirement age to seventy by 2040. | T
+TFNG | In pay-as-you-go systems, pensions are paid mainly from today's workers' contributions. | T
+TFNG | People with lower incomes tend to live longer than wealthier people. | F
+TFNG | Most Japanese companies employ people until they are seventy-five. | NG
+MC | Why do economists often see raising the pension age as the fairest option? | It is the cheapest for governments. | *It adjusts to longer lives, especially when linked to life expectancy. | Workers prefer it.
+MC | Why might women receive lower pensions? | They retire later. | *Lower wages and career breaks for childcare. | They work only in the public sector.
+GAP | The ratio of retired people to people of working age is the old-age ___ ratio. | dependency
+GAP | Older workers who lose their jobs often face age ___ . | discrimination
+GAP | In Uzbekistan, the retirement age is sixty for men and ___ for women. | fifty-five/55
+
+## 36 | Crime | The trade that empties forests
+In the mountains of Uzbekistan, a snow leopard moves silently across a rocky slope. Few people will ever see one: there may be only a few thousand left in the wild across the mountains of Central and South Asia, and their thick, spotted fur and bones are valuable on illegal markets. The snow leopard is one of thousands of species threatened by a crime that rarely makes headlines but has devastating consequences: illegal wildlife trade.
+
+Wildlife trafficking includes the poaching, smuggling and sale of protected animals and plants, alive or dead, and products made from them. It ranges from elephant ivory and rhinoceros horn to rare birds and reptiles sold as exotic pets, tropical timber, medicinal plants and the scales of pangolins. Estimates of its value are uncertain, but the United Nations Environment Programme and INTERPOL have suggested that, together with related environmental crimes, it is worth billions of dollars a year, placing it among the largest forms of transnational organised crime, alongside the trafficking of drugs, people and weapons.
+
+The scale of the damage is enormous. During the poaching crisis of the early 2010s, tens of thousands of African elephants were killed for their ivory every year. Rhinoceros populations were devastated by demand for their horns, which are made of keratin, the same substance as human fingernails, but are falsely believed to have medicinal properties or are bought as a symbol of wealth. Pangolins, small scaly mammals found in Asia and Africa, are often described as the most trafficked mammals in the world: their scales are used in traditional medicine and their meat is considered a delicacy in some places. All eight species are now threatened with extinction.
+
+The main legal framework for controlling the trade is CITES, the Convention on International Trade in Endangered Species of Wild Fauna and Flora, which came into force in 1975 and has been signed by more than one hundred and eighty countries. It regulates international trade in tens of thousands of species, banning commercial trade in the most endangered and requiring permits for others. However, enforcement depends on national authorities, and traffickers exploit weak border controls, corruption and the low priority that wildlife crime often receives compared with other offences. Penalties in many countries have historically been light, making wildlife crime a low-risk, high-profit business for organised networks.
+
+Wildlife trafficking is not only an environmental problem. It fuels corruption, can be linked to other forms of organised crime and, in some regions, has helped to finance armed groups. Rangers who protect wildlife risk their lives: hundreds have been killed in the line of duty over the past decade. The trade also creates public health risks. When wild animals from different regions are kept together in crowded, unhygienic conditions, diseases can jump from animals to humans. Scientists estimate that the majority of emerging infectious diseases in humans originate in animals.
+
+There have been encouraging successes. At the end of 2017, China, then the world's largest market for ivory, banned its domestic ivory trade, and other countries have followed. Better intelligence sharing, DNA analysis that can trace seized ivory to the place where elephants were killed, sniffer dogs at airports and stronger penalties have led to the arrest of major traffickers. In some places, community-based conservation, which gives local people a share of the benefits from wildlife through tourism or sustainable use, has turned former poachers into protectors.
+
+Uzbekistan has strengthened its protected areas, such as the Chatkal mountains and the Gissar reserve, and works with international organisations to monitor snow leopards using camera traps, which have recorded the animals in several mountain ranges. Protecting such species requires cooperation across borders, because animals — and traffickers — do not recognise national boundaries.
+
+Ultimately, the trade will only end when demand falls. Campaigns to change consumer attitudes, especially in the main markets, are therefore as important as police work. As one conservation slogan puts it: when the buying stops, the killing can too.
+
+VOCAB:
+snow leopard = qor qoploni (irbis)
+slope = qiyalik
+spotted = xol-xol
+fur = mo‘yna
+wildlife trafficking = yovvoyi hayvonlar kontrabandasi
+smuggling = kontrabanda
+ivory = fil suyagi
+rhinoceros = karkidon
+reptile = sudralib yuruvchi
+exotic = ekzotik
+timber = yog‘och-taxta
+scales = tangachalar
+pangolin = pangolin (kaltakesaksimon sut emizuvchi)
+transnational = transmilliy
+organised crime = uyushgan jinoyatchilik
+keratin = keratin
+fingernail = tirnoq
+delicacy = noyob taom
+endangered = yo‘qolib ketish xavfi ostidagi
+fauna = hayvonot dunyosi
+flora = o‘simliklar dunyosi
+permit = ruxsatnoma
+trafficker = kontrabandachi
+penalty = jazo
+fuel = kuchaytirmoq, oziqlantirmoq
+ranger = qo‘riqchi (qo‘riqxona)
+in the line of duty = xizmat vazifasini bajarayotganda
+unhygienic = gigiyenaga zid
+emerging = yangi paydo bo‘layotgan
+infectious = yuqumli
+originate = kelib chiqmoq
+domestic = ichki
+intelligence = razvedka ma’lumotlari
+seize = musodara qilmoq
+sniffer dog = iskovuch it
+community-based = jamoaga asoslangan
+camera trap = kamera tuzog‘i
+slogan = shior
+
+IDEAS:
+What: poaching, smuggling and selling protected species — ivory, rhino horn, pangolin scales, exotic pets, timber; worth billions a year.
+Damage: tens of thousands of elephants a year in the early 2010s; rhinos devastated; all eight pangolin species threatened; snow leopards at risk.
+Problems: CITES (1975) depends on enforcement; corruption, light penalties, armed groups, risks to rangers, diseases jumping from animals.
+Solutions: China's ivory ban (2017), DNA tracing, sniffer dogs, community conservation, Uzbekistan's reserves and camera traps; reducing demand.
+
+Q:
+TFNG | There may be only a few thousand snow leopards left in the wild. | T
+TFNG | Rhinoceros horn is made of keratin. | T
+TFNG | Only some species of pangolin are threatened with extinction. | F
+TFNG | CITES came into force in 1975. | T
+TFNG | Most rangers killed in the line of duty worked in Africa. | NG
+MC | Why has wildlife crime been a low-risk, high-profit business? | It is legal in most countries. | *Penalties have been light and enforcement weak. | Wild animals are easy to catch.
+MC | What has turned some former poachers into protectors? | higher fines | *community-based conservation that shares the benefits of wildlife | moving them to cities
+GAP | Pangolins are often described as the most ___ mammals in the world. | trafficked
+GAP | DNA analysis can trace ___ ivory to the place where elephants were killed. | seized
+GAP | Uzbekistan monitors snow leopards using camera ___ . | traps

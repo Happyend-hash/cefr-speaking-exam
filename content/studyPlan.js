@@ -68,7 +68,7 @@ export const STUDY_PLAN = {
     vocab: ['master-vocabulary-3', 'master-vocabulary-4', 'master-vocabulary-5'],
     grammar: { coming: 'Translate & Write B1, B2' },
     listening: { marks: 'Listen and Write B1, B2', videos: 'B1' },   // content/videos/videosB1.js — 6 Minute English, 3 a week
-    reading: { stories: 'B1' },          // content/stories/storiesB1.js — 36 stories, 3 a week
+    reading: { stories: 'B1-ielts' },    // content/stories/readingB1.js — 36 IELTS Passage 1 style passages, 3 a week (2026-12-13; was storiesB1.js)
     writing: { marks: 'Letter writing 1.1, 1.2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 1.2 — 25 ta, Part 2 — 10 ta savol' }
   },
@@ -78,7 +78,7 @@ export const STUDY_PLAN = {
     vocabComing: 'Reading analyses',
     grammar: { coming: 'Translate & Write C1' },
     listening: { marks: 'Listen and Write B2', videos: 'B2' },   // content/videos/videosB2.js — 6 Minute English, 3 a week
-    reading: { marks: 'CEFR mock — Reading' },
+    reading: { stories: 'B2-ielts', marks: 'CEFR mock — Reading' },   // content/stories/readingB2.js — 36 IELTS-style passages, 3 a week (2026-12-13), averaged with the mock marks
     writing: { marks: 'CEFR mock — Writing 1.1, 1.2, 2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 2 — 15 ta, Part 3 — 10 ta savol' }
   }

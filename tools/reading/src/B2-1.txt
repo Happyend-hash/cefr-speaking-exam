@@ -1,0 +1,806 @@
+# Reading B2, passages 1–12.
+
+## 1 | Health | The invisible organ: our microbiome
+For most of the twentieth century, bacteria were seen mainly as enemies: germs to be destroyed with soap, disinfectant and antibiotics. Today, scientists are discovering that this view was badly incomplete. Living in and on each of us are trillions of microorganisms — bacteria, viruses and fungi — known collectively as the human microbiome. Far from being harmful, most of them are essential to our health.
+
+The largest community lives in the gut, particularly the large intestine. It was once commonly claimed that bacterial cells outnumber human cells by ten to one. A more careful estimate, published in 2016, suggested that the ratio is closer to one to one: roughly thirty-eight trillion bacteria compared with around thirty trillion human cells. Even so, the gut microbiome contains far more genes than the human genome, and together its members weigh about as much as a small organ.
+
+These microbes perform tasks our bodies cannot manage alone. They break down dietary fibre that our own enzymes cannot digest, producing short-chain fatty acids that nourish the cells lining the gut and help to reduce inflammation. They produce certain vitamins, such as vitamin K. They train the immune system, teaching it to distinguish between harmless substances and real threats, and they occupy space that might otherwise be colonised by dangerous bacteria.
+
+Research has linked an unhealthy or less diverse microbiome to a surprising range of conditions, including obesity, type 2 diabetes, inflammatory bowel disease and allergies. Some scientists are investigating the so-called gut–brain axis, the communication network between the digestive system and the brain, and have found intriguing associations between gut bacteria and mood, anxiety and even certain neurological diseases. However, it is important to be cautious. In many cases, researchers have found correlations, not proof of causation: it is often unclear whether changes in the microbiome cause a disease or are a consequence of it.
+
+What shapes our microbiome? It begins at birth: babies born naturally are first colonised by their mother's vaginal and gut bacteria, while those born by caesarean section initially acquire more bacteria from the skin and hospital environment. Breastfeeding, diet, antibiotics, where we live and even whether we grow up with pets or siblings all play a role. Antibiotics are particularly significant. While they are life-saving, they can kill beneficial bacteria along with harmful ones, and the microbiome may take months to recover.
+
+One of the most striking applications of microbiome science is faecal microbiota transplantation, in which bacteria from a healthy donor are transferred to a patient's gut. It has proved highly effective against recurrent infections caused by the bacterium Clostridioides difficile, which can be life-threatening and resistant to antibiotics. Scientists hope that, in the future, more precise treatments based on specific bacteria may help with other diseases.
+
+Meanwhile, the food industry has been quick to market probiotic yoghurts and supplements, often with ambitious health claims. The evidence for many of these products is weak, partly because the microbiome varies so much from person to person. The advice supported by the strongest evidence is less exciting but more reliable: eat a wide variety of plant foods rich in fibre, such as vegetables, fruit, beans and whole grains, include fermented foods like yoghurt, and avoid using antibiotics unless they are really needed. Traditional diets, including many in Central Asia that combine bread, vegetables, pulses and fermented dairy products such as qatiq, may have been looking after our microbes long before scientists knew they existed.
+
+VOCAB:
+germ = mikrob
+disinfectant = dezinfeksiyalovchi vosita
+incomplete = to‘liq bo‘lmagan
+microorganism = mikroorganizm
+fungi = zamburug‘lar
+collectively = birgalikda
+microbiome = mikrobiom
+gut = ichak
+intestine = ichak
+outnumber = sonda ustun bo‘lmoq
+ratio = nisbat
+genome = genom
+dietary fibre = parhez tolasi (kletchatka)
+enzyme = ferment
+nourish = oziqlantirmoq
+inflammation = yallig‘lanish
+distinguish = farqlamoq
+colonise = joylashib olmoq, egallamoq
+diverse = xilma-xil
+diabetes = qandli diabet
+allergy = allergiya
+axis = o‘q, bog‘lanish yo‘li
+intriguing = qiziqtiradigan
+neurological = nevrologik
+correlation = bog‘liqlik (korrelyatsiya)
+causation = sababiyat
+caesarean section = kesarcha kesish
+acquire = orttirmoq
+sibling = aka-uka, opa-singil
+beneficial = foydali
+transplantation = ko‘chirib o‘tkazish
+donor = donor
+recurrent = takrorlanuvchi
+probiotic = probiotik
+supplement = qo‘shimcha (oziq-ovqat)
+fermented = achitilgan
+
+IDEAS:
+What: trillions of microbes, mostly in the gut; about one bacterium per human cell, but far more genes.
+Functions: digest fibre, make vitamins, train the immune system, block harmful bacteria.
+Links: obesity, diabetes, allergies, mood (gut–brain axis) — but mostly correlation, not proof of causation.
+Influences and advice: birth, breastfeeding, diet, antibiotics; faecal transplants work for C. difficile; eat varied fibre-rich and fermented foods, avoid unnecessary antibiotics.
+
+Q:
+TFNG | A 2016 estimate suggested bacterial cells outnumber human cells by ten to one. | F
+TFNG | Gut bacteria help to produce vitamin K. | T
+TFNG | Scientists have proved that gut bacteria cause anxiety. | F
+TFNG | Babies born by caesarean section initially acquire more bacteria from the skin and hospital. | T
+TFNG | Faecal microbiota transplantation is now the most common treatment for obesity. | NG
+MC | Why is it difficult to say whether the microbiome causes disease? | There are too few bacteria to study. | *Researchers often find correlations rather than proof of causation. | Hospitals do not allow research.
+MC | What does the writer say about probiotic products? | They are the best way to improve the microbiome. | *The evidence for many of them is weak. | They are dangerous.
+GAP | Microbes produce short-chain fatty acids that help to reduce ___ . | inflammation
+GAP | The communication network between the digestive system and the brain is called the ___ . | gut–brain axis/gut-brain axis
+GAP | Faecal transplants are effective against ___ infections caused by Clostridioides difficile. | recurrent
+
+## 2 | Education | The bilingual brain
+More than half of the world's population is thought to use two or more languages in daily life. In Uzbekistan, it is common for people to grow up speaking Uzbek at home, learning Russian through media and everyday contact, and studying English at school — and many speak Tajik, Karakalpak, Kazakh or another language too. Yet for much of the twentieth century, raising children with more than one language was regarded with suspicion, particularly in monolingual countries. Some educators warned that it would confuse children, slow their development and harm their performance at school.
+
+Early studies seemed to support these fears, showing that bilingual children performed worse on intelligence tests. However, later researchers pointed out serious flaws in this work: many of the bilingual children tested were from poor immigrant families and were assessed in a language they had not yet mastered. In 1962, a landmark Canadian study by Elizabeth Peal and Wallace Lambert, which compared bilingual and monolingual children from similar backgrounds, found that the bilingual children actually performed better on many measures. The debate had turned.
+
+Over the following decades, a large body of research suggested that bilingualism might bring cognitive advantages beyond language itself. Because bilinguals constantly have both languages active in their minds, they must continually select one and suppress the other. Some researchers, most notably the Canadian psychologist Ellen Bialystok, proposed that this constant mental juggling strengthens executive function: the set of skills that allow us to focus attention, ignore distractions and switch between tasks. Several studies also reported that bilingual patients developed the symptoms of dementia several years later, on average, than monolingual patients with similar levels of brain damage, suggesting that a lifetime of using two languages might build up a kind of "cognitive reserve".
+
+In recent years, however, the so-called bilingual advantage has become one of the most hotly debated topics in psychology. A number of large, carefully designed studies have failed to find any consistent executive function advantage in bilingual children or adults. Critics argue that earlier positive results may partly reflect publication bias — the tendency for studies with exciting results to be published more often than those that find nothing — as well as differences in income, education and culture between the groups being compared. The evidence on dementia is also mixed. Researchers continue to argue about whether the advantage is small, depends on how and when languages are used, or does not exist at all.
+
+What is no longer seriously disputed is that bilingualism does not harm children. Children raised with two languages may at first have a slightly smaller vocabulary in each language than monolingual children, but their total vocabulary across both languages is typically similar, and they catch up as they grow older. They reach the major milestones of language development, such as first words and first sentences, at the same ages. Mixing languages in the same sentence, which worried parents often notice, is a normal and skilful feature of bilingual speech, not a sign of confusion.
+
+Whatever the debate about brain training, the practical benefits of speaking more than one language are clear. Bilinguals can communicate with more people, access more information and culture, and often have better job prospects in an international economy. Many researchers now argue that these are the best reasons to learn languages, and that supporting children's home languages at school, rather than replacing them, helps them both academically and in their sense of identity. The most important message for parents may be the simplest: speaking two languages is not a burden on the brain, but an opportunity.
+
+VOCAB:
+bilingual = ikki tilli
+regard = deb hisoblamoq
+suspicion = shubha
+monolingual = bir tilli
+flaw = kamchilik
+immigrant = muhojir
+assess = baholamoq
+master = o‘zlashtirmoq
+landmark = muhim burilish nuqtasi (bo‘lgan)
+cognitive = bilish (kognitiv)
+continually = uzluksiz
+suppress = bostirmoq
+notably = ayniqsa
+juggling = birdan bir necha ishni uddalash
+executive function = ijro funksiyasi (miya boshqaruvi)
+distraction = chalg‘ituvchi narsa
+cognitive reserve = kognitiv zaxira
+hotly debated = qizg‘in muhokama qilinayotgan
+consistent = izchil, barqaror
+publication bias = nashr tarafkashligi
+tendency = moyillik
+dispute = bahslashmoq
+milestone = muhim bosqich
+skilful = mohirona
+prospects = istiqbollar
+academically = o‘qish jihatidan
+burden = yuk
+
+IDEAS:
+History: bilingualism was once feared; a 1962 Canadian study (Peal and Lambert) changed the debate.
+The "bilingual advantage": better executive function and later dementia symptoms — but large recent studies often find no consistent advantage (publication bias, background differences).
+Agreed: bilingualism does not harm children; total vocabulary is similar; mixing languages is normal.
+Practical benefits: communication, culture, jobs, identity; support home languages at school.
+
+Q:
+TFNG | Early studies suggested bilingual children performed worse on intelligence tests. | T
+TFNG | The 1962 study compared bilingual and monolingual children from similar backgrounds. | T
+TFNG | All recent studies have confirmed the bilingual advantage in executive function. | F
+TFNG | Bilingual children say their first words later than monolingual children. | F
+TFNG | Most bilingual people in Uzbekistan learned English before Russian. | NG
+MC | What is "publication bias"? | publishing studies only in English | *the tendency for studies with exciting results to be published more often | journals refusing studies about bilingualism
+MC | What does the writer say about mixing languages in one sentence? | It shows the child is confused. | *It is a normal and skilful feature of bilingual speech. | It should be stopped at school.
+GAP | Some researchers proposed that bilingualism strengthens ___ . | executive function
+GAP | A lifetime of using two languages might build up cognitive ___ . | reserve
+GAP | Bilingual children may at first have a slightly smaller ___ in each language. | vocabulary
+
+## 3 | Environment | Rewilding: letting nature take the lead
+For centuries, conservation has often meant protecting what remains: fencing off a forest, guarding a rare species or managing a nature reserve so that it stays exactly as it is. Rewilding takes a bolder approach. Its aim is to restore natural processes and allow ecosystems to manage themselves, often by bringing back missing species and then, as far as possible, stepping back.
+
+The idea rests on a key insight from ecology: some species have effects on their environment far greater than their numbers would suggest. Large predators control the numbers and behaviour of grazing animals; large herbivores shape vegetation by grazing, trampling and breaking branches; beavers build dams that create wetlands, slow floods and filter water. When such species disappear, whole ecosystems can change. Rewilders argue that returning them can restart processes that humans would otherwise need to manage at great expense.
+
+Europe offers several high-profile examples. At the Knepp estate in southern England, the owners stopped intensive farming on their land in 2001 and introduced free-roaming cattle, pigs, ponies and deer, which act as substitutes for the wild grazers that once lived there. Scrub and young trees spread, and populations of rare birds and insects, including turtle doves and purple emperor butterflies, increased dramatically. In 2022, European bison were released into a woodland in Kent, the first wild bison in Britain for thousands of years. Across Europe, beavers have returned to rivers from which they had been hunted to extinction, sometimes released deliberately, sometimes spreading on their own.
+
+Central Asia has its own success story. The saiga, a strange-looking antelope with a large, flexible nose, once roamed the steppes in vast numbers, but hunting for its horns, which are used in traditional medicine, caused its population to collapse after the fall of the Soviet Union. In Kazakhstan, strict protection, anti-poaching patrols and new protected areas allowed numbers to recover from a few tens of thousands in the early 2000s to more than a million. In 2023, the International Union for Conservation of Nature moved the species from "critically endangered" to "near threatened". The recovery has even created a new dilemma: farmers complain that large herds compete with livestock for grass.
+
+Rewilding is not without controversy. In the Netherlands, the Oostvaardersplassen reserve was stocked with deer, cattle and horses but had no large predators. After a hard winter in 2017–2018, thousands of animals starved, causing public anger and forcing managers to reduce the herds. Farmers often fear that returning wolves or lynx will attack their sheep, and some rural communities resent outsiders deciding how their land should be used. There are also practical questions: in a crowded continent, how much land can be given back to nature, and who will pay?
+
+Supporters respond that rewilding need not mean removing people. Many projects combine nature recovery with new sources of income, such as wildlife tourism, and compensate farmers for losses. They also point out that rewilded landscapes can provide services that benefit everyone: wetlands store carbon and reduce flood risk downstream, diverse forests are more resilient to drought and disease, and wild places improve people's mental and physical health.
+
+Perhaps the deepest change rewilding asks for is psychological. It requires us to accept a degree of uncertainty — to let a river find its own course or a field turn into scrubland — rather than controlling every detail. In an age of biodiversity loss and climate change, many ecologists believe that this willingness to let nature lead may be one of our most powerful tools.
+
+VOCAB:
+rewilding = yovvoyi tabiatni tiklash
+conservation = tabiatni muhofaza qilish
+fence off = devor bilan o‘rab olmoq
+species = tur (hayvon, o‘simlik)
+nature reserve = qo‘riqxona
+bold (bolder) = jasur
+ecosystem = ekotizim
+insight = chuqur tushuncha
+ecology = ekologiya
+predator = yirtqich
+herbivore = o‘txo‘r hayvon
+trample = oyoq osti qilmoq
+beaver = qunduz
+dam = to‘g‘on
+wetland = botqoqli yer
+high-profile = mashhur, diqqat markazidagi
+estate = mulk, yer-mulk
+intensive farming = jadal dehqonchilik
+free-roaming = erkin yuradigan
+substitute = o‘rinbosar
+scrub = butazor
+bison = zubr (bizon)
+extinction = yo‘q bo‘lib ketish
+antelope = antilopa
+roam = kezib yurmoq
+steppes = dashtlar
+horn = shox
+collapse = keskin qisqarmoq
+poaching = brakonerlik
+critically endangered = yo‘qolib ketish xavfi juda yuqori
+dilemma = dilemma, qiyin tanlov
+controversy = bahs-munozara
+starve = ochlikdan o‘lmoq
+lynx = silovsin
+resent = norozi bo‘lmoq
+compensate = tovon to‘lamoq
+downstream = daryo quyi oqimida
+resilient = chidamli
+uncertainty = noaniqlik
+biodiversity = biologik xilma-xillik
+
+IDEAS:
+Idea: restore natural processes and missing species, then step back.
+Why: key species (predators, grazers, beavers) shape whole ecosystems.
+Examples: Knepp estate, bison in Kent (2022), beavers in Europe; saiga recovery in Kazakhstan (IUCN 2023).
+Problems and answers: starving animals in the Netherlands, farmers' fears, land and cost; wildlife tourism, compensation, flood control, carbon storage, health.
+
+Q:
+TFNG | At Knepp, intensive farming stopped in 2001. | T
+TFNG | European bison were released in Kent in 2022. | T
+TFNG | Saiga numbers fell because of a disease. | F
+TFNG | The IUCN moved the saiga to "near threatened" in 2023. | T
+TFNG | The Oostvaardersplassen reserve now has wolves. | NG
+MC | What happened at the Oostvaardersplassen reserve after the winter of 2017–2018? | Wolves attacked the cattle. | *Thousands of animals starved. | Beavers flooded the reserve.
+MC | What is described as the deepest change rewilding asks for? | spending more money | *accepting uncertainty instead of controlling every detail | removing all farmers
+GAP | Beavers build dams that create ___ . | wetlands
+GAP | Saiga horns are used in ___ . | traditional medicine
+GAP | Many projects combine nature recovery with income from wildlife ___ . | tourism
+
+## 4 | Technology | Inside the filter bubble
+When two people search for the same word online or open the same social media app, they do not necessarily see the same results. Search engines, news feeds and video platforms use algorithms that personalise content according to each user's past behaviour: what they have clicked, liked, watched, shared and how long they have looked at it. The aim is to show people what they are most likely to engage with. But critics fear that this personalisation has an unintended side effect.
+
+In 2011, the internet activist Eli Pariser popularised the term "filter bubble" to describe a situation in which algorithms gradually surround users with information that confirms their existing views while hiding what challenges them. A related idea is the "echo chamber", in which people mainly hear opinions that repeat and amplify their own, because they follow like-minded people and avoid those who disagree. According to this theory, filter bubbles and echo chambers contribute to political polarisation, make people more vulnerable to misinformation and reduce the common ground needed for democratic debate.
+
+The concern is intuitively convincing. Platforms make money from advertising, so they have a strong incentive to maximise the time users spend on them. Content that provokes strong emotions, especially anger and outrage, tends to attract more engagement, and so algorithms may promote it. Humans also have a well-documented tendency known as confirmation bias: we pay more attention to information that supports what we already believe and are more likely to dismiss evidence against it.
+
+Yet the research evidence is more complicated than the popular story suggests. Several large studies have found that most people's online news diet is more varied than expected, and that social media users are often exposed to a wider range of sources than people who do not use social media at all. In 2023, a series of studies carried out in collaboration with Meta during the United States elections experimented with changing users' Facebook and Instagram feeds — for instance, by showing posts in chronological order rather than ranked by an algorithm. The changes altered what people saw and how much time they spent on the platforms, but had little measurable effect on their political attitudes over the three months studied. Some researchers argue that the most polarised people are not trapped in bubbles by algorithms but actively seek out partisan content themselves.
+
+This does not mean that algorithms are harmless. Even if their effect on the average user is modest, they may have a significant impact on smaller groups, for example by recommending increasingly extreme content to people who are already drawn to it. And the effects of a few months may not reveal what happens over years. Researchers also complain that they have limited access to platforms' data, which makes independent study difficult. In response, the European Union's Digital Services Act requires the largest platforms to assess systemic risks, give vetted researchers access to data and offer users at least one option for a feed that is not based on profiling.
+
+What can individuals do? Media literacy experts recommend deliberately following a range of reliable sources, including some that challenge your opinions; checking where information comes from before sharing it; noticing when content is designed to make you angry; and occasionally clearing your history or using chronological feeds. Perhaps the most important step is simply awareness. The feed on our screen is not a neutral window onto the world but a selection, made for us by systems whose priorities are not necessarily our own.
+
+VOCAB:
+necessarily = albatta, majburan
+algorithm = algoritm
+personalise = shaxsiylashtirmoq
+engage with = …bilan faol munosabatda bo‘lmoq
+unintended = ko‘zda tutilmagan
+activist = faol, aktivist
+popularise = ommalashtirmoq
+filter bubble = filtr pufagi
+echo chamber = aks-sado xonasi
+amplify = kuchaytirmoq
+like-minded = fikrdosh
+polarisation = qutblanish
+vulnerable = zaif, himoyasiz
+misinformation = noto‘g‘ri ma’lumot
+common ground = umumiy nuqta
+intuitively = sezgi bilan
+incentive = rag‘bat
+provoke = qo‘zg‘atmoq
+outrage = g‘azab
+engagement = faollik (foydalanuvchilar)
+confirmation bias = tasdiqlash tarafkashligi
+dismiss = rad etmoq
+exposed to = …ga duch kelgan
+collaboration = hamkorlik
+chronological = xronologik
+alter = o‘zgartirmoq
+attitude = munosabat, qarash
+partisan = bir tomonlama, partiyaviy
+modest = kamtarona, uncha katta bo‘lmagan
+extreme = ekstremal, haddan oshgan
+systemic = tizimli
+vetted = tekshirilgan
+profiling = profillash
+media literacy = media savodxonlik
+awareness = xabardorlik
+neutral = betaraf
+priority = ustuvorlik
+
+IDEAS:
+Theory: algorithms create filter bubbles and echo chambers that increase polarisation and misinformation (Eli Pariser, 2011).
+Why plausible: advertising income, outrage gets engagement, confirmation bias.
+Evidence: online news diets are often varied; 2023 studies with Meta found feed changes had little effect on political attitudes.
+Responses: concerns for small groups and long-term effects; the EU Digital Services Act; media literacy — varied sources, checking, awareness.
+
+Q:
+TFNG | Eli Pariser popularised the term "filter bubble" in 2011. | T
+TFNG | Content that provokes anger tends to attract more engagement. | T
+TFNG | The 2023 studies found that chronological feeds strongly changed users' political attitudes. | F
+TFNG | Most researchers have full access to platforms' data. | F
+TFNG | The Digital Services Act has reduced polarisation in Europe. | NG
+MC | What is confirmation bias? | trusting only official sources | *paying more attention to information that supports what we already believe | sharing information without reading it
+MC | What do some researchers say about the most polarised people? | Algorithms trap them in bubbles. | *They actively seek out partisan content themselves. | They do not use social media.
+GAP | Platforms have a strong ___ to maximise the time users spend on them. | incentive
+GAP | The Digital Services Act gives ___ researchers access to data. | vetted
+GAP | The feed is not a ___ window onto the world. | neutral
+
+## 5 | Work | The gig economy
+A delivery rider waits outside a restaurant, phone in hand, for the next order to appear. A freelance designer in another country finishes a logo for a client she has never met. A driver accepts a ride request and follows the app's directions across the city. All three are part of the gig economy: a labour market in which people work on short-term tasks, or "gigs", usually found through digital platforms, rather than in permanent jobs with a single employer.
+
+The gig economy has grown rapidly since the 2010s, driven by smartphones and companies such as Uber, Deliveroo and Upwork. In Uzbekistan, too, ride-hailing and food delivery apps have become a familiar part of city life, providing work for thousands of drivers and couriers. Estimates of the size of the gig workforce vary widely, partly because many people do platform work only occasionally, to supplement income from another job.
+
+For many workers, the main attraction is flexibility. They can decide when, where and how much to work, fitting work around studies, childcare or other commitments. Entry barriers are low: a person with a bicycle or a car and a smartphone can often start earning within days. For students, migrants and people who struggle to find conventional employment, gig work can be an important source of income. For consumers, platforms offer convenience and low prices, and for businesses, they provide access to a large pool of workers who can be hired only when needed.
+
+Critics, however, argue that this flexibility comes at a high price, and that the risks are shifted from companies to workers. Most platforms classify their workers as independent contractors or self-employed rather than employees. As a result, workers typically have no guaranteed minimum wage, no sick pay, no paid holidays and no pension contributions from the company. They often pay for their own vehicles, fuel, insurance and phone data. Earnings can be unpredictable, depending on demand, weather and the platform's pricing decisions, which may change without warning. Many workers also complain about "algorithmic management": being directed, rated and sometimes deactivated by an app, with little opportunity to speak to a human or appeal against decisions.
+
+These concerns have led to legal battles in many countries. In 2021, the UK Supreme Court ruled that Uber drivers should be classified as "workers", entitling them to the minimum wage and holiday pay, because the company controlled key aspects of their work, such as prices and the way drivers were rated. In 2024, the European Union adopted a directive on platform work, which creates a presumption that platform workers are employees when the platform controls their work, unless the company can prove otherwise, and requires greater transparency about how algorithms make decisions affecting workers.
+
+Platforms respond that most of their workers value their independence and would not want traditional employment contracts with fixed hours. They warn that stricter rules could raise prices, reduce the number of available gigs and make the services unviable. Some have experimented with alternatives, such as providing insurance or minimum earnings guarantees while keeping self-employed status.
+
+The challenge for policymakers is to combine the genuine benefits of flexibility with a basic level of security. Proposals include portable benefits, which follow a worker from one platform to another; collective representation through unions or worker associations; and clearer rules on algorithmic decisions. As more work becomes organised through apps, the question of what we owe to people who work "on demand" will only become more important.
+
+VOCAB:
+gig economy = gig iqtisodiyoti (vaqtinchalik ishlar)
+delivery rider = yetkazib beruvchi kuryer
+freelance = frilans
+client = mijoz
+rapidly = tez sur’atda
+ride-hailing = taksi chaqirish xizmati
+courier = kuryer
+workforce = ishchi kuchi
+supplement = to‘ldirmoq
+commitment = majburiyat
+entry barrier = kirish to‘sig‘i
+conventional = an’anaviy, odatiy
+convenience = qulaylik
+pool = zaxira, guruh
+classify = tasniflamoq
+contractor = pudratchi
+self-employed = o‘zini o‘zi band qilgan
+pension = pensiya
+contribution = badal, hissa
+unpredictable = oldindan aytib bo‘lmaydigan
+deactivate = o‘chirib qo‘ymoq
+appeal = shikoyat qilmoq
+Supreme Court = Oliy sud
+entitle = huquq bermoq
+aspect = jihat
+directive = direktiva, ko‘rsatma
+presumption = taxmin, prezumpsiya
+unviable = yashovchan emas
+policymaker = siyosatni belgilovchi
+portable = ko‘chma, olib yuriladigan
+collective = jamoaviy
+representation = vakillik
+on demand = talabga ko‘ra
+
+IDEAS:
+What: short-term tasks found through apps — delivery, ride-hailing, freelance work.
+Benefits: flexibility, low entry barriers, income for students and migrants, convenience for consumers.
+Problems: no minimum wage, sick pay or pension; unpredictable earnings; algorithmic management.
+Responses: UK Supreme Court on Uber (2021), EU platform work directive (2024); portable benefits, unions, transparent algorithms.
+
+Q:
+TFNG | Estimates of the size of the gig workforce vary widely. | T
+TFNG | Most platforms classify their workers as employees. | F
+TFNG | Gig workers often pay for their own fuel and insurance. | T
+TFNG | The UK Supreme Court ruled in 2021 that Uber drivers should be classified as workers. | T
+TFNG | Most gig workers in Uzbekistan work more than forty hours a week. | NG
+MC | What is "algorithmic management"? | managers using computers | *being directed, rated and deactivated by an app | workers creating their own apps
+MC | What does the 2024 EU directive create? | a ban on gig work | *a presumption that platform workers are employees when the platform controls their work | a minimum price for deliveries
+GAP | For many workers, the main attraction of gig work is ___ . | flexibility
+GAP | Critics argue that risks are shifted from companies to ___ . | workers
+GAP | Portable ___ follow a worker from one platform to another. | benefits
+
+## 6 | Crime | Can we trust what witnesses remember?
+For centuries, courts have treated eyewitness testimony as one of the most powerful forms of evidence. When a witness points at the accused and says, "That is the man I saw," juries are often deeply persuaded. Yet decades of psychological research have shown that human memory is far less reliable than most people assume, and that confident witnesses can be completely wrong.
+
+The problem begins with how memory works. We tend to imagine it as a video camera that records events and plays them back accurately. In reality, memory is reconstructive: each time we remember an event, we rebuild it from fragments, filling gaps with expectations, general knowledge and information acquired later. This process usually serves us well in daily life, but it makes memories vulnerable to distortion.
+
+One of the most famous demonstrations came from the American psychologist Elizabeth Loftus. In a 1974 study with John Palmer, participants watched films of car accidents and were then asked how fast the cars were going when they "smashed into", "collided with", "bumped into", "hit" or "contacted" each other. Those who heard the word "smashed" gave higher estimates of speed. A week later, they were also more likely to report having seen broken glass, even though there was none in the film. A single word in a question had changed what they remembered. Later studies showed that it is even possible to implant memories of entire events that never happened, such as being lost in a shopping centre as a child.
+
+Real crimes create additional difficulties. Witnesses are often frightened, and stress can impair the ability to encode details. When a weapon is present, attention tends to focus on it rather than on the criminal's face, a phenomenon known as "weapon focus". People are also generally worse at recognising faces of people from ethnic groups other than their own. And memory can be contaminated after the event, for example through conversations with other witnesses, media reports or suggestive questions from investigators.
+
+The consequences can be tragic. In the United States, the Innocence Project, an organisation that uses DNA testing to challenge convictions, has found that mistaken eyewitness identification played a role in roughly seven out of ten cases in which people were later proved innocent by DNA evidence. Some of these people spent decades in prison for crimes they did not commit.
+
+Research has also led to practical reforms. Psychologists recommend that identity parades, or line-ups, should be conducted "double-blind", meaning that the officer running the procedure does not know which person is the suspect and therefore cannot unintentionally influence the witness. Witnesses should be told that the culprit may not be present, and their level of confidence should be recorded immediately, before any feedback, because confidence tends to grow over time and an initial hesitant identification can become a certain one by the time of the trial. Police interviewers are increasingly trained in the "cognitive interview", a technique that encourages witnesses to recall the context and report every detail freely, using open rather than leading questions.
+
+None of this means that eyewitnesses are useless; many identifications are accurate, and witness accounts often provide vital leads. But the research shows that memory should be treated like physical evidence: something that can be contaminated, and that must be collected and preserved with great care. As Loftus has argued, the fact that someone remembers something vividly and confidently does not prove that it happened.
+
+VOCAB:
+eyewitness = guvoh (o‘z ko‘zi bilan ko‘rgan)
+testimony = guvohlik
+jury = hakamlar hay’ati
+persuade = ishontirmoq
+reconstructive = qayta tiklovchi
+distortion = buzilish
+demonstration = isbot, namoyish
+smash into = urilib ketmoq
+collide = to‘qnashmoq
+estimate = taxmin
+implant = singdirmoq
+impair = susaytirmoq
+encode = (xotiraga) yozib olmoq
+weapon focus = qurolga e’tibor qaratish
+ethnic = etnik
+contaminate = ifloslantirmoq, buzmoq
+suggestive = yo‘naltiruvchi
+investigator = tergovchi
+tragic = fojiali
+conviction = ayblov hukmi
+identification = tanib olish
+identity parade = tanib olish uchun qator
+line-up = tanib olish qatori
+suspect = gumondor
+unintentionally = bilmagan holda
+culprit = aybdor
+hesitant = ikkilanuvchi
+recall = eslamoq
+leading question = yo‘naltiruvchi savol
+vital = hayotiy muhim
+lead = iz, ko‘rsatma
+preserve = saqlab qolmoq
+vividly = yorqin
+
+IDEAS:
+Problem: memory is reconstructive, not a video recording; confident witnesses can be wrong.
+Evidence: Loftus and Palmer (1974) — "smashed" changed speed estimates and created false memories of broken glass; implanted memories.
+Real crimes: stress, weapon focus, other-ethnicity faces, contamination; mistaken identification in about 7 of 10 DNA exonerations.
+Reforms: double-blind line-ups, warning the culprit may be absent, recording confidence immediately, the cognitive interview.
+
+Q:
+TFNG | Memory works like a video camera. | F
+TFNG | Participants who heard "smashed" gave higher estimates of speed. | T
+TFNG | There was broken glass in the film shown by Loftus and Palmer. | F
+TFNG | Stress can impair the ability to encode details. | T
+TFNG | Most countries now use the cognitive interview. | NG
+MC | Why should line-ups be conducted "double-blind"? | so the witness cannot see the suspect | *so the officer cannot unintentionally influence the witness | to make the procedure faster
+MC | Why should a witness's confidence be recorded immediately? | Witnesses forget their names. | *Confidence tends to grow over time. | Courts do not accept later statements.
+GAP | When a weapon is present, attention focuses on it, which is called ___ . | weapon focus
+GAP | Witnesses should be told that the ___ may not be present. | culprit
+GAP | Memory should be treated like physical ___ . | evidence
+
+## 7 | Health | Taxing sugar
+Sugar has become one of the main targets of public health campaigns. The World Health Organization recommends that adults and children should get less than ten percent of their daily energy from "free sugars" — sugars added to food and drinks, plus those naturally present in honey, syrups and fruit juices — and suggests that reducing this to below five percent would bring further benefits. Yet in many countries, people consume far more, and a large share comes from sugary drinks such as fizzy drinks, energy drinks and sweetened juices.
+
+Sugary drinks are a particular concern because they provide a lot of calories without making people feel full, and they are strongly associated with weight gain, type 2 diabetes and tooth decay. Tooth decay remains one of the most common reasons for children to be admitted to hospital in some countries. As obesity rates have risen around the world, more and more governments have turned to an economic tool: taxing sugary drinks.
+
+Mexico, which has one of the highest rates of soft drink consumption in the world, introduced a tax of one peso per litre on sugar-sweetened beverages in 2014, roughly a ten percent price increase. Studies found that purchases of taxed drinks fell in the following years, with the largest reductions among low-income households, while purchases of bottled water increased. The United Kingdom took a different approach. Its Soft Drinks Industry Levy, which came into force in 2018, taxed manufacturers rather than consumers, with a higher rate for drinks containing more sugar. The aim was to encourage companies to change their recipes — and many did so even before the tax began. The average sugar content of soft drinks covered by the levy fell sharply, and the total amount of sugar sold in these drinks dropped substantially, while sales of the drinks themselves remained broadly stable.
+
+Supporters argue that such taxes are justified because the health costs of excessive sugar consumption are borne by society as a whole, through healthcare spending and lost productivity. They also point out that tobacco taxes have been one of the most effective tools for reducing smoking. The money raised can be used for health programmes; in the UK, revenue from the levy was initially promised to school sports and healthy breakfast clubs.
+
+Critics raise several objections. They argue that sugar taxes are regressive: poorer households spend a larger proportion of their income on food and drink, so they pay a larger share of their income in tax. Supporters reply that poorer households also suffer more from diet-related illness and are more likely to change their behaviour in response to price, so they may gain most in health terms. Other critics see the taxes as paternalistic — an example of the "nanny state" interfering in personal choices. Some economists also question whether people simply switch to other sugary or high-calorie products that are not taxed, such as sweets or cakes, reducing the overall effect.
+
+It is still too early to measure the long-term impact of sugar taxes on obesity and diabetes, which develop over many years and have many causes. Most experts therefore see them not as a complete solution but as one part of a wider strategy that may include clearer food labelling, restrictions on advertising unhealthy food to children, healthier school meals and access to clean drinking water. In Uzbekistan, where traditional drinks such as green tea are usually drunk without sugar, but sweetened soft drinks are increasingly popular among young people, such debates may become more relevant in the coming years.
+
+VOCAB:
+target = nishon, maqsad
+free sugars = erkin shakarlar
+syrup = sharbat (sirop)
+consume = iste’mol qilmoq
+fizzy drink = gazli ichimlik
+sweetened = shirinlashtirilgan
+weight gain = vazn ortishi
+tooth decay = tish chirishi
+admit = (kasalxonaga) yotqizmoq
+soft drink = alkogolsiz ichimlik
+beverage = ichimlik
+purchase = xarid
+household = xonadon
+levy = yig‘im, soliq
+come into force (came into force) = kuchga kirmoq
+manufacturer = ishlab chiqaruvchi
+recipe = retsept
+substantially = sezilarli darajada
+broadly = umuman olganda
+justified = asosli
+excessive = haddan tashqari
+bear (borne) = ko‘tarmoq (xarajatni)
+productivity = unumdorlik
+revenue = daromad (davlat)
+regressive = regressiv (kambag‘alga og‘irroq)
+paternalistic = homiylik qiluvchi
+nanny state = "enaga davlat"
+labelling = yorliqlash
+restriction = cheklov
+relevant = dolzarb, tegishli
+
+IDEAS:
+Problem: too much free sugar, especially from drinks — weight gain, diabetes, tooth decay; WHO advises under 10%, ideally 5%.
+Examples: Mexico's tax (2014) cut purchases; the UK levy (2018) made companies cut sugar in recipes.
+For: society pays the health costs; tobacco taxes worked; revenue for health programmes.
+Against: regressive, paternalistic, people switch to other sweets; a sugar tax is one part of a wider strategy.
+
+Q:
+TFNG | The WHO suggests that reducing free sugars to below five percent would bring further benefits. | T
+TFNG | Mexico's tax was about a ten percent price increase. | T
+TFNG | The UK levy taxed consumers rather than manufacturers. | F
+TFNG | Sales of soft drinks in the UK fell sharply after 2018. | F
+TFNG | Uzbekistan plans to introduce a sugar tax. | NG
+MC | Why do critics call sugar taxes "regressive"? | They reduce company profits. | *Poorer households pay a larger share of their income in tax. | They are old-fashioned.
+MC | How do most experts see sugar taxes? | as a complete solution | *as one part of a wider strategy | as a failure
+GAP | In Mexico, purchases of ___ increased after the tax. | bottled water
+GAP | The UK levy aimed to encourage companies to change their ___ . | recipes
+GAP | Some critics call sugar taxes an example of the ___ . | nanny state
+
+## 8 | Education | The trouble with tests
+In many education systems, a single exam can shape a young person's future. Each summer in Uzbekistan, hundreds of thousands of school leavers sit national entrance tests that decide whether they will win a place at university and whether it will be state-funded. In South Korea, the College Scholastic Ability Test is so important that planes are grounded during the listening section so as not to disturb candidates. Standardised tests — exams in which all students answer the same questions under the same conditions and are scored in the same way — are a central feature of modern education. Yet they remain deeply controversial.
+
+Supporters of standardised testing make a strong case. Because everyone takes the same test, results can be compared fairly across schools and regions, regardless of who the teacher is. Tests can reveal gaps in achievement between groups of students and hold schools accountable for results. Perhaps most importantly, a transparent, objective test can reduce corruption and favouritism: places are awarded on the basis of a score rather than on personal connections or the ability to pay. Many educational reforms, including the computer-based testing used in several countries, have been introduced precisely to make admissions more fair.
+
+Critics, however, point to serious side effects, particularly when tests carry high stakes for students, teachers or schools. One is "teaching to the test": when results matter a great deal, teachers may concentrate on the content and question types that appear in exams, neglecting subjects, skills and activities that are not tested, such as art, music, creative writing, discussion and practical projects. Students may learn to recognise patterns of questions rather than understand ideas deeply. This illustrates what is known as Campbell's law, named after the social scientist Donald Campbell: the more a quantitative indicator is used to make important social decisions, the more it will be subject to pressures that distort and corrupt the very processes it is intended to monitor.
+
+High-stakes exams can also create intense stress. Students may spend years in private tutoring, often at great cost to their families, which gives an advantage to wealthier students and partly undermines the fairness that tests are supposed to provide. In some countries, concerns about student well-being have become a major public issue.
+
+Moreover, tests inevitably measure only part of what matters. A multiple-choice exam can assess knowledge and some reasoning skills efficiently, but it struggles to capture creativity, collaboration, perseverance or the ability to carry out an extended project. A single test on a single day can also be affected by illness, anxiety or luck.
+
+Interestingly, some of the world's most admired school systems rely relatively little on standardised testing. In Finland, there are no national standardised exams until the matriculation examination at the end of upper secondary school; teachers, who are highly trained and respected, assess students using their own classroom-based methods. However, Finland's model is closely connected to its particular culture of trust in teachers, and it may not be easy to copy elsewhere.
+
+Many experts now argue that the question is not whether to test but how. Suggestions include combining exam results with coursework and teacher assessment; designing tests that require explanation and problem-solving rather than memorisation; reducing the stakes for individual teachers and schools; and using frequent low-stakes quizzes for learning rather than only for selection. Tests, they argue, should be servants of education, not its masters.
+
+VOCAB:
+school leaver = maktab bitiruvchisi
+standardised test = standartlashtirilgan test
+ground = (samolyotni) uchishdan to‘xtatmoq
+disturb = bezovta qilmoq
+controversial = munozarali
+regardless of = …dan qat’i nazar
+achievement = o‘zlashtirish, yutuq
+accountable = javobgar
+favouritism = tanish-bilishchilik
+admissions = qabul (o‘qishga)
+high stakes = yuqori ahamiyat (natijasi og‘ir)
+teaching to the test = testga moslab o‘qitish
+neglect = e’tiborsiz qoldirmoq
+illustrate = ko‘rsatib bermoq
+quantitative = miqdoriy
+indicator = ko‘rsatkich
+distort = buzmoq
+tutoring = repetitorlik
+undermine = putur yetkazmoq
+inevitably = muqarrar ravishda
+reasoning = mulohaza yuritish
+capture = qamrab olmoq
+perseverance = qat’iyat
+extended = kengaytirilgan
+admired = qadrlanadigan
+matriculation examination = yakuniy davlat imtihoni
+upper secondary school = yuqori o‘rta maktab
+coursework = kurs ishi
+memorisation = yod olish
+quiz (quizzes) = qisqa test
+selection = tanlov, saralash
+
+IDEAS:
+For tests: fair comparison, reveal achievement gaps, accountability, less corruption and favouritism.
+Against: teaching to the test, narrow learning (Campbell's law), stress, expensive tutoring, measure only part of what matters.
+Example: Finland — almost no standardised tests until the matriculation exam; trust in teachers.
+Better: combine exams with coursework, test understanding, lower the stakes, use quizzes for learning.
+
+Q:
+TFNG | In South Korea, planes are grounded during the listening section of the College Scholastic Ability Test. | T
+TFNG | Supporters say objective tests can reduce favouritism. | T
+TFNG | Campbell's law says that indicators become more reliable when used for important decisions. | F
+TFNG | Finland has national standardised exams every year from primary school. | F
+TFNG | Private tutoring is banned in South Korea. | NG
+MC | What is "teaching to the test"? | teaching students how to cheat | *concentrating on what appears in exams and neglecting other things | testing teachers every year
+MC | What do many experts now argue? | Tests should be abolished. | *The question is not whether to test but how. | Only teachers should assess students.
+GAP | High-stakes exams can give an advantage to ___ students who pay for tutoring. | wealthier
+GAP | A multiple-choice exam struggles to capture creativity, collaboration and ___ . | perseverance
+GAP | Tests should be servants of education, not its ___ . | masters
+
+## 9 | Environment | Empty nets: the problem of overfishing
+For thousands of years, the ocean seemed inexhaustible. Fish were so plentiful in some places that early explorers described cod so thick off the coast of Newfoundland that they could be caught simply by lowering baskets into the water. Yet in 1992, the Canadian government was forced to close the northern cod fishery completely. After decades of industrial fishing, the population had collapsed to a tiny fraction of its former size. Around thirty thousand people lost their jobs almost overnight, and more than thirty years later, the cod have still not fully recovered.
+
+The story of the Grand Banks cod illustrates a global problem. According to the Food and Agriculture Organization of the United Nations, the proportion of the world's assessed fish stocks that are overfished — caught faster than they can reproduce — has risen from about ten percent in the 1970s to more than a third today. Most of the remaining stocks are fished at the maximum sustainable level, leaving little room for growth. Meanwhile, more than three billion people rely on fish and other aquatic foods for a significant share of their animal protein, and tens of millions of people depend on fishing for their livelihoods.
+
+Several factors drive overfishing. Modern fleets use powerful technology, including sonar to locate shoals, enormous nets and vessels that can freeze and process catches at sea, allowing them to fish far from home for months. Governments in many countries pay billions of dollars in subsidies, for example for fuel, which keep fleets operating even when they would otherwise be unprofitable. Illegal, unreported and unregulated fishing accounts for a substantial share of the global catch and undermines efforts to manage stocks. And because the high seas belong to no single country, there is a classic "tragedy of the commons": each fleet has an incentive to catch as much as possible before others do.
+
+Overfishing also harms entire marine ecosystems. Many fishing methods catch large numbers of unwanted animals, known as bycatch, including dolphins, turtles, seabirds and young fish, which are often thrown back dead. Bottom trawling, in which heavy nets are dragged across the seabed, can destroy coral, sponges and other habitats that take decades or centuries to grow. Removing large predatory fish can change food webs in unpredictable ways.
+
+The situation is not hopeless. Where fisheries are well managed, stocks have often recovered. Effective management typically involves setting scientific catch limits, monitoring catches, restricting fishing in breeding areas and seasons, and giving fishers secure rights so that they have a long-term interest in conservation. Marine protected areas, where fishing is limited or banned, can allow populations to recover and spill over into surrounding waters. In 2022, nearly two hundred countries agreed, under the Kunming–Montreal Global Biodiversity Framework, to protect thirty percent of the world's land and oceans by 2030. In the same year, members of the World Trade Organization agreed to ban some of the most harmful fishing subsidies, although the deal still needed to be ratified.
+
+Consumers can play a role too: choosing fish from well-managed sources, often identified by certification labels such as that of the Marine Stewardship Council; eating a wider range of species rather than only the most popular; and avoiding species known to be overfished. Aquaculture, or fish farming, now supplies about half of the fish eaten worldwide and could reduce pressure on wild stocks, but it brings its own problems, including pollution, disease and the use of wild fish as feed.
+
+The fate of the northern cod is a warning. The ocean is vast, but it is not limitless, and once a fishery collapses, recovery can take generations.
+
+VOCAB:
+overfishing = haddan tashqari baliq ovlash
+inexhaustible = tuganmas
+plentiful = mo‘l-ko‘l
+cod = treska (baliq)
+fishery = baliqchilik xo‘jaligi
+fraction = ulush, kichik qism
+overnight = bir kechada
+stock = zaxira (baliq populyatsiyasi)
+reproduce = ko‘paymoq
+sustainable = barqaror
+aquatic = suvda yashovchi
+livelihood = tirikchilik
+fleet = flot (kemalar)
+sonar = sonar
+shoal = baliq galasi
+vessel = kema
+subsidy = subsidiya
+unprofitable = foydasiz
+unregulated = tartibga solinmagan
+high seas = ochiq dengiz
+tragedy of the commons = umumiy mulk fojiasi
+marine = dengizga oid
+bycatch = tasodifiy ov
+bottom trawling = tubdan trol bilan ovlash
+coral = marjon (korall)
+habitat = yashash joyi
+food web = oziq-ovqat zanjiri tarmog‘i
+breeding = ko‘payish
+spill over = toshib o‘tmoq
+framework = asos, tizim
+ratify = ratifikatsiya qilmoq
+certification = sertifikatlash
+aquaculture = akvakultura (baliq yetishtirish)
+fate = taqdir
+limitless = cheksiz
+
+IDEAS:
+Warning: the Grand Banks cod collapse (1992) — about 30,000 jobs lost, still not recovered.
+Scale: more than a third of assessed stocks are overfished; over 3 billion people rely on aquatic food.
+Causes: powerful fleets, subsidies, illegal fishing, the tragedy of the commons; bycatch and bottom trawling harm ecosystems.
+Solutions: scientific catch limits, marine protected areas (30% by 2030), WTO subsidy deal, certified fish, careful aquaculture.
+
+Q:
+TFNG | Canada closed the northern cod fishery in 1992. | T
+TFNG | The northern cod have fully recovered. | F
+TFNG | About ten percent of assessed stocks were overfished in the 1970s. | T
+TFNG | Aquaculture supplies about half of the fish eaten worldwide. | T
+TFNG | Most bycatch animals survive after being thrown back. | NG
+MC | What is the "tragedy of the commons" in fishing? | Fish are too expensive. | *Each fleet has an incentive to catch as much as possible before others do. | Fishers share their catch.
+MC | What did members of the World Trade Organization agree in 2022? | to ban all fishing | *to ban some of the most harmful fishing subsidies | to protect thirty percent of the oceans
+GAP | Heavy nets dragged across the seabed are called bottom ___ . | trawling
+GAP | Marine protected areas allow populations to recover and spill over into ___ waters. | surrounding
+GAP | Once a fishery collapses, recovery can take ___ . | generations
+
+## 10 | Technology | The face as a password
+Not long ago, facial recognition seemed like science fiction. Today, millions of people unlock their phones with a glance, pass through airport gates without showing a boarding pass and tag friends automatically in photos. Behind these conveniences lies a powerful technology: software that maps the geometry of a face — the distance between the eyes, the shape of the jaw, the contours of the cheekbones — and compares it with stored images to verify or identify a person.
+
+It is important to distinguish between two uses. Verification is one-to-one: the system checks whether you are who you claim to be, as when a phone compares your face with the one you registered. Identification is one-to-many: the system compares a face with a large database to find out who someone is, as when police search for a suspect in a crowd. The second use raises far more serious concerns.
+
+Supporters argue that facial recognition can make society safer and more efficient. Police forces have used it to identify suspects, find missing children and detect people using false identities. Airports and border controls can process passengers faster. Banks can use it to prevent fraud. In some cases, it has helped to solve serious crimes that might otherwise have remained unsolved.
+
+Critics, however, raise three main objections. The first is accuracy and bias. In 2018, a widely cited study called Gender Shades tested commercial facial analysis systems and found that they misclassified the gender of darker-skinned women far more often than that of lighter-skinned men — error rates of up to about one in three compared with less than one in a hundred. Developers have since improved their systems, and the best algorithms are now extremely accurate in ideal conditions. But performance can still drop with poor lighting, low-quality images or unusual angles, and even a small error rate can produce many false matches when millions of faces are scanned. Several people in the United States are known to have been wrongly arrested after facial recognition matches, in cases where officers relied on the technology without sufficient further investigation.
+
+The second objection concerns privacy. Unlike a password, a face cannot be changed if it is stolen, and unlike fingerprints, it can be captured from a distance without a person's knowledge or consent. Some companies have collected billions of images from social media to build searchable databases, prompting legal action and fines in several countries. The third objection is about power. Critics warn that widespread real-time surveillance could allow governments to track people's movements, identify protesters and discourage free expression, changing the relationship between citizens and the state.
+
+Societies have responded in different ways. Several American cities, beginning with San Francisco in 2019, banned their own agencies from using facial recognition. The European Union's Artificial Intelligence Act, adopted in 2024, prohibits the use of real-time remote biometric identification in publicly accessible spaces for law enforcement, with narrow exceptions such as searching for victims of kidnapping or preventing an imminent terrorist attack, and classifies many other uses as high-risk, subject to strict requirements. Other countries have embraced the technology much more widely, deploying it in public transport, schools and city streets.
+
+The debate is unlikely to disappear, because both sides are defending real values: safety and convenience on one side, privacy and freedom on the other. Many experts argue that the key questions are not technical but political. Who is allowed to use the technology, for what purposes, with what oversight, and how can people challenge mistakes? Answering these questions democratically, before the technology becomes too widespread to control, may be one of the important challenges of the coming decade.
+
+VOCAB:
+facial recognition = yuzni tanib olish
+glance = bir qarash
+boarding pass = bortga chiqish taloni
+tag = belgilamoq
+geometry = geometriya
+jaw = jag‘
+contour = kontur, chiziq
+cheekbone = yonoq suyagi
+verify = tasdiqlamoq
+verification = tasdiqlash
+border control = chegara nazorati
+bias = tarafkashlik
+commercial = tijoriy
+misclassify = noto‘g‘ri tasniflamoq
+angle = burchak
+false match = noto‘g‘ri moslik
+sufficient = yetarli
+fingerprint = barmoq izi
+prompt = sabab bo‘lmoq
+real-time = real vaqtda
+surveillance = kuzatuv
+protester = namoyishchi
+expression = ifoda (so‘z erkinligi)
+prohibit = taqiqlamoq
+biometric = biometrik
+kidnapping = odam o‘g‘irlash
+imminent = yaqinlashib kelayotgan
+embrace = qabul qilmoq
+deploy = joriy etmoq
+oversight = nazorat
+democratically = demokratik yo‘l bilan
+
+IDEAS:
+How: software maps facial geometry; verification (one-to-one) versus identification (one-to-many).
+Benefits: identifying suspects and missing children, faster borders, fraud prevention.
+Concerns: bias and errors (Gender Shades, 2018; wrongful arrests), privacy (a face cannot be changed), surveillance power.
+Responses: city bans (San Francisco, 2019), the EU AI Act (2024); key questions are political — who, why, oversight, appeals.
+
+Q:
+TFNG | Verification compares a face with a large database to find out who someone is. | F
+TFNG | The Gender Shades study was published in 2018. | T
+TFNG | The best algorithms are now extremely accurate in ideal conditions. | T
+TFNG | San Francisco was the first American city to ban its agencies from using facial recognition. | T
+TFNG | Most people in Europe support facial recognition by police. | NG
+MC | Why is a stolen face more serious than a stolen password? | Faces are more expensive. | *A face cannot be changed. | Faces are easier to remember.
+MC | According to many experts, what kind of questions are the key questions? | technical | *political | financial
+GAP | Some companies collected billions of images from ___ to build databases. | social media
+GAP | The EU AI Act allows exceptions such as preventing an ___ terrorist attack. | imminent
+GAP | Societies need to decide who uses the technology and with what ___ . | oversight
+
+## 11 | Work | Burnout: more than just tiredness
+Everyone feels tired after a demanding week. Burnout is something different. It is a state of physical, emotional and mental exhaustion caused by long-term stress at work, in which a person feels drained, detached from their job and unable to perform as before. The term was popularised in the 1970s by the American psychologist Herbert Freudenberger, who observed it among volunteers at a free health clinic, many of whom were idealistic people who had begun their work with great enthusiasm. Since then, burnout has become one of the most discussed problems of modern working life.
+
+In 2019, the World Health Organization included burnout in its International Classification of Diseases, but it was careful to describe it as an "occupational phenomenon", not a medical condition. According to the WHO, burnout results from chronic workplace stress that has not been successfully managed, and it has three dimensions: feelings of energy depletion or exhaustion; increased mental distance from one's job, or feelings of negativity or cynicism about it; and reduced professional efficacy. These dimensions reflect decades of research by the psychologist Christina Maslach, whose questionnaire remains the most widely used tool for measuring burnout.
+
+Burnout is particularly common in professions involving intense contact with other people and high emotional demands, such as healthcare, teaching and social work. During the COVID-19 pandemic, surveys reported alarming levels of burnout among doctors and nurses. But it can occur in any job. Researchers have identified several key causes: an excessive workload; lack of control over how work is done; insufficient reward, whether financial or in the form of recognition; a breakdown of community, such as conflict with colleagues; perceived unfairness; and a mismatch between a person's values and those of the organisation.
+
+This list contains an important message. Burnout is often treated as an individual problem — a sign that someone is not resilient enough or needs to manage their time better — and the solutions offered are individual too: yoga classes, mindfulness apps, wellness days. Such measures can help, but many researchers argue that they address the symptoms rather than the causes. If the workload is unrealistic, the deadlines impossible or the culture toxic, teaching employees to breathe deeply will not solve the problem. Maslach has compared this approach to putting canaries back into a coal mine without fixing the poisonous air.
+
+The costs are significant. Burnout is associated with depression, anxiety, sleep problems and physical illnesses such as heart disease. For organisations, it leads to absenteeism, high staff turnover, mistakes and lower quality of service. In healthcare, burnout among staff has been linked to more medical errors and lower patient satisfaction.
+
+What does prevention look like? At the organisational level, it involves realistic workloads and staffing, giving employees more autonomy over their work, recognising effort fairly, training managers to notice warning signs, and creating a culture in which people can talk about stress without fear of being seen as weak. Clear boundaries between work and private life, including limits on emails outside working hours, also help. At the individual level, protecting sleep, taking real breaks, maintaining relationships outside work and seeking help early remain important.
+
+Perhaps the most useful shift is in how we think about burnout. It is not a personal failure or a badge of honour that proves how hard we work. It is a signal that the relationship between people and their work has become unsustainable — and that something in that relationship needs to change.
+
+VOCAB:
+burnout = kuyish (ruhiy charchash)
+drained = holdan toygan
+detached = befarq, uzoqlashgan
+clinic = klinika
+idealistic = idealist
+enthusiasm = ishtiyoq
+classification = tasnif
+occupational = kasbga oid
+dimension = o‘lchov, jihat
+depletion = tugashi, kamayishi
+cynicism = kinizm, ishonchsizlik
+efficacy = samaradorlik
+questionnaire = so‘rovnoma
+alarming = xavotirli
+workload = ish hajmi
+insufficient = yetarli emas
+recognition = e’tirof
+perceive = his qilmoq, idrok etmoq
+mismatch = nomuvofiqlik
+mindfulness = ongli xotirjamlik (mindfulness)
+wellness = salomatlik, farovonlik
+toxic = zaharli
+canary = kanareyka
+absenteeism = ishga kelmaslik
+turnover = kadrlar almashinuvi
+staffing = xodimlar bilan ta’minlash
+autonomy = mustaqillik
+boundary = chegara
+badge of honour = faxr belgisi
+unsustainable = barqaror emas
+
+IDEAS:
+What: exhaustion, cynicism and reduced efficacy from unmanaged chronic work stress (WHO, 2019: an occupational phenomenon).
+Causes: excessive workload, lack of control, little reward or recognition, conflict, unfairness, clashing values.
+Problem with individual solutions: yoga and apps treat symptoms, not causes ("canaries in a coal mine").
+Prevention: realistic workloads, autonomy, recognition, trained managers, boundaries; personal sleep, breaks and early help.
+
+Q:
+TFNG | Herbert Freudenberger observed burnout among volunteers at a free health clinic. | T
+TFNG | The WHO describes burnout as a medical condition. | F
+TFNG | Christina Maslach's questionnaire is the most widely used tool for measuring burnout. | T
+TFNG | Burnout only occurs in healthcare and teaching. | F
+TFNG | Most companies now limit emails outside working hours. | NG
+MC | Why do many researchers criticise individual solutions such as yoga classes? | They are too expensive. | *They address the symptoms rather than the causes. | Employees do not like them.
+MC | What does Maslach's canary comparison mean? | Workers should leave dangerous jobs. | *Helping individuals is useless if the workplace itself stays harmful. | Animals suffer from stress too.
+GAP | The WHO calls burnout an occupational ___ . | phenomenon
+GAP | Burnout leads to absenteeism and high staff ___ . | turnover
+GAP | Burnout is not a personal failure or a badge of ___ . | honour
+
+## 12 | Crime | Prisons that rehabilitate
+On an island in the Oslo fjord, prisoners live in wooden houses, work on a farm, cook their own meals and ride bicycles. On the mainland, Halden prison, which opened in 2010, has no bars on its windows, and its cells resemble small student rooms, with a private bathroom, a desk and a fridge. Guards eat and play sport with prisoners. To many visitors, Norway's prisons look more like holiday camps than places of punishment. Yet Norway is often cited as having one of the lowest reoffending rates in the world.
+
+Norway's approach is based on the principle of "normality": life inside prison should resemble life outside as closely as possible, because almost all prisoners will one day return to society. The punishment is the loss of liberty itself; prison conditions should not add further suffering. Prisoners have access to education, vocational training, work and healthcare, and preparation for release begins from the first day of the sentence. Prison officers undergo two to three years of training, which includes law, ethics, psychology and criminology, and they are expected to act as mentors and role models rather than simply guards. The maximum ordinary sentence is twenty-one years, although longer detention can be imposed on people considered a continuing danger to society.
+
+The results appear impressive. Studies have found that only around one in five prisoners released in Norway is convicted of a new crime and returned to prison within two years. By comparison, in many other countries, a large proportion of released prisoners reoffend; in the United States, a government study that followed prisoners released in 2005 found that around two-thirds were arrested again within three years. However, such international comparisons must be made carefully, because countries measure reoffending in different ways, and differences in society, such as Norway's strong welfare state, low inequality and relatively small prison population, also play a role.
+
+The Norwegian model was not always like this. In the 1990s, its prisons were more traditional and reoffending rates were much higher. Reforms in the late 1990s and 2000s shifted the focus from security and punishment towards rehabilitation, alongside wider investment in social services that help former prisoners find housing and work.
+
+Critics raise a number of objections. Some argue that comfortable prisons are unfair to victims and fail to express society's condemnation of serious crimes. Others worry that they may not deter potential criminals. The Norwegian approach is also expensive: the cost of keeping one person in prison for a year is among the highest in Europe. Supporters reply that the real comparison is with the costs of reoffending — new victims, police investigations, trials and further imprisonment — and that a former prisoner who finds a job pays taxes instead of costing the state money. They also point out that research on deterrence suggests that the certainty of being caught matters far more than the harshness of punishment.
+
+Other countries have borrowed elements of the model. Some prisons in the United States, Germany and elsewhere have introduced education programmes, more humane conditions and better training for staff, and several have reported promising results. Many experts agree that, regardless of a country's resources, certain principles can be applied widely: helping prisoners maintain contact with their families, offering education and skills, treating addiction and mental illness, and supporting people after release.
+
+At its heart, the debate is about the purpose of prison. Is it mainly to punish, to protect the public, or to change people? Norway's experience suggests that, for the great majority of prisoners, the best way to protect the public in the long term may be to prepare them to live as good neighbours.
+
+VOCAB:
+fjord = fyord
+mainland = materik
+bars = panjara
+cell = kamera (qamoqxonada)
+resemble = o‘xshamoq
+guard = qo‘riqchi
+liberty = erkinlik
+vocational training = kasbiy ta’lim
+release = ozod qilish
+undergo = o‘tmoq (tayyorgarlikdan)
+ethics = etika
+criminology = kriminologiya
+mentor = ustoz
+role model = namuna
+detention = hibsda saqlash
+impose = tayinlamoq
+convict = aybdor deb topmoq
+welfare state = farovonlik davlati
+rehabilitation = reabilitatsiya
+condemnation = qoralash
+deter = qaytarmoq, cho‘chitmoq
+potential = ehtimoliy
+imprisonment = qamoq jazosi
+deterrence = qo‘rqitish orqali oldini olish
+certainty = aniqlik, muqarrarlik
+harshness = qattiqqo‘llik
+humane = insonparvar
+addiction = qaramlik
+
+IDEAS:
+Model: Norway's "normality" principle — the loss of liberty is the punishment; education, work and training; officers as mentors.
+Results: about 1 in 5 released prisoners reconvicted within two years, versus about two-thirds rearrested within three years in a US study — but comparisons are difficult.
+Criticism: unfair to victims, may not deter, expensive; replies — reoffending costs more, certainty matters more than harshness.
+Lessons: family contact, education, addiction and mental health treatment, support after release.
+
+Q:
+TFNG | Halden prison opened in 2010. | T
+TFNG | Norwegian prison officers receive only a few weeks of training. | F
+TFNG | Norway's prisons have always followed the principle of normality. | F
+TFNG | Keeping a person in prison in Norway is relatively expensive. | T
+TFNG | Most Norwegian prisoners complete a university degree. | NG
+MC | Why must international comparisons of reoffending be made carefully? | Norway has more prisoners. | *Countries measure reoffending differently and societies differ. | American prisons do not publish data.
+MC | What does research on deterrence suggest? | Harsh punishment is the most important factor. | *The certainty of being caught matters more than harshness. | Prisons cannot deter anyone.
+GAP | In Norway, the punishment is the loss of ___ itself. | liberty
+GAP | Prison officers are expected to act as mentors and role ___ . | models
+GAP | Many experts say prisoners should be helped to maintain contact with their ___ . | families

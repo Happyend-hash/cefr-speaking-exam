@@ -43,11 +43,13 @@ test('a removed added item still holds its number, so results never move to anot
   } finally { setPlanContent([]); }
 });
 
-test('a level with no written list can get added items (B2 stories)', () => {
+test('an added reading passage goes after the written list (B2: 36 passages, the 37th in week 13)', () => {
   const story = { title: 'S', text: ['x'], words: [], questions: [] };
-  setPlanContent([{ section: 'reading', book: 'B2', n: 1, added: true, data: story }]);
+  setPlanContent([{ section: 'reading', book: 'B2-ielts', n: 37, added: true, data: story }]);
   try {
-    assert.deepEqual(storiesOf('B2').map(x => [x.n, x.week, x.title]), [[1, 1, 'S']]);
+    const S = storiesOf('B2');
+    assert.equal(S.length, 37);
+    assert.deepEqual([S[36].n, S[36].title], [37, 'S']);
   } finally { setPlanContent([]); }
 });
 

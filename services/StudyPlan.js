@@ -13,6 +13,8 @@ import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
 import { READING_A1 } from '../content/stories/readingA1.js';
 import { READING_A2 } from '../content/stories/readingA2.js';
+import { READING_B1 } from '../content/stories/readingB1.js';
+import { READING_B2 } from '../content/stories/readingB2.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './SpeakingBank.js';
@@ -223,13 +225,13 @@ export function vocabGate(student, books, bookKey, unitN, mistakes = new Map(), 
 
 // ------------------------------------------------------------ reading
 
-const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1, 'A1-ielts': READING_A1, 'A2-ielts': READING_A2 };
+const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1, 'A1-ielts': READING_A1, 'A2-ielts': READING_A2, 'B1-ielts': READING_B1, 'B2-ielts': READING_B2 };
 /**
  * Reading books that replaced a level's stories (Jamshid, 2026-12-13: IELTS Passage 1 style passages):
  * every student starts them fresh — results saved for the old stories (planTests without `key`) do not
  * count for them. New results carry the book's name in `key` (planPassed: `book`).
  */
-const FRESH_BOOKS = new Set(['A1-ielts', 'A2-ielts', 'B1-ielts']);
+const FRESH_BOOKS = new Set(['A1-ielts', 'A2-ielts', 'B1-ielts', 'B2-ielts']);
 const ofReadingBook = (row, book, field = 'key') => (row[field] ? row[field] === book : !FRESH_BOOKS.has(book));
 /** Which book of stories / videos a level uses: the plan's, or the level itself (for items added in the Admin panel). */
 export const storyBookOf = level => (planOf(level) ? planOf(level).reading?.stories || level : null);
@@ -422,9 +424,12 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   if (stories.length) {
     const dueStories = reading.filter(r => storyDue(stories.find(x => x.n === r.n), stories, day));
     const behindStories = dueStories.filter(r => !r.passed).length;
+    const storyPct = dueStories.length ? avg(dueStories.map(r => (r.teacher ? Math.max(r.best ?? 0, READING_PASS) : r.best ?? 0))) : null;
+    // A level that also has teacher marks for reading (B2: CEFR mock — Reading) averages both, like Listening.
+    const both = [storyPct, readingSection.active ? readingSection.pct : null].filter(v => v !== null);
     readingSection = {
-      key: 'reading', active: true,
-      pct: dueStories.length ? avg(dueStories.map(r => (r.teacher ? Math.max(r.best ?? 0, READING_PASS) : r.best ?? 0))) : null,
+      ...readingSection, key: 'reading', active: true,
+      pct: both.length ? avg(both) : null,
       behind: behindStories > 1 ? `${behindStories} hikoya orqada` : '',
       now: `Stories ${level} · ${reading.filter(r => r.passed).length} / ${reading.length} hikoya`,
       coming: []
