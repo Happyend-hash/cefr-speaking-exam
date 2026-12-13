@@ -4,6 +4,7 @@ import multer from 'multer';
 import mongoose from 'mongoose';
 import GrammarUnit from '../models/GrammarUnit.js';
 import KinoPart from '../models/KinoPart.js';
+import DictationLesson from '../models/DictationLesson.js';
 import { cleanLines, cleanQuestions as cleanKinoQuestions, cleanScript, forgetKino } from '../services/Kino.js';
 import { storeVideo, deleteVideo, isVideoFile, videoUrl, cleanGrammar, nextGrammarNumber, forgetGrammarUnits, MAX_GRAMMAR_VIDEO_BYTES } from '../services/GrammarUnits.js';
 import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
@@ -16,6 +17,7 @@ import { usesLesley, lesleyMocksFor, teacherKey } from '../services/LesleyMocks.
 import PlanContent from '../models/PlanContent.js';
 import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
+import { findSentences, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
 import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
@@ -177,12 +179,14 @@ async function contentOf(level) {
   const bank = await bankFor(level);
   const grammarUnits = await GrammarUnit.find({ level }).sort({ n: 1 }).lean();
   const kinoParts = await KinoPart.find({ level }).sort({ n: 1 }).lean();
+  const dictation = await DictationLesson.find({ level }).sort({ n: 1 }).select('n title sentences.start sentences.end source.duration source.name removed').lean();
   return {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]),
     vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0), list: b.units.map(u => ({ n: u.n, title: u.title, words: u.words || 0 })) })),
     reading: { ...items('reading'), marks: plan.reading?.marks || '' },
     listening: { ...items('listening'), marks: plan.listening?.marks || '', source: videoSource(level).source,
-      typing: (data => (data ? { lessons: data.lessons.length, sentences: data.lessons.reduce((a, l) => a + l.sentences.length, 0) } : null))(typingLevel(level)) },
+      typing: (data => (data ? { lessons: data.lessons.length, sentences: data.lessons.reduce((a, l) => a + l.sentences.length, 0) } : null))(typingLevel(level)),
+      dictation: dictation.map(l => ({ id: String(l._id), n: l.n, title: l.title, sentences: l.sentences.length, seconds: Math.round(l.source?.duration || 0), file: l.source?.name || '', removed: l.removed })) },
     speaking: {
       marks: plan.speaking?.marks || '',
       tracks: (BANK[level] || []).map(cfg => {
@@ -262,6 +266,121 @@ router.post('/content/:section/:n/restore', async (req, res, next) => {
     if (rec.added) { rec.removed = false; await rec.save(); } else await PlanContent.deleteOne(where);
     await loadPlanContent();
     res.json({ success: true, data: await contentOf(level) });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ Listen and Write audio (2026-12-13)
+// The lesson's audio from Jamshid's printed Listen and Write book, cut into its sentences
+// (services/Dictation.js). Students only listen here; they write in the book.
+
+const dictUpload = multer({
+  storage: multer.diskStorage({ destination: os.tmpdir(), filename: (req, file, cb) => cb(null, `dict-up-${Date.now()}-${Math.random().toString(36).slice(2)}`) }),
+  limits: { fileSize: MAX_DICTATION_AUDIO_BYTES, files: 1 }
+});
+const extOf = name => { const e = String(name || '').toLowerCase().split('.').pop(); return AUDIO_EXTS.includes(e) ? e : null; };
+const dictationLesson = async id => {
+  if (!isId(id)) throw new APIError('Invalid id', 400);
+  const l = await DictationLesson.findById(id);
+  if (!l) throw new APIError('Lesson not found', 404);
+  return l;
+};
+const dictationView = l => ({
+  id: String(l._id), level: l.level, n: l.n, title: l.title, removed: l.removed, minPause: l.minPause,
+  source: { name: l.source.name, size: l.source.size, duration: l.source.duration },
+  sentences: l.sentences.map(s => ({ start: s.start, end: s.end, url: audioUrl(s.key) }))
+});
+const pauseOf = v => Math.min(5, Math.max(0.3, Number(v) || 0.7));
+
+/** multipart: level, audio, optional n and title, optional minPause → a new lesson with its sentences cut. */
+router.post('/dictation', (req, res, next) => dictUpload.single('audio')(req, res, async error => {
+  const tmp = req.file?.path;
+  try {
+    if (error?.code === 'LIMIT_FILE_SIZE') throw new APIError(`The audio is too big: at most ${Math.round(MAX_DICTATION_AUDIO_BYTES / 1048576)} MB`, 413);
+    if (error) throw new APIError(error.message, 400);
+    const level = levelOf(req.body?.level);
+    if (!level) throw new APIError('Choose a level', 400);
+    if (!req.file) throw new APIError('Choose the lesson’s audio file', 400);
+    const ext = extOf(req.file.originalname);
+    if (!ext) throw new APIError(`Choose an audio file (${AUDIO_EXTS.join(', ')})`, 400);
+    let n = Number(req.body?.n) || null;
+    if (n !== null && (!Number.isInteger(n) || n < 1 || n > 999)) throw new APIError('The lesson number must be 1–999', 400);
+    if (n && await DictationLesson.exists({ level, n })) throw new APIError(`${level} lesson ${n} already exists`, 409);
+    if (!n) n = ((await DictationLesson.findOne({ level }).sort({ n: -1 }).select('n').lean())?.n || 0) + 1;
+    const minPause = pauseOf(req.body?.minPause);
+    let found;
+    try { found = await findSentences(tmp, { minPause }); } catch (e) { throw new APIError(e.message || 'The audio could not be read', 400); }
+    if (!found.sentences.length) throw new APIError('No sentences were found in this audio (is it silent?)', 400);
+    const sentences = await cutAll(tmp, found.sentences);
+    const title = String(req.body?.title || '').replace(/\s+/g, ' ').trim().slice(0, 120) || `Lesson ${n}`;
+    const size = req.file.size;
+    const sourceKey = await storeFile(tmp, ext);
+    try {
+      await DictationLesson.create({ level, n, title, minPause, sentences, by: req.user?.email || '',
+        source: { key: sourceKey, ext, name: String(req.file.originalname || '').slice(0, 120), size, duration: found.duration } });
+    } catch (e) { await Promise.all([deleteFile(sourceKey, ext), ...sentences.map(s => deleteFile(s.key))]); throw e; }
+    forgetDictation();
+    res.status(201).json({ success: true, data: { content: await contentOf(level), n, sentences: sentences.length } });
+  } catch (e) {
+    if (tmp) (await import('fs/promises')).unlink(tmp).catch(() => {});
+    next(e);
+  }
+}));
+
+router.get('/dictation/:id', async (req, res, next) => {
+  try { res.json({ success: true, data: dictationView(await dictationLesson(req.params.id)) }); } catch (error) { next(error); }
+});
+
+/** { title?, sentences?: [{ start, end }] } → the title, and sentences whose times changed are cut again. */
+router.put('/dictation/:id', async (req, res, next) => {
+  try {
+    const l = await dictationLesson(req.params.id);
+    if (req.body?.title !== undefined) {
+      const title = String(req.body.title || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+      if (!title) throw new APIError('Write the lesson title', 400);
+      l.title = title;
+    }
+    let unused = [];
+    if (req.body?.sentences !== undefined) {
+      let segs;
+      try { segs = cleanSegments(req.body.sentences, l.source.duration); } catch (e) { throw new APIError(e.message, 400); }
+      const r = await recut(l, segs);
+      l.sentences = r.list; unused = r.unused;
+    }
+    await l.save();
+    await Promise.all(unused.map(k => deleteFile(k)));
+    forgetDictation();
+    res.json({ success: true, data: dictationView(l) });
+  } catch (error) { next(error); }
+});
+
+/** { minPause } → find the sentences again in the lesson's audio (all hand changes are replaced). */
+router.post('/dictation/:id/resplit', async (req, res, next) => {
+  try {
+    const l = await dictationLesson(req.params.id);
+    const minPause = pauseOf(req.body?.minPause);
+    const found = await findAgain(l, minPause);
+    if (!found.sentences.length) throw new APIError('No sentences were found with that pause', 400);
+    const r = await recut(l, found.sentences);
+    l.sentences = r.list; l.minPause = minPause;
+    await l.save();
+    await Promise.all(r.unused.map(k => deleteFile(k)));
+    forgetDictation();
+    res.json({ success: true, data: dictationView(l) });
+  } catch (error) { next(error); }
+});
+
+router.delete('/dictation/:id', async (req, res, next) => {
+  try {
+    const l = await dictationLesson(req.params.id);
+    l.removed = true; await l.save(); forgetDictation();
+    res.json({ success: true, data: await contentOf(l.level) });
+  } catch (error) { next(error); }
+});
+router.post('/dictation/:id/restore', async (req, res, next) => {
+  try {
+    const l = await dictationLesson(req.params.id);
+    l.removed = false; await l.save(); forgetDictation();
+    res.json({ success: true, data: await contentOf(l.level) });
   } catch (error) { next(error); }
 });
 

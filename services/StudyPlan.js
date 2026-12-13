@@ -18,6 +18,7 @@ import { usesLesley, lesleyMocksFor, mockStates, mockPct, mocksDue, passes as mo
 import { mergeContent } from './PlanContent.js';
 import TypingProgress from '../models/TypingProgress.js';
 import { typingLevel } from './Typing.js';
+import { dictationLessonsOf, dictationList } from './Dictation.js';
 
 /**
  * The A1→B2 study plan dashboard (Jamshid, 2026-12-01; STUDY-PLAN.md).
@@ -435,6 +436,10 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     };
   }
 
+  // Listen and Write audio (2026-12-13): the book's lessons cut into sentences, only to listen (the writing is in the book,
+  // marked by the teacher as before). Kurs space only.
+  const dictation = (await courseSpaceOn(student)) ? dictationList(await dictationLessonsOf(level)) : [];
+
   // Eshit va yoz (2026-12-13): the third part of Listening, with the short videos and Listen & Write.
   const typing = (await courseSpaceOn(student)) ? typingItems(level, typingRows ?? await typingRowsFor(userId, student)) : [];
   if (typing.length) {
@@ -578,7 +583,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   }
 
   return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
-    listening: { videos: listening, pass: LISTENING_PASS,
+    listening: { videos: listening, pass: LISTENING_PASS, dictation,
       typing: typing.length ? { level, total: typing.length, done: typing.filter(t => t.done).length, due: typing.filter(t => typingDueDay(t.n).day <= day).length, lessons: typing } : null },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
     kino: { parts: kino, pass: KINO_PASS },

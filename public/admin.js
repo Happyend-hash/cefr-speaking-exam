@@ -1683,12 +1683,18 @@
       if (!s.items.length && !s.removed.length) {
         return { count: teacherCount(s.marks), meta: s.marks ? 'Marked by the teacher' : `No ${nouns} at ${c.level} yet`, groups: teacher(s.marks), add: sec, noun };
       }
+      if (isVideo && (s.dictation || []).length) {
+        const shownD = s.dictation.filter(l => !l.removed || state.splHwRemoved);
+        if (shownD.length) groups.push({ label: 'Listen and Write · audio', sub: 'Sentences to play while writing in the book', tiles: shownD.map(l => ({ key: `dict:${l.id}`, kind: 'dict', tag: `Lesson ${l.n}`, title: l.title, removed: l.removed,
+          meta: `${plural(l.sentences, 'sentence')}${l.seconds ? ` · ${Math.floor(l.seconds / 60)}:${String(l.seconds % 60).padStart(2, '0')}` : ''}`, item: l })) });
+      }
       if (isVideo && s.typing) groups.push({ label: 'Eshit va yoz', sub: 'Listen & type · 3 lessons a week', tiles: [{ key: 'listening:typing', kind: 'typing', tag: 'Eshit va yoz', title: `${s.typing.lessons} lessons · ${s.typing.sentences} sentences`, meta: 'Counts in Listening (Kurs space)', item: s.typing }] });
       groups.push(...teacher(s.marks));
       return {
         count: plural(s.items.length, noun, nouns),
         meta: `${plural(s.items.length, noun, nouns)} · 3 a week · ${isVideo ? '5 questions each' : '5–10 questions each'}${s.added ? ` · ${s.added} added` : ''}${isVideo && s.source ? ` · ${s.source}` : ''}`,
-        groups, add: sec, noun, months: months.size > 1 ? [...months].sort((a, b) => a - b) : null, removed: s.removed.length
+        groups, add: sec, noun, months: months.size > 1 ? [...months].sort((a, b) => a - b) : null,
+        removed: s.removed.length + (isVideo ? (s.dictation || []).filter(l => l.removed).length : 0), dictTools: isVideo
       };
     }
     if (sec === 'speaking') {
@@ -1786,6 +1792,15 @@
         ${u.video ? '' : '<p class="muted" style="font-size:12.5px;margin:4px 0 0">Students don’t see this unit until it has a video.</p>'}
         ${u.removed ? `<button class="hw-btn" data-hw-grestore="${esc(u.id)}">Restore</button>`
           : `<button class="hw-btn is-danger" data-hw-gremove="${esc(u.id)}" data-title="${esc(u.title)}" data-tries="${u.tries || 0}">Remove from homework</button>`}`;
+    } else if (t.kind === 'dict') {
+      const l = t.item;
+      kind = `Listen and Write · Lesson ${l.n}`; name = l.title;
+      rows = (l.removed ? row('Status', '<span class="hw-red">Removed</span>') : '') + row('Sentences', l.sentences)
+        + row('Length', l.seconds ? `${Math.floor(l.seconds / 60)}:${String(l.seconds % 60).padStart(2, '0')}` : '—') + row('File', esc(l.file || '—'))
+        + row('Students', 'Play each sentence, write it in the book') + row('Level', esc(c.level));
+      actions = `${state.dictEdit?.id === l.id ? '' : `<button class="hw-btn is-main" data-dict-edit="${esc(l.id)}">Listen &amp; edit sentences</button>`}
+        ${l.removed ? `<button class="hw-btn" data-dict-restore="${esc(l.id)}">Restore</button>`
+          : `<button class="hw-btn is-danger" data-dict-remove="${esc(l.id)}" data-title="${esc(l.title)}">Remove from homework</button>`}`;
     } else if (t.kind === 'typing') {
       kind = 'Eshit va yoz'; name = `${c.level} · ${t.item.lessons} lessons`;
       rows = row('Lessons', t.item.lessons) + row('Sentences', t.item.sentences) + row('Pace', '3 a week (days 1, 3, 5 of the week)') + row('Score', 'Sentences right at the first check, no hint · best run') + row('Level', esc(c.level));
@@ -2126,6 +2141,166 @@
       error: failed.length ? `Not uploaded — ${failed.join(' · ')}. Pick the same files again to retry.` : '' });
   }
 
+  // ---------------------------------------------------------- Listen and Write audio (2026-12-13)
+  // Upload a lesson's audio (several at once: the number in the file name is the lesson number); the
+  // server cuts it at the pauses. The editor plays each sentence and lets the teacher move its start
+  // and end, join it with the next one, split it or delete it, or cut the whole lesson again.
+
+  const dictClock = v => { const t = Math.max(0, Number(v) || 0); return `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`; };
+
+  function dictEditor(ed) {
+    const rows = ed.sentences.map((x, i) => `<div class="dict-row ${x.changed ? 'is-changed' : ''}">
+        <b class="dict-n">${i + 1}</b>
+        ${x.url && !x.changed ? `<button type="button" class="hw-btn" data-dict-play="${i}" aria-label="Play sentence ${i + 1}">▶</button>` : '<span class="muted" style="font-size:12px;width:44px">save to hear</span>'}
+        <label class="dict-t">Start <input type="number" step="0.05" min="0" value="${x.start}" data-dict-t="${i}|start" aria-label="Sentence ${i + 1} start (seconds)"></label>
+        <label class="dict-t">End <input type="number" step="0.05" min="0" value="${x.end}" data-dict-t="${i}|end" aria-label="Sentence ${i + 1} end (seconds)"></label>
+        <small class="muted">${(x.end - x.start).toFixed(1)} s · ${dictClock(x.start)}</small>
+        <span class="dict-acts">
+          ${i < ed.sentences.length - 1 ? `<button type="button" class="hw-chip" data-dict-join="${i}" title="Join with sentence ${i + 2}">Join ↓</button>` : ''}
+          <button type="button" class="hw-chip" data-dict-split="${i}" title="Split this sentence in two">Split</button>
+          <button type="button" class="hw-chip" data-dict-del="${i}" aria-label="Delete sentence ${i + 1}">✕</button>
+        </span></div>`).join('');
+    return `<div class="dict-ed" id="dict-ed">
+      <h4>Lesson ${ed.n} · ${ed.sentences.length} sentences · ${dictClock(ed.source.duration)} of audio</h4>
+      <label class="spl-field">Title <input data-dict-title value="${esc(ed.title)}" maxlength="120"></label>
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+        <label class="muted" style="font-size:13px">Cut again where the pause is at least
+          <select data-dict-pause>${[0.4, 0.5, 0.7, 1, 1.5, 2, 3].map(v => `<option value="${v}" ${Number(ed.minPause) === v ? 'selected' : ''}>${v} s</option>`).join('')}</select></label>
+        <button type="button" class="hw-chip" data-dict-resplit ${ed.busy ? 'disabled' : ''}>Cut again</button>
+        <span class="muted" style="font-size:12.5px">Too many pieces → longer pause; two sentences stuck together → shorter pause, or Split.</span>
+      </div>
+      <div class="dict-rows">${rows}</div>
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" data-dict-save ${ed.busy ? 'disabled' : ''}>${ed.busy ? 'Saving…' : 'Save'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-dict-close ${ed.busy ? 'disabled' : ''}>Close</button>
+      </div></div>`;
+  }
+
+  let dictPlayer = null;
+  function sendDictation(file, level, n, title) {
+    const form = new FormData();
+    form.append('level', level);
+    if (n) form.append('n', String(n));
+    if (title) form.append('title', title);
+    form.append('audio', file);
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${API}/admin/study-plan/dictation`);
+      if (state.token) xhr.setRequestHeader('Authorization', `Bearer ${state.token}`);
+      let last = -1;
+      xhr.upload.onprogress = e => {
+        if (!e.lengthComputable) return;
+        const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+        if (pct - last >= 3 || pct === 100) { last = pct; setState({ dictUp: { ...state.dictUp, pct } }); }
+      };
+      xhr.onload = () => {
+        let payload = {};
+        try { payload = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status === 401) { signOut(); return reject(new Error('Session expired — sign in again.')); }
+        if (xhr.status < 200 || xhr.status >= 300) return reject(Object.assign(new Error(payload.message || `Upload failed (${xhr.status})`), { status: xhr.status }));
+        resolve(payload.data);
+      };
+      xhr.onerror = () => reject(new Error('The upload stopped — check the internet and try again.'));
+      xhr.send(form);
+    });
+  }
+
+  async function uploadDictation(files, level) {
+    const numberOf = name => { const m = /(\d+)/.exec(name); return m ? Number(m[1]) : null; };
+    const titleOf = name => name.replace(/\.[a-z0-9]{2,5}$/i, '').replace(/_+/g, ' ').replace(/^\s*\d+\s*[-.)]?\s*/, '').trim();
+    files = files.sort((a, b) => (numberOf(a.name) ?? 1e9) - (numberOf(b.name) ?? 1e9) || a.name.localeCompare(b.name));
+    if (!confirm(`Upload ${files.length} Listen and Write lesson(s) to ${level}? Each file becomes the lesson with the number in its name and is cut into sentences.`)) return;
+    const done = [], skipped = [], failed = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i], n = numberOf(f.name);
+      setState({ dictUp: { text: `${level}: ${i + 1} of ${files.length} — ${f.name}`, pct: 0 }, error: '' });
+      try {
+        const r = await sendDictation(f, level, n, titleOf(f.name) || (n ? `Lesson ${n}` : ''));
+        state.splContent = r.content;
+        done.push(`${r.n} (${r.sentences})`);
+      } catch (error) {
+        if (error.status === 409) skipped.push(f.name);
+        else { failed.push(`${f.name}: ${error.message}`); if (/sign in/i.test(error.message)) break; }
+      }
+    }
+    setState({ dictUp: null,
+      notice: `${level} Listen and Write: ${done.length} uploaded${done.length ? ` — lesson (sentences): ${done.join(', ')}` : ''}${skipped.length ? `; ${skipped.length} already there` : ''}. Open a lesson to check where it was cut.`,
+      error: failed.length ? `Not uploaded — ${failed.join(' · ')}` : '' });
+  }
+
+  function wireDictation() {
+    const level = () => state.splContent?.level || state.spl?.level;
+    root.querySelector('[data-dict-files]')?.addEventListener('change', e => { if (e.target.files?.length) uploadDictation([...e.target.files], level()); });
+    root.querySelectorAll('[data-dict-edit]').forEach(el => el.addEventListener('click', async () => {
+      try {
+        const v = await api(`/admin/study-plan/dictation/${el.dataset.dictEdit}`);
+        setState({ dictEdit: { ...v, sentences: v.sentences.map(x => ({ ...x })) } });
+        document.getElementById('dict-ed')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-dict-remove]').forEach(el => el.addEventListener('click', async () => {
+      if (!confirm(`Remove “${el.dataset.title}” from the ${level()} Listen and Write lessons? The audio is kept; Restore brings it back.`)) return;
+      try { setState({ splContent: await api(`/admin/study-plan/dictation/${el.dataset.dictRemove}`, { method: 'DELETE' }), dictEdit: null, notice: 'Removed.' }); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-dict-restore]').forEach(el => el.addEventListener('click', async () => {
+      try { setState({ splContent: await api(`/admin/study-plan/dictation/${el.dataset.dictRestore}/restore`, { method: 'POST' }), notice: 'Restored.' }); } catch (error) { setState({ error: error.message }); }
+    }));
+    const ed = state.dictEdit;
+    if (!ed) return;
+    const box = root.querySelector('#dict-ed');
+    if (!box) return;
+    const touch = () => { ed.dirty = true; };
+    box.querySelector('[data-dict-title]')?.addEventListener('input', e => { ed.title = e.target.value; touch(); });
+    box.querySelectorAll('[data-dict-t]').forEach(el => el.addEventListener('change', () => {
+      const [i, k] = el.dataset.dictT.split('|');
+      const x = ed.sentences[Number(i)];
+      x[k] = Math.round(Math.max(0, Number(el.value) || 0) * 100) / 100; x.changed = true; touch(); setState({});
+    }));
+    box.querySelectorAll('[data-dict-play]').forEach(el => el.addEventListener('click', () => {
+      const x = ed.sentences[Number(el.dataset.dictPlay)];
+      if (!dictPlayer) dictPlayer = new Audio();
+      dictPlayer.pause(); dictPlayer.src = x.url; dictPlayer.play().catch(() => {});
+    }));
+    box.querySelectorAll('[data-dict-join]').forEach(el => el.addEventListener('click', () => {
+      const i = Number(el.dataset.dictJoin), a = ed.sentences[i], b = ed.sentences[i + 1];
+      ed.sentences.splice(i, 2, { start: a.start, end: b.end, changed: true }); touch(); setState({});
+    }));
+    box.querySelectorAll('[data-dict-split]').forEach(el => el.addEventListener('click', () => {
+      const i = Number(el.dataset.dictSplit), x = ed.sentences[i];
+      const mid = Math.round(((x.start + x.end) / 2) * 100) / 100;
+      const at = Number(prompt(`Split sentence ${i + 1} (${x.start}–${x.end} s) at which second?`, String(mid)));
+      if (!Number.isFinite(at) || at <= x.start + 0.2 || at >= x.end - 0.2) return;
+      ed.sentences.splice(i, 1, { start: x.start, end: at, changed: true }, { start: at, end: x.end, changed: true }); touch(); setState({});
+    }));
+    box.querySelectorAll('[data-dict-del]').forEach(el => el.addEventListener('click', () => {
+      if (ed.sentences.length < 2) return;
+      ed.sentences.splice(Number(el.dataset.dictDel), 1); touch(); setState({});
+    }));
+    box.querySelector('[data-dict-pause]')?.addEventListener('change', e => { ed.minPause = Number(e.target.value); });
+    box.querySelector('[data-dict-resplit]')?.addEventListener('click', async () => {
+      if (ed.dirty && !confirm('Cutting again replaces your changes. Go on?')) return;
+      ed.busy = true; setState({});
+      try {
+        const v = await api(`/admin/study-plan/dictation/${ed.id}/resplit`, { method: 'POST', body: { minPause: ed.minPause } });
+        setState({ dictEdit: { ...v, sentences: v.sentences.map(x => ({ ...x })) }, notice: `Cut again: ${v.sentences.length} sentences.` });
+        splContentLoad(level());
+      } catch (error) { ed.busy = false; setState({ error: error.message }); }
+    });
+    box.querySelector('[data-dict-close]')?.addEventListener('click', () => {
+      if (ed.dirty && !confirm('Close without saving?')) return;
+      dictPlayer?.pause(); setState({ dictEdit: null });
+    });
+    box.querySelector('[data-dict-save]')?.addEventListener('click', async () => {
+      if (!ed.title.trim()) return setState({ error: 'Write the lesson title.' });
+      ed.busy = true; setState({});
+      try {
+        const v = await api(`/admin/study-plan/dictation/${ed.id}`, { method: 'PUT', body: { title: ed.title, sentences: ed.sentences.map(x => ({ start: x.start, end: x.end })) } });
+        setState({ dictEdit: { ...v, sentences: v.sentences.map(x => ({ ...x })) }, notice: 'Saved — the changed sentences were cut again.' });
+        splContentLoad(level());
+      } catch (error) { ed.busy = false; setState({ error: error.message }); }
+    });
+  }
+
   function wireGrammarUnits() {
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-hw-gnew]')?.addEventListener('click', () => setState({ gramDraft: gramNewDraft(), gramPlay: null }));
@@ -2222,6 +2397,7 @@
             ${m.add && !draft ? `<button class="hw-btn is-main" data-spl-new="${sec}">+ Add ${m.noun}</button>` : ''}
             ${m.gramAdd && !draft && !state.gramBulk ? `<label class="hw-chip" style="cursor:pointer" title="Pick several videos named 01_…, 02_…: each becomes that unit with its ready title and test">Bulk upload videos<input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" multiple data-hw-gbulk hidden></label>` : ''}
             ${m.gramAdd && !draft ? '<button class="hw-btn is-main" data-hw-gnew>+ Add grammar unit</button>' : ''}
+            ${m.dictTools && !state.dictUp ? `<label class="hw-chip" style="cursor:pointer" title="One audio file per lesson of the Listen and Write book, e.g. 01_Lesson 1.mp3 — the site cuts it into sentences">Upload Listen and Write audio<input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac,.opus" multiple data-dict-files hidden></label>` : ''}
             ${m.kinoTools ? `<label class="hw-chip" style="cursor:pointer">Upload script (JSON)<input type="file" accept="application/json,.json" data-hw-kscript hidden></label>
               <label class="hw-btn is-main" style="cursor:pointer">Upload part videos<input type="file" accept="video/mp4,.mp4,.mov" multiple data-hw-kvideos hidden></label>` : ''}</div>
         </div>
@@ -2229,6 +2405,9 @@
         ${sec === 'grammar' && state.gramBulk ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.gramUpload?.pct || 0}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.gramUpload?.pct || 0}%"></span></div>
           <p class="muted" style="font-size:12.5px">${esc(state.gramBulk.text)}${state.gramUpload ? ` · ${state.gramUpload.pct < 100 ? `${state.gramUpload.pct}%` : 'saving…'}` : ''}. Keep this page open.</p></div>` : ''}
         ${sec === 'kino' && state.kinoEdit ? '<div class="hw-draft"><div id="kino-editor" class="ke"></div></div>' : ''}
+        ${sec === 'listening' && state.dictUp ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.dictUp.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.dictUp.pct}%"></span></div>
+          <p class="muted" style="font-size:12.5px">${esc(state.dictUp.text)} · ${state.dictUp.pct < 100 ? `uploading ${state.dictUp.pct}%` : 'cutting into sentences…'}. Keep this page open.</p></div>` : ''}
+        ${sec === 'listening' && state.dictEdit ? `<div class="hw-draft">${dictEditor(state.dictEdit)}</div>` : ''}
         ${sec === 'kino' && state.kinoUp ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.kinoUp.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.kinoUp.pct}%"></span></div>
           <p class="muted" style="font-size:12.5px">${esc(state.kinoUp.text)}</p></div>` : ''}
         <div class="hw-body"><div class="hw-groups">${groups}</div>${splHwPanel(cur, c, sec)}</div>
@@ -2295,12 +2474,13 @@
 
   function wireSplContent() {
     wireGrammarUnits();
+    wireDictation();
     wireKino();
     const c = state.splContent;
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-spl-content]')?.addEventListener('click', () => setState({ splShowContent: !state.splShowContent }));
     root.querySelectorAll('[data-spl-content-reload]').forEach(el => el.addEventListener('click', () => splContentLoad()));
-    root.querySelectorAll('[data-hw-sec]').forEach(el => el.addEventListener('click', () => setState({ splHwSec: el.dataset.hwSec, splHwSel: null, splHwMonth: 0, splView: null, gramPlay: null, gramDraft: state.gramUpload ? state.gramDraft : null })));
+    root.querySelectorAll('[data-hw-sec]').forEach(el => el.addEventListener('click', () => setState({ splHwSec: el.dataset.hwSec, splHwSel: null, splHwMonth: 0, splView: null, gramPlay: null, dictEdit: null, gramDraft: state.gramUpload ? state.gramDraft : null })));
     root.querySelectorAll('[data-hw-sel]').forEach(el => el.addEventListener('click', () => {
       // Kino: with the editor open, picking another part opens that part in it (it used to stay on the part opened first).
       const k = el.dataset.hwSel.match(/^kino:(.+)$/);
@@ -2372,7 +2552,7 @@
   function wireStudyPlan() {
     wireSplContent();
     const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
-    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0, gramDraft: null, gramPlay: null })));
+    root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0, gramDraft: null, gramPlay: null, dictEdit: null })));
     root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
     root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));
     root.querySelector('[data-spl-close]')?.addEventListener('click', () => setState({ splDetail: null }));

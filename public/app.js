@@ -282,6 +282,7 @@
   }
 
   function go(screen, patch = {}) {
+    if (screen !== 'dictation') dictStop();
     setState({ screen, error: '', notice: '', openAttempt: null, ...patch });
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
@@ -8551,6 +8552,7 @@
     if (s === 'story') return state.story ? `Reading story ${state.story.n}: ${state.story.title}` : 'Reading a story';
     if (s === 'video') return state.video ? `Listening video ${state.video.n}: ${state.video.title}` : 'Listening video';
     if (s === 'grammar-unit') return state.gram ? `Grammar lesson ${state.gram.n}: ${state.gram.title}` : 'Grammar lesson';
+    if (s === 'dictation') return state.dict ? `Listen and Write ${state.dict.n}: ${state.dict.title}` : 'Listen and Write';
     if (s === 'kino-part') return state.kino ? `Kino part ${state.kino.n}: ${state.kino.title}` : 'Kino';
     if (s === 'typing') return `Listen & Type${ty.level ? ` · ${ty.level}` : ''}${ty.view === 'play' && ty.lesson ? ` · lesson ${ty.lesson.n}` : ''}`;
     if (s === 'plan-speak') return `Speaking homework${spk.part === 'lesley' ? ' · Lesley' : spk.part ? ` · Part ${spk.part}` : ''}`;
@@ -8679,6 +8681,7 @@
     else if (s === 'plan-speak') p.part = spk.part || null;
     else if (s === 'video') p.n = state.video?.n || null;
     else if (s === 'grammar-unit') p.n = state.gram?.n || null;
+    else if (s === 'dictation') p.n = state.dict?.n || null;
     else if (s === 'kino-part') p.n = state.kino?.n || null;
     p.key = JSON.stringify(p);
     return p;
@@ -8759,6 +8762,7 @@
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
+      case 'dictation': return p.n ? openDictation(p.n) : openPlan('listening');
       case 'kino-part': return p.n ? openKino(p.n) : openPlan('writing');
       case 'typing': return openTyping();
       case 'vr':
@@ -8834,7 +8838,7 @@
   // computer. Teachers keep their own short menu.
 
   const TABS = [
-    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part'] },
+    { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
@@ -8844,7 +8848,7 @@
   // The Kurs space (2026-12-06) has its own four places; Profil is shared.
   const KTABS = [
     { id: 'k-home', go: 'kurs', label: 'Asosiy', icon: 'home', screens: ['kurs'] },
-    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part'] },
+    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
     { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
   ];
@@ -9025,6 +9029,7 @@
       'plan-speak': planSpeakScreen,
       video: videoScreen,
       'grammar-unit': grammarUnitScreen,
+      dictation: dictationScreen,
       'kino-part': kinoScreen,
       typing: typingScreen,
       kurs: kursScreen,
@@ -9211,6 +9216,7 @@
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
     play: '<path d="M7 5v14l11-7z"/>',
+    pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
     flag: '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/>',
@@ -11200,6 +11206,7 @@
     return `
       ${sec.key === 'speaking' && (p.speaking?.tracks?.length || p.speaking?.lesley) ? planSpeaking(p) : ''}
       ${sec.key === 'listening' && p.listening?.videos?.length ? planListening(p) : ''}
+      ${sec.key === 'listening' && p.listening?.dictation?.length ? planDictation(p) : ''}
       ${sec.key === 'listening' && p.listening?.typing ? planTyping(p) : ''}
       ${sec.key === 'grammar' && p.grammar?.units?.length ? planGrammar(p) : ''}
       ${sec.key === 'writing' && p.kino?.parts?.length ? planKino(p) : ''}
@@ -11376,6 +11383,135 @@
     return `<section class="pl-rule">Qisqa videoni ko‘ring, keyin 5 ta savolga javob bering. 5 tadan 4 tasi to‘g‘ri bo‘lsa, keyingi video ochiladi. Videoni qayta ko‘rish va qayta urinish mumkin. Inglizcha subtitrlarni videoning “CC” tugmasi bilan yoqishingiz mumkin.</section>
       <div class="pl-units" style="padding:0;margin-bottom:12px">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta video qulflangan</p>` : ''}</div>`;
   }
+
+  // ------------------------------------------------ Listen and Write audio (2026-12-13)
+  //
+  // The lesson's audio of the printed Listen and Write book, cut into its sentences. Students play each
+  // sentence as often as they need (0.75×–1.5×, pitch kept) and write it in the book; nothing is checked
+  // here and nothing plays on by itself.
+
+  const DICT_SPEEDS = [0.75, 1, 1.25, 1.5];
+  let dictAudio = null;
+
+  function planDictation(p) {
+    const rows = p.listening.dictation.map(l => `<button class="pl-unit is-open" data-plan-dict="${l.n}">
+        <span class="pl-unit-n">${l.n}</span>
+        <span class="pl-unit-t"><b>${esc(l.title)}</b><small>${l.sentences} ta gap · tinglash</small></span>
+        <span class="pl-unit-r">${icon('play')}</span></button>`).join('');
+    return `<div class="pl-h" style="margin:6px 0 8px"><h2>Listen and Write</h2><span class="muted">${p.listening.dictation.length} ta dars</span></div>
+      <section class="pl-rule">Kitobingizdagi darsni oching. Har bir gapni alohida tinglang va kitobga yozing. Gapni xohlagancha qayta eshitishingiz va tezligini o‘zgartirishingiz mumkin.</section>
+      <div class="pl-units" style="padding:0;margin-bottom:12px">${rows}</div>`;
+  }
+
+  async function openDictation(n) {
+    go('dictation', { dict: null });
+    try { setState({ dict: { ...(await api(`/plan/dictation/${n}`)), playing: null, paused: false, heard: [] } }); }
+    catch (error) { setState({ error: error.message, screen: 'plan', planSec: 'listening' }); }
+  }
+
+  const dictSpeed = () => { const v = Number(store.get('dictSpeed')); return DICT_SPEEDS.includes(v) ? v : 1; };
+
+  function dictStop() {
+    if (!dictAudio) return;
+    dictAudio.pause();
+    dictAudio.removeAttribute('src');
+    dictAudio.load();
+    if (state.dict) Object.assign(state.dict, { playing: null, paused: false });
+  }
+
+  function dictPaint() {
+    const d = state.dict;
+    if (!d || state.screen !== 'dictation') return;
+    const count = root.querySelector('.dc-count');
+    if (count) count.textContent = `${d.heard.length} / ${d.sentences.length} tinglandi`;
+    root.querySelectorAll('[data-dict-card]').forEach(card => {
+      const i = Number(card.dataset.dictCard);
+      const on = d.playing === i, live = on && !d.paused;
+      card.classList.toggle('is-playing', live);
+      card.classList.toggle('is-heard', d.heard.includes(i));
+      const btn = card.querySelector('[data-dict-play]');
+      if (btn) { btn.innerHTML = icon(live ? 'pause' : 'play'); btn.setAttribute('aria-label', `${i}-gap: ${live ? 'to‘xtatish' : on ? 'davom ettirish' : 'tinglash'}`); btn.setAttribute('aria-pressed', String(live)); }
+      if (!on) { const bar = card.querySelector('.dc-bar span'); if (bar) bar.style.width = d.heard.includes(i) ? '100%' : '0%'; }
+    });
+  }
+
+  function dictPlay(i, { restart = false } = {}) {
+    const d = state.dict;
+    const s = d?.sentences.find(x => x.i === i);
+    if (!s) return;
+    if (!dictAudio) {
+      dictAudio = new Audio();
+      dictAudio.preload = 'auto';
+      dictAudio.addEventListener('timeupdate', () => {
+        const dd = state.dict;
+        if (!dd || dd.playing === null || !dictAudio.duration) return;
+        const bar = root.querySelector(`[data-dict-card="${dd.playing}"] .dc-bar span`);
+        if (bar) bar.style.width = `${Math.min(100, (dictAudio.currentTime / dictAudio.duration) * 100)}%`;
+      });
+      dictAudio.addEventListener('ended', () => {
+        const dd = state.dict;
+        if (!dd) return;
+        if (dd.playing !== null && !dd.heard.includes(dd.playing)) dd.heard.push(dd.playing);
+        Object.assign(dd, { playing: null, paused: false });
+        dictPaint();
+      });
+      dictAudio.addEventListener('error', () => { if (state.dict?.playing !== null) { Object.assign(state.dict, { playing: null, paused: false }); setState({ error: 'Audio ochilmadi — sahifani yangilang.' }); } });
+    }
+    if (d.playing === i && !restart) {
+      if (dictAudio.paused) { dictAudio.play().catch(() => {}); d.paused = false; } else { dictAudio.pause(); d.paused = true; }
+      return dictPaint();
+    }
+    if (d.playing !== i) { dictAudio.src = s.url; d.playing = i; }
+    dictAudio.currentTime = 0;
+    dictAudio.playbackRate = dictSpeed();
+    if ('preservesPitch' in dictAudio) dictAudio.preservesPitch = true;
+    d.paused = false;
+    dictAudio.play().catch(() => { d.playing = null; dictPaint(); });
+    dictPaint();
+  }
+
+  function dictationScreen() {
+    const d = state.dict;
+    if (!d) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const speed = dictSpeed();
+    const cards = d.sentences.map(s => `<div class="dc-card ${d.heard.includes(s.i) ? 'is-heard' : ''} ${d.playing === s.i && !d.paused ? 'is-playing' : ''}" data-dict-card="${s.i}">
+        <span class="dc-n">${s.i}</span>
+        <button type="button" class="dc-play" data-dict-play="${s.i}" aria-label="${s.i}-gap: tinglash" aria-pressed="false">${icon('play')}</button>
+        <span class="dc-bar" aria-hidden="true"><span></span></span>
+        <button type="button" class="dc-again" data-dict-again="${s.i}" aria-label="${s.i}-gapni boshidan">↺</button>
+      </div>`).join('');
+    return `<button class="crumb" data-plan-sec="listening">${icon('left')} Listening</button>
+      <article class="st dc">
+        <p class="pl-kicker" style="color:#c2410c">Listen and Write · ${esc(d.level || '')} · ${d.n}-dars</p>
+        <h1>${esc(d.title)}</h1>
+        <p class="muted">Kitobingizdagi ${d.n}-darsni oching. Gapni tinglang, kitobga yozing, keyin keyingisiga o‘ting. ${d.sentences.length} ta gap.</p>
+        <div class="dc-tools">
+          <div class="dc-speed" role="group" aria-label="Tezlik">${DICT_SPEEDS.map(v => `<button type="button" class="dc-sp ${v === speed ? 'is-on' : ''}" aria-pressed="${v === speed}" data-dict-speed="${v}">${v}×</button>`).join('')}</div>
+          <span class="muted dc-count">${d.heard.length} / ${d.sentences.length} tinglandi</span>
+        </div>
+        <div class="dc-list">${cards}</div>
+      </article>`;
+  }
+
+  root.addEventListener('click', event => {
+    if (state.screen === 'dictation') {
+      const play = event.target.closest('[data-dict-play]');
+      if (play) { event.preventDefault(); return dictPlay(Number(play.dataset.dictPlay)); }
+      const again = event.target.closest('[data-dict-again]');
+      if (again) { event.preventDefault(); return dictPlay(Number(again.dataset.dictAgain), { restart: true }); }
+      const sp = event.target.closest('[data-dict-speed]');
+      if (sp) {
+        store.set('dictSpeed', sp.dataset.dictSpeed);
+        if (dictAudio) dictAudio.playbackRate = dictSpeed();
+        const keep = state.dict ? { playing: state.dict.playing, paused: state.dict.paused } : null;
+        render();
+        if (keep && state.dict) { Object.assign(state.dict, keep); dictPaint(); }
+        return;
+      }
+    }
+    const open = event.target.closest('[data-plan-dict]');
+    if (open && root.contains(open)) { event.preventDefault(); openDictation(Number(open.dataset.planDict)); }
+  });
 
   // Eshit va yoz in Listening (2026-12-13): the level's lessons, 3 a week, with the best run's % (sentences right at the first check).
   function planTyping(p) {

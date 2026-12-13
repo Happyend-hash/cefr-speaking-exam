@@ -12,6 +12,7 @@ import { APIError } from '../middleware/errorHandler.js';
 import { grammarUnitsOf, grammarItems, markGrammar, videoUrl } from '../services/GrammarUnits.js';
 import { kinoPartsOf, kinoItems, markLine, markPart, lineHint, lineWords, kinoDoneIds, KINO_PASS } from '../services/Kino.js';
 import { GRAMMAR_PASS } from '../content/studyPlan.js';
+import { dictationLessonsOf, dictationLessonView } from '../services/Dictation.js';
 import mongoose from 'mongoose';
 import { usesLesley, lesleyMocksFor, mockStates, mockScore, passes, passMark, publicMock, scoringItem, attemptsOf, mockName, questionExtras, MOCK_PASS, MOCK_MAX, MOCK_PASS_PCT, ATTEMPT_HOURS } from '../services/LesleyMocks.js';
 
@@ -183,6 +184,19 @@ router.post('/video/:n', async (req, res, next) => {
       success: true,
       data: { ...mark, passed: item.passed, best: item.best, pass: LISTENING_PASS, answers: item.passed ? video.questions.map(q => q.options[q.answer]) : null }
     });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ Listen and Write audio (2026-12-13)
+
+/** A Listen and Write lesson: its sentences as separate audio clips. Students write in the printed book; nothing is checked here. */
+router.get('/dictation/:n', async (req, res, next) => {
+  try {
+    const student = await linkedCourseStudent(req.user.id);
+    if (!student || !(await courseSpaceOn(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
+    const lesson = (await dictationLessonsOf(student.level)).find(l => l.n === Number(req.params.n));
+    if (!lesson) throw new APIError('Bu dars topilmadi', 404);
+    res.json({ success: true, data: { level: student.level, ...dictationLessonView(lesson) } });
   } catch (error) { next(error); }
 });
 

@@ -78,6 +78,7 @@ import { startMoveSync } from './services/CourseMoveSync.js';
 import courseStudentRoutes from './routes/courseStudents.js';
 import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
 import { sendVideo as sendGrammarVideo } from './services/GrammarUnits.js';
+import { sendAudio as sendDictationAudio } from './services/Dictation.js';
 import { startPlanContentSync } from './services/PlanContent.js';
 import { ensureLoginCodes } from './services/StudentLogin.js';
 import studyPlanRoutes from './routes/studyPlan.js';
@@ -399,6 +400,7 @@ app.use('/api/push', authenticate, pushRoutes);
 app.use('/api/materials/f', materialFileRoutes);
 // Grammar lesson videos: a signed link (a <video> tag cannot send the sign-in token).
 app.get('/api/grammar-video/:token', (req, res, next) => sendGrammarVideo(req, res).catch(next));
+app.get('/api/dictation-audio/:token', (req, res, next) => sendDictationAudio(req, res).catch(next));
 app.use('/api/materials', authenticate, requireVerifiedEmail, materialRoutes);
 
 // Admin routes
