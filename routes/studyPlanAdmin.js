@@ -14,6 +14,7 @@ import { STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
 import { bankFor, BANK } from '../services/SpeakingBank.js';
 import { usesLesley, lesleyMocksFor, teacherKey } from '../services/LesleyMocks.js';
 import PlanContent from '../models/PlanContent.js';
+import { grammarDrafts } from '../content/grammarDrafts.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
 import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
@@ -286,6 +287,12 @@ const grammarUnit = async id => {
   return u;
 };
 const fileInfo = f => ({ name: String(f.originalname || 'video.mp4').slice(0, 120), size: f.size, type: 'video/mp4' });
+
+/** Titles + tests ready for the admin "Bulk upload videos" button: unit n ↔ a video file named "n_…". */
+router.get('/grammar-drafts', (req, res) => {
+  const level = levelOf(req.query.level);
+  res.json({ success: true, data: level ? grammarDrafts(level) : [] });
+});
 
 /** One unit with its questions and answers, for the panel and the edit form. */
 router.get('/grammar/:id', async (req, res, next) => {

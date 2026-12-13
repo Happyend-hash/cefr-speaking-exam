@@ -2089,6 +2089,39 @@
     }));
   }
 
+  // Bulk upload (2026-12-13): files named "01_…", "2 …" become unit 1, 2… of this level with the title and
+  // test the server keeps ready (content/grammarDrafts.js). A unit that already has that title is given the video
+  // if it has none and skipped if it has one, so picking the same files again only fills what is missing.
+  async function bulkGrammar(files, level) {
+    if (state.gramBulk || state.gramUpload) return;
+    const numberOf = f => { const m = /^\s*(\d+)/.exec(f.name); return m ? Number(m[1]) : null; };
+    files = files.filter(f => /\.(mp4|mov)$/i.test(f.name)).sort((a, b) => (numberOf(a) ?? 1e9) - (numberOf(b) ?? 1e9) || a.name.localeCompare(b.name));
+    if (!files.length) return setState({ error: 'Choose MP4 videos.' });
+    let drafts = [];
+    try { drafts = await api(`/admin/study-plan/grammar-drafts?level=${encodeURIComponent(level)}`); } catch (error) { return setState({ error: error.message }); }
+    const plan = files.map(f => ({ f, d: drafts.find(d => d.n === numberOf(f)) }));
+    const missing = plan.filter(p => !p.d).map(p => p.f.name);
+    const ready = plan.filter(p => p.d && p.f.size <= 800 * 1048576);
+    if (!ready.length) return setState({ error: `No ready ${level} test matches these files (${missing.slice(0, 3).join(', ')}…). Add them one by one with “+ Add grammar unit”.` });
+    if (!confirm(`Upload ${ready.length} video(s) to ${level} grammar, each with its ready title and 5-question test?${missing.length ? `\n\nSkipped (no ready test): ${missing.join(', ')}` : ''}\n\nKeep this page open until it finishes.`)) return;
+    const done = [], skipped = [], failed = [];
+    for (let i = 0; i < ready.length; i++) {
+      const { f, d } = ready[i];
+      setState({ gramBulk: { text: `${level}: ${i + 1} of ${ready.length} — ${d.title}` }, gramUpload: { pct: 0 }, error: '' });
+      try {
+        const units = (state.splContent?.level === level ? state.splContent.grammar?.units : null) || [];
+        const same = units.find(u => !u.removed && u.title.trim().toLowerCase() === d.title.trim().toLowerCase());
+        if (same && same.video) { skipped.push(d.title); continue; }
+        const content = await sendGrammar({ id: same?.id || null, title: d.title, file: f, questions: d.questions.map(q => ({ q: q.q, options: q.options, answer: q.answer })) }, level);
+        state.splContent = content;
+        done.push(d.title);
+      } catch (error) { failed.push(`${d.title}: ${error.message}`); if (/sign in/i.test(error.message)) break; }
+    }
+    setState({ gramBulk: null, gramUpload: null,
+      notice: `${level} grammar: ${done.length} uploaded${skipped.length ? `, ${skipped.length} already had a video` : ''}${missing.length ? `, ${missing.length} without a ready test` : ''}.`,
+      error: failed.length ? `Not uploaded — ${failed.join(' · ')}. Pick the same files again to retry.` : '' });
+  }
+
   function wireGrammarUnits() {
     const level = () => state.splContent?.level || state.spl?.level;
     root.querySelector('[data-hw-gnew]')?.addEventListener('click', () => setState({ gramDraft: gramNewDraft(), gramPlay: null }));
@@ -2109,6 +2142,7 @@
     root.querySelectorAll('[data-hw-grestore]').forEach(el => el.addEventListener('click', async () => {
       try { setState({ splContent: await api(`/admin/study-plan/grammar/${el.dataset.hwGrestore}/restore`, { method: 'POST' }), notice: 'Restored.' }); } catch (error) { setState({ error: error.message }); }
     }));
+    root.querySelector('[data-hw-gbulk]')?.addEventListener('change', e => { if (e.target.files?.length) bulkGrammar([...e.target.files], level()); });
     const dr = state.gramDraft;
     if (!dr) return;
     root.querySelectorAll('#gram-draft [data-gd]').forEach(el => el.addEventListener('input', () => { dr[el.dataset.gd] = el.value; }));
@@ -2182,11 +2216,14 @@
             ${m.removed ? `<button class="hw-chip" data-hw-removed>${state.splHwRemoved ? 'Hide removed' : `Removed · ${m.removed}`}</button>` : ''}
             <button class="hw-chip" data-spl-content-reload>Refresh</button>
             ${m.add && !draft ? `<button class="hw-btn is-main" data-spl-new="${sec}">+ Add ${m.noun}</button>` : ''}
+            ${m.gramAdd && !draft && !state.gramBulk ? `<label class="hw-chip" style="cursor:pointer" title="Pick several videos named 01_…, 02_…: each becomes that unit with its ready title and test">Bulk upload videos<input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" multiple data-hw-gbulk hidden></label>` : ''}
             ${m.gramAdd && !draft ? '<button class="hw-btn is-main" data-hw-gnew>+ Add grammar unit</button>' : ''}
             ${m.kinoTools ? `<label class="hw-chip" style="cursor:pointer">Upload script (JSON)<input type="file" accept="application/json,.json" data-hw-kscript hidden></label>
               <label class="hw-btn is-main" style="cursor:pointer">Upload part videos<input type="file" accept="video/mp4,.mp4,.mov" multiple data-hw-kvideos hidden></label>` : ''}</div>
         </div>
         ${draft ? `<div class="hw-draft">${draft}</div>` : ''}
+        ${sec === 'grammar' && state.gramBulk ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.gramUpload?.pct || 0}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.gramUpload?.pct || 0}%"></span></div>
+          <p class="muted" style="font-size:12.5px">${esc(state.gramBulk.text)}${state.gramUpload ? ` · ${state.gramUpload.pct < 100 ? `${state.gramUpload.pct}%` : 'saving…'}` : ''}. Keep this page open.</p></div>` : ''}
         ${sec === 'kino' && state.kinoEdit ? '<div class="hw-draft"><div id="kino-editor" class="ke"></div></div>' : ''}
         ${sec === 'kino' && state.kinoUp ? `<div class="hw-draft"><div class="hw-progress" role="progressbar" aria-valuenow="${state.kinoUp.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${state.kinoUp.pct}%"></span></div>
           <p class="muted" style="font-size:12.5px">${esc(state.kinoUp.text)}</p></div>` : ''}
