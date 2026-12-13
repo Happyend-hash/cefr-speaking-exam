@@ -5,8 +5,9 @@
  * Sections (each weighs the same in the overall %):
  *  - vocab:     one book a month, unit by unit; a unit passes at 85%.
  *  - grammar:   video + test per unit, 70% to pass   (content: coming).
- *  - listening: "Listen and Write" homework the teacher marks (%), and short
- *               videos with 5 questions, 4/5 to pass      (videos: coming).
+ *  - listening: A1–B2 (Jamshid, 2026-12-13): short videos with 5 questions
+ *               (4/5 to pass), "Listen and Write" homework the teacher marks (%),
+ *               and Eshit va yoz (36 lessons, 3 a week; services/StudyPlan.js).
  *  - reading:   stories with 5–10 questions, 80% to pass  (stories: coming).
  *  - writing:   homework the teacher marks (%).
  *  - speaking:  homework the teacher marks (%), and from A2 ready-made CEFR
@@ -76,7 +77,7 @@ export const STUDY_PLAN = {
     vocab: ['essential-b2-words'],
     vocabComing: 'Reading analyses',
     grammar: { coming: 'Translate & Write C1' },
-    listening: { marks: 'CEFR mock — Listening', videos: 'B2' },   // content/videos/videosB2.js — 6 Minute English, 3 a week
+    listening: { marks: 'Listen and Write B2', videos: 'B2' },   // content/videos/videosB2.js — 6 Minute English, 3 a week
     reading: { marks: 'CEFR mock — Reading' },
     writing: { marks: 'CEFR mock — Writing 1.1, 1.2, 2' },
     speaking: { marks: 'Speaking uyga vazifa', coming: 'CEFR Part 2 — 15 ta, Part 3 — 10 ta savol' }

@@ -2,14 +2,15 @@ import express from 'express';
 import User from '../models/User.js';
 import TypingProgress from '../models/TypingProgress.js';
 import { APIError } from '../middleware/errorHandler.js';
-import { isTestEmail } from '../services/StudyPlan.js';
+import { isTestEmail, courseSpaceOn } from '../services/StudyPlan.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
 import { TYPING_LEVELS, levelsFor, typingLevel, lessonList, levelSummary, sentencePoints } from '../services/Typing.js';
 import { sentenceAudio, ttsEngine } from '../services/TypingAudio.js';
 
 /**
  * "Eshit va yoz" (Listen & Type). Only for the teacher's test profile until Jamshid opens it
- * (TYPING_ALL=1 opens it to every student).
+ * (TYPING_ALL=1 opens it to every student; COURSE_SPACE_ALL=1 to every course student, as it is part
+ * of the study plan's Listening).
  *
  * Each student plays only their own level (Jamshid, 2026-12-11): a course student's level is the
  * one the teacher set (for the test profile, the level it is looking at); a website account that is
@@ -21,9 +22,12 @@ async function access(req) {
   const u = await User.findById(req.user.id).select('email role social.level').lean();
   if (!u) return { allowed: false, levels: [] };
   const staff = u.role === 'admin';
-  if (!(process.env.TYPING_ALL === '1' || staff || await isTestEmail(u.email))) return { allowed: false, levels: [] };
   if (staff) return { allowed: true, own: null, levels: levelsFor({ staff: true }) };
-  const student = await linkedCourseStudent(req.user.id);
+  // Open with TYPING_ALL=1, for the test profile, and — as part of Listening (2026-12-13) — wherever
+  // the Kurs space is on (COURSE_SPACE_ALL=1), so the plan never asks for a game the student can't open.
+  const student = (process.env.TYPING_ALL === '1' || await isTestEmail(u.email)) ? await linkedCourseStudent(req.user.id)
+    : await linkedCourseStudent(req.user.id).then(async s => (s && await courseSpaceOn(s) ? s : false));
+  if (student === false) return { allowed: false, levels: [] };
   const own = student ? student.level : (u.social?.level || '');
   return { allowed: true, own: own || null, levels: levelsFor({ level: own }) };
 }

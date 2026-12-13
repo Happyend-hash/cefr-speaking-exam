@@ -15,6 +15,7 @@ import { bankFor, BANK } from '../services/SpeakingBank.js';
 import { usesLesley, lesleyMocksFor, teacherKey } from '../services/LesleyMocks.js';
 import PlanContent from '../models/PlanContent.js';
 import { grammarDrafts } from '../content/grammarDrafts.js';
+import { typingLevel } from '../services/Typing.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
 import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf } from '../services/ParentPortal.js';
@@ -180,7 +181,8 @@ async function contentOf(level) {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]),
     vocab: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length, words: b.units.reduce((a, u) => a + (u.words || 0), 0), list: b.units.map(u => ({ n: u.n, title: u.title, words: u.words || 0 })) })),
     reading: { ...items('reading'), marks: plan.reading?.marks || '' },
-    listening: { ...items('listening'), marks: plan.listening?.marks || '', source: videoSource(level).source },
+    listening: { ...items('listening'), marks: plan.listening?.marks || '', source: videoSource(level).source,
+      typing: (data => (data ? { lessons: data.lessons.length, sentences: data.lessons.reduce((a, l) => a + l.sentences.length, 0) } : null))(typingLevel(level)) },
     speaking: {
       marks: plan.speaking?.marks || '',
       tracks: (BANK[level] || []).map(cfg => {

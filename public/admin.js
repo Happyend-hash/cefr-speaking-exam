@@ -1683,6 +1683,7 @@
       if (!s.items.length && !s.removed.length) {
         return { count: teacherCount(s.marks), meta: s.marks ? 'Marked by the teacher' : `No ${nouns} at ${c.level} yet`, groups: teacher(s.marks), add: sec, noun };
       }
+      if (isVideo && s.typing) groups.push({ label: 'Eshit va yoz', sub: 'Listen & type · 3 lessons a week', tiles: [{ key: 'listening:typing', kind: 'typing', tag: 'Eshit va yoz', title: `${s.typing.lessons} lessons · ${s.typing.sentences} sentences`, meta: 'Counts in Listening (Kurs space)', item: s.typing }] });
       groups.push(...teacher(s.marks));
       return {
         count: plural(s.items.length, noun, nouns),
@@ -1785,6 +1786,9 @@
         ${u.video ? '' : '<p class="muted" style="font-size:12.5px;margin:4px 0 0">Students don’t see this unit until it has a video.</p>'}
         ${u.removed ? `<button class="hw-btn" data-hw-grestore="${esc(u.id)}">Restore</button>`
           : `<button class="hw-btn is-danger" data-hw-gremove="${esc(u.id)}" data-title="${esc(u.title)}" data-tries="${u.tries || 0}">Remove from homework</button>`}`;
+    } else if (t.kind === 'typing') {
+      kind = 'Eshit va yoz'; name = `${c.level} · ${t.item.lessons} lessons`;
+      rows = row('Lessons', t.item.lessons) + row('Sentences', t.item.sentences) + row('Pace', '3 a week (days 1, 3, 5 of the week)') + row('Score', 'Sentences right at the first check, no hint · best run') + row('Level', esc(c.level));
     } else if (t.kind === 'speak') {
       kind = t.item.track; name = t.item.text;
       rows = row('Day', t.item.lesson) + row('From mock', esc(t.item.mock || '—')) + row('Level', esc(c.level));

@@ -16,6 +16,8 @@ import { currentUnitPercent } from './CourseVocab.js';
 import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './SpeakingBank.js';
 import { usesLesley, lesleyMocksFor, mockStates, mockPct, mocksDue, passes as mockPasses, passMark, mockName, MOCK_PASS, MOCK_MAX } from './LesleyMocks.js';
 import { mergeContent } from './PlanContent.js';
+import TypingProgress from '../models/TypingProgress.js';
+import { typingLevel } from './Typing.js';
 
 /**
  * The A1→B2 study plan dashboard (Jamshid, 2026-12-01; STUDY-PLAN.md).
@@ -323,7 +325,45 @@ async function lesleyList(level, list) {
   try { return await lesleyMocksFor(level, list); } catch (error) { console.warn('Lesley mocks unavailable:', error.message); return []; }
 }
 
-export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null } = {}) {
+// ------------------------------------------------ Eshit va yoz in Listening (2026-12-13)
+// Jamshid: "For listening from A1 to B2 level there will be 1. short videos 2. Listen and write and also
+// 3. eshit va yoz". The level's 36 lessons are paced like the videos (3 a week: days 0, 2 and 4 of the
+// lesson's week). A lesson's % = sentences right at the first check, without a hint or the answer, in
+// its best run; a due lesson not played = 0. Only where the Kurs space is on (test profile for now).
+
+/** The week and day a lesson is due: 3 a week. */
+export function typingDueDay(n) {
+  const week = Math.ceil(n / 3);
+  return { week, day: (week - 1) * 7 + 2 * ((n - 1) % 3) };
+}
+
+/** The level's lessons with the student's best run, in order; a lesson opens when the one before it is done. */
+export function typingItems(level, rows = []) {
+  const data = typingLevel(level);
+  if (!data) return [];
+  const by = new Map(rows.filter(r => r.level === level).map(r => [r.lesson, r]));
+  let prevDone = true;
+  return data.lessons.map(l => {
+    const r = by.get(l.n);
+    const done = Boolean(r?.doneAt);
+    const total = r?.total || l.sentences.length;
+    const pct = done ? Math.round(((r.firstTry || 0) / Math.max(1, total)) * 100) : null;
+    const item = { n: l.n, title: l.title, en: l.en || '', week: typingDueDay(l.n).week, done, pct, plays: r?.plays || 0, state: done ? 'passed' : prevDone ? 'open' : 'locked' };
+    prevDone = done;
+    return item;
+  });
+}
+
+/** The student's Eshit va yoz runs: by the signed-in account, else by the course student's linked email. */
+async function typingRowsFor(userId, student) {
+  try {
+    let id = userId;
+    if (!id && student?.accountEmail) id = (await User.findOne({ email: String(student.accountEmail).toLowerCase() }).select('_id').lean())?._id;
+    return id ? await TypingProgress.find({ user: id }).select('level lesson firstTry total doneAt plays').lean() : [];
+  } catch (error) { console.warn('Eshit va yoz progress unavailable:', error.message); return []; }
+}
+
+export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null, typingRows = null } = {}) {
   const level = student.level;
   const plan = planOf(level);
   const today = dayOf(now);
@@ -395,6 +435,23 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     };
   }
 
+  // Eshit va yoz (2026-12-13): the third part of Listening, with the short videos and Listen & Write.
+  const typing = (await courseSpaceOn(student)) ? typingItems(level, typingRows ?? await typingRowsFor(userId, student)) : [];
+  if (typing.length) {
+    const dueLessons = typing.filter(t => typingDueDay(t.n).day <= day);
+    const typingPct = dueLessons.length ? avg(dueLessons.map(t => t.pct ?? 0)) : null;
+    const videoPart = videos.length ? (() => { const d = listening.filter(v => storyDue(videos.find(x => x.n === v.n), videos, day)); return d.length ? avg(d.map(v => (v.teacher ? Math.max(v.best ?? 0, LISTENING_PASS) : v.best ?? 0))) : null; })() : null;
+    const marksPct = markSection('listening').pct;
+    const parts = [videoPart, typingPct, marksPct].filter(v => v !== null);
+    const behindLessons = dueLessons.filter(t => !t.done).length;
+    listeningSection = {
+      ...listeningSection, active: true, pct: parts.length ? avg(parts) : null,
+      behind: [listeningSection.behind, behindLessons > 1 ? `${behindLessons} dars orqada (Eshit va yoz)` : ''].filter(Boolean).join(' · '),
+      now: [videos.length ? listeningSection.now : '', `Eshit va yoz · ${typing.filter(t => t.done).length} / ${typing.length} dars`].filter(Boolean).join(' · '),
+      coming: []
+    };
+  }
+
   // Speaking (2026-12-02): the question bank from the site's mocks, one mock's questions a day,
   // each scored at once; due so far, best band, not done = 0 — averaged with the teacher's marks, if any.
   const speaking = bankStates(student, await speakingTracks(level, bank), day);
@@ -458,7 +515,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
-    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && (speaking.length > 0 || lesley.length > 0)) || (s.key === 'listening' && videos.length > 0);
+    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && (speaking.length > 0 || lesley.length > 0)) || (s.key === 'listening' && (videos.length > 0 || typing.length > 0));
     return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
   });
   const counted = sections.filter(s => s.pct !== null);
@@ -489,6 +546,10 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'listening' && t.date === today && t.percent >= LISTENING_PASS)) {
     tasks.push({ section: 'listening', title: `Video ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
   }
+  const nextLesson = typing.find(t => !t.done);
+  if (nextLesson?.state === 'open' && typingDueDay(nextLesson.n).day <= day + 1) {
+    tasks.push({ section: 'listening', title: `Eshit va yoz ${nextLesson.n}-dars: “${nextLesson.title}”`, sub: '20 ta gap · eshiting va yozing', action: { type: 'typing', level, n: nextLesson.n }, cta: nextLesson.plays ? 'Davom etish' : 'Boshlash' });
+  }
   const nextKino = kino.find(k => !k.passed);
   if (nextKino?.state === 'open') {
     tasks.push({ section: 'writing', title: `Kino ${nextKino.n}-qism: “${nextKino.title}”`, sub: `Ko‘ring va yozing · o‘tish uchun ${KINO_PASS}%${nextKino.attempts.length ? ` · eng yaxshi natija ${nextKino.best}%` : ''}`, action: { type: 'kino', n: nextKino.n }, cta: nextKino.attempts.length ? 'Qayta' : 'Ko‘rish' });
@@ -517,7 +578,8 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   }
 
   return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
-    listening: { videos: listening, pass: LISTENING_PASS },
+    listening: { videos: listening, pass: LISTENING_PASS,
+      typing: typing.length ? { level, total: typing.length, done: typing.filter(t => t.done).length, due: typing.filter(t => typingDueDay(t.n).day <= day).length, lessons: typing } : null },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
     kino: { parts: kino, pass: KINO_PASS },
     speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })),
@@ -569,4 +631,4 @@ export function summaryRow(p) {
   };
 }
 
-export default { videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
+export default { typingItems, typingDueDay, videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };

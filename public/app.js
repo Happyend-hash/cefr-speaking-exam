@@ -11200,6 +11200,7 @@
     return `
       ${sec.key === 'speaking' && (p.speaking?.tracks?.length || p.speaking?.lesley) ? planSpeaking(p) : ''}
       ${sec.key === 'listening' && p.listening?.videos?.length ? planListening(p) : ''}
+      ${sec.key === 'listening' && p.listening?.typing ? planTyping(p) : ''}
       ${sec.key === 'grammar' && p.grammar?.units?.length ? planGrammar(p) : ''}
       ${sec.key === 'writing' && p.kino?.parts?.length ? planKino(p) : ''}
       ${sec.active ? `<section class="card pl-block"><div class="pl-h"><h2>${PL_UZ.marked}</h2></div>
@@ -11351,6 +11352,7 @@
     if (t.action.type === 'video') return openVideo(t.action.n);
     if (t.action.type === 'grammar') return openGrammar(t.action.n);
     if (t.action.type === 'kino') return openKino(t.action.n);
+    if (t.action.type === 'typing') return openTypingLesson(t.action.level, t.action.n);
   });
 
   // ------------------------------------------------ listening: short videos (2026-12-03)
@@ -11373,6 +11375,37 @@
     const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
     return `<section class="pl-rule">Qisqa videoni ko‘ring, keyin 5 ta savolga javob bering. 5 tadan 4 tasi to‘g‘ri bo‘lsa, keyingi video ochiladi. Videoni qayta ko‘rish va qayta urinish mumkin. Inglizcha subtitrlarni videoning “CC” tugmasi bilan yoqishingiz mumkin.</section>
       <div class="pl-units" style="padding:0;margin-bottom:12px">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta video qulflangan</p>` : ''}</div>`;
+  }
+
+  // Eshit va yoz in Listening (2026-12-13): the level's lessons, 3 a week, with the best run's % (sentences right at the first check).
+  function planTyping(p) {
+    const t = p.listening.typing;
+    const rows = t.lessons.map(l => {
+      const can = l.state !== 'locked';
+      const right = l.done ? `${l.pct}%` : l.state === 'locked' ? icon('lock') : '';
+      const note = l.done ? 'yozildi' : l.state === 'open' ? (l.plays ? 'davom etish' : 'boshlash') : '';
+      return `<${can ? 'button' : 'div'} class="pl-unit is-${l.done ? (l.pct >= 80 ? 'passed' : 'retake') : l.state}" ${can ? `data-plan-typing="${l.n}"` : ''}>
+        <span class="pl-unit-n">${l.n}</span>
+        <span class="pl-unit-t"><b>${esc(l.title)}</b><small>${l.week}-hafta${note ? ` · ${esc(note)}` : ''}</small></span>
+        <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
+    });
+    const firstLocked = t.lessons.findIndex(l => l.state === 'locked');
+    const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
+    return `<div class="pl-h" style="margin:6px 0 8px"><h2>Eshit va yoz</h2><span class="muted">${t.done} / ${t.total} dars</span></div>
+      <section class="pl-rule">Gapni eshiting va har bir so‘zni yozing. Haftasiga 3 ta dars. Foiz — birinchi urinishda, yordamsiz to‘g‘ri yozilgan gaplar. Darsni qayta o‘ynab natijani oshirish mumkin.</section>
+      <div class="pl-units" style="padding:0;margin-bottom:12px">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta dars qulflangan</p>` : ''}</div>`;
+  }
+
+  /** Straight into a lesson of Eshit va yoz from the plan. */
+  async function openTypingLesson(level, n) {
+    tyStopAudio();
+    clearInterval(ty.tick);
+    Object.assign(ty, { view: 'lessons', level, list: null, lesson: null, result: null, msg: '' });
+    go('typing');
+    tyLoadMe(true);
+    await tyOpenLevel(level);
+    const item = (ty.list || []).find(l => l.n === Number(n));
+    if (item?.open) await tyOpenLesson(item.n);
   }
 
   async function openVideo(n) {
@@ -11440,6 +11473,14 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
     } catch (error) { setState({ videoBusy: false, error: error.message }); }
+  });
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-plan-typing]');
+    const t = (state.plan?.listening?.typing ? state.plan : state.course?.plan)?.listening?.typing;
+    if (!el || !root.contains(el) || !t) return;
+    event.preventDefault();
+    openTypingLesson(t.level, Number(el.dataset.planTyping));
   });
 
   root.addEventListener('click', event => {
@@ -11968,6 +12009,7 @@
       ty.summary = await api(`/typing/level/${ty.level}/${ty.lesson.n}/finish`, { method: 'POST', body: { sentences: ty.runs, seconds: ty.seconds } });
       ty.me = { ...(ty.me || {}), allowed: true, levels: ty.summary.levels, reached: ty.summary.reached };
       ty.list = null;
+      if (state.plan?.listening?.typing || state.course?.plan) loadCourse();   // the Listening % in the plan follows
     } catch (error) { ty.msg = error.message; }
     tyDraw();
   }
