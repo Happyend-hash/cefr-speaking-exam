@@ -11256,10 +11256,14 @@
       const note = st.passed ? (st.teacher ? PL_UZ.teacherPassed : 'o‘tdi') : st.attempts.length ? `${st.attempts.length} ta urinish · ${r.pass}% kerak` : st.state === 'open' ? 'o‘qish' : '';
       return `<${can ? 'button' : 'div'} class="pl-unit is-${st.passed ? 'passed' : st.attempts.length ? 'retake' : st.state}" ${can ? `data-plan-story="${st.n}"` : ''}>
         <span class="pl-unit-n">${st.n}</span>
-        <span class="pl-unit-t"><b>${esc(st.title)}</b><small>${st.week}-hafta${note ? ` · ${esc(note)}` : ''}</small></span>
+        <span class="pl-unit-t"><b>${esc(st.title)}</b><small>${st.topic ? `<span class="rd-topic rd-t-${esc(st.topic.toLowerCase())}">${esc(RD_TOPIC[st.topic] || st.topic)}</span> ` : ''}${st.week}-hafta${note ? ` · ${esc(note)}` : ''}</small></span>
         <span class="pl-unit-r">${right}</span></${can ? 'button' : 'div'}>`;
     });
     const firstLocked = r.stories.findIndex(st => st.state === 'locked');
+    if (r.stories.some(st => st.topic)) {
+      return `<section class="pl-rule">IELTS uslubidagi matnlar: ta’lim, texnologiya, ekologiya, sog‘liq, ish, jinoyat va boshqa foydali mavzular. Matnni o‘qing — notanish so‘zga bossangiz, tarjimasi chiqadi. Keyin 10 ta savolga javob bering: ${r.pass}% (10 tadan 8 ta) bo‘lsa, keyingi matn ochiladi. Qayta urinish mumkin.</section>
+      <div class="pl-units">${(firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3)).join('')}${rows.length > (firstLocked < 0 ? rows.length : firstLocked + 3) ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - firstLocked - 3} ta matn qulflangan</p>` : ''}</div>`;
+    }
     const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
     return `<section class="pl-rule">Hikoyani o‘qing, keyin 10 ta savolga javob bering. ${r.pass}% (10 tadan 8 ta) to‘g‘ri bo‘lsa, keyingi hikoya ochiladi. Qayta urinish mumkin.</section>
       <div class="pl-units">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta hikoya qulflangan</p>` : ''}</div>`;
@@ -11274,6 +11278,7 @@
   function storyScreen() {
     const st = state.story;
     if (!st) return `<div class="center-note"><span class="spinner"></span></div>`;
+    if (st.gloss) return passageScreen(st);
     const res = state.storyResult;
     const ans = state.storyAnswers || {};
     const mark = i => (res ? (res.correct[i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '');
@@ -11310,13 +11315,158 @@
       </form>`;
   }
 
+  // ------------------------------------------------ reading: IELTS Passage 1 style (2026-12-13)
+  //
+  // Jamshid: readings that teach about the world (Education, Technology, Environment, Health, Work,
+  // Crime…) and give ideas for essays; tap any word for its Uzbek meaning; topic words highlighted;
+  // a professional, easy-to-read page. Paragraphs are lettered A, B, C… as in IELTS.
+
+  const RD_TOPIC = { Health: 'Sog‘liq', Education: 'Ta’lim', Environment: 'Ekologiya', Technology: 'Texnologiya', Work: 'Ish', Crime: 'Jinoyat' };
+  const RD_WORD = /[\p{L}]+(?:['’][\p{L}]+)?/gu;
+  const rdKey = w => w.toLowerCase().replace(/’/g, "'");
+
+  /** One paragraph as HTML: each word tappable, the topic words (and phrases) highlighted. */
+  function rdParagraph(text, marks, seen = new Set()) {
+    const low = text.toLowerCase();
+    const taken = [];
+    marks.forEach((m, mi) => {
+      if (seen.has(m.en)) return;   // each topic word is highlighted once, where it first appears
+      const re = new RegExp(`(?<![\\p{L}])${m.f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'gu');
+      let x;
+      while ((x = re.exec(low))) {
+        const a = x.index, b = a + m.f.length;
+        if (!taken.some(t => a < t.b && b > t.a)) { taken.push({ a, b, mi }); break; }
+      }
+    });
+    taken.sort((p, q) => p.a - q.a);
+    // only the first place of each word in this paragraph, and not again in later ones
+    const first = taken.filter((t, k) => taken.findIndex(u => marks[u.mi].en === marks[t.mi].en) === k);
+    taken.length = 0; taken.push(...first);
+    first.forEach(t => seen.add(marks[t.mi].en));
+    const words = (from, to) => esc(text.slice(from, to)).replace(RD_WORD, w => `<span class="rd-w" data-w="${esc(rdKey(w))}">${w}</span>`);
+    let out = '', at = 0;
+    for (const t of taken) {
+      out += words(at, t.a) + `<mark class="rd-v" data-v="${t.mi}">${words(t.a, t.b)}</mark>`;
+      at = t.b;
+    }
+    return out + words(at, text.length);
+  }
+
+  function passageScreen(st) {
+    const res = state.storyResult;
+    const ans = state.storyAnswers || {};
+    const topic = st.topic || '';
+    const minutes = Math.max(1, Math.round((st.length || 180) / 110));
+    const tick = i => (res ? (res.correct[i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '');
+    const right = i => (res?.answers ? `<small class="st-right">To‘g‘ri javob: <b>${esc(res.answers[i])}</b></small>` : '');
+    const state_ = i => (res ? (res.correct[i] ? 'is-ok' : 'is-no') : '');
+    // Questions in runs of one kind, each with the IELTS instruction.
+    const groups = [];
+    for (const q of st.questions) (groups.length && groups[groups.length - 1].type === q.type ? groups[groups.length - 1].qs.push(q) : groups.push({ type: q.type, qs: [q] }));
+    const HEAD = {
+      tfng: ['Do the following statements agree with the information in the passage?', 'Matnga ko‘ra: TRUE — to‘g‘ri, FALSE — noto‘g‘ri, NOT GIVEN — matnda aytilmagan.'],
+      mc: ['Choose the correct answer, A, B or C.', 'To‘g‘ri javobni tanlang.'],
+      gap: ['Complete the sentences. Write ONE WORD AND/OR A NUMBER from the passage.', 'Matndan bitta so‘z yoki raqam yozing.']
+    };
+    const body = g => g.qs.map(q => {
+      if (q.type === 'tfng') {
+        return `<fieldset class="rd-q ${state_(q.i)}"><legend><b class="rd-qn">${q.i + 1}</b><span>${esc(q.q)}</span>${tick(q.i)}</legend>
+          <div class="rd-tfng">${[['T', 'TRUE'], ['F', 'FALSE'], ['NG', 'NOT GIVEN']].map(([v, l]) => `<label><input type="radio" name="sq${q.i}" value="${v}" ${ans[q.i] === v ? 'checked' : ''} ${res ? 'disabled' : ''}><span>${l}</span></label>`).join('')}</div>${right(q.i)}</fieldset>`;
+      }
+      if (q.type === 'mc') {
+        return `<fieldset class="rd-q ${state_(q.i)}"><legend><b class="rd-qn">${q.i + 1}</b><span>${esc(q.q)}</span>${tick(q.i)}</legend>
+          <div class="rd-mc">${q.options.map((o, k) => `<label><input type="radio" name="sq${q.i}" value="${o.id}" ${String(ans[q.i]) === String(o.id) ? 'checked' : ''} ${res ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${esc(o.text)}</span></label>`).join('')}</div>${right(q.i)}</fieldset>`;
+      }
+      const [a, b = ''] = q.q.split('___');
+      return `<div class="rd-q rd-gapq ${state_(q.i)}"><b class="rd-qn">${q.i + 1}</b><label for="sq${q.i}" class="rd-gapline">${esc(a)}<input id="sq${q.i}" name="sq${q.i}" class="rd-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[q.i] ?? '')}" ${res ? 'disabled' : ''} aria-label="${q.i + 1}-savol javobi">${esc(b)}</label>${tick(q.i)}${right(q.i)}</div>`;
+    }).join('');
+    const qhtml = groups.map(g => `<section class="rd-group"><h3>Questions ${g.qs[0].i + 1}${g.qs.length > 1 ? `–${g.qs[g.qs.length - 1].i + 1}` : ''}</h3>
+        <p class="rd-instr">${HEAD[g.type][0]}<small>${HEAD[g.type][1]}</small></p>${body(g)}</section>`).join('');
+    const next = (list => { const i = list.findIndex(x => x.n === st.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.reading?.stories || state.course?.plan?.reading?.stories || []);
+    const result = res ? `<section class="card st-result rd-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
+        <b>${res.right} / ${res.total} · ${res.percent}%</b>
+        <span>${res.passed ? 'Barakalla! Matn o‘tildi. Pastda — insho uchun g‘oyalar.' : `O‘tish uchun ${res.pass}% kerak. Matnni yana bir bor o‘qing va qayta urinib ko‘ring.`}</span>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${res.passed && next ? `<button class="btn" data-plan-story="${next.n}">Keyingi matn</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" data-story-retry="${st.n}">Qayta urinish</button>`}
+          <button class="btn btn-ghost" data-plan-sec="reading">Barcha matnlar</button>
+        </div></section>` : '';
+    const ideas = (st.ideas || []).length ? `<section class="rd-card rd-ideas">
+        <h2>Insho uchun g‘oyalar</h2>
+        ${res ? `<dl>${st.ideas.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.text)}</dd></div>`).join('')}</dl>` : '<p class="muted">Testni topshirgandan keyin ochiladi — matndagi asosiy fikrlar, insho yozishda ishlatish uchun.</p>'}
+      </section>` : '';
+    return `<button class="crumb" data-plan-sec="reading">${icon('left')} Barcha matnlar</button>
+      ${result}
+      <div class="rd-switch" role="tablist" aria-label="Matn yoki savollar">
+        <button type="button" role="tab" aria-selected="true" class="is-on" data-rd-view="text">Matn</button>
+        <button type="button" role="tab" aria-selected="false" data-rd-view="q">Savollar (10)</button>
+      </div>
+      <div class="rd" id="rd">
+        <article class="rd-passage" id="rd-passage">
+          <header class="rd-head">
+            <p class="rd-kicker">Reading · Passage ${st.n} · ${st.week}-hafta${topic ? ` <span class="rd-topic rd-t-${esc(topic.toLowerCase())}">${esc(RD_TOPIC[topic] || topic)}</span>` : ''}</p>
+            <h1>${esc(st.title)}</h1>
+            <p class="rd-meta">${st.length ? `${st.length} so‘z · ` : ''}~${minutes} daqiqa o‘qish · 10 ta savol${st.best !== null && st.best !== undefined ? ` · eng yaxshi natija ${st.best}%` : ''}</p>
+            <p class="rd-hint">${icon('sparkle')}<span>Istalgan so‘zga bosing — o‘zbekcha ma’nosi chiqadi. <mark class="rd-v rd-v-demo">Belgilangan</mark> so‘zlar — mavzu lug‘ati.</span></p>
+          </header>
+          <div class="rd-text">${(seen => st.text.map((t, i) => `<p><b class="rd-par" aria-hidden="true">${'ABCDEFGHIJ'[i] || ''}</b>${rdParagraph(t, st.marks || [], seen)}</p>`).join(''))(new Set())}</div>
+          <div class="rd-pop" id="rd-pop" role="status" aria-live="polite" hidden></div>
+          <section class="rd-card rd-vocab">
+            <h2>Mavzu lug‘ati</h2>
+            <ul>${(st.words || []).map(w => `<li><b>${esc(w.en)}</b><span>${esc(w.uz)}</span></li>`).join('')}</ul>
+          </section>
+          ${ideas}
+          <button type="button" class="btn btn-block rd-toq" data-rd-view="q">Savollarga o‘tish →</button>
+        </article>
+        <form id="story-form" class="rd-test">
+          <h2>Savollar</h2>
+          ${qhtml}
+          ${res ? '' : `<button class="btn btn-block" type="submit" ${state.storyBusy ? 'disabled' : ''}>${state.storyBusy ? 'Tekshirilmoqda…' : 'Javoblarni tekshirish'}</button>`}
+        </form>
+      </div>`;
+  }
+
+  // On a phone: switch between the passage and the questions without losing the answers (no redraw).
+  root.addEventListener('click', event => {
+    const b = event.target.closest('[data-rd-view]');
+    if (!b || state.screen !== 'story') return;
+    const q = b.dataset.rdView === 'q';
+    root.querySelector('#rd')?.classList.toggle('rd-show-q', q);
+    root.querySelectorAll('[data-rd-view]').forEach(x => { const on = (x.dataset.rdView === 'q') === q; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); });
+    root.querySelector('#rd-pop')?.setAttribute('hidden', '');
+    root.querySelector('.rd-switch')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+
+  /** Tap a word: its Uzbek meaning (a highlighted topic phrase: the phrase's meaning) in a bubble by the word. */
+  root.addEventListener('click', event => {
+    if (state.screen !== 'story' || !state.story?.gloss) return;
+    const pop = root.querySelector('#rd-pop');
+    if (!pop) return;
+    const w = event.target.closest('.rd-w');
+    if (!w || !root.querySelector('#rd-passage')?.contains(w)) { if (!event.target.closest('#rd-pop')) pop.hidden = true; return; }
+    const st = state.story;
+    const mark = w.closest('.rd-v');
+    const m = mark && !mark.classList.contains('rd-v-demo') ? st.marks[Number(mark.dataset.v)] : null;
+    const word = m ? m.en : w.textContent;
+    const uz = m ? m.uz : st.gloss[w.dataset.w];
+    if (!uz) { pop.hidden = true; return; }
+    root.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
+    w.classList.add('is-on');
+    pop.innerHTML = `<b>${esc(word)}</b><span>${esc(uz)}</span>`;
+    pop.hidden = false;
+    const box = root.querySelector('#rd-passage').getBoundingClientRect(), r = w.getBoundingClientRect();
+    const left = Math.max(8, Math.min(r.left - box.left + r.width / 2 - pop.offsetWidth / 2, box.width - pop.offsetWidth - 8));
+    pop.style.left = `${left}px`;
+    pop.style.top = `${r.bottom - box.top + 8}px`;
+  });
+
   root.addEventListener('submit', async event => {
     if (event.target.id !== 'story-form') return;
     event.preventDefault();
     const st = state.story;
     if (!st || state.storyBusy) return;
     const form = event.target;
-    const answers = st.questions.map(q => (q.type === 'mc' ? (form.querySelector(`input[name="sq${q.i}"]:checked`)?.value ?? null) : (form.querySelector(`#sq${q.i}`)?.value || '')));
+    const answers = st.questions.map(q => (q.type === 'mc' || q.type === 'tfng' ? (form.querySelector(`input[name="sq${q.i}"]:checked`)?.value ?? null) : (form.querySelector(`#sq${q.i}`)?.value || '')));
     const missing = answers.filter(a => a === null || a === '').length;
     state.storyAnswers = Object.fromEntries(answers.map((a, i) => [i, a]));
     if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });

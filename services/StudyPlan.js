@@ -11,6 +11,7 @@ import { VIDEOS_A1 } from '../content/videos/videosA1.js';
 import { STORIES_A1 } from '../content/stories/storiesA1.js';
 import { STORIES_A2 } from '../content/stories/storiesA2.js';
 import { STORIES_B1 } from '../content/stories/storiesB1.js';
+import { READING_A1 } from '../content/stories/readingA1.js';
 import { bookView, dayOf } from './ParentPortal.js';
 import { currentUnitPercent } from './CourseVocab.js';
 import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './SpeakingBank.js';
@@ -221,7 +222,14 @@ export function vocabGate(student, books, bookKey, unitN, mistakes = new Map(), 
 
 // ------------------------------------------------------------ reading
 
-const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1 };
+const STORY_BOOKS = { A1: STORIES_A1, A2: STORIES_A2, B1: STORIES_B1, 'A1-ielts': READING_A1 };
+/**
+ * Reading books that replaced a level's stories (Jamshid, 2026-12-13: IELTS Passage 1 style passages):
+ * every student starts them fresh — results saved for the old stories (planTests without `key`) do not
+ * count for them. New results carry the book's name in `key` (planPassed: `book`).
+ */
+const FRESH_BOOKS = new Set(['A1-ielts', 'A2-ielts', 'B1-ielts']);
+const ofReadingBook = (row, book, field = 'key') => (row[field] ? row[field] === book : !FRESH_BOOKS.has(book));
 /** Which book of stories / videos a level uses: the plan's, or the level itself (for items added in the Admin panel). */
 export const storyBookOf = level => (planOf(level) ? planOf(level).reading?.stories || level : null);
 export const videoBookOf = level => (planOf(level) ? planOf(level).listening?.videos || level : null);
@@ -238,18 +246,18 @@ export function storyDue(story, stories, day) {
 }
 
 /** Each story with its attempts and state: passed / open (take or retake it) / locked. */
-export function readingItems(student, stories) {
+export function readingItems(student, stories, book = storyBookOf(student.level)) {
   let prevPassed = true;
   return stories.map(st => {
     const attempts = (student.planTests || [])
-      .filter(t => t.level === student.level && t.section === 'reading' && t.item === st.n)
+      .filter(t => t.level === student.level && t.section === 'reading' && t.item === st.n && ofReadingBook(t, book))
       .map(t => t.percent);
     const best = attempts.length ? Math.max(...attempts) : null;
-    const teacher = (student.planPassed || []).some(p => p.level === student.level && p.section === 'reading' && p.unit === st.n);
+    const teacher = (student.planPassed || []).some(p => p.level === student.level && p.section === 'reading' && p.unit === st.n && ofReadingBook(p, book, 'book'));
     const passed = teacher || (best !== null && best >= READING_PASS);
     const state = passed ? 'passed' : prevPassed ? 'open' : 'locked';
     prevPassed = passed;
-    return { n: st.n, title: st.title, week: st.week, attempts, best, teacher, passed, state };
+    return { n: st.n, title: st.title, week: st.week, ...(st.topic ? { topic: st.topic } : {}), attempts, best, teacher, passed, state };
   });
 }
 
@@ -258,9 +266,12 @@ export const normAnswer = v => String(v ?? '').toLowerCase().replace(/[‘’`ʻ
 
 /** Mark a story test. `answers[i]`: the option's original index (multiple choice) or the typed text (gap). */
 export function markStory(story, answers = []) {
+  // tfng: 'T' | 'F' | 'NG'; gap: any of the answers split by | (e.g. "ten|10").
   const correct = story.questions.map((q, i) => (q.type === 'mc'
     ? Number(answers[i]) === q.answer
-    : normAnswer(answers[i]) !== '' && normAnswer(answers[i]) === normAnswer(q.answer)));
+    : q.type === 'tfng'
+      ? String(answers[i] ?? '').toUpperCase() === q.answer
+      : normAnswer(answers[i]) !== '' && String(q.answer).split('|').some(a => normAnswer(answers[i]) === normAnswer(a))));
   const right = correct.filter(Boolean).length;
   return { right, total: story.questions.length, percent: Math.round((right / story.questions.length) * 100), correct };
 }
@@ -541,7 +552,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   if (nextStory && nextStory.state === 'open' && storyDue(stories.find(x => x.n === nextStory.n), stories, day + 1)) {
     tasks.push({ section: 'reading', title: `Hikoya ${nextStory.n}: “${nextStory.title}”`, sub: `10 ta savol · o‘tish uchun ${READING_PASS}%${nextStory.attempts.length ? ` · eng yaxshi natija ${nextStory.best}%` : ''}`, action: { type: 'story', n: nextStory.n }, cta: nextStory.attempts.length ? 'Qayta' : 'O‘qish' });
   }
-  for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'reading' && t.date === today && t.percent >= READING_PASS)) {
+  for (const t of (student.planTests || []).filter(t => t.level === level && t.section === 'reading' && t.date === today && t.percent >= READING_PASS && ofReadingBook(t, storyBookOf(level)))) {
     tasks.push({ section: 'reading', title: `Hikoya ${t.item}`, sub: `Bugun o‘tildi · ${t.percent}%`, action: null, cta: '', done: true });
   }
   const nextVideo = listening.find(v => !v.passed);

@@ -1,0 +1,521 @@
+# Reading A1 (IELTS Passage 1 style, written 2026-12-13). Passages 1–12.
+# Format: "## n | Topic | Title", paragraphs (blank line between), then
+# VOCAB: (en = uz, one a line), IDEAS: (Label: text), Q: (TF|NG|MC|GAP lines), GLOSS: (en = uz).
+# TF/NG lines: "TFNG | statement | T|F|NG". MC: "MC | question | option | *right option | option".
+# GAP: "GAP | sentence with ___ | answer[/other answer]" (ONE WORD AND/OR A NUMBER from the text).
+
+## 1 | Health | Why do we need sleep?
+Every night, we go to bed and sleep. But why? Scientists say that sleep is very important for the body and the brain.
+
+When we sleep, the body rests and grows. Children grow when they are asleep. The body also repairs itself at night. This is why people who are ill often sleep a lot.
+
+Sleep is important for the brain too. In the day, we learn many new things. At night, the brain keeps the important information and forgets the rest. So, sleep helps students remember their lessons.
+
+How much sleep do we need? Adults need seven to nine hours every night. Children need nine to twelve hours. Teenagers need eight to ten hours. But many teenagers sleep only six or seven hours, because they use their phones late at night.
+
+People who do not sleep enough feel tired and angry. They cannot think well, and they make mistakes. Here is some advice: go to bed at the same time every day, and put your phone away one hour before sleep.
+
+VOCAB:
+scientist = olim
+brain = miya
+rest = dam olmoq
+repair = tiklamoq, tuzatmoq
+asleep = uxlab yotgan
+information = ma’lumot
+remember = eslab qolmoq
+adult = katta yoshli odam
+enough = yetarli
+advice = maslahat
+
+IDEAS:
+Why sleep is important: The body grows and repairs itself; the brain keeps new information.
+Problem: Many teenagers use phones late at night and sleep only six or seven hours.
+Result: Without enough sleep, people feel tired and angry and make mistakes.
+Solution: Go to bed at the same time every day; no phone one hour before sleep.
+
+Q:
+TFNG | Children grow when they are asleep. | T
+TFNG | Adults need more sleep than children. | F
+TFNG | Most teenagers go to bed at ten o'clock. | NG
+TFNG | People who do not sleep enough often make mistakes. | T
+MC | What does the brain do at night? | It learns new words. | *It keeps the important information. | It stops working.
+MC | Why do many teenagers sleep only six or seven hours? | They have a lot of homework. | They get up very early. | *They use their phones late at night.
+MC | What is the writer's advice? | *Go to bed at the same time every day. | Sleep in the afternoon. | Drink milk before bed.
+GAP | The body also ___ itself at night. | repairs
+GAP | Teenagers need eight to ___ hours of sleep. | ten/10
+GAP | Put your phone away one ___ before sleep. | hour
+
+GLOSS:
+rest = dam olmoq; (the rest — qolgan qismi)
+
+## 2 | Education | Schools around the world
+All children go to school, but schools are not the same in every country.
+
+In Finland, children start school when they are seven years old. That is late, but Finnish students are some of the best in the world. Their school day is short, and they often have a break after every lesson.
+
+In Japan, students clean their classrooms every day. There are no cleaners in many Japanese schools. Students sweep the floor and clean the windows. Teachers say this teaches them to work together and to look after their school.
+
+In some countries, children go to school on Saturday too. In other countries, the school week is only five days.
+
+School holidays are different too. In many countries, the long holiday is in summer. But in Australia, summer is in December and January, so the long school holiday starts before Christmas.
+
+What is the same everywhere? Children learn to read, to write and to count. And they make friends. A good school is not only a place for lessons. It is a place where children are happy and safe.
+
+VOCAB:
+country = mamlakat
+the same = bir xil
+different = har xil, boshqacha
+break = tanaffus
+classroom = sinfxona
+clean = tozalamoq
+sweep = supurmoq
+look after = g‘amxo‘rlik qilmoq
+holiday = ta’til
+count = sanamoq
+safe = xavfsiz
+
+IDEAS:
+Different: start age (Finland: seven), cleaning (Japan: students clean), school days, holidays.
+The same: reading, writing, counting and making friends.
+Opinion: A good school is a place where children are happy and safe, not only a place for lessons.
+Idea for an essay: Students should clean their classrooms because it teaches them to work together.
+
+Q:
+TFNG | In Finland, children start school at seven. | T
+TFNG | Finnish students have a long school day. | F
+TFNG | Japanese students clean the floor and the windows. | T
+TFNG | Japanese students like cleaning their classrooms. | NG
+MC | Why do Japanese students clean their schools? | *To learn to work together and look after the school. | Because cleaners are expensive. | Because the teachers are busy.
+MC | When is summer in Australia? | in June and July | *in December and January | in March and April
+MC | What is a good school, according to the writer? | a school with long lessons | a school with no holidays | *a place where children are happy and safe
+GAP | In Finland, students often have a ___ after every lesson. | break
+GAP | In some countries, children go to school on ___ too. | Saturday
+GAP | Everywhere, children learn to read, to write and to ___ . | count
+
+## 3 | Environment | Plastic in the sea
+Look around you. How many plastic things can you see? Bottles, bags, pens, toys... Plastic is cheap and useful, but it is a big problem for our seas.
+
+Every year, millions of tonnes of plastic go into the sea. Some of it comes from ships, but most of it comes from the land. People throw bottles and bags on the ground. Then rain and rivers carry them to the sea.
+
+Plastic is very dangerous for sea animals. A turtle sees a plastic bag in the water and thinks it is a jellyfish, its favourite food. It eats the bag and becomes ill. Birds and fish eat small pieces of plastic too.
+
+The big problem is that plastic does not disappear. A plastic bottle can stay in the sea for hundreds of years. Slowly, it breaks into very small pieces, but these pieces are still plastic.
+
+What can we do? We can take a cloth bag to the shop. We can use the same bottle again and again. We can put rubbish in the bin, not on the ground. Small changes can help the sea.
+
+VOCAB:
+plastic = plastmassa, plastik
+cheap = arzon
+useful = foydali
+tonne = tonna
+land = quruqlik
+throw = tashlamoq
+carry = olib ketmoq
+dangerous = xavfli
+turtle = toshbaqa
+disappear = yo‘q bo‘lib ketmoq
+rubbish = axlat
+bin = axlat qutisi
+
+IDEAS:
+Problem: Millions of tonnes of plastic go into the sea every year.
+Cause: People throw bottles and bags on the ground; rain and rivers carry them to the sea.
+Effect: Turtles, birds and fish eat plastic and become ill; plastic stays for hundreds of years.
+Solution: Use cloth bags and the same bottle again; put rubbish in the bin.
+
+Q:
+TFNG | Most plastic in the sea comes from ships. | F
+TFNG | Turtles sometimes think plastic bags are jellyfish. | T
+TFNG | Plastic in the sea kills more birds than fish. | NG
+TFNG | A plastic bottle can stay in the sea for hundreds of years. | T
+MC | How does plastic from the land get to the sea? | People take it there in boats. | *Rain and rivers carry it. | Birds carry it.
+MC | What happens to plastic in the sea after a long time? | It disappears. | It becomes food. | *It breaks into very small pieces.
+MC | Which is NOT advice from the writer? | Take a cloth bag to the shop. | *Buy new plastic bottles. | Put rubbish in the bin.
+GAP | Plastic is ___ and useful. | cheap
+GAP | A turtle's favourite food is the ___ . | jellyfish
+GAP | We can take a ___ bag to the shop. | cloth
+
+## 4 | Technology | The first mobile phone
+Today, most people have a mobile phone in their pocket. But fifty years ago, there were no mobile phones at all.
+
+The first call from a mobile phone was in New York in 1973. An engineer called Martin Cooper made the call in the street. He called a man from another company. The two companies wanted to make the first mobile phone, and Cooper's company was first.
+
+The first mobile phone was very big and heavy. It weighed about one kilogram, like a bag of sugar. Its battery was very weak too. After ten hours of charging, you could talk for only thirty minutes.
+
+For many years, mobile phones were very expensive, and only rich people had them. Then they became smaller, cheaper and better. In 2007, the first iPhone came out, and phones became small computers. People started to use them for photos, music, maps and the internet.
+
+Now, more than half of the people in the world have a smartphone. We use them every day for many hours. Some people say that we use them too much!
+
+VOCAB:
+mobile phone = mobil telefon
+engineer = muhandis
+company = kompaniya
+heavy = og‘ir
+weigh = og‘irligi … bo‘lmoq
+battery = batareya, akkumulyator
+charging = quvvatlash
+expensive = qimmat
+rich = boy
+smartphone = smartfon
+
+IDEAS:
+Past: The first mobile phone (1973) was big, heavy, weak and expensive.
+Change: Phones became smaller, cheaper and better; since 2007 they are small computers.
+Today: More than half of the people in the world have a smartphone.
+Opinion: Some people say that we use our phones too much.
+
+Q:
+TFNG | The first mobile phone call was in New York. | T
+TFNG | Martin Cooper called his wife. | F
+TFNG | Martin Cooper was rich. | NG
+TFNG | The first mobile phone could work for only thirty minutes of talking. | T
+MC | How heavy was the first mobile phone? | about one hundred grams | *about one kilogram | about ten kilograms
+MC | Who had mobile phones for many years? | students | *rich people | engineers
+MC | What happened in 2007? | The first mobile phone call. | *The first iPhone came out. | Phones became expensive.
+GAP | The first mobile phone call was in ___ . | 1973
+GAP | You needed ten hours of ___ for thirty minutes of talking. | charging
+GAP | More than ___ of the people in the world have a smartphone. | half
+
+## 5 | Work | Working at night
+Most people work in the day and sleep at night. But some people work at night. Who are they, and why do they do it?
+
+Some jobs are important twenty-four hours a day. People get ill at night too, so doctors and nurses work in hospitals all night. Police officers and firefighters work at night too, because crime and fires can happen at any time.
+
+Other people work early in the morning. Bakers often start work at three or four o'clock, because people want fresh bread for breakfast. Bus drivers start early too, because people need to get to work.
+
+Working at night is not easy. Night workers sleep in the day, but the day is noisy and light. Many of them sleep badly and feel tired. They also have less time with their families and friends.
+
+So, why do people work at night? For some, the money is better. For others, the job is very important to them. A nurse says, "At night the hospital is quiet. But when someone needs help at three o'clock in the morning, I am there. I love that."
+
+VOCAB:
+nurse = hamshira
+hospital = kasalxona
+police officer = politsiyachi
+firefighter = o‘t o‘chiruvchi
+crime = jinoyat
+happen = sodir bo‘lmoq
+baker = novvoy
+fresh = yangi (uzilgan, pishgan)
+noisy = shovqinli
+less = kamroq
+
+IDEAS:
+Who works at night: doctors, nurses, police officers, firefighters; bakers and bus drivers start early.
+Disadvantages: Night workers sleep badly, feel tired and have less time with family and friends.
+Advantages: The money is often better; some people love helping others at any time.
+Essay idea: Night jobs are hard, but our cities need them twenty-four hours a day.
+
+Q:
+TFNG | Doctors and nurses work in hospitals at night. | T
+TFNG | Bakers start work at about ten o'clock. | F
+TFNG | All night workers get more money than day workers. | NG
+TFNG | It is often difficult to sleep in the day. | T
+MC | Why do police officers work at night? | Because the money is better. | *Because crime can happen at any time. | Because the city is quiet.
+MC | Why do bakers start work very early? | *People want fresh bread for breakfast. | Bakers like the night. | The shops open at three o'clock.
+MC | What does the nurse love about her job? | the quiet hospital | *being there when someone needs help | the money
+GAP | Doctors and nurses work in ___ all night. | hospitals
+GAP | Bus drivers start early because people need to get to ___ . | work
+GAP | Night workers have less time with their ___ and friends. | families
+
+## 6 | Crime | The police and 102
+If you see a crime or an accident in Uzbekistan, what number do you call? The answer is 102. This is the number for the police. For an ambulance, you call 103, and for the fire service, you call 101.
+
+The police have many jobs. They stop crime and catch criminals. They help people after an accident. They also look after the roads and stop drivers who drive too fast.
+
+Police officers do not only catch thieves. They also help lost children find their parents, and they help old people who need help in the street. In many countries, police officers visit schools and talk to children about safety.
+
+When you call 102, stay calm. Say your name and where you are. Then say what happened. Speak slowly and clearly. Do not stop the call until the police officer says so.
+
+Never call the police for a joke. When someone makes a false call, the police lose time, and another person in danger has to wait. In many countries, a false call is a crime too.
+
+VOCAB:
+accident = baxtsiz hodisa, avariya
+ambulance = tez yordam
+fire service = o‘t o‘chirish xizmati
+catch = tutmoq, ushlamoq
+criminal = jinoyatchi
+thief (thieves) = o‘g‘ri (o‘g‘rilar)
+lost = adashgan
+safety = xavfsizlik
+calm = xotirjam
+false = soxta, yolg‘on
+danger = xavf
+
+IDEAS:
+Police jobs: stop crime, catch criminals, help after accidents, look after the roads, help lost children.
+How to call: stay calm; say your name, where you are and what happened; speak slowly.
+Problem: False calls waste police time, and people in danger have to wait.
+Essay idea: Police officers should visit schools to teach children about safety.
+
+Q:
+TFNG | In Uzbekistan, the number for an ambulance is 103. | T
+TFNG | The police only catch thieves. | F
+TFNG | Police officers in Uzbekistan visit every school. | NG
+TFNG | A false call can be a crime in many countries. | T
+MC | What should you say first when you call 102? | what happened | *your name and where you are | the time
+MC | What do the police do on the roads? | They build new roads. | *They stop drivers who drive too fast. | They clean the roads.
+MC | Why are false calls a problem? | They are expensive. | *Another person in danger has to wait. | The phone stops working.
+GAP | For the fire service, you call ___ . | 101
+GAP | When you call 102, stay ___ . | calm
+GAP | Never call the police for a ___ . | joke
+
+## 7 | Health | Water and your body
+Your body is about sixty percent water. Water is in your blood, your brain and your muscles. Without water, the body cannot work.
+
+People can live for some weeks without food, but only about three days without water. Every day, we lose water when we breathe, when we go to the toilet and when we sweat. So we need to drink water every day.
+
+How much water do we need? Many doctors say six to eight glasses a day. But we need more when it is hot or when we do sport. Fruit and vegetables have water in them too. A watermelon, for example, is more than ninety percent water.
+
+How do you know that you need water? You feel thirsty. You can also have a headache, or you feel tired and cannot think well. Students who drink water in class can often concentrate better.
+
+What is the best drink? Water, of course! Fizzy drinks and juice have a lot of sugar. Sugar is bad for your teeth and can make you put on weight. So, take a bottle of water to school and drink it during the day.
+
+VOCAB:
+percent = foiz
+blood = qon
+muscle = muskul, mushak
+without = …siz
+breathe = nafas olmoq
+sweat = terlamoq
+thirsty = chanqagan
+headache = bosh og‘rig‘i
+concentrate = diqqatni jamlamoq
+fizzy drink = gazli ichimlik
+sugar = shakar
+put on weight = semirmoq
+
+IDEAS:
+Why water is important: The body is about sixty percent water; we can live only about three days without it.
+Signs: thirsty, headache, tired, cannot think well.
+Advice: six to eight glasses a day, more when it is hot or when we do sport.
+Problem: Fizzy drinks and juice have a lot of sugar — bad for teeth and weight.
+
+Q:
+TFNG | The human body is about sixty percent water. | T
+TFNG | People can live longer without water than without food. | F
+TFNG | Doctors say children need ten glasses of water a day. | NG
+TFNG | We lose water when we breathe. | T
+MC | When do we need more water? | *when it is hot or we do sport | when we sleep | when we eat fruit
+MC | Which food has more than ninety percent water? | bread | *watermelon | meat
+MC | Why are fizzy drinks bad? | They are cold. | *They have a lot of sugar. | They have no water.
+GAP | Without water, people can live for about ___ days. | three/3
+GAP | When you need water, you can have a ___ . | headache
+GAP | Students who drink water in class can often ___ better. | concentrate
+
+## 8 | Education | Learning a new language
+There are more than seven thousand languages in the world. Some, like Chinese, Spanish and English, have hundreds of millions of speakers. Others have only a few hundred speakers.
+
+English is the language that most people learn. More than one billion people learn or speak it. Why? English is the language of science, the internet, business and travel. With English, you can read more, study abroad and get a better job.
+
+Is it difficult to learn a new language? Children learn languages quickly, but adults can learn them well too. The most important thing is practice. Fifteen minutes every day is better than three hours once a week.
+
+Here are some ideas from teachers. Learn ten new words every day and use them in sentences. Watch films and cartoons in English with English subtitles. Listen to songs and sing them. And don't be afraid to speak! Everybody makes mistakes when they learn a language.
+
+People who speak two or more languages have many advantages. They can talk to more people, and some scientists say that their brain stays healthy for longer.
+
+VOCAB:
+language = til
+speaker = so‘zlovchi, gapiruvchi
+billion = milliard
+science = fan
+business = biznes
+travel = sayohat
+abroad = chet elda
+practice = mashq
+subtitles = subtitrlar
+afraid = qo‘rqqan
+mistake = xato
+advantage = afzallik, foyda
+
+IDEAS:
+Why learn English: science, the internet, business and travel; study abroad; a better job.
+How: practice every day; ten new words a day; films with subtitles; songs; speak without fear.
+Advantages of speaking two languages: talk to more people; the brain stays healthy for longer.
+Essay idea: Every school should start teaching English in the first year.
+
+Q:
+TFNG | There are more than seven thousand languages in the world. | T
+TFNG | Only children can learn a new language well. | F
+TFNG | Most English learners live in Asia. | NG
+TFNG | Short practice every day is better than long practice once a week. | T
+MC | Why do many people learn English? | It is an easy language. | *It is the language of science, the internet, business and travel. | It has seven thousand words.
+MC | What do teachers say about watching films? | Watch them without subtitles. | *Watch them in English with English subtitles. | Watch them two times.
+MC | What do some scientists say about people who speak two languages? | They make more mistakes. | *Their brain stays healthy for longer. | They learn more slowly.
+GAP | More than one ___ people learn or speak English. | billion
+GAP | Learn ___ new words every day. | ten/10
+GAP | Everybody makes ___ when they learn a language. | mistakes
+
+## 9 | Environment | Why we need trees
+Trees are very important for life on Earth. Why? Here are some reasons.
+
+First, trees give us oxygen. We need oxygen to breathe. Trees also take a gas called carbon dioxide from the air. Too much carbon dioxide makes the Earth hotter, so trees help to keep our planet cool.
+
+Second, trees give us shade. In summer, the streets in cities are very hot. A street with trees can be much cooler than a street without trees. This is very important in hot countries like Uzbekistan.
+
+Third, trees are home to many animals. Birds make nests in them, and insects live in them. Many animals eat leaves, fruit and nuts from trees.
+
+Trees also protect the soil. Their roots hold the soil, so rain and wind cannot take it away.
+
+But every year, people cut down millions of trees for wood, for farms and for new buildings. When we cut down a tree, we need to plant a new one. A tree can live for hundreds of years. If you plant a tree today, your grandchildren can sit in its shade.
+
+VOCAB:
+oxygen = kislorod
+carbon dioxide = karbonat angidrid (CO₂)
+planet = sayyora
+shade = soya
+nest = in (qush uyasi)
+insect = hasharot
+leaf (leaves) = barg (barglar)
+protect = himoya qilmoq
+soil = tuproq
+root = ildiz
+cut down = kesib tashlamoq
+plant = ekmoq
+
+IDEAS:
+Why trees are important: oxygen; they take carbon dioxide; shade; homes for animals; they protect the soil.
+Problem: People cut down millions of trees for wood, farms and buildings.
+Solution: When we cut down a tree, we plant a new one; cities need more trees.
+Essay idea: Every city should plant more trees, especially in hot countries.
+
+Q:
+TFNG | Trees take carbon dioxide from the air. | T
+TFNG | A street with trees is hotter than a street without trees. | F
+TFNG | Uzbekistan plants more trees than other countries. | NG
+TFNG | Tree roots help to keep the soil in its place. | T
+MC | Why does too much carbon dioxide cause a problem? | It makes the air dirty. | *It makes the Earth hotter. | It kills insects.
+MC | Why do people cut down trees? | *for wood, farms and new buildings | to make oxygen | to protect the soil
+MC | What does the writer say about planting a tree today? | It is expensive. | *Your grandchildren can sit in its shade. | It grows in one year.
+GAP | We need ___ to breathe. | oxygen
+GAP | Birds make ___ in trees. | nests
+GAP | A tree can live for ___ of years. | hundreds
+
+## 10 | Technology | Robots around us
+When we hear the word "robot", we often think of a metal man from a film. But real robots look very different, and they are all around us.
+
+Many robots work in factories. In a car factory, robots paint cars and put the parts together. They work day and night, they never get tired and they make very few mistakes.
+
+Some robots work in hospitals. They help doctors in operations, because a robot's hand can make very small, careful movements. Other robots carry food and medicine from room to room.
+
+Robots are in our homes too. A robot vacuum cleaner moves around the house and cleans the floor on its own. Some people talk to smart speakers and ask them questions or ask them to play music.
+
+There are even robots on Mars! Since 1997, scientists have sent several robot cars to Mars. These robots take photos and study the rocks, and they send the information back to Earth.
+
+But robots cannot do everything. They cannot feel happy or sad, and they cannot understand people like a friend can. Jobs where you need to care about people are still human jobs.
+
+VOCAB:
+metal = metall
+factory = zavod, fabrika
+paint = bo‘yamoq
+part = qism, detal
+operation = operatsiya, jarrohlik
+careful = ehtiyotkor
+movement = harakat
+medicine = dori
+vacuum cleaner = changyutgich
+on its own = o‘zi, mustaqil
+rock = tosh, qoya
+care about = g‘amxo‘rlik qilmoq
+
+IDEAS:
+Where robots work: factories, hospitals, homes, even Mars.
+Advantages: Robots never get tired and make very few mistakes; they can make small, careful movements.
+Limits: Robots cannot feel or understand people like a friend.
+Essay idea: Robots can do dangerous and boring jobs, but jobs that need care will stay human.
+
+Q:
+TFNG | Most real robots look like metal men. | F
+TFNG | Robots in car factories paint cars. | T
+TFNG | Robot vacuum cleaners are expensive. | NG
+TFNG | There are robots on Mars. | T
+MC | Why are robots useful in operations? | They are cheap. | *They can make very small, careful movements. | They can talk to the patient.
+MC | What do the robots on Mars do? | They build houses. | *They take photos and study the rocks. | They look for water to drink.
+MC | What can robots NOT do, according to the passage? | work at night | carry medicine | *feel happy or sad
+GAP | Robots in factories never get ___ . | tired
+GAP | Since ___ , scientists have sent robot cars to Mars. | 1997
+GAP | Jobs where you need to ___ about people are still human jobs. | care
+
+## 11 | Work | Working from home
+Twenty years ago, almost everyone went to an office or a factory every day. Today, many people work from home. They use a computer, the internet and video calls.
+
+This change was very fast in 2020. Because of a dangerous illness, many offices closed, and millions of people started to work from home. After the illness, many of them did not want to go back to the office.
+
+Working from home has many advantages. People do not need to travel to work, so they save time and money. They can spend more time with their families. Some people also say that they work better in a quiet room at home.
+
+But there are disadvantages too. Some people feel lonely, because they do not see their colleagues. Others find it hard to stop working in the evening, because their office is in their home. Children and pets can also make it difficult to work!
+
+Today, many companies try to mix the two. Workers go to the office on some days and work from home on other days. Not every job can be done from home, of course. A doctor, a bus driver or a cook must go to work.
+
+VOCAB:
+office = ofis, idora
+video call = videoqo‘ng‘iroq
+illness = kasallik
+save = tejamoq
+spend = (vaqt) o‘tkazmoq
+disadvantage = kamchilik
+lonely = yolg‘iz
+colleague = hamkasb
+pet = uy hayvoni
+mix = aralashtirmoq
+cook = oshpaz
+
+IDEAS:
+Advantages: no travel, so people save time and money; more time with family; a quiet place to work.
+Disadvantages: people feel lonely; it is hard to stop working in the evening; children and pets.
+Solution: Many companies mix the two — some days in the office, some days at home.
+Note: Not every job can be done from home (doctors, drivers, cooks).
+
+Q:
+TFNG | Twenty years ago, most people went to work every day. | T
+TFNG | After 2020, all workers went back to the office. | F
+TFNG | People who work from home earn more money. | NG
+TFNG | Some people feel lonely when they work from home. | T
+MC | Why did many offices close in 2020? | *because of a dangerous illness | because of the internet | because workers were lonely
+MC | Why is it hard for some people to stop working in the evening? | They have a lot of work. | *Their office is in their home. | Their boss calls them.
+MC | What do many companies do today? | They close their offices. | *They mix office days and home days. | They only use video calls.
+GAP | People who work from home save time and ___ . | money
+GAP | Some people do not see their ___ , so they feel lonely. | colleagues
+GAP | A doctor, a bus driver or a ___ must go to work. | cook
+
+## 12 | Crime | Fingerprints
+Look at the end of your fingers. Can you see the small lines? These lines make your fingerprints. Every person in the world has different fingerprints. Even twins who look the same have different fingerprints!
+
+Our fingerprints form before we are born, and they do not change during our life. When we touch something, we often leave a fingerprint on it. Most fingerprints are invisible, but special powder can make them visible.
+
+For more than one hundred years, the police have used fingerprints to find criminals. When a thief touches a window or a door, he can leave his fingerprints there. The police take the fingerprints and compare them with fingerprints on their computers. Today, a computer can check millions of fingerprints in a few seconds.
+
+Fingerprints are useful in other places too. Many smartphones open with your fingerprint, and in some schools, students use their fingerprint to get lunch.
+
+Here is an interesting fact: koalas, the animals from Australia, have fingerprints too. Their fingerprints are very similar to ours, so similar that experts can find it difficult to see the difference!
+
+VOCAB:
+fingerprint = barmoq izi
+line = chiziq
+twins = egizaklar
+form = shakllanmoq
+born = tug‘ilgan
+touch = tegmoq
+invisible = ko‘rinmas
+powder = kukun
+compare = solishtirmoq
+check = tekshirmoq
+similar = o‘xshash
+expert = mutaxassis
+
+IDEAS:
+Facts: Every person has different fingerprints, even twins; they do not change during our life.
+Use in crime: The police take fingerprints and compare them with millions on their computers.
+Other uses: smartphones, school lunches.
+Essay idea: Technology like fingerprints helps the police catch criminals faster.
+
+Q:
+TFNG | Twins who look the same have the same fingerprints. | F
+TFNG | Our fingerprints do not change during our life. | T
+TFNG | The police find most criminals with fingerprints. | NG
+TFNG | Special powder can make invisible fingerprints visible. | T
+MC | How long have the police used fingerprints? | for about twenty years | *for more than one hundred years | for one thousand years
+MC | How fast can a computer check millions of fingerprints? | in a few hours | in one day | *in a few seconds
+MC | What is interesting about koalas? | They live in Asia. | *Their fingerprints are very similar to ours. | They have no fingerprints.
+GAP | Our fingerprints form before we are ___ . | born
+GAP | Many ___ open with your fingerprint. | smartphones
+GAP | Koalas come from ___ . | Australia

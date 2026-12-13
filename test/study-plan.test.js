@@ -96,7 +96,7 @@ test('recent activity lists attempts and marks of the last week', () => {
   assert.equal(r[1].missed, true);
 });
 
-test('reading (A1): 36 stories, 3 a week; 80% to pass, retakes allowed; gaps forgive case and punctuation', async () => {
+test('reading (A1, IELTS-style passages since 2026-12-13): 36, 3 a week; T/F/NG, choice and completion; 80% to pass; old story results do not count', async () => {
   const { storiesOf, storyDue, readingItems, markStory, normAnswer } = await import('../services/StudyPlan.js');
   const S = storiesOf('A1');
   assert.equal(S.length, 36);
@@ -105,15 +105,18 @@ test('reading (A1): 36 stories, 3 a week; 80% to pass, retakes allowed; gaps for
   assert.equal(normAnswer('  Peaches. '), 'peaches');
   assert.equal(normAnswer('Looking  After!'), 'looking after');
   const s1 = S[0];
-  const all = s1.questions.map(q => (q.type === 'mc' ? q.answer : q.answer.toUpperCase() + '.'));
-  assert.equal(markStory(s1, all).percent, 100);
-  const two = [...all]; two[0] = (two[0] + 1) % 4; two[9] = 'wrong';
+  assert.deepEqual(s1.questions.map(q => q.type), ['tfng', 'tfng', 'tfng', 'tfng', 'mc', 'mc', 'mc', 'gap', 'gap', 'gap']);
+  const all = s1.questions.map(q => (q.type === 'mc' ? q.answer : q.type === 'tfng' ? q.answer.toLowerCase() : q.answer.split('|').pop().toUpperCase() + '.'));
+  assert.equal(markStory(s1, all).percent, 100, 'T/F/NG in any case; any listed answer for a gap (ten or 10)');
+  const two = [...all]; two[0] = 'NG'; two[9] = 'wrong';
   assert.equal(markStory(s1, two).percent, 80);
+  assert.ok(s1.gloss && s1.gloss.brain && s1.marks.length && s1.ideas.length, 'every word has a meaning; topic words; idea bank');
   const st = { level: 'A1', planTests: [], planPassed: [] };
+  st.planTests.push({ level: 'A1', section: 'reading', item: 1, percent: 100 });   // the old story 1
   let items = readingItems(st, S);
-  assert.equal(items[0].state, 'open');
+  assert.equal(items[0].state, 'open', 'a result of the old stories does not pass the new passage');
   assert.equal(items[1].state, 'locked');
-  st.planTests.push({ level: 'A1', section: 'reading', item: 1, percent: 70 }, { level: 'A1', section: 'reading', item: 1, percent: 90 });
+  st.planTests.push({ level: 'A1', section: 'reading', item: 1, percent: 70, key: 'A1-ielts' }, { level: 'A1', section: 'reading', item: 1, percent: 90, key: 'A1-ielts' });
   items = readingItems(st, S);
   assert.equal(items[0].best, 90);
   assert.equal(items[0].passed, true);

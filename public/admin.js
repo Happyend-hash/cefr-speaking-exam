@@ -1625,11 +1625,13 @@
 
   function splViewBox(v) {
     const it = v.item;
-    const qs = (it.questions || []).map((q, i) => `<li>${esc(q.q)}${q.type === 'gap' ? ` — <b>${esc(q.answer)}</b>` : `<ul>${q.options.map((o, j) => `<li ${j === q.answer ? 'style="font-weight:700;color:#166534"' : ''}>${j === q.answer ? '✓ ' : ''}${esc(o)}</li>`).join('')}</ul>`}</li>`).join('');
+    const qs = (it.questions || []).map((q, i) => `<li>${esc(q.q)}${q.type === 'tfng' ? ` — <b>${{ T: 'TRUE', F: 'FALSE', NG: 'NOT GIVEN' }[q.answer] || esc(q.answer)}</b>` : q.type === 'gap' ? ` — <b>${esc(String(q.answer).split('|').join(' / '))}</b>` : `<ul>${q.options.map((o, j) => `<li ${j === q.answer ? 'style="font-weight:700;color:#166534"' : ''}>${j === q.answer ? '✓ ' : ''}${esc(o)}</li>`).join('')}</ul>`}</li>`).join('');
     return `<div class="spl-view" id="spl-view">
       <div class="row" style="justify-content:space-between;gap:8px"><h4>${v.section === 'listening' ? 'Video' : 'Story'} ${it.n} · ${esc(it.title)}${it.removed ? ' <span class="tag">removed</span>' : ''}</h4><button class="btn btn-ghost btn-sm" data-spl-view-close>Close</button></div>
       ${it.youtube ? `<p><a href="https://www.youtube.com/watch?v=${encodeURIComponent(it.youtube)}" target="_blank" rel="noopener">Open on YouTube ↗</a></p>` : ''}
       ${it.grammar ? `<p class="muted">Grammar: ${esc(it.grammar)}</p>` : ''}
+      ${it.topic ? `<p class="muted">Topic: ${esc(it.topic)} · ${it.length || ''} words</p>` : ''}
+      ${(it.ideas || []).length ? `<details><summary>Ideas for essays (${it.ideas.length})</summary>${it.ideas.map(x => `<p style="margin-top:6px"><b>${esc(x.label)}:</b> ${esc(x.text)}</p>`).join('')}</details>` : ''}
       ${(it.text || []).length ? `<details><summary>Story text (${it.text.length} paragraphs)</summary>${it.text.map(p => `<p style="margin-top:6px">${esc(p)}</p>`).join('')}</details>` : ''}
       ${(it.words || []).length ? `<p class="muted" style="margin-top:6px">Words: ${it.words.map(w => `${esc(w.en)} – ${esc(w.uz)}`).join(' · ')}</p>` : ''}
       <ol style="margin-top:8px;display:grid;gap:6px">${qs}</ol>

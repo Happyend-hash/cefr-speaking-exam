@@ -50,7 +50,7 @@ export const STUDY_PLAN = {
     vocab: ['grammarway-1', 'grammarway-2', 'essential-1'],
     grammar: { coming: 'Grammarway 1 — video darslar va testlar' },
     listening: { marks: 'Listen and Write A1', videos: 'A1' },   // content/videos/videosA1.js — English for Beginner, 3 a week
-    reading: { stories: 'A1' },          // content/stories/storiesA1.js — 36 stories, 3 a week
+    reading: { stories: 'A1-ielts' },    // content/stories/readingA1.js — 36 IELTS Passage 1 style passages, 3 a week (2026-12-13; was storiesA1.js)
     writing: { marks: 'Translate & Write A1' },
     speaking: { marks: 'Translate & Write A1 (gapirish)' }
   },

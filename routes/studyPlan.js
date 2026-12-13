@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, courseSpaceOn, isTestProfile, progress, storiesOf, readingItems, markStory, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { isPilot, courseSpaceOn, isTestProfile, progress, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -113,10 +113,12 @@ router.get('/story/:n', async (req, res, next) => {
       success: true,
       data: {
         n: story.n, title: story.title, week: story.week, text: story.text, words: story.words,
+        // IELTS-style passages (2026-12-13): topic, highlighted topic words, a meaning for every word, the idea bank.
+        topic: story.topic || '', marks: story.marks || [], gloss: story.gloss || null, ideas: story.ideas || [], length: story.length || null,
         best: item.best, attempts: item.attempts.length, passed: item.passed, pass: READING_PASS,
         questions: story.questions.map((q, i) => (q.type === 'mc'
           ? { i, type: 'mc', q: q.q, options: shuffle(q.options.map((text, id) => ({ id, text }))) }
-          : { i, type: 'gap', q: q.q }))
+          : q.type === 'tfng' ? { i, type: 'tfng', q: q.q } : { i, type: 'gap', q: q.q }))
       }
     });
   } catch (error) { next(error); }
@@ -128,14 +130,14 @@ router.post('/story/:n', async (req, res, next) => {
     const { student, story } = await storyFor(req);
     const answers = Array.isArray(req.body?.answers) ? req.body.answers.slice(0, story.questions.length) : [];
     const mark = markStory(story, answers);
-    student.planTests.push({ level: student.level, section: 'reading', item: story.n, percent: mark.percent, right: mark.right, total: mark.total, date: dayOf() });
+    student.planTests.push({ level: student.level, section: 'reading', item: story.n, percent: mark.percent, right: mark.right, total: mark.total, date: dayOf(), key: storyBookOf(student.level) || '' });
     await student.save();
     const item = readingItems(student, storiesOf(student.level)).find(x => x.n === story.n);
     res.json({
       success: true,
       data: {
         ...mark, passed: item.passed, best: item.best, pass: READING_PASS,
-        answers: item.passed ? story.questions.map(q => (q.type === 'mc' ? q.options[q.answer] : q.answer)) : null
+        answers: item.passed ? story.questions.map(q => (q.type === 'mc' ? q.options[q.answer] : q.type === 'tfng' ? { T: 'TRUE', F: 'FALSE', NG: 'NOT GIVEN' }[q.answer] : String(q.answer).split('|')[0])) : null
       }
     });
   } catch (error) { next(error); }

@@ -657,8 +657,9 @@ router.post('/:id/passed', async (req, res, next) => {
     if (req.body?.section === 'reading') {
       const story = storiesOf(s.level).find(x => x.n === unit);
       if (!story) throw new APIError('Choose a story of this level', 400);
-      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'reading' && p.unit === unit));
-      s.planPassed.push({ level: s.level, section: 'reading', unit, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
+      const rbook = storyBookOf(s.level) || '';
+      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'reading' && p.unit === unit && (p.book || '') === rbook));
+      s.planPassed.push({ level: s.level, section: 'reading', book: rbook, unit, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
       await s.save();
       return res.json({ success: true, data: { ok: true } });
     }
