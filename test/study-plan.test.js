@@ -165,7 +165,7 @@ test('your % (2026-12-14): a section with no website homework at the level count
   assert.equal(leaderboard([a, b], 'A1', undefined, new Map([['a', null]])).rows[1].rank, null, 'on the plan with nothing due: not ranked');
 });
 
-test('A1 is live (2026-12-14): every A1 student is on the plan with the Kurs space, counted from the go-live day', async () => {
+test('A1 and B1 are live (2026-12-14): every A1 student is on the plan with the Kurs space, counted from the go-live day', async () => {
   const { isPilot, courseSpaceOn, liveLevel } = await import('../services/StudyPlan.js');
   const a1 = student({ level: 'A1', accountEmail: '', periods: [{ from: '2026-10', to: null, level: 'A1' }] });
   assert.equal(liveLevel(a1), true);
@@ -174,6 +174,10 @@ test('A1 is live (2026-12-14): every A1 student is on the plan with the Kurs spa
   assert.equal(levelStart(a1), '2026-12-15', 'already in A1: from the go-live day');
   assert.equal(levelStart(student({ level: 'A1', periods: [{ from: '2027-01', to: null, level: 'A1' }] })), '2027-01-01', 'joins later: their own day');
   assert.equal(levelStart({ ...a1, planStart: '2026-12-01' }), '2026-12-01', 'a date set by hand wins');
+  const b1 = student({ level: 'B1', accountEmail: '', periods: [{ from: '2026-09', to: null, level: 'B1' }] });
+  assert.equal(await isPilot(b1), true, 'B1 is live too');
+  assert.equal(await courseSpaceOn(b1), true);
+  assert.equal(levelStart(b1), '2026-12-15');
   const a2 = student({ accountEmail: '' });
   assert.equal(liveLevel(a2), false);
   assert.equal(await isPilot(a2), false, 'A2 stays as it was');
