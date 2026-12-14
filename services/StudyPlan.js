@@ -408,10 +408,11 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
 
   const markSection = key => {
     const cfg = plan[key] || {};
-    const list = cfg.marks ? marksOf(student, key) : [];
+    const list = key === 'vocab' ? [] : marksOf(student, key);
+    // A section without website homework still counts the teacher's own % (2026-12-14: "just give a chance of inputting percentage").
     return {
-      key, active: Boolean(cfg.marks), pct: list.length ? avg(list.map(m => m.percent)) : null, behind: '',
-      now: cfg.marks ? `${cfg.marks} · ${list.length} ta vazifa` : '',
+      key, active: Boolean(cfg.marks) || list.length > 0, pct: list.length ? avg(list.map(m => m.percent)) : null, behind: '',
+      now: cfg.marks ? `${cfg.marks} · ${list.length} ta vazifa` : list.length ? `Ustoz bahosi · ${list.length} ta vazifa` : '',
       coming: cfg.coming ? [cfg.coming] : [],
       marks: list.slice(0, 30).map(m => ({ id: String(m._id), date: m.date, percent: m.percent, label: m.label, note: m.note }))
     };
@@ -646,6 +647,30 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
 }
 
 /** The short form the teacher's table and the parents' page use. */
+/**
+ * The plan's overall % of every student on the plan (2026-12-14: the monthly ranking, the
+ * parents' page and the teacher's list use it instead of the old daily homework average).
+ * id → overall (null when nothing is due yet). Cached for two minutes per student version.
+ */
+const overallCache = new Map();
+export async function planOveralls(students) {
+  const out = new Map();
+  for (const s of students || []) {
+    if (!(await isPilot(s))) continue;
+    const id = String(s._id);
+    const ver = `${new Date(s.updatedAt || 0).getTime()}:${s.level}`;
+    const hit = overallCache.get(id);
+    if (hit && hit.ver === ver && Date.now() - hit.at < 120_000) { out.set(id, hit.overall); continue; }
+    try {
+      const { overall } = await progress(s, {});
+      overallCache.set(id, { ver, at: Date.now(), overall });
+      out.set(id, overall);
+    } catch (error) { console.warn('Plan % unavailable for', s.name, error.message); }
+  }
+  return out;
+}
+export const forgetPlanOveralls = () => overallCache.clear();
+
 export function summaryRow(p) {
   return {
     overall: p.overall, onPlan: p.onPlan, month: p.month, months: p.months, start: p.start,

@@ -1,6 +1,6 @@
 import express from 'express';
 import CourseStudent from '../models/CourseStudent.js';
-import { isPilot, progress, summaryRow, recentActivity } from '../services/StudyPlan.js';
+import { isPilot, progress, summaryRow, recentActivity, planOveralls } from '../services/StudyPlan.js';
 import {
   signInBlocked, noteWrongCode, noteRightCode, parentToken, parentAuth, dashboard, childCard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel
 } from '../services/ParentPortal.js';
@@ -51,8 +51,8 @@ router.get('/children/:id', parentAuth, async (req, res, next) => {
   try {
     const child = mine(req, req.params.id);
     if (!child) return res.status(404).json({ success: false, message: 'Topilmadi.' });
-    const sameLevel = await CourseStudent.find({ active: true, removedAt: null, level: child.level }).select('name level active results');
-    const board = leaderboard(sameLevel, child.level, monthOf());
+    const sameLevel = await CourseStudent.find({ active: true, removedAt: null, level: child.level }).select('-photo.data');
+    const board = leaderboard(sameLevel, child.level, monthOf(), await planOveralls(sameLevel));
     const family = new Set(req.children.map(c => String(c._id)));
     res.json({
       success: true,

@@ -1517,6 +1517,17 @@
    */
   const SPL_TONE = v => (v === null || v === undefined ? '' : v >= 80 ? 'is-good' : v >= 60 ? 'is-mid' : 'is-low');
 
+  /** From Course students: open one student's results in the Study plan folder (2026-12-14). */
+  async function openPlanStudent(id, level) {
+    enterFolder('plan');
+    state.splTried = true;
+    try {
+      const [d, det] = await Promise.all([api(`/admin/study-plan?level=${encodeURIComponent(level || 'A2')}`), api(`/admin/study-plan/${id}`)]);
+      setState({ spl: d, splDetail: det, splShowContent: false });
+      setTimeout(() => document.querySelector('.spl-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    } catch (error) { setState({ error: error.message }); }
+  }
+
   async function splLoad(level, patch = {}) {
     if (state.splLoading) return;
     state.splLoading = true;
@@ -2452,37 +2463,99 @@
     </div>`;
   }
 
+  /**
+   * One student's study plan results (2026-12-14: "when I open the student name I should see his
+   * study plan homework results, all of them"): every section of the level in order, the website
+   * homework the level has (vocabulary units, grammar lessons, videos, Eshit va yoz, passages, Kino,
+   * speaking), and the teacher's own % — the only result where the level has no website homework yet.
+   */
   function splDetail(p) {
     const v = p.vocab || { books: [] };
-    const units = v.books.map((b, i) => `<details ${i === v.current ? 'open' : ''} style="margin-top:8px"><summary><b>${esc(b.title)}</b> · ${b.units.filter(u => u.passed).length} / ${b.units.length} passed</summary>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${b.units.map(u => `<span class="spl-unit is-${u.state}" title="${esc(u.attempts.join('%, '))}${u.attempts.length ? '%' : ''}">U${u.n} ${u.current === null ? '' : `${u.current}%`}${u.passed ? '' : ` <button class="link-btn" data-spl-pass="${esc(b.key)}|${u.n}">pass</button>`}</span>`).join('')}</div></details>`).join('');
-    const marks = (p.sections || []).filter(sec => (sec.marks || []).length).map(sec => `<div style="margin-top:10px"><b style="color:${sec.color}">${esc(sec.name)}</b>
-      ${sec.marks.map(m => `<div class="row" style="gap:8px;align-items:center;font-size:13.5px"><span>${esc(m.date)} · ${esc(m.label)}</span><b>${m.percent}%</b><button class="link-btn" data-spl-unmark="${esc(m.id)}">delete</button></div>`).join('')}</div>`).join('');
-    return `<div class="card" style="margin-top:16px">
-      <div class="row" style="justify-content:space-between"><h3 style="font-size:16px">${esc(p.name)} · ${esc(p.level)} · month ${p.month} of ${p.months}</h3><button class="btn btn-ghost btn-sm" data-spl-close>Close</button></div>
-      <div class="row" style="gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">
-        <label for="spl-start" class="muted" style="font-size:13px">Level plan started</label>
-        <input id="spl-start" type="date" value="${esc(p.start)}">
-        <button class="btn btn-ghost btn-sm" data-spl-start>Save date</button>
-        <span class="muted" style="font-size:12.5px">(empty = the start of their current level)</span>
-      </div>
-      <h4 style="margin-top:14px">Vocabulary units</h4>
-      <p class="muted" style="font-size:12.5px">Green = passed (85%+ or by you) · amber = Xatolarim / retake · red = two attempts, still under 85% · "pass" marks a unit passed and opens the next.</p>
-      ${units}
-      ${p.reading?.stories?.length ? `<h4 style="margin-top:14px">Reading stories</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${p.reading.stories.map(st => `<span class="spl-unit is-${st.passed ? 'passed' : st.attempts.length ? 'retake' : st.state}" title="${esc(st.title)}${st.attempts.length ? ` — attempts: ${st.attempts.join('%, ')}%` : ''}">S${st.n} ${st.best === null ? '' : `${st.best}%`}${st.passed ? '' : ` <button class="link-btn" data-spl-pass-story="${st.n}">pass</button>`}</span>`).join('')}</div>` : ''}
-      ${(p.speaking?.tracks || []).length ? `<h4 style="margin-top:14px">Speaking practice</h4>
-        <p class="muted" style="font-size:12.5px">${p.speaking.tracks.map(t => `${esc(t.name)}: ${t.passed} / ${t.total} passed (${t.due} open by today)`).join(' · ')} · a question passes at ${p.speaking.pass}.</p>
-        ${(p.speakingTries || []).length ? `<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${p.speakingTries.map((t, k) => `<div style="padding:8px 10px;border:1px solid var(--line, #e5e7eb);border-radius:10px;font-size:13.5px">
+    const chip = (cls, title, text, pass) => `<span class="spl-unit is-${cls}" title="${esc(title)}">${text}${pass || ''}</span>`;
+    const chips = list => `<div class="spl-chips">${list.join('')}</div>`;
+    const tried = x => (x.attempts?.length ? ` — attempts: ${x.attempts.join('%, ')}%` : '');
+    const best = x => (x.best === null || x.best === undefined ? '' : ` ${x.best}%`);
+    const state = x => (x.passed ? 'passed' : x.attempts?.length ? 'retake' : x.state);
+    const block = (title, note, body) => `<div class="spl-block"><div class="spl-block-h"><b>${title}</b>${note ? `<span class="muted">${note}</span>` : ''}</div>${body}</div>`;
+
+    // Website homework per section (only what the level really has).
+    const online = { vocab: [], grammar: [], listening: [], reading: [], writing: [], speaking: [] };
+    if (v.books.length) {
+      online.vocab.push(v.books.map((b, i) => `<details ${i === v.current ? 'open' : ''} class="spl-book"><summary><b>${esc(b.title)}</b> · ${b.units.filter(u => u.passed).length} / ${b.units.length} passed</summary>
+        ${chips(b.units.map(u => chip(u.state, `${u.attempts.join('%, ')}${u.attempts.length ? '%' : ''}`, `U${u.n}${u.current === null ? '' : ` ${u.current}%`}`, u.passed ? '' : ` <button class="link-btn" data-spl-pass="${esc(b.key)}|${u.n}">pass</button>`)))}</details>`).join('')
+        + '<p class="muted spl-hint">Green = passed (85%+ or by you) · amber = Xatolarim / retake · red = two attempts, still under 85% · "pass" opens the next unit.</p>');
+    }
+    if ((p.otherBooks || []).length) {
+      online.vocab.push(block('Other books — not counted', 'results of books that are not in this level\'s plan',
+        p.otherBooks.map(b => `<div class="spl-other"><span><b>${esc(b.title)}</b> <small class="muted">${esc(b.levels.join(', '))} · ${b.units.length} unit${b.units.length === 1 ? '' : 's'}${b.average === null ? '' : ` · avg ${b.average}%`}</small></span>
+          ${chips(b.units.map(u => chip(u.percent >= 85 ? 'passed' : u.percent >= 60 ? 'retake' : 'stuck', `${u.date}${u.via === 'online' ? ' · on the website' : ''}`, `U${u.unit} ${u.percent}%`)))}</div>`).join('')));
+    }
+    const gu = p.grammar?.units || [];
+    if (gu.length) online.grammar.push(block('Video lessons', `${gu.filter(g => g.passed).length} / ${gu.length} passed · tried lessons count`,
+      chips(gu.map(g => chip(state(g), `${g.title}${tried(g)}`, `G${g.n}${best(g)}${g.teacher ? ' (you)' : ''}`, g.passed ? '' : ` <button class="link-btn" data-spl-pass-sec="grammar|${g.n}">pass</button>`)))));
+    const vids = p.listening?.videos || [];
+    if (vids.length) online.listening.push(block('Short videos', `${vids.filter(x => x.passed).length} / ${vids.length} passed`,
+      chips(vids.map(x => chip(state(x), `${x.title}${tried(x)}`, `V${x.n}${best(x)}`, x.passed ? '' : ` <button class="link-btn" data-spl-pass-video="${x.n}">pass</button>`)))));
+    const ty = p.listening?.typing;
+    if (ty?.lessons?.length) online.listening.push(block('Eshit va yoz', `${ty.done} / ${ty.total} done · ${ty.due} due by today`,
+      chips(ty.lessons.map(t => chip(t.done ? 'passed' : t.plays ? 'retake' : t.state, `${t.title}${t.plays ? ` — played ${t.plays} times` : ''}`, `L${t.n}${t.pct === null || t.pct === undefined ? '' : ` ${t.pct}%`}`)))));
+    const dict = p.listening?.dictation || [];
+    if (dict.length) online.listening.push(block('Listen and Write', `${dict.length} lesson${dict.length === 1 ? '' : 's'} of audio on the website`, '<p class="muted spl-hint">Students write in the book — check it and type the % below.</p>'));
+    const st = p.reading?.stories || [];
+    if (st.length) online.reading.push(block('Reading passages', `${st.filter(x => x.passed).length} / ${st.length} passed`,
+      chips(st.map(x => chip(state(x), `${x.title}${tried(x)}`, `P${x.n}${best(x)}`, x.passed ? '' : ` <button class="link-btn" data-spl-pass-story="${x.n}">pass</button>`)))));
+    const kp = p.kino?.parts || [];
+    if (kp.length) online.writing.push(block('Kino', `${kp.filter(k => k.passed).length} / ${kp.length} passed · tried parts count`,
+      chips(kp.map(k => chip(state(k), `${k.title}${tried(k)}`, `K${k.n}${best(k)}${k.teacher ? ' (you)' : ''}`, k.passed ? '' : ` <button class="link-btn" data-spl-pass-sec="kino|${k.n}">pass</button>`)))));
+    if ((p.speaking?.tracks || []).length) {
+      online.speaking.push(block('Speaking practice', `${p.speaking.tracks.map(t => `${esc(t.name)}: ${t.passed} / ${t.total} passed (${t.due} open)`).join(' · ')} · a question passes at ${p.speaking.pass}`,
+        (p.speakingTries || []).length ? `<div class="spl-tries">${p.speakingTries.map(t => `<div class="spl-try">
           <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><b>Part ${esc(t.part)} · Q${t.item}</b><span class="muted">${esc(t.date)}</span><b style="color:${t.band >= p.speaking.pass ? '#15803d' : '#b91c1c'}">${t.band}/${t.max}</b>
             ${t.band >= p.speaking.pass ? '' : `<button class="link-btn" data-spl-pass-speak="${esc(t.key)}">pass</button>`}
             ${t.audioKey ? (state.splAudio?.[t.audioKey] ? `<audio controls src="${state.splAudio[t.audioKey]}" style="height:32px"></audio>` : `<button class="btn btn-ghost btn-sm" data-spl-listen="${esc(t.audioKey)}">▶ Listen</button>`) : ''}</div>
           ${t.transcript ? `<div style="margin-top:4px;font-style:italic">“${esc(t.transcript)}”</div>` : ''}
-          ${t.feedback ? `<div class="muted" style="margin-top:2px">${esc(t.feedback)}</div>` : ''}</div>`).join('')}</div>` : '<p class="muted" style="font-size:13px">No answers yet.</p>'}` : ''}
-      ${p.speaking?.lesley ? splLesley(p) : ''}
-      ${p.listening?.videos?.length ? `<h4 style="margin-top:14px">Listening videos</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${p.listening.videos.map(v => `<span class="spl-unit is-${v.passed ? 'passed' : v.attempts.length ? 'retake' : v.state}" title="${esc(v.title)}${v.attempts.length ? ` — attempts: ${v.attempts.join('%, ')}%` : ''}">V${v.n} ${v.best === null ? '' : `${v.best}%`}${v.passed ? '' : ` <button class="link-btn" data-spl-pass-video="${v.n}">pass</button>`}</span>`).join('')}</div>` : ''}
-      ${marks ? `<h4 style="margin-top:14px">Marks</h4>${marks}` : ''}
+          ${t.feedback ? `<div class="muted" style="margin-top:2px">${esc(t.feedback)}</div>` : ''}</div>`).join('')}</div>` : '<p class="muted spl-hint">No answers yet.</p>'));
+    }
+    if (p.speaking?.lesley) online.speaking.push(splLesley(p));
+
+    const today = new Date().toISOString().slice(0, 10);
+    const yourPct = sec => {
+      const marks = sec.marks || [];
+      const none = !online[sec.key].length;
+      return `<div class="spl-block spl-yours">
+        <div class="spl-block-h"><b>Your %</b><span class="muted">${none ? `No website homework for ${esc(sec.name)} at ${esc(p.level)} yet — type the % you checked yourself.` : 'Homework you checked yourself; it is averaged with the website homework.'}</span></div>
+        ${marks.length ? `<div class="spl-marks">${marks.map(m => `<div class="spl-mark"><span>${esc(m.date)} · ${esc(m.label || sec.name)}</span><b class="spl-pct ${SPL_TONE(m.percent)}">${m.percent}%</b><button class="link-btn" data-spl-unmark="${esc(m.id)}">delete</button></div>`).join('')}</div>` : ''}
+        <form class="spl-addmark" data-spl-addmark="${esc(sec.key)}">
+          <label>Homework <input name="label" maxlength="80" value="${esc(p.markLabels?.[sec.key] || `${sec.name} homework`)}"></label>
+          <label>Date <input name="date" type="date" value="${today}" max="${today}"></label>
+          <label>Result <span class="spl-pctin"><input name="percent" type="number" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+          <button class="btn btn-sm" type="submit">Add</button>
+        </form>
+      </div>`;
+    };
+
+    const sections = (p.sections || []).map(sec => {
+      const stateText = sec.state === 'behind' ? `<span class="spl-state is-behind">${esc(sec.behind || 'Behind')}</span>` : sec.state === 'on' ? '<span class="spl-state is-on">On plan</span>' : '';
+      const body = online[sec.key].join('') + (sec.key === 'vocab' ? '' : yourPct(sec));
+      return `<section class="spl-sec" style="--sec:${esc(sec.color)}">
+        <div class="spl-sec-h"><h4>${esc(sec.name)}</h4><span class="spl-pct ${SPL_TONE(sec.pct)}">${sec.pct === null || sec.pct === undefined ? '—' : `${sec.pct}%`}</span>${stateText}
+          <small class="muted">${esc(sec.now || (sec.coming || []).join(', ') || (sec.pct === null ? 'Not counted yet' : ''))}</small></div>
+        ${body || '<p class="muted spl-hint">Nothing here yet.</p>'}
+      </section>`;
+    }).join('');
+
+    return `<div class="card spl-detail" style="margin-top:16px">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="font-size:16px">${esc(p.name)} · ${esc(p.level)} · month ${p.month} of ${p.months}</h3>
+        <div class="row" style="gap:8px;align-items:center"><span class="spl-pct ${SPL_TONE(p.overall)}" title="Overall">${p.overall === null || p.overall === undefined ? '—' : `${p.overall}%`}</span>
+        ${p.onPlan === null || p.onPlan === undefined ? '' : `<span class="spl-state ${p.onPlan ? 'is-on' : 'is-behind'}">${p.onPlan ? 'On plan' : 'Behind'}</span>`}
+        <button class="btn btn-ghost btn-sm" data-spl-close>Close</button></div></div>
+      <div class="row" style="gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">
+        <label for="spl-start" class="muted" style="font-size:13px">Level plan started</label>
+        <input id="spl-start" type="date" value="${esc(p.start)}">
+        <button class="btn btn-ghost btn-sm" data-spl-start>Save date</button>
+        <span class="muted" style="font-size:12.5px">(empty = the start of their current level) · not done = 0% · a section with nothing to count is left out of the overall</span>
+      </div>
+      ${sections}
     </div>`;
   }
 
@@ -2503,10 +2576,10 @@
           ${x.transcript ? `<div style="margin-top:4px;font-style:italic">“${esc(x.transcript)}”</div>` : ''}
           ${x.feedback ? `<div class="muted" style="margin-top:2px">${esc(x.feedback)}</div>` : ''}</div>`).join('')}
       </details>`).join('');
-    return `<h4 style="margin-top:14px">Speaking with Lesley (mocks)</h4>
+    return `<div class="spl-block"><div class="spl-block-h"><b>Speaking with Lesley (mocks)</b></div>
       <p class="muted" style="font-size:12.5px">${L.passed} / ${L.total} mocks passed · ${L.due} due by today · a mock passes at an average of ${L.pass} out of ${L.max} (Part 3: 3.6 of 6); "pass" opens the next one. Part 2 opens after every mock before it is passed.</p>
       ${chips}
-      ${rows ? `<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${rows}</div>` : '<p class="muted" style="font-size:13px">No mocks submitted yet.</p>'}`;
+      ${rows ? `<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${rows}</div>` : '<p class="muted" style="font-size:13px">No mocks submitted yet.</p>'}</div>`;
   }
 
   function wireSplContent() {
@@ -2627,6 +2700,21 @@
     root.querySelectorAll('[data-spl-pass-video]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;
       try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section: 'listening', unit: Number(el.dataset.splPassVideo) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-pass-sec]').forEach(el => el.addEventListener('click', async () => {
+      const [section, unit] = el.dataset.splPassSec.split('|');
+      const id = state.splDetail?.id;
+      try { await api(`/admin/study-plan/${id}/passed`, { method: 'POST', body: { section, unit: Number(unit) } }); await reloadDetail(id); splLoad(); } catch (error) { setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-spl-addmark]').forEach(form => form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = state.splDetail?.id;
+      const f = new FormData(form);
+      try {
+        await api('/admin/study-plan/marks', { method: 'POST', body: { section: form.dataset.splAddmark, label: f.get('label'), date: f.get('date'), marks: [{ id, percent: String(f.get('percent') || '').trim() }] } });
+        await reloadDetail(id); splLoad();
+        setState({ notice: 'Saved.' });
+      } catch (error) { setState({ error: error.message }); }
     }));
     root.querySelectorAll('[data-spl-pass-speak]').forEach(el => el.addEventListener('click', async () => {
       const id = state.splDetail?.id;
@@ -3896,8 +3984,9 @@
             return `<tr class="cs-tr ${open ? 'is-open' : ''} ${s.active ? '' : 'is-paused'}" data-cs-sel="${esc(s.id)}" tabindex="0">
                 <td>${csFace(s, 36)}</td>
                 <td><strong>${esc(s.name)}</strong> ${giftToggle(`cs-${s.id}`)}${s.active ? '' : ' <span class="tag">paused</span>'}${familySize(s.family) > 1 ? ' <span class="cs-fam" title="Shares the parent code with brothers/sisters">family</span>' : ''}${csNoteLine(s.teacherNote)}</td>
-                <td class="cs-num ${csBand(s.month.percent)}">${csPct(s.month.percent)}</td>
-                <td class="cs-num">${s.month.homeworks}</td>
+                ${s.plan ? `<td class="cs-num ${csBand(s.plan.overall)}" title="Study plan overall">${csPct(s.plan.overall)}<span class="cs-plantag">plan</span></td>
+                <td class="cs-num"><span class="muted">plan</span></td>` : `<td class="cs-num ${csBand(s.month.percent)}">${csPct(s.month.percent)}</td>
+                <td class="cs-num">${s.month.homeworks}</td>`}
                 <td>${csSpeakingCell(s)}</td>
                 <td class="cs-num">${s.attendance.lessons ? `${s.attendance.attended}/${s.attendance.lessons}${s.attendance.absent ? ` <span class="cs-miss">${s.attendance.absent} missed</span>` : ''}` : '<span class="muted">—</span>'}</td>
                 <td>${csPayBadge(s.payment)}</td>
@@ -4538,7 +4627,10 @@
           : !s.accountFound ? `No website account with ${s.accountEmail} yet. Once the student signs up with it, you can send the gift.` : ''
       }) : ''}
 
-      <form class="cs-hw" id="cs-hw">
+      ${s.plan ? `<div class="cs-planbox">
+        <span>📘 <b>On the study plan</b> · overall <b class="${csBand(s.plan.overall)}">${csPct(s.plan.overall)}</b><br><span class="muted" style="font-size:13px">Homework results — website homework and the % you type in — are in the Study plan. The monthly ranking and the parents' page use the plan %.</span></span>
+        <button type="button" class="btn btn-sm" data-cs-plan="${esc(s.id)}" data-level="${esc(s.level)}">Open in Study plan</button>
+      </div>` : `<form class="cs-hw" id="cs-hw">
         <div class="cs-hw-top">
           <strong>Homework results</strong>
           <label>Date <input type="date" id="cs-hw-date" value="${esc(hwDate)}" max="${csToday()}"></label>
@@ -4559,7 +4651,7 @@
           <label>${en}<span class="cs-pct"><input type="number" min="0" max="100" step="1" inputmode="numeric" data-cs-val="${k}" value="${esc(vals[k] ?? '')}" required><span>%</span></span></label>`).join('')}
         </div>
         <button class="btn" type="submit">${savedDay ? 'Update this day' : 'Save homework'}</button>` : ''}
-      </form>
+      </form>`}
 
       ${vocabUnits(s)}
 
@@ -4596,7 +4688,7 @@
       </div>
 
       ${s.results.length ? `<details class="cs-history" ${state.csHistory ? 'open' : ''}>
-        <summary>Homework history (${s.results.length})</summary>
+        <summary>${s.plan ? 'Homework before the study plan' : 'Homework history'} (${s.results.length})</summary>
         <div class="cs-table-wrap"><table class="cs-table cs-table-sm">
           <thead><tr><th>Date</th><th>Note</th><th>Level</th>${CS_SKILLS.map(([, en]) => `<th>${en}</th>`).join('')}<th></th></tr></thead>
           <tbody>${[...s.results].reverse().map(r => `<tr>
@@ -4934,6 +5026,7 @@
       const st = state.cs?.students.find(x => x.id === id);
       setState(csFormFor(st, day));
     };
+    root.querySelectorAll('[data-cs-plan]').forEach(el => el.addEventListener('click', () => openPlanStudent(el.dataset.csPlan, el.dataset.level)));
     $('cs-hw-date')?.addEventListener('change', e => pickHwDay(e.target.value));
     root.querySelectorAll('[data-cs-hwday]').forEach(el => el.addEventListener('click', () => pickHwDay(csDaysAgo(Number(el.dataset.csHwday)))));
     $('cs-hw-title')?.addEventListener('input', e => { state.csTitle = e.target.value; });

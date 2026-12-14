@@ -149,6 +149,22 @@ test('reading (A2, B1, B2: IELTS-style passages since 2026-12-13): 36 each, 3 a 
   assert.equal(reading.marks.length, 1, 'the mock marks are still listed');
 });
 
+test('your % (2026-12-14): a section with no website homework at the level counts the teacher\'s own %; the ranking uses the plan %', async () => {
+  const { leaderboard } = await import('../services/ParentPortal.js');
+  const st = { ...student(), level: 'A1', planStart: '2026-11-01', planTests: [], planPassed: [],
+    planMarks: [{ level: 'A1', section: 'grammar', date: '2026-11-04', percent: 70, label: 'Grammar homework' }, { level: 'A1', section: 'grammar', date: '2026-11-05', percent: 90, label: 'Grammar homework' }] };
+  const p = await progress(st, { now: at('2026-11-05'), bank: [] });
+  const g = p.sections.find(s => s.key === 'grammar');
+  assert.equal(g.active, true);
+  assert.equal(g.pct, 80);
+  assert.equal(g.marks.length, 2);
+  const a = { _id: 'a', name: 'Ali', level: 'A1', results: [] };
+  const b = { _id: 'b', name: 'Bek', level: 'A1', results: [{ date: new Date(), level: 'A1', skills: { vocabulary: 90 } }] };
+  const board = leaderboard([a, b], 'A1', undefined, new Map([['a', 95]]));
+  assert.deepEqual(board.rows.map(r => [r.name, r.percent, r.rank, Boolean(r.plan)]), [['Ali', 95, 1, true], ['Bek', 90, 2, false]]);
+  assert.equal(leaderboard([a, b], 'A1', undefined, new Map([['a', null]])).rows[1].rank, null, 'on the plan with nothing due: not ranked');
+});
+
 test('the Kurs space (2026-12-06): off for everyone but the test profile until COURSE_SPACE_ALL=1', async () => {
   const { courseSpaceOn } = await import('../services/StudyPlan.js');
   assert.equal(await courseSpaceOn(null), false);

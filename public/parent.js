@@ -404,6 +404,9 @@
   }
 
   function childrenScreen() {
+    // On the study plan (2026-12-14): the plan is the homework — its overall % replaces the old daily homework average.
+    const onPlan = Boolean(d.plan);
+    const ringPct = onPlan ? d.plan.overall ?? null : d.month.percent;
     return `${topBar()}
       <main class="pp-dash">
         <section class="pp-family">
@@ -535,28 +538,28 @@
         </section>
 
         <section class="pp-overall">
-          <div class="pp-ring ${band(d.month.percent)}" style="--p:${d.month.percent ?? 0}">
-            <div><strong>${d.month.percent === null ? T.noScore : Math.round(d.month.percent)}</strong>${d.month.percent !== null ? '<small>%</small>' : ''}</div>
+          <div class="pp-ring ${band(ringPct)}" style="--p:${ringPct ?? 0}">
+            <div><strong>${ringPct === null ? T.noScore : Math.round(ringPct)}</strong>${ringPct !== null ? '<small>%</small>' : ''}</div>
           </div>
           <div class="pp-overall-text">
-            <h2>${cap(T.monthAvg(monthOnly(board.month)))}</h2>
+            <h2>${onPlan ? 'O‘quv reja bo‘yicha umumiy natija' : cap(T.monthAvg(monthOnly(board.month)))}</h2>
             <p class="pp-place">${me && me.rank ? `<a href="#pp-rank">${T.place(me.rank, rankedCount)}</a>` : T.noPlace}</p>
-            ${d.lastTest ? `<p class="pp-muted">${T.lastTest}: <strong>${fmtDate(d.lastTest)}</strong></p>` : ''}
+            ${d.lastTest && !onPlan ? `<p class="pp-muted">${T.lastTest}: <strong>${fmtDate(d.lastTest)}</strong></p>` : ''}
           </div>
         </section>
 
         ${planCard(d.plan)}
         ${attendanceCard(d.attendance, d.attendanceHistory)}
 
-        ${d.results.length ? `
+        ${onPlan ? '' : d.results.length ? `
         <section class="pp-card">
           <div class="pp-card-head"><h2>${T.skillsTitle}</h2><p>${T.skillsNote}</p></div>
           <div class="pp-skills">${skillCards}</div>
         </section>` : `<section class="pp-card pp-empty"><p>${T.empty}</p></section>`}
         ${vocabCard(d.vocab)}
         ${ranking}
-        ${byLevel}
-        ${history}
+        ${onPlan ? '' : byLevel}
+        ${onPlan ? '' : history}
         ${d.paymentHistory?.length ? `<section class="pp-card"><div class="pp-card-head"><h2>${T.payHistTitle}</h2></div>
           <div class="pp-payhist">${d.paymentHistory.map(h => `<div><span>${esc(cap(monthName(h.month)))}</span>${payBadge(h)}${h.paid ? `<small>${money(h.paid)}</small>` : ''}</div>`).join('')}</div></section>` : ''}
 

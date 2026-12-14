@@ -16,6 +16,7 @@ import { syncCourseSpeaking, speakingSummary } from '../services/CourseSpeaking.
 import User from '../models/User.js';
 import { avatarStorage } from '../services/Premium.js';
 import { studentRow, buildWorkbook, exportFileName } from '../services/CourseExport.js';
+import { planOveralls } from '../services/StudyPlan.js';
 
 /**
  * The teacher's side of the parents' page: the course list by level, each
@@ -127,6 +128,7 @@ async function overview() {
   await syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id])));
   const byUser = await mistakesForUsers(users.map(u => String(u._id)));
   const mistakes = new Map(users.filter(u => byUser.has(String(u._id))).map(u => [u.email, byUser.get(String(u._id))]));
+  const plans = await planOveralls(list.filter(s => s.active !== false));
   return {
     levels: LEVELS,
     customGroups: customGroups(),
@@ -137,9 +139,10 @@ async function overview() {
     // several books per level now: { B1: [{ key, title, units }], A1: [] }
     books: Object.fromEntries(Object.entries(books).map(([l, list]) => [l, list.map(b => ({ key: b.key, title: b.title, units: b.units.length }))])),
     bookChoices: bookChoices(),
-    students: list.map(s => row(s, units, books, accounts, mistakes, pictures)),
+    // On the study plan (2026-12-14): homework results are in the Study plan; `plan.overall` stands for the month average.
+    students: list.map(s => ({ ...row(s, units, books, accounts, mistakes, pictures), plan: plans.has(String(s._id)) ? { overall: plans.get(String(s._id)) ?? null } : null })),
     archived: await CourseStudent.countDocuments({ removedAt: { $ne: null } }),
-    leaderboards: LEVELS.map(level => leaderboard(list, level, month)).filter(b => b.rows.length)
+    leaderboards: LEVELS.map(level => leaderboard(list, level, month, plans)).filter(b => b.rows.length)
   };
 }
 

@@ -20,7 +20,9 @@ import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
 import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
-import { dayOf } from '../services/ParentPortal.js';
+import { dayOf, bookView } from '../services/ParentPortal.js';
+import { grammarUnitsOf } from '../services/GrammarUnits.js';
+import { kinoPartsOf } from '../services/Kino.js';
 
 /**
  * The teacher's side of the study plan (2026-12-01), mounted at
@@ -47,6 +49,37 @@ async function accountIds(students) {
   return new Map(users.map(u => [u.email, String(u._id)]));
 }
 
+/**
+ * The teacher's own % can go into every section but vocabulary (2026-12-14): where the level has
+ * no website homework yet (e.g. A1 Writing) it is the only result. section → default homework name.
+ */
+const markLabels = level => Object.fromEntries(SECTIONS.filter(x => x.key !== 'vocab')
+  .map(x => [x.key, STUDY_PLAN[level]?.[x.key]?.marks || `${x.name} homework`]));
+
+/** Vocabulary results of books that are not in the level's plan: shown apart, not counted (2026-12-14). */
+function otherVocabBooks(s) {
+  const inPlan = new Set(planBooks(s.level).map(b => b.key));
+  const byBook = new Map();
+  for (const r of s.vocab || []) {
+    const key = r.book || '';
+    if (inPlan.has(key)) continue;
+    if (!byBook.has(key)) byBook.set(key, []);
+    byBook.get(key).push(r);
+  }
+  const order = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
+  return [...byBook].map(([key, list]) => {
+    const latest = new Map();
+    for (const r of list.slice().sort(order)) latest.set(r.unit, r);
+    const units = [...latest.values()].sort((a, b) => a.unit - b.unit).map(r => ({ unit: r.unit, percent: r.percent, date: r.date, via: r.via }));
+    const levels = [...new Set(list.map(r => r.level))];
+    return {
+      key, levels, units,
+      title: key ? (bookView(key)?.title || key) : 'Results without a book',
+      average: units.length ? Math.round(units.reduce((a, u) => a + u.percent, 0) / units.length) : null
+    };
+  }).sort((a, b) => a.title.localeCompare(b.title));
+}
+
 async function table(level) {
   const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data').sort({ name: 1 });
   const ids = await accountIds(list);
@@ -60,7 +93,7 @@ async function table(level) {
   return {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]), sections: SECTIONS,
     books: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length })),
-    marks: Object.fromEntries(SECTION_KEYS.filter(k => plan[k]?.marks).map(k => [k, plan[k].marks])),
+    marks: markLabels(level),
     students: rows
   };
 }
@@ -561,7 +594,7 @@ router.get('/:id', async (req, res, next) => {
       .sort((a, b) => new Date(b.finishedAt) - new Date(a.finishedAt)).slice(0, 40)
       .map(a => ({ part: a.part || '1.1', mock: a.mock, title: a.title, by: a.by, score: a.score, passed: a.passed, date: a.date,
         answers: (a.answers || []).slice().sort((x, y) => x.i - y.i).map(x => ({ i: x.i, band: x.band, max: x.max, transcript: x.transcript, feedback: x.feedback, audioKey: x.audioKey || null })) }));
-    res.json({ success: true, data: { id: String(s._id), pilot: await isPilot(s), ...(await progress(s, { userId: ids.get(s.accountEmail) || null })), passed: s.planPassed || [], speakingTries, lesleyMocks } });
+    res.json({ success: true, data: { id: String(s._id), pilot: await isPilot(s), ...(await progress(s, { userId: ids.get(s.accountEmail) || null })), passed: s.planPassed || [], speakingTries, lesleyMocks, markLabels: markLabels(s.level), otherBooks: otherVocabBooks(s) } });
   } catch (error) { next(error); }
 });
 
@@ -651,6 +684,16 @@ router.post('/:id/passed', async (req, res, next) => {
       if (!videosOf(s.level).some(x => x.n === unit)) throw new APIError('Choose a video of this level', 400);
       s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === 'listening' && p.unit === unit));
       s.planPassed.push({ level: s.level, section: 'listening', unit, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
+      await s.save();
+      return res.json({ success: true, data: { ok: true } });
+    }
+    if (req.body?.section === 'grammar' || req.body?.section === 'kino') {
+      // A grammar video lesson or a Kino part counts as passed (2026-12-14).
+      const section = req.body.section;
+      const list = section === 'grammar' ? await grammarUnitsOf(s.level) : await kinoPartsOf(s.level);
+      if (!list.some(x => x.n === unit)) throw new APIError(section === 'grammar' ? 'Choose a grammar lesson of this level' : 'Choose a Kino part of this level', 400);
+      s.planPassed = (s.planPassed || []).filter(p => !(p.level === s.level && p.section === section && p.unit === unit));
+      s.planPassed.push({ level: s.level, section, unit, note: String(req.body?.note || '').slice(0, 200), by: req.user.email || '' });
       await s.save();
       return res.json({ success: true, data: { ok: true } });
     }

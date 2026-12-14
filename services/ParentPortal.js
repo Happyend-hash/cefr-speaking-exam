@@ -182,10 +182,15 @@ export function monthAverage(student, month = monthOf()) {
  * averages share a place (1, 1, 3). Children with no homework this month are
  * listed after, without a place.
  */
-export function leaderboard(students, level, month = monthOf()) {
+export function leaderboard(students, level, month = monthOf(), plan = null) {
+  // A student on the study plan is ranked by the plan's overall % (2026-12-14), not the old homework average.
   const rows = students
     .filter(s => s.active !== false && s.level === level)
-    .map(s => ({ id: String(s._id), name: s.name, level: s.level, ...monthAverage(s, month) }));
+    .map(s => {
+      const id = String(s._id);
+      if (plan?.has(id)) return { id, name: s.name, level: s.level, percent: plan.get(id) ?? null, homeworks: 0, plan: true };
+      return { id, name: s.name, level: s.level, ...monthAverage(s, month) };
+    });
   const ranked = rows.filter(r => r.percent !== null).sort((a, b) => b.percent - a.percent || a.name.localeCompare(b.name));
   let place = 0;
   ranked.forEach((r, i) => {

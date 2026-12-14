@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isPilot, courseSpaceOn, isTestProfile, progress, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { planOveralls, isPilot, courseSpaceOn, isTestProfile, progress, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -69,8 +69,8 @@ router.get('/course', async (req, res, next) => {
   try {
     const student = await linkedCourseStudent(req.user.id);
     if (!student || !(await courseSpaceOn(student))) return res.json({ success: true, data: { enabled: false } });
-    const sameLevel = await CourseStudent.find({ active: true, removedAt: null, level: student.level }).select('name level active results');
-    const board = leaderboard(sameLevel, student.level, monthOf());
+    const sameLevel = await CourseStudent.find({ active: true, removedAt: null, level: student.level }).select('-photo.data');
+    const board = leaderboard(sameLevel, student.level, monthOf(), await planOveralls(sameLevel));
     const me = String(student._id);
     const { id, ...view } = dashboard(student);
     res.json({
