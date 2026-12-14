@@ -44,6 +44,16 @@ export const SECTIONS = [
   { key: 'speaking', name: 'Speaking', color: '#8a5a00' }
 ];
 
+/**
+ * Levels where the whole study plan is live for every course student (Jamshid, 2026-12-14:
+ * "apply everything in the study plan project on A1 level"): the plan, the Kurs space (grammar
+ * videos, Kino, Eshit va yoz, Listen and Write audio), the plan in the teacher's panel instead of the
+ * daily homework entry, and the plan % in the ranking and on the parents' page.
+ * level → go-live day: homework counts as due from that day (a student who joins the level later
+ * starts from their own day; a start date set by hand in the Study plan always wins).
+ */
+export const LIVE_LEVELS = { A1: '2026-12-15' };
+
 export const STUDY_PLAN = {
   A1: {
     months: 3,
@@ -84,4 +94,4 @@ export const STUDY_PLAN = {
   }
 };
 
-export default { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, PASS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };
+export default { LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, PASS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };

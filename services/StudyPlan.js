@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 import VocabMistake from '../models/VocabMistake.js';
-import { STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
+import { LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
 import { grammarUnitsOf, grammarItems } from './GrammarUnits.js';
 import { kinoPartsOf, kinoItems, KINO_PASS } from './Kino.js';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
@@ -89,15 +89,18 @@ export function showLevel(student, level) {
  * Jamshid's test profile only until he rolls it out (COURSE_SPACE_ALL=1).
  * Narrower than the study-plan pilot on purpose: pilot students keep today's site.
  */
+/** Is the student's (real) level one where the plan is live for everyone (LIVE_LEVELS)? */
+export const liveLevel = student => Boolean(student && LIVE_LEVELS[student.$locals?.realLevel || student.level]);
+
 export async function courseSpaceOn(student) {
   if (!student) return false;
-  if (process.env.COURSE_SPACE_ALL === '1') return true;
+  if (process.env.COURSE_SPACE_ALL === '1' || liveLevel(student)) return true;
   return Boolean(student.accountEmail) && (await testProfileEmails()).has(student.accountEmail);
 }
 
 export async function isPilot(student) {
   if (!student) return false;
-  if (process.env.STUDY_PLAN_ALL === '1' || student.studyPlan) return true;
+  if (process.env.STUDY_PLAN_ALL === '1' || student.studyPlan || liveLevel(student)) return true;
   return Boolean(student.accountEmail) && (await testProfileEmails()).has(student.accountEmail);
 }
 
@@ -118,7 +121,10 @@ export function levelStart(student) {
   for (const p of periods) {
     if (p.level === student.level) { if (!from) from = p.from; } else from = null;
   }
-  return from ? `${from}-01` : dayOf(student.createdAt || Date.now());
+  const own = from ? `${from}-01` : dayOf(student.createdAt || Date.now());
+  // A live level counts from its go-live day for students who were already in it (2026-12-14).
+  const live = LIVE_LEVELS[student.level];
+  return live && own < live ? live : own;
 }
 
 /** How many units of each book are due by `today` (one book per PLAN_MONTH_DAYS days). */

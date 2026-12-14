@@ -1552,7 +1552,7 @@
         ${secKeys.map(k => cell((x.sections || []).find(sec => sec.key === k)?.pct)).join('')}
         <td><b>${x.overall === null || x.overall === undefined ? '—' : `${x.overall}%`}</b></td>
         <td class="${x.onPlan === false ? 'spl-behind' : 'spl-on'}">${x.onPlan === null || x.onPlan === undefined ? '—' : x.onPlan ? 'On plan' : (x.sections || []).filter(sec => sec.state === 'behind').map(sec => `${sec.name}: ${sec.behind}`).join(', ') || 'Behind'}</td>
-        <td>${x.auto ? '' : `<button class="btn btn-ghost btn-sm" data-spl-pilot="${esc(x.id)}" data-on="">Remove</button>`}</td>
+        <td>${x.auto || x.live ? '' : `<button class="btn btn-ghost btn-sm" data-spl-pilot="${esc(x.id)}" data-on="">Remove</button>`}</td>
       </tr>`).join('');
     const markKeys = Object.keys(d.marks || {});
     const sec = markKeys.includes(state.splSec) ? state.splSec : markKeys[0];
@@ -1582,7 +1582,8 @@
         <div class="row" style="gap:6px;flex-wrap:wrap">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${l}</button>`).join('')}
           <button class="btn btn-sm ${state.splShowContent ? '' : 'btn-ghost'}" data-spl-content>${state.splShowContent ? 'Hide homework list' : 'Homework list'}</button></div>
       </div>
-      <p class="muted" style="margin-top:6px">Pilot: only the students below see "Mening rejam". Your test profile is always in it (link it to a course student by its Gmail). Vocabulary books: ${d.books.map(b => esc(b.title)).join(' → ')}.</p>
+      ${d.live ? `<p class="spl-live">● Live for every ${esc(d.level)} student since ${esc(d.live)} — their homework results are here; the daily homework entry in Course students is replaced by the plan.</p>` : ''}
+      <p class="muted" style="margin-top:6px">${d.live ? 'Every student below sees "Mening rejam".' : 'Pilot: only the students below see "Mening rejam".'} Your test profile is always in it (link it to a course student by its Gmail). Vocabulary books: ${d.books.map(b => esc(b.title)).join(' → ')}.</p>
       ${pilots.length ? `<div style="overflow-x:auto;margin-top:12px"><table class="spl-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th style="color:${x.color}">${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Plan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
         : `<p style="margin-top:12px">No ${esc(d.level)} student is in the pilot yet.</p>`}
       ${others.length ? `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><label for="spl-add" class="muted" style="font-size:13px">Add to the pilot</label>

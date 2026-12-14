@@ -11,7 +11,7 @@ import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
-import { STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
+import { LIVE_LEVELS, STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
 import { bankFor, BANK } from '../services/SpeakingBank.js';
 import { usesLesley, lesleyMocksFor, teacherKey } from '../services/LesleyMocks.js';
 import PlanContent from '../models/PlanContent.js';
@@ -19,7 +19,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { liveLevel, isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -87,11 +87,12 @@ async function table(level) {
   for (const s of list) {
     const pilot = await isPilot(s);
     const p = pilot ? await progress(s, { userId: ids.get(s.accountEmail) || null }) : null;
-    rows.push({ id: String(s._id), name: s.name, pilot, auto: pilot && !s.studyPlan, account: s.accountEmail || '', planStart: s.planStart || null, ...(p ? summaryRow(p) : {}) });
+    const live = liveLevel(s);
+    rows.push({ id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, ...(p ? summaryRow(p) : {}) });
   }
   const plan = STUDY_PLAN[level] || {};
   return {
-    level, levels: LEVELS.filter(l => STUDY_PLAN[l]), sections: SECTIONS,
+    level, levels: LEVELS.filter(l => STUDY_PLAN[l]), sections: SECTIONS, live: LIVE_LEVELS[level] || null,
     books: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length })),
     marks: markLabels(level),
     students: rows
