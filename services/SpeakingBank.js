@@ -118,20 +118,28 @@ function instructions(partKey) {
   const part = speakingPart(partKey);
   const bands = Object.keys(part.bands).map(Number).sort((a, b) => b - a)
     .map(b => `  ${b} (${part.labels[b]}): ${part.bands[b].join(' ')}`).join('\n');
-  return `You are a strict, experienced CEFR Multilevel speaking examiner in Uzbekistan. You mark ONE practice answer to ONE question of ${part.name} (${part.description}), on the official 0–${part.max} scale for this part:
+  const floor = passFloor(part.max);
+  return `You are a fair, encouraging CEFR Multilevel speaking examiner in Uzbekistan. You mark ONE homework answer to ONE question of ${part.name} (${part.description}), on the 0–${part.max} scale for this part:
 
 ${bands}
 
-Rules:
-- Judge only what the transcript shows (it is an automatic transcript of a recording; ignore small transcription slips). Mark as a real examiner would — do not be generous.
-- An answer that does not answer this question, is mostly memorised or off-topic, or is very short gets a low band.
+How to mark this homework (Jamshid, the teacher, 2026-12-14 — students must not be discouraged):
+- Judge only what the transcript shows (it is an automatic transcript of a recording; ignore transcription slips, hesitations and small grammar mistakes).
+- If the answer is about the question and its meaning is clear enough to understand — even with simple words, short sentences and grammar mistakes — it gets at least ${floor}. This is the pass mark.
+- ${floor + 1} and above are a little harder: the answer is developed (a reason, an example or a detail), mostly accurate and reasonably fluent. ${part.max} is for a well-developed, fluent answer with varied vocabulary and few errors. Use the descriptors above for these bands.
+- Below ${floor} only when the answer does not answer the question, is off-topic, is too short or broken to understand, or is not in English.
+- Part 1.2: describing and comparing the pictures in simple words, with the main idea understandable, is enough for ${floor}.
+- Part 2: answering most of the questions in the task understandably is enough for ${floor}.
 - Part 2: every question in the task must be answered; questions left out lower the band.
 - Part 3: reading or listing the given points without the candidate's own reasons and examples is band 1–2; both sides should be covered.
 - Give feedback to an Uzbek learner in simple Uzbek (Latin script), friendly and concrete.
 
 Reply with JSON only:
-{"band": <integer 0-${part.max}>, "feedback": "<1–2 sentences in Uzbek: what was good and what lowered the band>", "tip": "<one concrete thing to do next time, in Uzbek, with a short English example>"}`;
+{"band": <integer 0-${part.max}>, "relevant": <true if the answer is about the question>, "understandable": <true if its meaning is clear enough to understand>, "feedback": "<1–2 sentences in Uzbek: first what was good, then what to improve>", "tip": "<one concrete thing to do next time, in Uzbek, with a short English example>"}`;
 }
+
+/** The band an understandable, relevant answer gets at least: the pass mark (60% of the maximum: 3 of 5, 4 of 6). */
+export const passFloor = max => Math.ceil(max * 0.6);
 
 /** Score one answer with the cheap model: { band, feedback, tip }. */
 export async function scoreAnswer(item, { transcript, seconds = null }) {
@@ -153,8 +161,10 @@ export async function scoreAnswer(item, { transcript, seconds = null }) {
   });
   let parsed = {};
   try { parsed = JSON.parse(firstJsonObject(reply) || '{}'); } catch { parsed = {}; }
-  const band = Math.max(0, Math.min(max, Math.round(Number(parsed.band))));
+  let band = Math.max(0, Math.min(max, Math.round(Number(parsed.band))));
   if (!Number.isFinite(band)) throw new Error('The answer could not be scored — try again');
+  // A relevant answer that can be understood passes (2026-12-14), whatever band the examiner gave.
+  if (parsed.relevant === true && parsed.understandable === true) band = Math.max(band, passFloor(max));
   return {
     band,
     feedback: String(parsed.feedback || '').slice(0, 600),
@@ -162,4 +172,4 @@ export async function scoreAnswer(item, { transcript, seconds = null }) {
   };
 }
 
-export default { BANK, SPEAKING_PASS, SPEAKING_PASS_PCT, speakingPass, bankFor, bankStates, scoreAnswer, forgetMocks, DAILY_ANSWER_LIMIT };
+export default { passFloor, BANK, SPEAKING_PASS, SPEAKING_PASS_PCT, speakingPass, bankFor, bankStates, scoreAnswer, forgetMocks, DAILY_ANSWER_LIMIT };

@@ -11439,19 +11439,36 @@
     root.querySelector('.rd-switch')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
 
+  /**
+   * The word bubble closes when the student taps anywhere that is not a word (2026-12-14): pointerdown on the
+   * whole page, because phones send no "click" for a tap on empty space; Escape closes it too.
+   */
+  const rdClosePop = () => {
+    const pop = document.getElementById('rd-pop');
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    document.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
+  };
+  document.addEventListener('pointerdown', event => {
+    if (state.screen !== 'story') return;
+    if (event.target.closest?.('.rd-w, #rd-pop')) return;
+    rdClosePop();
+  }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && state.screen === 'story') rdClosePop(); });
+
   /** Tap a word: its Uzbek meaning (a highlighted topic phrase: the phrase's meaning) in a bubble by the word. */
   root.addEventListener('click', event => {
     if (state.screen !== 'story' || !state.story?.gloss) return;
     const pop = root.querySelector('#rd-pop');
     if (!pop) return;
     const w = event.target.closest('.rd-w');
-    if (!w || !root.querySelector('#rd-passage')?.contains(w)) { if (!event.target.closest('#rd-pop')) pop.hidden = true; return; }
+    if (!w || !root.querySelector('#rd-passage')?.contains(w)) { if (!event.target.closest('#rd-pop')) rdClosePop(); return; }
     const st = state.story;
     const mark = w.closest('.rd-v');
     const m = mark && !mark.classList.contains('rd-v-demo') ? st.marks[Number(mark.dataset.v)] : null;
     const word = m ? m.en : w.textContent;
     const uz = m ? m.uz : st.gloss[w.dataset.w];
-    if (!uz) { pop.hidden = true; return; }
+    if (!uz) { rdClosePop(); return; }
     root.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
     w.classList.add('is-on');
     pop.innerHTML = `<b>${esc(word)}</b><span>${esc(uz)}</span>`;
@@ -13079,9 +13096,18 @@
     tipTitle: 'Har bir javobga 3–4 ta to‘liq gap bilan javob bering: javob, sabab, misol.',
     prep: 'Tayyorlaning', speak: 'Gapiring', send: 'Javobni yuborish', cancel: 'To‘xtatish', retry: 'Qayta yozish',
     best: (b, max) => `eng yaxshi ${b}/${max}`,
-    teacher: 'ustoz belgiladi'
+    teacher: 'ustoz belgiladi',
+    // Two ways to hand in a mock (2026-12-14): with Lesley, or alone like in the real exam.
+    modes: { lesley: ['Lesley bilan', 'Lesley savollarni beradi va javoblaringizni baholaydi'], page: ['Lesleysiz — imtihondagidek', 'Savol ekranda chiqadi: tayyorlanish, so‘ng javob vaqti — xuddi haqiqiy imtihondagidek'] },
+    pageRule: (parts, total) => `${total} ta mock${parts.length > 1 ? `: avval Part ${parts[0]}, hammasi o‘tilgach Part ${parts[1]} ochiladi` : ''}. Har bir savol ekranda chiqadi: avval tayyorlanish vaqti (5–10 soniya, Part 2 va 3 da 1 daqiqa), keyin mikrofon o‘zi yoqiladi va javob vaqti boshlanadi. Vaqt tugasa javob o‘zi yuboriladi. O‘rtacha 3/5${parts.includes('3') ? ' (Part 3 da 3.6/6)' : ''} va undan yuqori bo‘lsa, keyingi mock ochiladi.`,
+    pageTitle: 'Imtihondagidek topshirish',
+    pageIntro: 'Tinch joy toping va mikrofonga ruxsat bering. Savolni o‘qing, tayyorlaning va vaqt ichida gapiring — tushunarli javob 3/5 oladi.',
+    pageStart: name => `${name} ni boshlash`,
+    pageStartShort: 'Boshlash',
+    times: (prep, ans) => `Tayyorlanish: ${prep} soniya · Javob: ${ans >= 60 ? `${Math.round(ans / 60 * 10) / 10} daqiqa` : `${ans} soniya`}`
   };
-  const lhw = { data: null, error: '', attempt: null, result: null, pcm: [], aiEnds: [], you: [], said: [], floor: 0, page: null, timer: null };
+  const lhw = { data: null, error: '', attempt: null, result: null, pcm: [], aiEnds: [], you: [], said: [], floor: 0, page: null, timer: null,
+    mode: (() => { try { return localStorage.getItem('lhwMode') === 'page' ? 'page' : 'lesley'; } catch { return 'lesley'; } })() };
   const lhwName = m => (m ? `Part ${m.part} · Mock ${m.mock}` : '');
   const lhwNext = () => lhw.data?.mocks?.find(m => m.n === lhw.data.next) || null;
   const lhwLong = part => part === '2' || part === '3';
@@ -13361,6 +13387,7 @@
     return `<section class="card spk-card">
         <p class="pl-kicker" style="color:#8a5a00">${esc(pg.name)} · ${q.i} / ${pg.questions.length}</p>
         <h1 class="spk-q" style="white-space:pre-line">${esc(q.text)}</h1>
+        <p class="muted" style="font-size:13px;margin:4px 0 0">${esc(LHW_UZ.times(q.prepTime || 5, q.answerTime || 30))}</p>
         ${lhwExtras(q)}
         ${lhw.error ? `<p class="error">${esc(lhw.error)}</p>` : ''}
         ${control}
@@ -13419,9 +13446,10 @@
     const turns = hw && ai.turns.length ? `<section class="card ai-log"><div class="ch-list cx-msgs ai-msgs" id="ai-log" data-keep-scroll>${ai.turns.filter(t => t.who !== 'pics').map(t => `<div class="cx-row ${t.who === 'you' ? 'is-mine' : ''}">
         ${t.who === 'ai' ? `<img class="ch-av ai-av-face" src="${esc(who.thumb)}" alt="">` : ''}<div class="cx-col"><div class="cx-bubble">${esc(t.text)}</div></div></div>`).join('')}</div></section>` : '';
 
-    // Jamshid (2026-12-11): mocks are submitted with Lesley. Recording on the page is offered only
-    // when she cannot be used: no 18+ tick, Gemini not set up or failing, or today's sessions used up.
-    const pageOk = !s?.available || !s.adult || hwLeft === 0 || Boolean(hw && ai.error) || Boolean(lhw.page);
+    // 2026-12-14: the student chooses — with Lesley, or alone like in the real exam (recorded on the page).
+    // In Lesley's mode recording on the page is still offered when she cannot be used.
+    const pageMode = lhw.mode === 'page';
+    const pageOk = pageMode || !s?.available || !s.adult || hwLeft === 0 || Boolean(hw && ai.error) || Boolean(lhw.page);
     const row = m => {
       const can = pageOk && m.state !== 'locked' && !live && !busy;
       const note = m.teacher ? LHW_UZ.teacher : LHW_UZ.state[m.state] || '';
@@ -13429,21 +13457,31 @@
       return `<div class="pl-unit is-${m.state === 'open' && m.attempts ? 'retake' : m.state}">
           <span class="pl-unit-n">${m.mock}</span>
           <span class="pl-unit-t"><b>${esc(lhwName(m))}${m.count > 1 ? ` · ${m.count} ta savol` : ''}</b><small>${esc(m.title)}${note ? ` · ${esc(note)}` : ''}${m.last ? ` · oxirgi ${m.last.score}/${m.max}` : ''}</small></span>
-          <span class="pl-unit-r">${right}${can ? ` <button class="btn btn-ghost btn-sm" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.page)}">${icon('mic')}</button>` : ''}</span></div>`;
+          <span class="pl-unit-r">${right}${can ? (pageMode ? ` <button class="btn btn-sm lhw-go" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.pageStart(lhwName(m)))}">${icon('mic')}<span>${LHW_UZ.pageStartShort}</span></button>` : ` <button class="btn btn-ghost btn-sm" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.page)}">${icon('mic')}</button>`) : ''}</span></div>`;
     };
     const parts = d.parts?.length ? d.parts : [{ part: d.mocks[0]?.part, total: d.mocks.length, passed: d.passed }];
     const lists = parts.map(pt => `<section class="pl-block"><div class="pl-h"><h2>${LHW_UZ.list} · Part ${esc(pt.part)}</h2><span>${pt.passed} / ${pt.total}</span></div>
         <div class="pl-units spk-list" style="padding:0">${d.mocks.filter(m => m.part === pt.part).map(row).join('')}</div></section>`).join('');
 
+    const locked = live || busy;
+    const modes = `<div class="lhw-modes" role="radiogroup" aria-label="Topshirish usuli">${['lesley', 'page'].map(k => `<button type="button" role="radio" aria-checked="${lhw.mode === k}" class="lhw-mode ${lhw.mode === k ? 'is-on' : ''}" data-lhw-mode="${k}" ${locked ? 'disabled' : ''}>
+        <b>${k === 'lesley' ? icon('mic') : icon('clock')} ${esc(LHW_UZ.modes[k][0])}</b><small>${esc(LHW_UZ.modes[k][1])}</small></button>`).join('')}</div>`;
+    const next = lhwNext();
+    const pageCard = `<section class="card spk-card">
+        <h2 style="margin:0 0 6px">${esc(LHW_UZ.pageTitle)}</h2>
+        <p class="muted" style="font-size:14px;margin:0 0 12px">${esc(LHW_UZ.pageIntro)}</p>
+        ${next ? `<button class="btn btn-lg btn-block" data-lhw-page="${next.n}">${icon('mic')} ${esc(LHW_UZ.pageStart(lhwName(next)))}</button>` : `<p>${esc(LHW_UZ.allDone)}</p>`}
+      </section>`;
     return `${back}
-      <section class="pl-rule">${esc(LHW_UZ.rule(parts.map(pt => pt.part), d.mocks.length))}</section>
-      ${lhw.page ? lhwPageCard() : lesley}
+      ${modes}
+      <section class="pl-rule">${esc((pageMode ? LHW_UZ.pageRule : LHW_UZ.rule)(parts.map(pt => pt.part), d.mocks.length))}</section>
+      ${lhw.page ? lhwPageCard() : pageMode ? pageCard : lesley}
       ${!lhw.page && lhw.error ? `<div class="alert alert-warn">${esc(lhw.error)}</div>` : ''}
       ${!lhw.page && ai.error && hw ? `<div class="alert alert-warn">${esc(ai.error)}</div>` : ''}
       ${lhwAttemptCard()}
       ${lhwResultCard()}
       ${turns}
-      ${pageOk ? `<p class="muted" style="font-size:13px;padding:8px 4px 0">${icon('mic')} — ${esc(LHW_UZ.page)}. ${esc(LHW_UZ.pageHint)}</p>` : ''}
+      ${pageOk && !pageMode ? `<p class="muted" style="font-size:13px;padding:8px 4px 0">${icon('mic')} — ${esc(LHW_UZ.page)}. ${esc(LHW_UZ.pageHint)}</p>` : ''}
       ${lists}
       ${spk.zoom ? `<div class="spk-zoom" data-spk-unzoom role="dialog" aria-label="Rasm"><img data-authsrc="${esc(spk.zoom)}" alt=""><span>Yopish uchun bosing</span></div>` : ''}`;
   }
@@ -13455,9 +13493,16 @@
   });
 
   root.addEventListener('click', async event => {
-    const el = event.target.closest('[data-lhw], [data-lhw-say], [data-lhw-page]');
+    const el = event.target.closest('[data-lhw], [data-lhw-say], [data-lhw-page], [data-lhw-mode]');
     if (!el || !root.contains(el)) return;
     event.preventDefault();
+    if (el.dataset.lhwMode) {
+      if (el.disabled) return;
+      lhw.mode = el.dataset.lhwMode === 'page' ? 'page' : 'lesley';
+      try { localStorage.setItem('lhwMode', lhw.mode); } catch { /* private mode */ }
+      lhw.error = '';
+      return render();
+    }
     if (el.dataset.lhwSay) return startAssistant(el.dataset.lhwSay, 'homework');
     if (el.dataset.lhwPage) return lhwPageStart(Number(el.dataset.lhwPage));
     const action = el.dataset.lhw;

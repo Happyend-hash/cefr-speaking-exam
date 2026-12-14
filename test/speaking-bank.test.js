@@ -100,6 +100,26 @@ test('scoring: too short is 0 without a model call; the band is clamped to the p
   }
 });
 
+test('loosened marking (2026-12-14): a relevant, understandable answer gets at least the pass mark (3 of 5, 4 of 6); the examiner is told so', async () => {
+  const { passFloor } = await import('../services/SpeakingBank.js');
+  assert.deepEqual([passFloor(5), passFloor(6)], [3, 4]);
+  const original = AIEvaluationService.callClaudeAPI;
+  const item = { key: 'e1:4', part: '1.2', partKey: 'part12', max: 5, text: 'Compare the pictures', answerTime: 45, images: [] };
+  let sent = null;
+  try {
+    AIEvaluationService.callClaudeAPI = async prompt => { sent = prompt; return '{"band": 2, "relevant": true, "understandable": true, "feedback": "Yaxshi", "tip": "Sabab qo‘shing"}'; };
+    assert.equal((await scoreAnswer(item, { transcript: 'In first picture people is in city, second is village, village is more quiet.' })).band, 3);
+    assert.match(sent.cached, /at least 3/);
+    assert.doesNotMatch(sent.cached, /do not be generous/);
+    AIEvaluationService.callClaudeAPI = async () => '{"band": 4, "relevant": true, "understandable": true, "feedback": "", "tip": ""}';
+    assert.equal((await scoreAnswer(item, { transcript: 'A longer and developed answer with reasons and an example.' })).band, 4, 'a higher band stays');
+    AIEvaluationService.callClaudeAPI = async () => '{"band": 1, "relevant": false, "understandable": true, "feedback": "", "tip": ""}';
+    assert.equal((await scoreAnswer(item, { transcript: 'I like football very much and my friends too.' })).band, 1, 'off the question: no floor');
+    AIEvaluationService.callClaudeAPI = async () => '{"band": 2, "relevant": true, "understandable": true, "feedback": "", "tip": ""}';
+    assert.equal((await scoreAnswer({ ...item, partKey: 'part3', part: '3', max: 6 }, { transcript: 'I agree because homework is boring and students are tired.' })).band, 4);
+  } finally { AIEvaluationService.callClaudeAPI = original; }
+});
+
 test('speaking passes at 80% of the part\u2019s maximum, like every other homework (2026-12-06)', async () => {
   const { speakingPass, SPEAKING_PASS_PCT } = await import('../services/SpeakingBank.js');
   const { PASS, VOCAB_PASS, GRAMMAR_PASS, READING_PASS, LISTENING_PASS } = await import('../content/studyPlan.js');
