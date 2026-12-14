@@ -84,6 +84,7 @@ import { tagUntaggedResults } from './services/ParentPortal.js';
 import { ensureLoginCodes } from './services/StudentLogin.js';
 import studyPlanRoutes from './routes/studyPlan.js';
 import typingRoutes from './routes/typing.js';
+import wordGameRoutes from './routes/wordGames.js';
 import { loadGroups } from './services/CourseGroups.js';
 import expertPackRoutes, { filesRouter as expertFilesRoutes } from './routes/expertPack.js';
 import messageRoutes from './routes/messages.js';
@@ -217,7 +218,8 @@ const apiLimiter = rateLimit({
   // /avatars are pictures in <img> tags: they carry no token, so they would
   // be counted per address, and a whole class behind one school connection
   // would share one budget. They have their own below.
-  skip: req => req.path.startsWith('/auth') || req.path.startsWith('/voice/signal') || req.path.startsWith('/avatars') || req.path.startsWith('/sponsors'),
+  // /word-games/audio: one short mp3 per word a game plays (cached for a month); it has its own budget below.
+  skip: req => req.path.startsWith('/auth') || req.path.startsWith('/voice/signal') || req.path.startsWith('/avatars') || req.path.startsWith('/sponsors') || req.path.startsWith('/word-games/audio'),
   message: { success: false, message: 'Too many requests — please wait a moment and try again.' }
 });
 
@@ -393,6 +395,8 @@ app.use('/api/chat', authenticate, requireVerifiedEmail, chatRoutes);
 app.use('/api/games', authenticate, requireVerifiedEmail, gameRoutes);
 app.use('/api/plan', authenticate, requireVerifiedEmail, studyPlanRoutes);
 app.use('/api/typing', authenticate, requireVerifiedEmail, typingRoutes);
+app.use('/api/word-games/audio', rateLimit({ windowMs: 60 * 1000, max: 240, standardHeaders: true, legacyHeaders: false }));
+app.use('/api/word-games', authenticate, requireVerifiedEmail, wordGameRoutes);
 app.use('/api/assistant', authenticate, requireVerifiedEmail, assistantRoutes);
 app.use('/api/messages', authenticate, messageRoutes);
 app.use('/api/support', authenticate, supportRoutes);

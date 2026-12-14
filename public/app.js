@@ -283,6 +283,7 @@
 
   function go(screen, patch = {}) {
     if (screen !== 'dictation') dictStop();
+    if (screen !== 'word-games') window.WordGames?.stop();
     setState({ screen, error: '', notice: '', openAttempt: null, ...patch });
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
@@ -8554,6 +8555,7 @@
     if (s === 'grammar-unit') return state.gram ? `Grammar lesson ${state.gram.n}: ${state.gram.title}` : 'Grammar lesson';
     if (s === 'dictation') return state.dict ? `Listen and Write ${state.dict.n}: ${state.dict.title}` : 'Listen and Write';
     if (s === 'kino-part') return state.kino ? `Kino part ${state.kino.n}: ${state.kino.title}` : 'Kino';
+    if (s === 'word-games') return 'So‘z o‘yinlari';
     if (s === 'typing') return `Listen & Type${ty.level ? ` · ${ty.level}` : ''}${ty.view === 'play' && ty.lesson ? ` · lesson ${ty.lesson.n}` : ''}`;
     if (s === 'plan-speak') return `Speaking homework${spk.part === 'lesley' ? ' · Lesley' : spk.part ? ` · Part ${spk.part}` : ''}`;
     if (s === 'materials') return `Materials${mt.folder ? ` · ${mt.folder}` : ''}`;
@@ -8628,6 +8630,7 @@
     fillAds();
     if (state.screen === 'kino-part') kinoMount();
     if (state.screen === 'typing') tyMount();
+    if (state.screen === 'word-games') wgMount();
   }
 
   /** Signed in, but still required to enter the code emailed at sign-up. */
@@ -8765,6 +8768,7 @@
       case 'dictation': return p.n ? openDictation(p.n) : openPlan('listening');
       case 'kino-part': return p.n ? openKino(p.n) : openPlan('writing');
       case 'typing': return openTyping();
+      case 'word-games': return openWordGames();
       case 'vr':
         openVocabRace();
         if (p.phase === 'mist-book' && p.book) return openMistakeBook(p.book);
@@ -8848,7 +8852,7 @@
   // The Kurs space (2026-12-06) has its own four places; Profil is shared.
   const KTABS = [
     { id: 'k-home', go: 'kurs', label: 'Asosiy', icon: 'home', screens: ['kurs'] },
-    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
+    { id: 'k-hw', go: 'kurs-hw', label: 'Vazifalar', icon: 'check', screens: ['kurs-hw', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation', 'word-games'] },
     { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
   ];
@@ -9032,6 +9036,7 @@
       dictation: dictationScreen,
       'kino-part': kinoScreen,
       typing: typingScreen,
+      'word-games': wordGamesScreen,
       kurs: kursScreen,
       'kurs-hw': kursHwScreen,
       'kurs-res': kursResScreen
@@ -11243,8 +11248,25 @@
         <div class="pl-units">${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
       </details>`;
     }).join('');
-    return `<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 80))}</section>${books}`;
+    return `${wgEntry()}<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 80))}</section>${books}`;
   }
+
+  // ------------------------------------------------ word games (2026-12-14, public/word-games.js) — test profile only for now
+  const wgOk = () => Boolean(tl.data?.levels?.length) || state.user?.role === 'admin';
+  const wgEntry = () => (wgOk() ? `<button type="button" class="card wg-entry" data-wg-open>
+      <span class="wg-entry-ic" aria-hidden="true">🎮</span><span><b>So‘z o‘yinlari</b><small>12 ta o‘yin va kunlik so‘z · amerikacha talaffuz · sinov</small></span><span class="wg-go">›</span></button>` : '');
+  const wordGamesScreen = () => `<button class="crumb" data-plan-sec="vocab">${icon('left')} Lug‘at</button><div id="wg" data-persist="wg"></div>`;
+  function wgMount() {
+    const el = document.getElementById('wg');
+    if (!el || !window.WordGames) return;
+    window.WordGames.mount(el, { api, token: () => state.token });
+  }
+  function openWordGames() { go('word-games'); }
+  root.addEventListener('click', event => {
+    if (!event.target.closest('[data-wg-open]')) return;
+    event.preventDefault();
+    openWordGames();
+  });
 
   // ------------------------------------------------ reading stories (2026-12-02)
 
