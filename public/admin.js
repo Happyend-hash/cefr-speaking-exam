@@ -4667,7 +4667,7 @@
         <label>Family <select data-cs-family="${esc(s.id)}">${familyOptions(s.id, '')}</select></label>
         <div class="cs-code-box"><span class="muted">Parent code</span>${csCode(s, true)}</div>
         <div class="cs-code-box"><span class="muted">Student sign-in (Gmail + code)</span>${s.accountEmail
-          ? `<span style="font-weight:600">${esc(s.accountEmail)}</span> ${csCode(s, true, 'login')}`
+          ? `<span style="font-weight:600">${esc(s.accountEmail)}</span> ${csCode(s, true, 'login')}${plainGmail(s.accountEmail) !== s.accountEmail ? `<span class="muted" style="display:block;font-size:12px">Sibling on ${esc(plainGmail(s.accountEmail))} — signs in with that Gmail and this code, or switches account on the shared phone.</span>` : ''}`
           : '<span class="muted">Link the student\'s Gmail below first.</span>'}</div>
         <form class="cs-account" data-cs-account="${esc(s.id)}">
           <label>Student's website account (Gmail)
@@ -4744,6 +4744,9 @@
   }
 
   /** Every change returns the whole list again, so the tables and ranking update at once. */
+  /** A sibling's "+" alias → the Gmail they actually type: ali+aziz@gmail.com → ali@gmail.com. */
+  const plainGmail = v => String(v || '').replace(/^([^@+]+)\+[^@]*@/, '$1@');
+
   async function csCall(path, opts, notice, extra = {}) {
     try {
       const data = await api(path, opts);
@@ -4908,8 +4911,10 @@
       const id = e.currentTarget.dataset.csAccount;
       const email = String(state.csAccount ?? '').trim();
       const st = state.cs?.students.find(x => x.id === id);
-      await csCall(`/admin/course-students/${id}`, { method: 'PATCH', body: { accountEmail: email } },
+      const ok = await csCall(`/admin/course-students/${id}`, { method: 'PATCH', body: { accountEmail: email } },
         email ? `${st?.name || 'Student'} linked to ${email}.` : `${st?.name || 'Student'} unlinked from the website account.`, { csAccount: undefined });
+      // A sibling on an already used Gmail gets a "+" alias of it (2026-12-15): say so.
+      if (ok && state.cs?.aliasNote) setState({ notice: state.cs.aliasNote });
     });
     root.querySelectorAll('[data-cs-spk]').forEach(el => el.addEventListener('click', () => {
       const key = el.dataset.csSpk;
@@ -5087,7 +5092,7 @@
       csCall(`/admin/course-students/${el.dataset.csDelete}`, { method: 'DELETE', body: { reason } }, `${el.dataset.name} moved to the Archive.`, { csSel: null, csArch: null });
     }));
     root.querySelectorAll('[data-cs-copylogin]').forEach(el => el.addEventListener('click', async () => {
-      const text = `Assalomu alaykum! Saytga kirish: ${location.origin}\nGmail: ${el.dataset.email}\nKod (parol o‘rniga): ${el.dataset.csCopylogin}\nKodni hech kimga bermang.`;
+      const text = `Assalomu alaykum! Saytga kirish: ${location.origin}\nGmail: ${plainGmail(el.dataset.email)}\nKod (parol o‘rniga): ${el.dataset.csCopylogin}\nKodni hech kimga bermang.`;
       try { await navigator.clipboard.writeText(text); setState({ notice: 'Sign-in message copied — send it to the student.' }); }
       catch { prompt('Copy this message for the student:', text); }
     }));

@@ -8,7 +8,7 @@ import {
 import { ensurePeriods, changeTerms, leave, restore, monthRegister, monthsOf, moveStudent, plannedMove, cancelPlannedMove, syncLevel } from '../services/CourseMonths.js';
 import { mistakesForUsers } from '../services/VocabMistakes.js';
 import { authorize } from '../middleware/auth.js';
-import { ensureLoginCodes, newLoginCode } from '../services/StudentLogin.js';
+import { ensureLoginCodes, newLoginCode, siblingAlias, siblingsFor, baseEmail } from '../services/StudentLogin.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { sendPaymentReport } from '../services/PaymentReport.js';
 import { recordUnitResult, recordGeneralTest } from '../services/CourseVocab.js';
@@ -291,6 +291,7 @@ router.post('/', async (req, res, next) => {
 router.patch('/:id', async (req, res, next) => {
   try {
     const s = await load(req.params.id);
+    let aliasNote = '';
     if (req.body?.name !== undefined) {
       const name = cleanName(req.body.name);
       if (!name) throw new APIError('Name cannot be empty', 400);
@@ -310,11 +311,22 @@ router.patch('/:id', async (req, res, next) => {
     if (req.body?.accountEmail !== undefined) {
       const email = String(req.body.accountEmail || '').trim().toLowerCase();
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new APIError('Enter the student\u2019s account email, e.g. name@gmail.com', 400);
-      if (email) {
-        const other = await CourseStudent.findOne({ accountEmail: email, removedAt: null, _id: { $ne: s._id } }).select('name');
-        if (other) throw new APIError(`${email} is already linked to ${other.name}`, 409);
+      let linked = email;
+      // Already this Gmail's sibling alias: keep it (retyping the Gmail must not make a new alias).
+      if (email && s.accountEmail && s.accountEmail !== email && baseEmail(s.accountEmail) === email) linked = s.accountEmail;
+      else if (email && email !== s.accountEmail) {
+        const other = await CourseStudent.findOne({ accountEmail: email, removedAt: null, _id: { $ne: s._id } }).select('name loginCode');
+        if (other) {
+          // Siblings on one Gmail (2026-12-15): this child gets a "+" alias of it, same inbox,
+          // their own account; they sign in with the plain Gmail and their own code.
+          const taken = async a => Boolean(await CourseStudent.exists({ accountEmail: a, removedAt: null, _id: { $ne: s._id } }) || await User.exists({ email: a }));
+          linked = await siblingAlias(email, s.name, taken);
+          const codes = [other.loginCode, ...(await siblingsFor(email)).map(x => x.loginCode)].filter(Boolean);
+          if (!s.loginCode || codes.includes(s.loginCode)) s.loginCode = newLoginCode([...codes, s.parentCode]);
+          aliasNote = `${email} is already ${other.name}'s Gmail, so ${s.name} is linked as ${linked} (the same inbox). ${s.name} signs in with ${email} and their own code ${s.loginCode}.`;
+        }
       }
-      s.accountEmail = email;
+      s.accountEmail = linked;
     }
     if (req.body?.monthlyFee !== undefined) {
       const fee = req.body.monthlyFee === null || req.body.monthlyFee === '' ? null : Math.round(Number(req.body.monthlyFee));
@@ -323,7 +335,7 @@ router.patch('/:id', async (req, res, next) => {
       changeTerms(s, { fee });
     }
     await s.save();
-    res.json({ success: true, data: await overview() });
+    res.json({ success: true, data: aliasNote ? { ...(await overview()), aliasNote } : await overview() });
   } catch (error) { next(error); }
 });
 

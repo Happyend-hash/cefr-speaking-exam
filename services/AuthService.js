@@ -5,7 +5,7 @@ import { APIError } from '../middleware/errorHandler.js';
 import { sendMail, emailConfigured } from './EmailService.js';
 import { verifyGoogleIdToken } from './GoogleAuth.js';
 import { wasDeleted } from './AccountDeletion.js';
-import { CODE_RE, courseStudentFor, isCourseAccount, codesMatch, codeLocked, noteWrongCode, clearWrongCodes } from './StudentLogin.js';
+import { CODE_RE, codeCandidates, baseEmail, isCourseAccount, codesMatch, codeLocked, noteWrongCode, clearWrongCodes } from './StudentLogin.js';
 
 /** An email whose account was deleted before starts again without the free mocks. */
 async function noFreeMockAfterDeletion(user) {
@@ -331,20 +331,23 @@ class AuthService {
   async login(email, password) {
     const code = String(password ?? '').trim();
     if (CODE_RE.test(code)) {
-      const student = await courseStudentFor(email);
-      if (student) {
-        if (codeLocked(email)) {
+      // The Gmail's own child, or a sibling on a "+" alias of it (one phone, one Gmail).
+      const candidates = await codeCandidates(email);
+      if (candidates.length) {
+        const lockKey = baseEmail(email);
+        if (codeLocked(lockKey)) {
           throw new APIError('Too many wrong codes — wait 15 minutes, or ask your teacher for your code.', 429, 'code_locked');
         }
-        if (student.loginCode && codesMatch(student.loginCode, code)) {
-          clearWrongCodes(email);
+        const student = candidates.find(s => s.loginCode && codesMatch(s.loginCode, code));
+        if (student) {
+          clearWrongCodes(lockKey);
           return this.courseCodeSession(student);
         }
         // Not their code: it may still be an old 6-digit password.
         try {
           return await this.passwordLogin(email, password);
         } catch (error) {
-          if (error.statusCode === 401) noteWrongCode(email);
+          if (error.statusCode === 401) noteWrongCode(lockKey);
           throw error;
         }
       }
@@ -514,14 +517,20 @@ class AuthService {
         throw new APIError('User not found', 404);
       }
 
+      if (user.status === 'suspended') throw new APIError('This account has been suspended', 403);
+
       const newAccessToken = this.generateAccessToken(user);
 
+      // A new refresh token too, so an account saved on the phone (switch
+      // account, 2026-12-15) stays signed in while it is used at least monthly.
       return {
         accessToken: newAccessToken,
+        refreshToken: this.generateRefreshToken(user),
+        user: user.getPublicProfile(),
         expiresIn: '7d'
       };
     } catch (error) {
-      console.error('Error refreshing token:', error);
+      if (error instanceof APIError && error.statusCode !== 404) throw error;
       throw new APIError('Your session has expired — please sign in again', 401);
     }
   }

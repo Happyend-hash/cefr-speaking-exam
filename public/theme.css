@@ -1459,3 +1459,28 @@ body.kp-lock { overflow: hidden; }
 /* Vocabulary: the plan's books of earlier levels, for practice (2026-12-15) */
 .pl-prev { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .vr-hw-prev { margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--ground-2); color: var(--ink-soft); font-size: 11.5px; font-weight: 700; }
+
+/* ---- Switch account (siblings on one phone, 2026-12-15) ---- */
+.sw-list { padding: 4px 0; }
+.sw-acc { display: flex; align-items: center; border-top: 1px solid var(--line); }
+.sw-acc:first-child { border-top: 0; }
+.sw-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
+.sw-pick:hover:not(:disabled) { background: var(--ground); }
+.sw-pick:focus-visible, .sw-forget:focus-visible, .sw-chip:focus-visible { outline: 2px solid var(--indigo-500); outline-offset: -2px; }
+.sw-pick > svg { width: 18px; height: 18px; color: var(--ink-faint); flex: 0 0 18px; }
+.sw-acc.is-me .sw-pick { cursor: default; }
+.sw-av { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; display: grid; place-items: center; background: var(--indigo-50); color: var(--indigo-600); font-weight: 700; }
+.sw-acc.is-me .sw-av { background: var(--indigo-600); color: #fff; }
+.sw-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sw-text strong, .sw-text .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-tag { font-size: 12px; font-weight: 600; color: var(--indigo-600); background: var(--indigo-50); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.sw-forget { width: 44px; height: 44px; flex: 0 0 44px; border: 0; background: none; color: var(--ink-faint); font-size: 22px; cursor: pointer; border-radius: 10px; }
+.sw-forget:hover { color: var(--ink); background: var(--ground); }
+.sw-add h2 { font-size: 18px; margin: 0 0 4px; }
+.sw-add > .muted { margin: 0 0 12px; }
+.sw-add #sw-code { letter-spacing: 6px; font-variant-numeric: tabular-nums; font-size: 20px; }
+.sw-login { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 16px; }
+.sw-login > .muted { flex-basis: 100%; font-size: 13px; }
+.sw-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; max-width: 100%; }
+.sw-chip:hover:not(:disabled) { background: var(--ground); }
+.sw-chip .sw-av { width: 28px; height: 28px; flex-basis: 28px; font-size: 13px; }

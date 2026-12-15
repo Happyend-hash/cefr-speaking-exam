@@ -3,6 +3,8 @@ import { googleConfigured, googleClientId } from '../services/GoogleAuth.js';
 import AuthService from '../services/AuthService.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { authenticate } from '../middleware/auth.js';
+import { siblingsFor, baseEmail } from '../services/StudentLogin.js';
+import { isTestEmail } from '../services/StudyPlan.js';
 
 const router = express.Router();
 
@@ -176,6 +178,29 @@ router.post('/refresh', async (req, res, next) => {
       success: true,
       data: result
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
+ * @route   GET /api/auth/switch-info
+ * @desc    Should this student see "Hisobni almashtirish" (switch account)?
+ *          Siblings on one Gmail (2026-12-15): yes when the Gmail has a sibling
+ *          linked by the teacher, and for the teacher's test profile. `gmail` is
+ *          the plain Gmail the children type.
+ * @access  Private
+ */
+router.get('/switch-info', authenticate, async (req, res, next) => {
+  try {
+    const email = String(req.user?.email || '').toLowerCase();
+    const gmail = baseEmail(email);
+    const siblings = req.user?.role === 'student' ? await siblingsFor(email) : [];
+    const show = req.user?.role === 'student' && (gmail !== email || siblings.length > 0 || await isTestEmail(email));
+    // A phone signed in before switching existed has no refresh token yet: one for this
+    // account, so switching back to it later needs no code.
+    const refreshToken = show ? AuthService.generateRefreshToken({ _id: req.user.id }) : undefined;
+    res.json({ success: true, data: { show: Boolean(show), gmail, refreshToken } });
   } catch (error) {
     next(error);
   }

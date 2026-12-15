@@ -295,6 +295,9 @@
     state.user = data.user;
     store.set('token', data.accessToken);
     store.set('user', JSON.stringify(data.user));
+    if (data.refreshToken) store.set('refresh', data.refreshToken); else store.remove('refresh');
+    // A phone that already keeps several accounts (switch account) keeps this one too.
+    if (savedAccounts().length) rememberAccount();
     // A fresh signup (or a login before ever completing an earlier one)
     // lands on the verify screen instead of the dashboard -- the server
     // already worked out whether this account still needs to (staff and
@@ -306,7 +309,8 @@
     loadDashboard();
   }
 
-  function signOut() {
+  function signOut({ forget = false } = {}) {
+    if (forget && state.user) forgetAccount(accountId(state.user));
     pushForget(state.token);
     store.remove('testMode');
     store.remove('preTest');
@@ -319,12 +323,195 @@
     stopWritingTimers();
     store.remove('token');
     store.remove('user');
+    store.remove('refresh');
     Object.assign(state, {
       token: null, user: null, exams: [], history: [], stats: null,
       exam: null, resultId: null, result: null, screen: 'landing'
     });
     render();
   }
+
+  // ------------------------------------------------------- switch account
+
+  /*
+   * Siblings on one phone and one Gmail (2026-12-15, Jamshid): "when they
+   * click switch account they enter their 6 digit password and can get in
+   * their account using the same gmail. And they can switch back … it should
+   * save login info, they shouldn't have to enter their password again."
+   *
+   * The phone keeps each account it signed in with (savedAccounts: name, Gmail,
+   * tokens). Tapping one swaps the tokens and reloads, so nothing of the other
+   * child stays in memory. The refresh token (30 days, renewed on every switch)
+   * means no code while the account is used at least once a month. "Chiqish"
+   * (sign out) removes the account from this phone.
+   */
+  const SA_KEY = 'savedAccounts';
+  const SA_MAX = 6;
+  const accountId = u => String(u?._id || u?.id || '');
+  const plainGmail = v => String(v || '').toLowerCase().replace(/^([^@+]+)\+[^@]*@/, '$1@');
+  function savedAccounts() {
+    try {
+      const list = JSON.parse(store.get(SA_KEY) || '[]');
+      return Array.isArray(list) ? list.filter(a => a && a.id && a.user) : [];
+    } catch { return []; }
+  }
+  const keepAccounts = list => store.set(SA_KEY, JSON.stringify(list.slice(0, SA_MAX)));
+  function rememberAccount(user = state.user, token = state.token, refresh = store.get('refresh')) {
+    const id = accountId(user);
+    if (!id || !token) return;
+    const entry = { id, user, token, refresh: refresh || '', at: Date.now() };
+    keepAccounts([entry, ...savedAccounts().filter(a => a.id !== id)]);
+  }
+  const forgetAccount = id => keepAccounts(savedAccounts().filter(a => a.id !== id));
+
+  const sw = { info: null, loading: false, busy: '', need: null, error: '', gmail: '' };
+  function switchInfoLoad() {
+    if (sw.info || sw.loading || !state.token || state.user?.role !== 'student') return;
+    sw.loading = true;
+    api('/auth/switch-info').then(d => {
+      sw.info = d;
+      if (d?.refreshToken && !store.get('refresh')) { store.set('refresh', d.refreshToken); rememberAccount(); }
+      render();
+    })
+      .catch(() => { sw.info = { show: false, gmail: '' }; })
+      .finally(() => { sw.loading = false; });
+  }
+  // The row shows for a Gmail the teacher shared between siblings, the test profile,
+  // and any phone that already keeps two accounts.
+  const switchShown = () => !inTestMode() && state.user?.role === 'student' && (sw.info?.show || savedAccounts().length > 1);
+
+  async function authFetch(path, body) {
+    const response = await fetch(`${API}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let payload = {};
+    try { payload = await response.json(); } catch { /* not JSON */ }
+    if (!response.ok) { const e = new Error(payload.message || `Request failed (${response.status})`); e.status = response.status; throw e; }
+    return payload.data !== undefined ? payload.data : payload;
+  }
+
+  /** Become this account: its tokens on the phone, then a fresh start (nothing of the other child in memory). */
+  function becomeAccount(user, token, refresh) {
+    rememberAccount(user, token, refresh);
+    store.set('token', token);
+    store.set('user', JSON.stringify(user));
+    if (refresh) store.set('refresh', refresh); else store.remove('refresh');
+    store.remove('kursHint');
+    location.href = '/';
+  }
+
+  async function switchTo(id) {
+    const acc = savedAccounts().find(a => a.id === id);
+    if (!acc || sw.busy) return;
+    if (id === accountId(state.user)) return go('dashboard');
+    rememberAccount();
+    sw.busy = id; sw.error = ''; render();
+    try {
+      if (!acc.refresh) throw new Error('no refresh');
+      const d = await authFetch('/auth/refresh', { refreshToken: acc.refresh });
+      becomeAccount(d.user || acc.user, d.accessToken, d.refreshToken || acc.refresh);
+    } catch (error) {
+      // Signed out long ago (or the teacher paused it): the code once more.
+      sw.busy = '';
+      sw.need = acc;
+      sw.gmail = plainGmail(acc.user?.email);
+      sw.error = error.status === 403 ? error.message : `${accName(acc.user)}: kodni qayta kiriting.`;
+      if (state.screen !== 'switch-account') go('switch-account'); else render();
+      const field = document.getElementById('sw-email');
+      if (field) field.value = sw.gmail;
+      document.getElementById('sw-code')?.focus();
+    }
+  }
+
+  async function switchAdd(form) {
+    const email = form.email.value.trim().toLowerCase();
+    const code = form.code.value.trim();
+    if (!/^\d{6}$/.test(code)) { sw.error = '6 xonali kodni kiriting.'; return render(); }
+    sw.busy = 'add'; sw.error = ''; sw.gmail = email; render();
+    try {
+      const d = await authFetch('/auth/login', { email, password: code });
+      if (accountId(d.user) === accountId(state.user)) {
+        rememberAccount(d.user, d.accessToken, d.refreshToken);
+        Object.assign(sw, { busy: '', need: null, error: 'Bu hozirgi hisobingiz — u saqlandi.' });
+        return render();
+      }
+      rememberAccount();
+      becomeAccount(d.user, d.accessToken, d.refreshToken);
+    } catch (error) {
+      sw.busy = '';
+      sw.error = error.status === 401 ? 'Gmail yoki kod noto‘g‘ri.' : error.message;
+      render();
+    }
+  }
+
+  const accName = u => [u?.firstName, u?.lastName].filter(Boolean).join(' ') || plainGmail(u?.email) || 'Hisob';
+
+  function switchAccountScreen() {
+    if (state.user) switchInfoLoad();
+    const me = accountId(state.user);
+    if (state.user && state.token && !savedAccounts().some(a => a.id === me)) rememberAccount();
+    const list = savedAccounts();
+    const gmail = sw.gmail || sw.info?.gmail || plainGmail(state.user?.email);
+    const card = a => {
+      const u = a.user || {};
+      const isMe = a.id === me;
+      return `<div class="sw-acc ${isMe ? 'is-me' : ''}">
+        <button type="button" class="sw-pick" data-sw-pick="${esc(a.id)}" ${sw.busy ? 'disabled' : ''} aria-current="${isMe}">
+          <span class="sw-av" aria-hidden="true">${esc((u.firstName || u.email || '?').slice(0, 1).toUpperCase())}</span>
+          <span class="sw-text"><strong>${esc(accName(u))}</strong><span class="muted">${esc(plainGmail(u.email))}</span></span>
+          ${isMe ? '<span class="sw-tag">Hozirgi</span>' : sw.busy === a.id ? '<span class="sw-tag">Kirilmoqda…</span>' : icon('chevron')}
+        </button>
+        ${isMe ? '' : `<button type="button" class="sw-forget" data-sw-forget="${esc(a.id)}" aria-label="${esc(accName(u))} — bu telefondan olib tashlash" title="Bu telefondan olib tashlash">×</button>`}
+      </div>`;
+    };
+    return `
+      <div class="page-head"><h1>Hisobni almashtirish</h1>
+        <p class="muted">Bir telefon, bir Gmail — har kim o‘z hisobida. Saqlangan hisobga bir bosishda o‘tasiz, kod qayta so‘ralmaydi.</p></div>
+      ${list.length ? `<section class="card sw-list" aria-label="Saqlangan hisoblar">${list.map(card).join('')}</section>` : ''}
+      <section class="card sw-add">
+        <h2>${sw.need ? `${esc(accName(sw.need.user))} hisobiga kirish` : 'Boshqa hisob qo‘shish'}</h2>
+        <p class="muted">Gmail va o‘qituvchingiz bergan <b>6 xonali kod</b>. Bir marta kiriting — keyin hisob shu telefonda saqlanadi.</p>
+        ${sw.error ? `<div class="alert alert-error" role="alert">${esc(sw.error)}</div>` : ''}
+        <form id="sw-form" autocomplete="off">
+          <div class="field"><label for="sw-email">Gmail</label>
+            <input id="sw-email" name="email" type="email" required value="${esc(gmail)}" autocomplete="email" data-keep></div>
+          <div class="field"><label for="sw-code">6 xonali kod</label>
+            <input id="sw-code" name="code" inputmode="numeric" pattern="\\d{6}" maxlength="6" required autocomplete="one-time-code" data-keep></div>
+          <button class="btn btn-block" type="submit" ${sw.busy ? 'disabled' : ''}>${sw.busy === 'add' ? 'Kirilmoqda…' : 'Kirish'}</button>
+        </form>
+      </section>
+      ${state.user ? '<button class="btn btn-ghost btn-block" data-go="profile">← Profil</button>' : '<button class="btn btn-ghost btn-block" data-go="login">← Kirish</button>'}`;
+  }
+
+  /** On the sign-in page: the accounts this phone keeps, one tap each (after "Chiqish" of a sibling). */
+  function savedAccountsOnLogin() {
+    const list = savedAccounts();
+    if (!list.length) return '';
+    return `<section class="sw-login" aria-label="Saqlangan hisoblar"><span class="muted">Bu telefondagi hisoblar</span>
+      ${list.map(a => `<button type="button" class="sw-chip" data-sw-pick="${esc(a.id)}" ${sw.busy ? 'disabled' : ''}>
+        <span class="sw-av" aria-hidden="true">${esc((a.user?.firstName || a.user?.email || '?').slice(0, 1).toUpperCase())}</span>${esc(accName(a.user))}</button>`).join('')}
+    </section>`;
+  }
+
+  root.addEventListener('click', event => {
+    const pick = event.target.closest('[data-sw-pick]');
+    if (pick) { event.preventDefault(); return switchTo(pick.dataset.swPick); }
+    const drop = event.target.closest('[data-sw-forget]');
+    if (drop) {
+      event.preventDefault();
+      forgetAccount(drop.dataset.swForget);
+      if (sw.need?.id === drop.dataset.swForget) sw.need = null;
+      return render();
+    }
+    if (event.target.closest('[data-switch-open]')) {
+      event.preventDefault();
+      Object.assign(sw, { need: null, error: '', busy: '', gmail: '' });
+      go('switch-account');
+    }
+  });
+  root.addEventListener('submit', event => {
+    if (event.target.id !== 'sw-form') return;
+    event.preventDefault();
+    switchAdd(event.target);
+  });
 
   // ------------------------------------------------------------- loaders
 
@@ -9013,6 +9200,7 @@
       speak: speakScreen,
       rank: rankScreen,
       profile: profileScreen,
+      'switch-account': switchAccountScreen,
       eh: ehScreen,
       duel: duelScreen,
       vr: vrScreen,
@@ -9138,6 +9326,7 @@
       <div class="card form-card">
         <div class="auth-logo">${logoLockup()}</div>
         <h2 style="margin-bottom:18px">${isSignup ? 'Create your account' : 'Welcome back'}</h2>
+        ${isSignup ? '' : savedAccountsOnLogin()}
         ${google.clientId ? `
         <div class="google-sign">
           ${inAppBrowser() ? `<p class="google-inapp">⚠️ Telegram / Instagram ichida Google orqali kirish ishlamaydi. Yuqoridagi <b>⋮</b> menyusidan <b>«Brauzerda ochish»</b> (Chrome) ni tanlang yoki pochta va parol bilan kiring.</p>` : ''}
@@ -10771,6 +10960,7 @@
   }
 
   function profileScreen() {
+    switchInfoLoad();
     const acc = state.access || {};
     const done = (state.history || []).length;
     const row = (target, iconName, label, sub, tone = '') =>
@@ -10808,6 +10998,7 @@
       </section>
       ${skills}
       ${state.user?.role === 'student' ? `<section class="card prof-nick">${nicknameRow()}</section>` : ''}
+      ${switchShown() ? `<section class="card menu-card">${row('data-switch-open', 'users', 'Hisobni almashtirish', 'Aka-uka, opa-singil bir Gmail bilan — kod bir marta', 'is-green')}</section>` : ''}
       <button class="btn btn-ghost btn-block prof-signout" data-action="signout">${icon('logout')} ${PROF_UZ.signout}</button>
       ${state.user?.role === 'student' ? `<button class="prof-delete-link" data-go="delete-account">${DEL_UZ.link}</button>` : ''}`;
   }
@@ -15089,7 +15280,7 @@
 
   function handleAction(action) {
     switch (action) {
-      case 'signout': return signOut();
+      case 'signout': return signOut({ forget: true });
       case 'resend-code': return resendVerificationCode();
       case 'resend-signup-code': return resendSignupCode();
       case 'forgot-password':

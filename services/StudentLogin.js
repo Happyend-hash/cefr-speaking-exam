@@ -41,8 +41,60 @@ export async function courseStudentFor(email) {
 export const lookup = {
   find: async address => (mongoose.connection.readyState === 1
     ? CourseStudent.findOne({ accountEmail: address, removedAt: null, active: true }).select('name accountEmail loginCode parentCode')
-    : null)
+    : null),
+  /** Active course students on a "+" alias of this plain Gmail. */
+  siblings: async base => {
+    if (mongoose.connection.readyState !== 1) return [];
+    const [local, domain] = base.split('@');
+    const re = new RegExp(`^${escapeRe(local)}\\+[^@]+@${escapeRe(domain)}$`);
+    return CourseStudent.find({ accountEmail: re, removedAt: null, active: true }).select('name accountEmail loginCode parentCode').limit(10);
+  }
 };
+
+// ---------------------------------------------------------------- siblings on one Gmail (2026-12-15)
+//
+// Jamshid: siblings share one phone and one Gmail — "when they click switch
+// account they enter their 6 digit password and can get in their account
+// using the same gmail". Every website account needs its own address, so the
+// second child gets a Gmail "+" alias of the same inbox (ali+aziz@gmail.com):
+// Gmail delivers it to the same mailbox, and each child keeps their own
+// account and results. They still sign in with the plain Gmail and their own
+// code — the code says which child it is.
+
+/** The plain Gmail of an address: ali+aziz@gmail.com → ali@gmail.com. */
+export const baseEmail = v => normEmail(v).replace(/^([^@+]+)\+[^@]*@/, '$1@');
+
+const escapeRe = v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The other children linked to this Gmail by a "+" alias (active course students). */
+export async function siblingsFor(email) {
+  const base = baseEmail(email);
+  if (!base.includes('@')) return [];
+  return (await lookup.siblings(base)) || [];
+}
+
+/**
+ * Everyone a Gmail + code may be: the Gmail's own course student first, then
+ * siblings on a "+" alias of it. The code then says which one (codes differ).
+ */
+export async function codeCandidates(email) {
+  const own = await courseStudentFor(email);
+  const others = (await siblingsFor(email)).filter(s => normEmail(s.accountEmail) !== normEmail(email));
+  return own ? [own, ...others] : others;
+}
+
+/** A free "+" alias of this Gmail for a sibling, from their first name: ali+aziz@gmail.com. */
+export async function siblingAlias(email, name, taken = async () => false) {
+  const base = baseEmail(email);
+  const [local, domain] = base.split('@');
+  const first = String(name || '').trim().split(/\s+/)[0] || '';
+  const slug = first.normalize('NFKD').toLowerCase().replace(/[ʻʼ'`‘’]/g, '').replace(/[^a-z0-9]/g, '').slice(0, 20) || 'bola';
+  for (let n = 1; n < 100; n++) {
+    const alias = `${local}+${slug}${n > 1 ? n : ''}@${domain}`;
+    if (!(await taken(alias))) return alias;
+  }
+  return `${local}+${slug}${crypto.randomInt(100, 10000)}@${domain}`;
+}
 
 /** Is this address a course student's account? (They keep the teacher's code; no password changes.) */
 export async function isCourseAccount(email) {
@@ -86,4 +138,4 @@ export function noteWrongCode(email, now = Date.now()) {
 
 export const clearWrongCodes = email => fails.delete(normEmail(email));
 
-export default { CODE_RE, newLoginCode, courseStudentFor, isCourseAccount, ensureLoginCodes, codesMatch, codeLocked, noteWrongCode, clearWrongCodes };
+export default { CODE_RE, newLoginCode, courseStudentFor, codeCandidates, siblingsFor, siblingAlias, baseEmail, isCourseAccount, ensureLoginCodes, codesMatch, codeLocked, noteWrongCode, clearWrongCodes };

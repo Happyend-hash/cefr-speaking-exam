@@ -219,7 +219,7 @@ const apiLimiter = rateLimit({
   // be counted per address, and a whole class behind one school connection
   // would share one budget. They have their own below.
   // /word-games/audio: one short mp3 per word a game plays (cached for a month); it has its own budget below.
-  skip: req => req.path.startsWith('/auth') || req.path.startsWith('/voice/signal') || req.path.startsWith('/avatars') || req.path.startsWith('/sponsors') || req.path.startsWith('/word-games/audio'),
+  skip: req => (req.path.startsWith('/auth') && req.path !== '/auth/refresh' && req.path !== '/auth/switch-info') || req.path.startsWith('/voice/signal') || req.path.startsWith('/avatars') || req.path.startsWith('/sponsors') || req.path.startsWith('/word-games/audio'),
   message: { success: false, message: 'Too many requests — please wait a moment and try again.' }
 });
 
@@ -230,7 +230,10 @@ const authLimiter = rateLimit({
   max: Number(process.env.AUTH_RATE_LIMIT_MAX) || 30,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { success: false, message: 'Too many sign-in attempts — please wait a few minutes.' }
+  message: { success: false, message: 'Too many sign-in attempts — please wait a few minutes.' },
+  // Switching between saved accounts on a shared phone (2026-12-15) uses a signed
+  // refresh token, which can't be guessed: it counts on the general limit instead.
+  skip: req => req.path === '/refresh' || req.path === '/switch-info'
 });
 
 app.use('/api/auth', authLimiter);
