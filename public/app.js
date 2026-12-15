@@ -7996,7 +7996,7 @@
         : (b.generalMissing > 0 ? GM_UZ.vrHwGeneralDescAnytime : GM_UZ.vrHwGeneralDesc)(b.generalWords || 0);
       return `<div class="vr-hw-book ${open ? 'is-open' : ''}">
         ${several ? `<button class="vr-hw-book-head" data-gm-hwbook="${esc(b.key)}" aria-expanded="${open}">
-          <span class="vr-hw-book-title">📘 ${esc(b.title)}</span>
+          <span class="vr-hw-book-title">📘 ${esc(b.title)}${b.previous ? ` <small class="vr-hw-prev">${esc(b.level)} · mashq</small>` : ''}</span>
           <span class="vr-hw-book-meta">${esc(GM_UZ.vrHwBookDone(done, b.units.length))}${b.average !== null && b.average !== undefined ? ` · ${b.average}%` : ''}</span>
           <span class="vr-hw-book-chev">${icon('chevron')}</span>
         </button>` : ''}
@@ -11248,7 +11248,31 @@
         <div class="pl-units">${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
       </details>`;
     }).join('');
-    return `${wgEntry()}<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 80))}</section>${books}`;
+    return `${wgEntry()}<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 80))}</section>${books}${planVocabPrevious(v)}`;
+  }
+
+  /** The plan's books of the earlier levels (2026-12-15): kept with their results, for practice; not counted in the %. */
+  function planVocabPrevious(v) {
+    const prev = v.previous || [];
+    if (!prev.length) return '';
+    const levels = [...new Set(prev.map(b => b.level))];
+    return `<section class="pl-prev">
+      <div class="pl-h"><h2>Oldingi daraja kitoblari</h2><span>${esc(levels.join(', '))} · mashq uchun</span></div>
+      <p class="muted" style="font-size:13px;margin:0 4px 8px">Bu kitoblar natijalari saqlanadi. Topshirilmagan unitlarni istalgan vaqtda topshirishingiz mumkin — bu darajaning foiziga qo‘shilmaydi.</p>
+      ${prev.map(b => {
+        const done = b.units.filter(u => u.state !== 'open').length;
+        const units = b.units.map(u => {
+          const open = u.state === 'open';
+          return `<${open ? 'button' : 'div'} class="pl-unit is-${open ? 'open' : u.state}" ${open ? `data-plan-unit="${esc(b.key)}|${u.n}"` : ''}>
+            <span class="pl-unit-n">${u.n}</span>
+            <span class="pl-unit-t"><b>Unit ${u.n}</b><small>${open ? 'topshirish mumkin · ' : u.teacher ? `${PL_UZ.teacherPassed} · ` : ''}${u.words} ta so‘z</small></span>
+            <span class="pl-unit-r">${u.current === null || u.current === undefined ? '' : `${u.current}%`}</span>
+          </${open ? 'button' : 'div'}>`;
+        }).join('');
+        return `<details class="pl-book is-past"><summary><span><small>${esc(b.level)}</small><b>${esc(b.title)}</b></span><span>${done} / ${b.units.length}</span></summary>
+          <div class="pl-units">${units}</div></details>`;
+      }).join('')}
+    </section>`;
   }
 
   // ------------------------------------------------ word games (2026-12-14, public/word-games.js) — test profile only for now

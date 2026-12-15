@@ -2,7 +2,7 @@ import CourseStudent from '../models/CourseStudent.js';
 import User from '../models/User.js';
 import { booksPerLevel, vocabSummary, dayOf } from './ParentPortal.js';
 import { recordUnitResult, recordGeneralTest, raiseForLearntWord, currentUnitPercent, ofBook } from './CourseVocab.js';
-import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit, applyTestLevel } from './StudyPlan.js';
+import { isPilot, planBooks, vocabGate, vocabUnits, openMistakesByUnit, applyTestLevel, previousPlanBooks, previousVocab } from './StudyPlan.js';
 import { VOCAB_GATE } from '../content/studyPlan.js';
 
 /**
@@ -148,6 +148,31 @@ export async function homeworkView(student, userId = null) {
       average: t.average
     };
   });
+  // The plan's books of the earlier levels (2026-12-15): after this level's, for practice; not counted.
+  if (pilot) {
+    const states = new Map(previousVocab(student).map(b => [b.key, b]));
+    for (const { level, books: prev } of previousPlanBooks(student.level)) {
+      const sum = vocabSummary(student, 0, level, prev);
+      prev.forEach((book, i) => {
+        const t = sum.tracks[i];
+        const st = bookStatus(student, book, prev[0].key, today);
+        books.push({
+          key: book.key, title: book.title, previous: true, level,
+          generalOpen: st.generalOpen, generalMissing: st.missing.length, generalNextDay: st.generalNextDay,
+          units: book.units.map(u => {
+            const cur = t.list[u.n - 1] || {};
+            const s2 = states.get(book.key)?.units[u.n - 1];
+            const percent = cur.percent ?? null;
+            const rt = percent === null ? null : unitRetake(student, { unit: u.n, book: book.key, firstBook: prev[0].key, current: percent }, today).state;
+            return { n: u.n, title: u.title, words: u.words, percent, date: cur.date || null, source: cur.source || null, ...(rt ? { retake: rt } : {}), ...(s2 ? { state: s2.state, attempts: s2.attempts, openMistakes: 0, teacher: s2.teacher } : {}) };
+          }),
+          general: t.latestTest,
+          generalWords: book.units.reduce((a, u) => a + Math.min(u.words, book.generalPerUnit || GENERAL_WORDS_PER_UNIT), 0),
+          average: t.average
+        });
+      });
+    }
+  }
   // `book`, `units`, `general`, `generalWords` repeat the first book for screens made before several books.
   return { ...base, books, book: { key: books[0].key, title: books[0].title }, units: books[0].units, general: books[0].general, generalWords: books[0].generalWords, average: summary.overall.average };
 }
@@ -160,11 +185,15 @@ export async function homeworkView(student, userId = null) {
 export async function homeworkPlan(student, unit, bookKey = null, userId = null) {
   const { pilot, list } = await booksFor(student);
   if (!list.length) throw new Error('Ustozingiz hali bu daraja uchun kitob tanlamagan');
-  const book = bookKey ? list.find(b => b.key === bookKey) : list[0];
+  let book = bookKey ? list.find(b => b.key === bookKey) : list[0];
+  // A book of an earlier level of the plan (2026-12-15): practice — no study-plan steps, results kept with the book.
+  const prev = !book && pilot && bookKey ? previousPlanBooks(student.level).find(x => x.books.some(b => b.key === bookKey)) : null;
+  if (prev) book = prev.books.find(b => b.key === bookKey);
   if (!book) throw new Error('Bu kitob sizning darajangizda yo‘q');
-  const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: list[0].key, bookTitle: book.title, pilot };
+  const firstKey = prev ? prev.books[0].key : list[0].key;
+  const base = { courseStudentId: String(student._id), level: student.level, bookKey: book.key, firstBook: firstKey, bookTitle: book.title, pilot: pilot && !prev, ...(prev ? { prevLevel: prev.level } : {}) };
   if (unit === 'general') {
-    const st = bookStatus(student, book, list[0].key, dayOf());
+    const st = bookStatus(student, book, firstKey, dayOf());
     if (!st.generalOpen) throw new Error(`Umumiy testni haftada bir marta topshirish mumkin — keyingisi ${uzDate(st.generalNextDay)} dan`);
     return {
       packKey: book.key, unitIds: book.units.map(u => u.id), perUnit: book.generalPerUnit || GENERAL_WORDS_PER_UNIT,
@@ -173,11 +202,11 @@ export async function homeworkPlan(student, unit, bookKey = null, userId = null)
   }
   const u = book.units.find(x => x.n === Number(unit));
   if (!u) throw new Error('Bu unit topilmadi');
-  const where = { unit: u.n, book: book.key, firstBook: list[0].key };
+  const where = { unit: u.n, book: book.key, firstBook: firstKey, ...(prev ? { level: prev.level } : {}) };
   const current = currentUnitPercent(student, where);
   // A unit with a result: the weekend resubmission (2026-12-12), or closed.
   let retake = null;
-  if (pilot) {
+  if (pilot && !prev) {
     const gate = vocabGate(student, list, book.key, u.n, await openMistakesByUnit(userId));
     if (!gate.ok) {
       if (current === null || !['done', 'passed'].includes(gate.unit?.state)) throw new Error(gate.reason);
@@ -233,7 +262,7 @@ export async function saveHomeworkResult(homework) {
       // Study plan: at most two attempts, and none once the unit is passed.
       const u = vocabUnits(student, [{ key: homework.bookKey, units: [{ n: homework.unit, id: '', title: '', words: 0 }] }])[0].units[0];
       if (u.passed || u.attempts.length >= 2) throw new Error('Bu unit allaqachon topshirilgan');
-    } else if (currentUnitPercent(student, { unit: homework.unit, ...where }) !== null) {
+    } else if (currentUnitPercent(student, { unit: homework.unit, ...where, ...(homework.prevLevel ? { level: homework.prevLevel } : {}) }) !== null) {
       // Two tabs, or a test started before the rule: the first result stands.
       throw new Error('Bu unit allaqachon topshirilgan');
     }

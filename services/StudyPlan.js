@@ -197,6 +197,35 @@ export function vocabUnits(student, books, mistakes = new Map(), gate = VOCAB_GA
 }
 
 /**
+ * The plan's vocabulary books of the levels before `level` (Jamshid, 2026-12-15: "it should show all the
+ * previous level books as well so that sometimes they can practice"): an A2 student sees A1's books too,
+ * a B1 student A1's and A2's. Shown for practice and kept with their results; never counted in the %.
+ * [{ level, books }], oldest level first; a book that is also in this level's plan is left out.
+ */
+const PLAN_LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2'];
+export function previousPlanBooks(level) {
+  const i = PLAN_LEVEL_ORDER.indexOf(level);
+  const own = new Set(planBooks(level).map(b => b.key));
+  return PLAN_LEVEL_ORDER.slice(0, Math.max(0, i))
+    .map(l => ({ level: l, books: planBooks(l).filter(b => !own.has(b.key)) }))
+    .filter(x => x.books.length);
+}
+
+/** Those books with the student's results: every unit open, a result from any level counts. */
+export function previousVocab(student) {
+  return previousPlanBooks(student.level).flatMap(({ level, books }) => books.map(b => ({
+    key: b.key, title: b.title, level,
+    units: b.units.map(u => {
+      const attempts = attemptsOf(student, b.key, u.n);
+      const current = currentUnitPercent(student, { level, unit: u.n, book: b.key, firstBook: books[0].key });
+      const teacher = (student.planPassed || []).some(p => p.section === 'vocab' && p.book === b.key && p.unit === u.n);
+      const state = teacher || (current !== null && current >= VOCAB_PASS) ? 'passed' : current !== null ? 'done' : 'open';
+      return { n: u.n, id: u.id, title: u.title, words: u.words, attempts, current, passed: state !== 'open', teacher, state, openMistakes: 0 };
+    })
+  })));
+}
+
+/**
  * Without the gate (VOCAB_GATE false): every unit is open; a unit with any
  * result is submitted ("done", or "passed" at 85%+), and counts as done for
  * the plan's pace. One submission per unit, as for every student.
@@ -606,7 +635,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
   }
 
-  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE }, reading: { stories: reading, pass: READING_PASS },
+  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE, previous: previousVocab(student) }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS, dictation,
       typing: typing.length ? { level, total: typing.length, done: typing.filter(t => t.done).length, due: typing.filter(t => typingDueDay(t.n).day <= day).length, lessons: typing } : null },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
@@ -684,4 +713,4 @@ export function summaryRow(p) {
   };
 }
 
-export default { typingItems, typingDueDay, videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
+export default { previousPlanBooks, previousVocab, typingItems, typingDueDay, videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
