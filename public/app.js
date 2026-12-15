@@ -11473,8 +11473,8 @@
   };
   document.addEventListener('pointerdown', event => {
     if (state.screen !== 'story') return;
-    if (event.target.closest?.('.rd-w, #rd-pop')) return;
-    rdClosePop();
+    if (event.target.closest?.('.rd-w')) return;
+    rdClosePop();          // anywhere else, the bubble itself too
   }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && state.screen === 'story') rdClosePop(); });
 
@@ -11484,13 +11484,15 @@
     const pop = root.querySelector('#rd-pop');
     if (!pop) return;
     const w = event.target.closest('.rd-w');
-    if (!w || !root.querySelector('#rd-passage')?.contains(w)) { if (!event.target.closest('#rd-pop')) rdClosePop(); return; }
+    if (!w || !root.querySelector('#rd-passage')?.contains(w)) { rdClosePop(); return; }
     const st = state.story;
     const mark = w.closest('.rd-v');
     const m = mark && !mark.classList.contains('rd-v-demo') ? st.marks[Number(mark.dataset.v)] : null;
     const word = m ? m.en : w.textContent;
     const uz = m ? m.uz : st.gloss[w.dataset.w];
     if (!uz) { rdClosePop(); return; }
+    // The same word tapped again closes its bubble (2026-12-15).
+    if (!pop.hidden && w.classList.contains('is-on')) { rdClosePop(); return; }
     root.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
     w.classList.add('is-on');
     pop.innerHTML = `<b>${esc(word)}</b><span>${esc(uz)}</span>`;

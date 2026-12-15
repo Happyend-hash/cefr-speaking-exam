@@ -1204,6 +1204,7 @@ body.kp-lock { overflow: hidden; }
 :root[data-theme="night"] .rd-v { background: linear-gradient(transparent 58%, rgba(245, 179, 1, .32) 58%); }
 .rd-pop { position: absolute; z-index: 5; max-width: min(320px, calc(100% - 16px)); display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 14px; background: var(--navy, #141a3a); color: #fff; box-shadow: 0 12px 30px rgba(20, 26, 58, .28); font-size: 15px; line-height: 1.4; }
 :root[data-theme="night"] .rd-pop { background: #2a3170; }
+.rd-pop[hidden] { display: none; }   /* display:flex above would otherwise keep a hidden bubble on screen (2026-12-15) */
 .rd-pop b { font-size: 13px; letter-spacing: .02em; opacity: .8; font-weight: 700; }
 .rd-card { margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--ground-2); }
 .rd-card h2 { font-size: 15px; margin: 0 0 10px; font-family: var(--font-display); }
