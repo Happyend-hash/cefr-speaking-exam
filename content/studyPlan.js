@@ -52,7 +52,7 @@ export const SECTIONS = [
  * level → go-live day: homework counts as due from that day (a student who joins the level later
  * starts from their own day; a start date set by hand in the Study plan always wins).
  */
-export const LIVE_LEVELS = { A1: '2026-12-15', B1: '2026-12-15' };   // B1 added 2026-12-14 ("Now apply for the B1 level")
+export const LIVE_LEVELS = { A1: '2026-12-15', A2: '2026-12-16', B1: '2026-12-15' };   // B1 added 2026-12-14 ("Now apply for the B1 level"), A2 on 2026-12-15 ("Appy study plan to A2 as well")
 
 export const STUDY_PLAN = {
   A1: {

@@ -50,17 +50,17 @@ test('4 of 5 passes and opens the next video; the teacher can pass one', () => {
 });
 
 test('the listening section counts the videos due (3 a week) with the teacher’s marks', async () => {
-  const st = { name: 'T', level: 'A2', vocab: [], vocabTests: [], planPassed: [], planStart: '2026-12-01',
-    planMarks: [{ level: 'A2', section: 'listening', date: '2026-12-01', percent: 70 }],
-    planTests: [{ level: 'A2', section: 'listening', item: 1, percent: 100, date: '2026-12-01' }] };
+  const st = { name: 'T', level: 'B2', vocab: [], vocabTests: [], planPassed: [], planStart: '2026-12-01',
+    planMarks: [{ level: 'B2', section: 'listening', date: '2026-12-01', percent: 70 }],
+    planTests: [{ level: 'B2', section: 'listening', item: 1, percent: 100, date: '2026-12-01' }] };
   const p = await progress(st, { now: Date.parse('2026-12-03T09:00:00Z'), bank: [] });   // day 2: videos 1 and 2 due
   const l = p.sections.find(s => s.key === 'listening');
   assert.equal(l.pct, Math.round((50 + 70) / 2));
   assert.equal(l.state, 'on');
   assert.deepEqual(l.coming, []);
-  assert.match(l.now, new RegExp(`1 / ${VIDEOS_A2.length} video`));
+  assert.match(l.now, new RegExp(`1 / ${VIDEOS_B2.length} video`));
   const task = p.today.find(t => t.section === 'listening' && !t.done);
   assert.deepEqual(task.action, { type: 'video', n: 2 });
-  assert.equal(p.listening.videos.length, VIDEOS_A2.length);
-  assert.match(recentActivity(st, { now: Date.parse('2026-12-03T09:00:00Z') }).find(a => a.section === 'listening').title, new RegExp(`Video 1: ${VIDEOS_A2[0].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  assert.equal(p.listening.videos.length, VIDEOS_B2.length);
+  assert.match(recentActivity(st, { now: Date.parse('2026-12-03T09:00:00Z') }).find(a => a.section === 'listening').title, new RegExp(`Video 1: ${VIDEOS_B2[0].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
 });

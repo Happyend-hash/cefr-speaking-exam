@@ -27,12 +27,12 @@ test('Eshit va yoz lessons: 3 a week, % of sentences right at the first check, i
   assert.equal(items[2].state, 'locked');
 });
 
-test('Listening = videos due + Eshit va yoz due + the teacher’s marks, only with the Kurs space on (A2: not live)', async () => {
-  const st = { name: 'T', level: 'A2', accountEmail: '', vocab: [], vocabTests: [], planPassed: [], planStart: '2026-12-01',
-    planMarks: [{ level: 'A2', section: 'listening', date: '2026-12-01', percent: 70 }],
-    planTests: [{ level: 'A2', section: 'listening', item: 1, percent: 100, date: '2026-12-01' }] };
+test('Listening = videos due + Eshit va yoz due + the teacher’s marks, only with the Kurs space on (B2: not live)', async () => {
+  const st = { name: 'T', level: 'B2', accountEmail: '', vocab: [], vocabTests: [], planPassed: [], planStart: '2026-12-01',
+    planMarks: [{ level: 'B2', section: 'listening', date: '2026-12-01', percent: 70 }],
+    planTests: [{ level: 'B2', section: 'listening', item: 1, percent: 100, date: '2026-12-01' }] };
   const now = Date.parse('2026-12-03T09:00:00Z');   // day 2: videos 1–2 and lessons 1–2 due
-  const typingRows = [done('A2', 1, 16)];             // lesson 1: 80%, lesson 2 not played = 0
+  const typingRows = [done('B2', 1, 16)];             // lesson 1: 80%, lesson 2 not played = 0
   const off = await progress(st, { now, bank: [], lesleyMocks: [], typingRows });
   assert.equal(off.listening.typing, null, 'not in the Kurs space: no Eshit va yoz');
   assert.equal(off.sections.find(s => s.key === 'listening').pct, 60);
@@ -45,7 +45,7 @@ test('Listening = videos due + Eshit va yoz due + the teacher’s marks, only wi
     assert.equal(p.listening.typing.due, 2);
     assert.equal(p.listening.typing.done, 1);
     const task = p.today.find(t => t.action?.type === 'typing');
-    assert.deepEqual(task.action, { type: 'typing', level: 'A2', n: 2 });
+    assert.deepEqual(task.action, { type: 'typing', level: 'B2', n: 2 });
   } finally { delete process.env.COURSE_SPACE_ALL; }
 });
 

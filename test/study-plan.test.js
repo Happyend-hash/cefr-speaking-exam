@@ -21,8 +21,9 @@ test('every level of the plan has its vocabulary books on the site (B2 "Reading 
 });
 
 test('the level starts with its period; one book a month, units spread over the month', () => {
-  const st = student();
+  const st = student({ level: 'B2', periods: [{ from: '2026-11', to: null, level: 'B2' }] });   // B2: not live, its own period counts
   assert.equal(levelStart(st), '2026-11-01');
+  assert.equal(levelStart(student()), '2026-12-16', 'A2 is live from 2026-12-16 (2026-12-15)');
   assert.equal(levelStart({ ...st, planStart: '2026-11-10' }), '2026-11-10');
   assert.deepEqual(unitsDue(A2, '2026-11-01', '2026-11-01'), [1, 0, 0]);
   assert.deepEqual(unitsDue(A2, '2026-11-01', '2026-11-15'), [15, 0, 0]);
@@ -65,11 +66,11 @@ test('for now (VOCAB_GATE off, 2026-12-03): every unit open, any result is submi
 });
 
 test('section % counts everything due (not done = 0); overall averages the sections with something to count', async () => {
-  const st = student();
+  const st = student({ planStart: '2026-11-01' });
   const book = A2[0].key;
   online(st, book, 1, 90); online(st, book, 2, 86); online(st, book, 3, 100);
   st.planMarks.push({ level: 'A2', section: 'writing', date: '2026-11-04', percent: 80 }, { level: 'A2', section: 'writing', date: '2026-11-05', percent: 60 });
-  const p = await progress(st, { now: at('2026-11-05'), bank: [] });   // 5 units due
+  const p = await progress(st, { now: at('2026-11-05'), bank: [], typingRows: [] });   // 5 units due
   const vocab = p.sections.find(s => s.key === 'vocab');
   assert.equal(vocab.pct, Math.round((90 + 86 + 100 + 0 + 0) / 5));
   assert.equal(vocab.state, 'behind');
@@ -179,15 +180,18 @@ test('A1 and B1 are live (2026-12-14): every A1 student is on the plan with the 
   assert.equal(await courseSpaceOn(b1), true);
   assert.equal(levelStart(b1), '2026-12-15');
   const a2 = student({ accountEmail: '' });
-  assert.equal(liveLevel(a2), false);
-  assert.equal(await isPilot(a2), false, 'A2 stays as it was');
-  assert.equal(levelStart(a2), '2026-11-01');
+  assert.equal(liveLevel(a2), true, 'A2 is live too (2026-12-15)');
+  assert.equal(levelStart(a2), '2026-12-16');
+  const b2 = student({ level: 'B2', accountEmail: '', periods: [{ from: '2026-11', to: null, level: 'B2' }] });
+  assert.equal(liveLevel(b2), false);
+  assert.equal(await isPilot(b2), false, 'B2 stays as it was');
+  assert.equal(levelStart(b2), '2026-11-01');
 });
 
 test('the Kurs space (2026-12-06): off for everyone but the test profile until COURSE_SPACE_ALL=1', async () => {
   const { courseSpaceOn } = await import('../services/StudyPlan.js');
   assert.equal(await courseSpaceOn(null), false);
-  assert.equal(await courseSpaceOn(student({ accountEmail: '' })), false, 'no linked Gmail, no Kurs');
+  assert.equal(await courseSpaceOn(student({ level: 'B2', accountEmail: '' })), false, 'no linked Gmail, no Kurs (B2: not live)');
   process.env.COURSE_SPACE_ALL = '1';
-  try { assert.equal(await courseSpaceOn(student({ accountEmail: '' })), true); } finally { delete process.env.COURSE_SPACE_ALL; }
+  try { assert.equal(await courseSpaceOn(student({ level: 'B2', accountEmail: '' })), true); } finally { delete process.env.COURSE_SPACE_ALL; }
 });
