@@ -10904,6 +10904,7 @@
     const done = list.filter(t => t.done).length;
     if (!list.length) return `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.today}</h2></div><p class="muted">${KS_UZ.todayDone}</p></section>`;
     return `<section class="card ks-card ks-today">
+      ${done < list.length ? '<img class="ks-nudge" src="/uyga-vazifa.webp" width="488" height="308" alt="Uyga vazifangni qil!" />' : ''}
       <div class="ks-h"><h2>${KS_UZ.today}</h2><span>${done} / ${list.length}</span></div>
       ${list.map((t, i) => `<div class="ks-task ${t.done ? 'is-done' : ''}">
         <span class="ks-dot" aria-hidden="true">${t.done ? icon('check') : ''}</span>
@@ -10954,9 +10955,11 @@
     const today = `${ksCap(KS_UZ.weekdays[now.getDay()])}, ${now.getDate()}-${UZ_MONTHS_LOWER[now.getMonth()]}`;
     const me = c.leaderboard?.rows?.find(r => r.self);
     const ranked = (c.leaderboard?.rows || []).filter(r => r.rank).length;
+    // Room beside the greeting for the "Uyga vazifangni qil!" picture ksTasks puts on the card (2026-12-16).
+    const nudge = (p?.today || []).some(t => !t.done);
     const overall = p ? p.overall : c.month?.percent ?? null;
     return `<div class="ks">
-      <section class="ks-hello">
+      <section class="ks-hello ${nudge ? 'has-nudge' : ''} ${String(name || '').length > 9 ? 'is-long' : ''}">
         <p>${esc(today)}</p>
         <h1>${esc(KS_UZ.hello(name))}</h1>
         <div class="ks-chips"><span class="ks-chip is-ind">${esc(c.level)}${p ? ` · ${esc(String(p.month))}-oy / ${esc(String(p.months))}` : ''}</span>

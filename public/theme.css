@@ -869,6 +869,12 @@ main[data-screen="kurs-hw"] { max-width: 760px; }
 .ks-hello { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
 .ks-hello p { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-faint); }
 .ks-hello h1 { margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+/* "Uyga vazifangni qil!": Jamshid stands on the top right corner of today's homework card until it is all done. */
+.ks-today { position: relative; }
+.ks-nudge { position: absolute; right: 4px; bottom: calc(100% + 1px); width: 148px; height: auto; pointer-events: none; }
+.ks-hello.has-nudge { min-height: 92px; padding-right: 150px; }
+.ks-hello.has-nudge h1 { font-size: 24px; overflow-wrap: break-word; }
+.ks-hello.has-nudge.is-long h1 { font-size: 19px; }
 .ks-chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .ks-chip { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--ground-2); color: var(--ink-soft); }
 .ks-chip.is-ind { background: var(--indigo-50); color: var(--indigo-700); }
