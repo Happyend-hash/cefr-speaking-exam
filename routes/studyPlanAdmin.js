@@ -9,6 +9,7 @@ import { cleanLines, cleanQuestions as cleanKinoQuestions, cleanScript, forgetKi
 import { storeVideo, deleteVideo, isVideoFile, videoUrl, cleanGrammar, nextGrammarNumber, forgetGrammarUnits, MAX_GRAMMAR_VIDEO_BYTES } from '../services/GrammarUnits.js';
 import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
 import User from '../models/User.js';
+import CourseSetting from '../models/CourseSetting.js';
 import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { LIVE_LEVELS, STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
@@ -19,7 +20,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { liveLevel, isPilot, progress, summaryRow, planBooks, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -91,8 +92,13 @@ async function table(level) {
     rows.push({ id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, ...(p ? summaryRow(p) : {}) });
   }
   const plan = STUDY_PLAN[level] || {};
+  const pauses = await planPauses();
+  const now = openPause(pauses, level);
   return {
     level, levels: LEVELS.filter(l => STUDY_PLAN[l]), sections: SECTIONS, live: LIVE_LEVELS[level] || null,
+    paused: now ? { from: now.from } : null,
+    pausedLevels: [...new Set(pauses.filter(p => !p.to).map(p => p.level))],
+    pauses: pauses.filter(p => p.level === level).slice(-6),
     books: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length })),
     marks: markLabels(level),
     students: rows
@@ -102,6 +108,32 @@ async function table(level) {
 router.get('/', async (req, res, next) => {
   try {
     const level = STUDY_PLAN[req.query.level] ? req.query.level : 'A2';
+    res.json({ success: true, data: await table(level) });
+  } catch (error) { next(error); }
+});
+
+/**
+ * Pause or resume a group's homework (2026-12-17, holidays): { level, on: false } pauses from today,
+ * { level, on: true } turns it back on. Paused days don't count on the plan's clock and nobody is "orqada".
+ */
+router.post('/pause', async (req, res, next) => {
+  try {
+    const level = String(req.body?.level || '');
+    if (!STUDY_PLAN[level]) throw new APIError('Unknown group', 400);
+    const today = dayOf();
+    const doc = await CourseSetting.findOneAndUpdate({ key: 'course' }, { $setOnInsert: { key: 'course' } }, { upsert: true, new: true });
+    const list = doc.planPauses || [];
+    const open = list.find(p => p.level === level && !p.to);
+    if (req.body?.on === false || req.body?.on === 'false') {
+      if (!open) list.push({ level, from: today, to: null, by: req.user?.email || '' });
+    } else if (open) {
+      // Turned back on the same day it was paused: no day was lost, so the pause is dropped.
+      if (open.from === today) list.splice(list.indexOf(open), 1); else open.to = today;
+    }
+    doc.planPauses = list.slice(-200);
+    doc.markModified('planPauses');
+    await doc.save();
+    setPauseCache(doc.planPauses.map(p => ({ level: p.level, from: p.from, to: p.to || null })));
     res.json({ success: true, data: await table(level) });
   } catch (error) { next(error); }
 });

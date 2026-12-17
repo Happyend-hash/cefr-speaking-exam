@@ -111,7 +111,8 @@ test('each student plays only their own level; the teacher sees every level (202
 
 test('every level route of the game checks the student\'s own level', () => {
   const src = fs.readFileSync(new URL('../routes/typing.js', import.meta.url), 'utf8');
-  const routes = src.match(/router\.(get|post)\('\/(level|audio)\/[^']*'/g);
-  assert.equal(routes.length, 4);
-  assert.equal((src.match(/levelOf\(acc, req\.params\.level\)/g) || []).length, 4);
+  const routes = src.match(/router\.(get|post|delete)\('\/(level|audio)\/[^']*'/g);
+  // level, lesson, step and draft (saving half-way, 2026-12-17), finish, audio
+  assert.equal(routes.length, 6);
+  assert.equal((src.match(/levelOf\(acc, req\.params\.level\)/g) || []).length, 6);
 });

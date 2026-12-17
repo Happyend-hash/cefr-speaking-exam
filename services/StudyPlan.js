@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import User from '../models/User.js';
+import CourseSetting from '../models/CourseSetting.js';
 import VocabMistake from '../models/VocabMistake.js';
 import { LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
 import { grammarUnitsOf, grammarItems } from './GrammarUnits.js';
@@ -126,6 +127,45 @@ export function levelStart(student) {
   const live = LIVE_LEVELS[student.level];
   return live && own < live ? live : own;
 }
+
+// ------------------------------------------------------------ pausing a group's homework (2026-12-17)
+//
+// Jamshid: "because of national holidays give a chance to stop the homework process … if I hold a group's
+// homework the system should not say 'orqada'. Once I click the on-off button it should resume."
+// A pause is { level, from, to } (Tashkent days; `to` = the day it was turned back on, null while paused).
+// Paused days don't count on the plan's clock: nothing new becomes due, and it carries on where it stopped.
+
+let pauseCache = { at: 0, list: [] };
+const PAUSE_TTL = 30_000;
+export async function planPauses() {
+  if (mongoose.connection.readyState !== 1) return pauseCache.list;
+  if (Date.now() - pauseCache.at < PAUSE_TTL) return pauseCache.list;
+  const doc = await CourseSetting.findOne({ key: 'course' }).select('planPauses').lean().catch(() => null);
+  pauseCache = { at: Date.now(), list: (doc?.planPauses || []).map(p => ({ level: p.level, from: p.from, to: p.to || null })) };
+  return pauseCache.list;
+}
+export const setPauseCache = list => { pauseCache = { at: Date.now(), list }; overallCache.clear(); };
+/** The group's pause going on now, or null. */
+export const openPause = (pauses, level) => pauses.find(p => p.level === level && !p.to) || null;
+/** Days in (start, today] that were paused for this group. */
+export function pausedDays(pauses, level, start, today) {
+  let n = 0;
+  for (const p of pauses.filter(x => x.level === level)) {
+    const from = p.from > start ? p.from : addDay(start, 1);
+    const last = p.to ? addDay(p.to, -1) : today;
+    const until = last < today ? last : today;
+    if (from <= until) n += daysBetween(from, until) + 1;
+  }
+  return n;
+}
+/** The plan's day (0 = the first) and the date that day stands for, with paused days left out. */
+export function planClock(student, today, pauses = []) {
+  const start = levelStart(student);
+  const raw = Math.max(0, daysBetween(start, today));
+  const day = Math.max(0, raw - pausedDays(pauses, student.level, start, today));
+  return { start, day, planToday: addDay(start, day), paused: openPause(pauses, student.level) };
+}
+const addDay = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
 
 /** How many units of each book are due by `today` (one book per PLAN_MONTH_DAYS days). */
 export function unitsDue(books, start, today) {
@@ -397,8 +437,11 @@ export function typingItems(level, rows = []) {
     const r = by.get(l.n);
     const done = Boolean(r?.doneAt);
     const total = r?.total || l.sentences.length;
-    const pct = done ? Math.round(((r.firstTry || 0) / Math.max(1, total)) * 100) : null;
-    const item = { n: l.n, title: l.title, en: l.en || '', week: typingDueDay(l.n).week, done, pct, plays: r?.plays || 0, state: done ? 'passed' : prevDone ? 'open' : 'locked' };
+    // A lesson left half-way counts what is done so far (2026-12-17): sentences right at the first check / all.
+    const draft = r?.draft || [];
+    const draftPct = draft.length ? Math.round((draft.filter(x => x.firstTry && !x.hint && !x.shown).length / Math.max(1, l.sentences.length)) * 100) : null;
+    const pct = done ? Math.max(Math.round(((r.firstTry || 0) / Math.max(1, total)) * 100), draftPct ?? 0) : draftPct;
+    const item = { n: l.n, title: l.title, en: l.en || '', week: typingDueDay(l.n).week, done, pct, plays: r?.plays || 0, saved: draft.length, total: l.sentences.length, state: done ? 'passed' : prevDone ? 'open' : 'locked' };
     prevDone = done;
     return item;
   });
@@ -409,24 +452,23 @@ async function typingRowsFor(userId, student) {
   try {
     let id = userId;
     if (!id && student?.accountEmail) id = (await User.findOne({ email: String(student.accountEmail).toLowerCase() }).select('_id').lean())?._id;
-    return id ? await TypingProgress.find({ user: id }).select('level lesson firstTry total doneAt plays').lean() : [];
+    return id ? await TypingProgress.find({ user: id }).select('level lesson firstTry total doneAt plays draft').lean() : [];
   } catch (error) { console.warn('Eshit va yoz progress unavailable:', error.message); return []; }
 }
 
-export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null, typingRows = null } = {}) {
+export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null, typingRows = null, pauses = null } = {}) {
   const level = student.level;
   const plan = planOf(level);
   const today = dayOf(now);
-  const start = levelStart(student);
-  const day = Math.max(0, daysBetween(start, today));
+  const { start, day, planToday, paused } = planClock(student, today, pauses ?? await planPauses());
   const months = plan?.months || 3;
-  const base = { pilot: true, name: student.name, level, start, day: day + 1, month: Math.min(months, Math.floor(day / PLAN_MONTH_DAYS) + 1), months };
+  const base = { pilot: true, name: student.name, level, start, day: day + 1, month: Math.min(months, Math.floor(day / PLAN_MONTH_DAYS) + 1), months, paused: paused ? { from: paused.from } : null };
   if (!plan) return { ...base, sections: [], overall: null, onPlan: null, today: [], vocab: { books: [] } };
 
   const books = planBooks(level);
   const mistakes = await openMistakesByUnit(userId);
   const vocab = vocabUnits(student, books, mistakes);
-  const due = unitsDue(books, start, today);
+  const due = unitsDue(books, start, planToday);
 
   // Vocabulary: every unit due so far, not done = 0.
   const dueUnits = vocab.flatMap((b, i) => b.units.slice(0, due[i]));
@@ -574,7 +616,9 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
     const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && (speaking.length > 0 || lesley.length > 0)) || (s.key === 'listening' && (videos.length > 0 || typing.length > 0));
-    return { ...s, ...x, state: x.pct === null || !paced ? null : x.behind ? 'behind' : 'on' };
+    // While the group's homework is paused, nobody is "orqada".
+    const behind = paused ? '' : x.behind;
+    return { ...s, ...x, behind, state: x.pct === null || !paced ? null : behind ? 'behind' : 'on' };
   });
   const counted = sections.filter(s => s.pct !== null);
   const overall = avg(counted.map(s => s.pct));

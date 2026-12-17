@@ -74,7 +74,44 @@ router.get('/level/:level/:n', guard(async (req, res, acc) => {
   if (!item) throw new APIError('Bu dars topilmadi', 404);
   if (!item.open) throw new APIError('Avval oldingi darsni tugating', 400);
   const lesson = lessonOf(level, item.n);
-  res.json({ success: true, data: { level, n: item.n, title: item.title, en: item.en, best: item.best, done: item.done, last: item.n === list.length, sentences: lesson.sentences } });
+  const row = await TypingProgress.findOne({ user: req.user.id, level, lesson: item.n }).select('draft draftSeconds').lean();
+  const draft = (row?.draft || []).slice(0, lesson.sentences.length);
+  res.json({ success: true, data: { level, n: item.n, title: item.title, en: item.en, best: item.best, done: item.done, last: item.n === list.length, sentences: lesson.sentences, draft, draftSeconds: draft.length ? row.draftSeconds || 0 : 0 } });
+}));
+
+const cleanRun = r => ({ firstTry: Boolean(r?.firstTry), hint: Boolean(r?.hint), shown: Boolean(r?.shown) });
+
+/**
+ * One sentence done (2026-12-17): saved at once, so a lesson can be left half-way and carried on later.
+ * Body { i, firstTry, hint, shown, seconds }; `i` is the sentence's place (the next one, or one already saved).
+ */
+router.post('/level/:level/:n/step', guard(async (req, res, acc) => {
+  const level = levelOf(acc, req.params.level);
+  const list = lessonList(level, await rowsOf(req.user.id));
+  const item = list.find(l => l.n === Number(req.params.n));
+  if (!item) throw new APIError('Bu dars topilmadi', 404);
+  if (!item.open) throw new APIError('Avval oldingi darsni tugating', 400);
+  const lesson = lessonOf(level, item.n);
+  const i = Number(req.body?.i);
+  const row = await TypingProgress.findOne({ user: req.user.id, level, lesson: item.n }).select('draft').lean();
+  const draft = [...(row?.draft || [])];
+  if (!Number.isInteger(i) || i < 0 || i > draft.length || i >= lesson.sentences.length) throw new APIError('Gap tartibi noto‘g‘ri', 400);
+  draft[i] = cleanRun(req.body);
+  const seconds = Math.max(0, Math.min(6 * 3600, Math.round(Number(req.body?.seconds) || 0)));
+  await TypingProgress.updateOne(
+    { user: req.user.id, level, lesson: item.n },
+    { $set: { draft, draftSeconds: seconds, draftAt: new Date() }, $setOnInsert: { total: lesson.sentences.length } },
+    { upsert: true }
+  );
+  res.json({ success: true, data: { saved: draft.length, total: lesson.sentences.length } });
+}));
+
+/** Start a lesson again from its first sentence (drops the half-way run). */
+router.delete('/level/:level/:n/draft', guard(async (req, res, acc) => {
+  const level = levelOf(acc, req.params.level);
+  const lesson = lessonOf(level, req.params.n);
+  await TypingProgress.updateOne({ user: req.user.id, level, lesson: lesson.n }, { $unset: { draft: 1 }, $set: { draftSeconds: 0, draftAt: null } });
+  res.json({ success: true, data: { saved: 0 } });
 }));
 
 /**
@@ -100,7 +137,8 @@ router.post('/level/:level/:n/finish', guard(async (req, res, acc) => {
   const row = await TypingProgress.findOneAndUpdate(
     { user: req.user.id, level, lesson: lesson.n },
     {
-      $set: { last: score, ...(better ? { best: score, bestStreak, firstTry, seconds } : {}), total: lesson.sentences.length, ...(old?.doneAt ? {} : { doneAt: new Date() }) },
+      $set: { last: score, ...(better ? { best: score, bestStreak, firstTry, seconds } : {}), total: lesson.sentences.length, ...(old?.doneAt ? {} : { doneAt: new Date() }), draftSeconds: 0, draftAt: null },
+      $unset: { draft: 1 },
       $inc: { plays: 1 }
     },
     { upsert: true, new: true }

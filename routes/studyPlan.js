@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { planOveralls, isPilot, courseSpaceOn, isTestProfile, progress, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { planOveralls, isPilot, courseSpaceOn, isTestProfile, progress, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -343,7 +343,8 @@ async function speakingFor(req) {
   const student = await linkedCourseStudent(req.user.id);
   if (!student || !(await isPilot(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
   const today = dayOf();
-  const day = Math.max(0, Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${levelStart(student)}T00:00:00Z`)) / DAY_MS));
+  // The plan's clock: a group's paused days (holidays) don't count.
+  const { day } = planClock(student, today, await planPauses());
   const tracks = bankStates(student, await bankFor(student.level), day);
   const usedToday = (student.planTests || []).filter(t => t.section === 'speaking' && t.date === today).length;
   return { student, tracks, day, today, usedToday };
@@ -490,6 +491,25 @@ router.get('/lesley', async (req, res, next) => {
         usedToday: answersToday(student, today), limit: DAILY_ANSWER_LIMIT,
         next: next ? next.n : null, passed: mocks.filter(m => m.passed).length,
         mocks: mocks.map(publicMock)
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+/**
+ * A mock's questions before starting (2026-12-17, Jamshid: "the questions should be shown when they click the
+ * mock along with the part 1.2 pictures so that they prepare a little and then start"). No attempt is made.
+ */
+router.get('/lesley/:n/questions', async (req, res, next) => {
+  try {
+    const { mocks } = await lesleyFor(req);
+    const m = mockOf(mocks, req.params.n);
+    if (m.state === 'locked') throw new APIError(`${mockName(m)} hali yopiq`, 403, 'locked');
+    res.json({
+      success: true,
+      data: {
+        n: m.n, part: m.part, mock: m.mock, name: mockName(m), title: m.title, max: m.max, pass: passMark(m.max),
+        questions: m.questions.map(q => ({ i: q.i, text: q.text, prepTime: q.prepTime, answerTime: q.answerTime, ...questionExtras(m, q) }))
       }
     });
   } catch (error) { next(error); }

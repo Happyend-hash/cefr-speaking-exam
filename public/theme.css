@@ -1490,3 +1490,15 @@ body.kp-lock { overflow: hidden; }
 .wg-book-link:hover { border-style: solid; border-color: var(--indigo-500); }
 .wg-book-link:focus-visible { outline: 2px solid var(--indigo-500); outline-offset: 2px; }
 .wg-levels .wg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Eshit va yoz: a lesson carried on later (2026-12-17) */
+.ty-restart { margin-left: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 12px; cursor: pointer; }
+.ty-restart:hover { color: var(--ink); border-color: var(--indigo-500); }
+
+/* Speaking homework: a mock's questions before it starts (2026-12-17) */
+.lhw-pv-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.lhw-pv-q { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.lhw-pv-n { margin: 0 0 4px; font-size: 12.5px; font-weight: 800; color: var(--indigo-600); }
+.lhw-pv-n small { font-weight: 500; }
+.lhw-pv-t { margin: 0; font-size: 16px; font-weight: 600; white-space: pre-line; color: var(--ink); }
+.lhw-pv-q .spk-pics { margin-top: 10px; }

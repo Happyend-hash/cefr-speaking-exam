@@ -11156,7 +11156,7 @@
         <p>${esc(today)}</p>
         <h1>${esc(KS_UZ.hello(name))}</h1>
         <div class="ks-chips"><span class="ks-chip is-ind">${esc(c.level)}${p ? ` · ${esc(String(p.month))}-oy / ${esc(String(p.months))}` : ''}</span>
-          ${p && p.onPlan !== null && p.onPlan !== undefined ? `<span class="ks-chip ${p.onPlan ? 'is-ok' : 'is-bad'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>` : ''}</div>
+          ${p?.paused ? `<span class="ks-chip is-ind">${PL_UZ.paused}</span>` : p && p.onPlan !== null && p.onPlan !== undefined ? `<span class="ks-chip ${p.onPlan ? 'is-ok' : 'is-bad'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>` : ''}</div>
       </section>
       <div class="ks-grid">
         ${p ? ksTasks(p) : `<section class="card ks-card"><p class="muted">${KS_UZ.noPlan}</p></section>`}
@@ -11307,6 +11307,8 @@
     overall: 'Umumiy o‘zlashtirish',
     overallSub: 'Bo‘limlar o‘rtachasi. Bugungacha bajarilishi kerak bo‘lgan, ammo qilinmagan vazifa 0% hisoblanadi.',
     onPlan: 'Reja bo‘yicha',
+    // A group's homework paused by the teacher (holidays, 2026-12-17).
+    paused: '⏸ Ta’til: vazifalar to‘xtatilgan',
     behind: 'Orqada',
     month: (m, n) => `${m}-oy · ${n} oydan`,
     today: 'Bugungi vazifalar',
@@ -11365,7 +11367,7 @@
     return `<section class="card pl-card">
       <div class="pl-head">
         <div><p class="pl-kicker">${esc(p.level)} · ${esc(PL_UZ.month(p.month, p.months))}</p><h2>${PL_UZ.title}</h2></div>
-        ${p.onPlan === null || p.onPlan === undefined ? '' : `<span class="pl-state ${p.onPlan ? 'is-on' : 'is-behind'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>`}
+        ${p.paused ? `<span class="pl-state is-on">${PL_UZ.paused}</span>` : p.onPlan === null || p.onPlan === undefined ? '' : `<span class="pl-state ${p.onPlan ? 'is-on' : 'is-behind'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>`}
       </div>
       <div class="pl-overall">${plRing(p.overall)}<p><b>${PL_UZ.overall}</b><span>${PL_UZ.overallSub}</span></p></div>
       ${plTasks(p)}
@@ -11946,8 +11948,8 @@
     const t = p.listening.typing;
     const rows = t.lessons.map(l => {
       const can = l.state !== 'locked';
-      const right = l.done ? `${l.pct}%` : l.state === 'locked' ? icon('lock') : '';
-      const note = l.done ? 'yozildi' : l.state === 'open' ? (l.plays ? 'davom etish' : 'boshlash') : '';
+      const right = l.done ? `${l.pct}%` : l.saved ? `${l.saved}/${l.total}` : l.state === 'locked' ? icon('lock') : '';
+      const note = l.saved && !l.done ? `davom ettirish · ${l.saved} / ${l.total} gap saqlangan` : l.done ? 'yozildi' : l.state === 'open' ? (l.plays ? 'davom etish' : 'boshlash') : '';
       return `<${can ? 'button' : 'div'} class="pl-unit is-${l.done ? (l.pct >= 80 ? 'passed' : 'retake') : l.state}" ${can ? `data-plan-typing="${l.n}"` : ''}>
         <span class="pl-unit-n">${l.n}</span>
         <span class="pl-unit-t"><b>${esc(l.title)}</b><small>${l.week}-hafta${note ? ` · ${esc(note)}` : ''}</small></span>
@@ -11956,7 +11958,7 @@
     const firstLocked = t.lessons.findIndex(l => l.state === 'locked');
     const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
     return `<div class="pl-h" style="margin:6px 0 8px"><h2>Eshit va yoz</h2><span class="muted">${t.done} / ${t.total} dars</span></div>
-      <section class="pl-rule">Gapni eshiting va har bir so‘zni yozing. Haftasiga 3 ta dars. Foiz — birinchi urinishda, yordamsiz to‘g‘ri yozilgan gaplar. Darsni qayta o‘ynab natijani oshirish mumkin.</section>
+      <section class="pl-rule">Gapni eshiting va har bir so‘zni yozing. Haftasiga 3 ta dars. Har bir gap darhol saqlanadi: darsni yarmida qoldirib, keyin davom ettirishingiz mumkin. Foiz — birinchi urinishda, yordamsiz to‘g‘ri yozilgan gaplar. Darsni qayta o‘ynab natijani oshirish mumkin.</section>
       <div class="pl-units" style="padding:0;margin-bottom:12px">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta dars qulflangan</p>` : ''}</div>`;
   }
 
@@ -12353,8 +12355,8 @@
     const lv = ty.me?.levels?.find(l => l.level === ty.level);
     const tiles = (ty.list || []).map(l => `<button class="ty-lesson ${l.done ? 'is-done' : l.open ? 'is-open' : 'is-locked'}" ${l.open ? `data-ty-lesson="${l.n}"` : 'disabled'}>
         <span class="ty-lesson-n">${l.n}</span>
-        <span class="ty-lesson-t">${esc(l.title)}<small>${esc(l.en)}</small></span>
-        <span class="ty-lesson-r">${l.done ? `✓ ${l.best}` : l.open ? '▶' : icon('lock')}</span>
+        <span class="ty-lesson-t">${esc(l.title)}<small>${l.saved ? `davom ettirish · ${l.saved} / ${l.sentences} gap` : esc(l.en)}</small></span>
+        <span class="ty-lesson-r">${l.saved && l.open ? `${l.saved}/${l.sentences}` : l.done ? `✓ ${l.best}` : l.open ? '▶' : icon('lock')}</span>
       </button>`).join('');
     return `${tyOnlyLevel() ? `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>` : `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>`}
       <header class="ty-head"><h1>${esc(ty.level)} · Eshit va yoz</h1>
@@ -12368,8 +12370,13 @@
     ty.msg = '';
     try {
       const d = await api(`/typing/level/${ty.level}/${n}`);
-      Object.assign(ty, { view: 'play', lesson: d, idx: 0, runs: [], score: 0, combo: 0, mistakes: 0, start: Date.now(), seconds: 0, result: null });
+      // A lesson left half-way (2026-12-17): carry on from the next sentence, with the score and combo so far.
+      const runs = (d.draft || []).slice(0, d.sentences.length);
+      let score = 0, combo = 0;
+      for (const r of runs) { const clean = r.firstTry && !r.hint && !r.shown; combo = clean ? combo + 1 : 0; score += clean ? 100 + Math.max(0, combo - 1) * 20 : 0; }
+      Object.assign(ty, { view: 'play', lesson: d, idx: Math.min(runs.length, d.sentences.length - 1), runs, score, combo, mistakes: 0, start: Date.now() - (d.draftSeconds || 0) * 1000, seconds: 0, result: null, resumed: runs.length });
       clearInterval(ty.tick);
+      if (runs.length >= d.sentences.length) return tyFinish();   // all saved, only the finish was lost
       ty.tick = setInterval(tyTick, 1000);
       tyStartSentence();
     } catch (error) { ty.msg = error.message; tyDraw(); }
@@ -12396,7 +12403,7 @@
     const total = L.sentences.length;
     const top = `<div class="ty-top">
         <button class="ty-back" data-ty="lessons">${icon('left')} Darslar</button>
-        <span class="ty-title">${esc(L.title)} <small>${ty.idx + 1} / ${total}</small></span>
+        <span class="ty-title">${esc(L.title)} <small>${ty.idx + 1} / ${total}${ty.resumed ? ' · davom' : ''}</small>${ty.resumed ? ' <button class="ty-restart" data-ty="restart" title="Darsni birinchi gapdan boshlash">↺ Boshidan</button>' : ''}</span>
         <span class="ty-stats"><span title="Mashq vaqti">⏱ <b class="ty-time">00:00</b></span><span title="Ball">★ <b>${ty.score}</b></span>${ty.combo > 1 ? `<span class="ty-combo">⚡ ${ty.combo}</span>` : ''}</span>
       </div>
       <div class="ty-progress"><i style="width:${Math.round(((ty.idx + (ty.phase === 'result' ? 1 : 0)) / total) * 100)}%"></i></div>`;
@@ -12511,6 +12518,7 @@
     const points = clean ? 100 + Math.max(0, ty.combo - 1) * 20 : 0;
     ty.score += points;
     ty.runs[ty.idx] = { firstTry: ty.run.firstTry, hint: ty.run.hint, shown: ty.run.shown };
+    tySaveStep(ty.idx);
     ty.result = { points, combo: ty.combo, clean };
     ty.phase = 'result';
     tyPlayDraw();
@@ -12557,6 +12565,14 @@
       return `<div class="ty-chunk ${cls}"><span class="ty-role" title="${esc(en)}">${esc(uz)}</span><div class="ty-chunk-words">${words}</div></div>`;
     }).join('');
     return `${head}<div class="ty-chunks">${chunks}</div>`;
+  }
+
+  /** Save a done sentence at once (2026-12-17), so the lesson can be left and carried on later. */
+  function tySaveStep(i) {
+    const L = ty.lesson, r = ty.runs[i];
+    if (!L || !r) return;
+    const seconds = Math.round((Date.now() - ty.start) / 1000);
+    api(`/typing/level/${ty.level}/${L.n}/step`, { method: 'POST', body: { i, ...r, seconds } }).catch(() => { /* the finish still sends every sentence */ });
   }
 
   function tyNext() {
@@ -12674,9 +12690,16 @@
     if (a === 'hub') { tyStopAudio(); return openVoice('games'); }
     if (a === 'levels') { Object.assign(ty, { view: 'levels', level: null }); tyLoadMe(true); return tyDraw(); }
     if (a === 'lessons') {
-      if (ty.view === 'play' && ty.runs.length && !confirm('Darsdan chiqasizmi? Bu darsdagi natija saqlanmaydi.')) return undefined;
+      // Every finished sentence is saved, so leaving needs no warning; the next visit carries on.
+      if (ty.view === 'play' && ty.runs.length) ty.msg = `${ty.lesson.n}-dars: ${ty.runs.filter(Boolean).length} / ${ty.lesson.sentences.length} gap saqlandi — keyin davom ettirasiz.`;
       tyStopAudio(); clearInterval(ty.tick);
       return tyOpenLevel(ty.level);
+    }
+    if (a === 'restart') {
+      if (!confirm('Darsni birinchi gapdan boshlaysizmi? Saqlangan gaplar o‘chadi.')) return undefined;
+      tyStopAudio(); clearInterval(ty.tick);
+      const n = ty.lesson.n;
+      return api(`/typing/level/${ty.level}/${n}/draft`, { method: 'DELETE' }).then(() => tyOpenLesson(n)).catch(error => { ty.msg = error.message; tyDraw(); });
     }
     if (a === 'replay') { tySay(); return ty.phase === 'type' ? tyFocus() : undefined; }
     if (a === 'sound') { tySoundMenu(!ty.el.querySelector('.ty-sounds')); return undefined; }
@@ -13363,9 +13386,17 @@
     pageIntro: 'Tinch joy toping va mikrofonga ruxsat bering. Savolni o‘qing, tayyorlaning va vaqt ichida gapiring — tushunarli javob 3/5 oladi.',
     pageStart: name => `${name} ni boshlash`,
     pageStartShort: 'Boshlash',
+    // Seeing a mock's questions first (2026-12-17).
+    preview: 'Savollar',
+    previewTitle: name => `${name}: savollar`,
+    previewIntro: 'Savollarni o‘qib chiqing va biroz tayyorlaning. Tayyor bo‘lsangiz, boshlang — har bir savol yana ekranda chiqadi, tayyorlanish va javob vaqti bilan.',
+    previewLesley: 'Tayyor bo‘lsangiz, Lesleyni yoqing — u shu mockni so‘raydi.',
+    previewGo: 'Tayyorman — boshlash',
+    previewLesleyGo: 'Lesley bilan boshlash',
+    previewBack: 'Orqaga',
     times: (prep, ans) => `Tayyorlanish: ${prep} soniya · Javob: ${ans >= 60 ? `${Math.round(ans / 60 * 10) / 10} daqiqa` : `${ans} soniya`}`
   };
-  const lhw = { data: null, error: '', attempt: null, result: null, pcm: [], aiEnds: [], you: [], said: [], floor: 0, page: null, timer: null,
+  const lhw = { data: null, error: '', attempt: null, result: null, pcm: [], aiEnds: [], you: [], said: [], floor: 0, page: null, timer: null, preview: null,
     mode: (() => { try { return localStorage.getItem('lhwMode') === 'page' ? 'page' : 'lesley'; } catch { return 'lesley'; } })() };
   const lhwName = m => (m ? `Part ${m.part} · Mock ${m.mock}` : '');
   const lhwNext = () => lhw.data?.mocks?.find(m => m.n === lhw.data.next) || null;
@@ -13635,6 +13666,43 @@
       </section>`;
   }
 
+  /** A mock's questions before it starts (2026-12-17): read them, prepare, then start. Nothing is recorded yet. */
+  async function lhwPreview(n) {
+    lhw.preview = { n, data: null };
+    lhw.error = '';
+    render();
+    try { lhw.preview.data = await api(`/plan/lesley/${n}/questions`); }
+    catch (error) { lhw.preview = null; lhw.error = error.message; }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function lhwPreviewCard() {
+    const pv = lhw.preview;
+    if (!pv) return '';
+    const d = pv.data;
+    if (!d) return '<section class="card spk-card"><div class="center-note"><span class="spinner"></span></div></section>';
+    // With Lesley only when she can be used now; otherwise the page records it.
+    const st = ai.status;
+    const lesleyMode = lhw.mode !== 'page' && st?.available && st.adult && st.homework?.left !== 0;
+    const qs = d.questions.map(q => `<li class="lhw-pv-q">
+        <p class="lhw-pv-n">${q.i}-savol <small class="muted">· ${esc(LHW_UZ.times(q.prepTime || 5, q.answerTime || 30))}</small></p>
+        <p class="lhw-pv-t">${esc(q.text)}</p>
+        ${lhwExtras(q)}
+      </li>`).join('');
+    const go = lesleyMode
+      ? `<p class="muted" style="font-size:13.5px;margin:0 0 8px">${esc(LHW_UZ.previewLesley)}</p><button class="btn btn-lg btn-block" data-lhw-say="${esc(LHW_UZ.say(d))}">${icon('mic')} ${esc(LHW_UZ.previewLesleyGo)}</button>`
+      : `<button class="btn btn-lg btn-block" data-lhw-go="${d.n}">${icon('mic')} ${esc(LHW_UZ.previewGo)}</button>`;
+    return `<section class="card spk-card lhw-pv">
+        <p class="pl-kicker" style="color:#8a5a00">${esc(d.title || '')}</p>
+        <h2 style="margin:0 0 6px">${esc(LHW_UZ.previewTitle(d.name))}</h2>
+        <p class="muted" style="font-size:14px;margin:0 0 12px">${esc(LHW_UZ.previewIntro)}</p>
+        <ol class="lhw-pv-list">${qs}</ol>
+        ${go}
+        <button class="btn btn-ghost btn-block" data-lhw="preview-close" style="margin-top:8px">${esc(LHW_UZ.previewBack)}</button>
+      </section>`;
+  }
+
   function lhwPageCard() {
     const pg = lhw.page;
     if (!pg) return '';
@@ -13716,7 +13784,7 @@
       return `<div class="pl-unit is-${m.state === 'open' && m.attempts ? 'retake' : m.state}">
           <span class="pl-unit-n">${m.mock}</span>
           <span class="pl-unit-t"><b>${esc(lhwName(m))}${m.count > 1 ? ` · ${m.count} ta savol` : ''}</b><small>${esc(m.title)}${note ? ` · ${esc(note)}` : ''}${m.last ? ` · oxirgi ${m.last.score}/${m.max}` : ''}</small></span>
-          <span class="pl-unit-r">${right}${can ? (pageMode ? ` <button class="btn btn-sm lhw-go" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.pageStart(lhwName(m)))}">${icon('mic')}<span>${LHW_UZ.pageStartShort}</span></button>` : ` <button class="btn btn-ghost btn-sm" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.page)}">${icon('mic')}</button>`) : ''}</span></div>`;
+          <span class="pl-unit-r">${right}${can ? (pageMode ? ` <button class="btn btn-sm lhw-go" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.pageStart(lhwName(m)))}">${icon('mic')}<span>${LHW_UZ.pageStartShort}</span></button>` : ` <button class="btn btn-ghost btn-sm" data-lhw-page="${m.n}" aria-label="${esc(LHW_UZ.page)}">${icon('mic')}</button>`) : ''}${!pageMode && m.state !== 'locked' && !live && !busy ? ` <button class="btn btn-ghost btn-sm" data-lhw-preview="${m.n}">${esc(LHW_UZ.preview)}</button>` : ''}</span></div>`;
     };
     const parts = d.parts?.length ? d.parts : [{ part: d.mocks[0]?.part, total: d.mocks.length, passed: d.passed }];
     const lists = parts.map(pt => `<section class="pl-block"><div class="pl-h"><h2>${LHW_UZ.list} · Part ${esc(pt.part)}</h2><span>${pt.passed} / ${pt.total}</span></div>
@@ -13734,7 +13802,7 @@
     return `${back}
       ${modes}
       <section class="pl-rule">${esc((pageMode ? LHW_UZ.pageRule : LHW_UZ.rule)(parts.map(pt => pt.part), d.mocks.length))}</section>
-      ${lhw.page ? lhwPageCard() : pageMode ? pageCard : lesley}
+      ${lhw.page ? lhwPageCard() : lhw.preview ? `${lhwPreviewCard()}${pageMode ? '' : lesley}` : pageMode ? pageCard : lesley}
       ${!lhw.page && lhw.error ? `<div class="alert alert-warn">${esc(lhw.error)}</div>` : ''}
       ${!lhw.page && ai.error && hw ? `<div class="alert alert-warn">${esc(ai.error)}</div>` : ''}
       ${lhwAttemptCard()}
@@ -13752,7 +13820,7 @@
   });
 
   root.addEventListener('click', async event => {
-    const el = event.target.closest('[data-lhw], [data-lhw-say], [data-lhw-page], [data-lhw-mode]');
+    const el = event.target.closest('[data-lhw], [data-lhw-say], [data-lhw-page], [data-lhw-mode], [data-lhw-preview], [data-lhw-go]');
     if (!el || !root.contains(el)) return;
     event.preventDefault();
     if (el.dataset.lhwMode) {
@@ -13762,8 +13830,11 @@
       lhw.error = '';
       return render();
     }
-    if (el.dataset.lhwSay) return startAssistant(el.dataset.lhwSay, 'homework');
-    if (el.dataset.lhwPage) return lhwPageStart(Number(el.dataset.lhwPage));
+    if (el.dataset.lhwSay) { lhw.preview = null; return startAssistant(el.dataset.lhwSay, 'homework'); }
+    // Starting a mock shows its questions first; "Tayyorman — boshlash" then starts the recording (2026-12-17).
+    if (el.dataset.lhwPreview) return lhwPreview(Number(el.dataset.lhwPreview));
+    if (el.dataset.lhwPage) return lhwPreview(Number(el.dataset.lhwPage));
+    if (el.dataset.lhwGo) { lhw.preview = null; return lhwPageStart(Number(el.dataset.lhwGo)); }
     const action = el.dataset.lhw;
     if (action === 'confirm') {
       try {
@@ -13776,6 +13847,7 @@
     if (action === 'start') { lhw.error = ''; return startAssistant('', 'homework'); }
     if (action === 'end') return endAssistant();
     if (action === 'mute') { ai.muted = !ai.muted; return render(); }
+    if (action === 'preview-close') { lhw.preview = null; return render(); }
     if (action === 'page-send') return lhwPageSend();
     if (action === 'page-cancel') { lhwStopPage(); lhw.error = ''; return render(); }
     if (action === 'page-retry') {

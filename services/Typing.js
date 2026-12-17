@@ -50,7 +50,7 @@ export function lessonList(level, rows = []) {
   return data.lessons.map(l => {
     const r = by.get(l.n);
     const done = Boolean(r?.doneAt);
-    const item = { n: l.n, title: l.title, en: l.en, sentences: l.sentences.length, done, best: r?.best || 0, open: done || prevDone };
+    const item = { n: l.n, title: l.title, en: l.en, sentences: l.sentences.length, done, best: r?.best || 0, open: done || prevDone, saved: (r?.draft || []).length };
     prevDone = done;
     return item;
   });

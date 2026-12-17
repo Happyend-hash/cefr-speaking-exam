@@ -1579,10 +1579,16 @@
     return `<div class="card">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
         <h2 style="font-size:18px">Study plan · ${esc(d.level)}</h2>
-        <div class="row" style="gap:6px;flex-wrap:wrap">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${l}</button>`).join('')}
+        <div class="row" style="gap:6px;flex-wrap:wrap">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${(d.pausedLevels || []).includes(l) ? '⏸ ' : ''}${l}</button>`).join('')}
           <button class="btn btn-sm ${state.splShowContent ? '' : 'btn-ghost'}" data-spl-content>${state.splShowContent ? 'Hide homework list' : 'Homework list'}</button></div>
       </div>
       ${d.live ? `<p class="spl-live">● Live for every ${esc(d.level)} student since ${esc(d.live)} — their homework results are here; the daily homework entry in Course students is replaced by the plan.</p>` : ''}
+      <div class="spl-pause ${d.paused ? 'is-paused' : ''}">
+        <span>${d.paused
+          ? `<b>⏸ ${esc(d.level)} homework is paused since ${esc(d.paused.from)}.</b> Nothing new becomes due and nobody is “orqada”. Students can still do homework if they want.`
+          : `<b>${esc(d.level)} homework is on.</b> Pause it for holidays: the plan stops counting days and carries on where it stopped when you turn it back on.`}</span>
+        <button class="btn btn-sm ${d.paused ? '' : 'btn-ghost'}" data-spl-pause="${d.paused ? 'on' : 'off'}">${d.paused ? '▶ Turn homework back on' : '⏸ Pause homework'}</button>
+      </div>
       <p class="muted" style="margin-top:6px">${d.live ? 'Every student below sees "Mening rejam".' : 'Pilot: only the students below see "Mening rejam".'} Your test profile is always in it (link it to a course student by its Gmail). Vocabulary books: ${d.books.map(b => esc(b.title)).join(' → ')}.</p>
       ${pilots.length ? `<div style="overflow-x:auto;margin-top:12px"><table class="spl-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th style="color:${x.color}">${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Plan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
         : `<p style="margin-top:12px">No ${esc(d.level)} student is in the pilot yet.</p>`}
@@ -2663,6 +2669,16 @@
   function wireStudyPlan() {
     wireSplContent();
     const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
+    root.querySelectorAll('[data-spl-pause]').forEach(el => el.addEventListener('click', async () => {
+      const on = el.dataset.splPause === 'on';
+      const level = state.spl?.level;
+      if (!level) return;
+      if (!on && !confirm(`Pause ${level} homework from today? Nothing new becomes due until you turn it back on.`)) return;
+      el.disabled = true;
+      try {
+        setState({ spl: await api('/admin/study-plan/pause', { method: 'POST', body: { level, on } }), notice: on ? `${level} homework is back on.` : `${level} homework is paused.` });
+      } catch (error) { el.disabled = false; setState({ error: error.message }); }
+    }));
     root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0, gramDraft: null, gramPlay: null, dictEdit: null })));
     root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
     root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));

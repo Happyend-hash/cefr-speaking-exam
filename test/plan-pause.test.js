@@ -1,0 +1,51 @@
+/**
+ * Pausing a group's homework for holidays (2026-12-17) and Eshit va yoz lessons saved half-way.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { pausedDays, planClock, openPause, typingItems } from '../services/StudyPlan.js';
+
+const student = { level: 'B2', planStart: '2026-12-01', periods: [] };
+
+test('no pause: the plan day is the days since the start', () => {
+  const c = planClock(student, '2026-12-11', []);
+  assert.equal(c.day, 10);
+  assert.equal(c.planToday, '2026-12-11');
+  assert.equal(c.paused, null);
+});
+
+test('a pause going on stops the clock at the day before it began', () => {
+  const pauses = [{ level: 'B2', from: '2026-12-08', to: null }];
+  const c = planClock(student, '2026-12-11', pauses);
+  assert.equal(c.day, 6);                       // 1–7 December counted; 8–11 paused
+  assert.equal(c.planToday, '2026-12-07');
+  assert.deepEqual(c.paused, pauses[0]);
+  // the next day changes nothing while it is paused
+  assert.equal(planClock(student, '2026-12-14', pauses).day, 6);
+});
+
+test('after it is turned back on, the plan carries on where it stopped', () => {
+  const pauses = [{ level: 'B2', from: '2026-12-08', to: '2026-12-12' }];   // 8–11 paused, back on the 12th
+  assert.equal(planClock(student, '2026-12-12', pauses).day, 7);
+  assert.equal(planClock(student, '2026-12-15', pauses).day, 10);
+  assert.equal(planClock(student, '2026-12-15', pauses).paused, null);
+});
+
+test('only the group\u2019s own pauses count, and pauses before the start do not', () => {
+  assert.equal(pausedDays([{ level: 'A1', from: '2026-12-02', to: null }], 'B2', '2026-12-01', '2026-12-11'), 0);
+  assert.equal(pausedDays([{ level: 'B2', from: '2026-11-20', to: '2026-11-25' }], 'B2', '2026-12-01', '2026-12-11'), 0);
+  // a pause that began before the start and goes on: none of the student's days count yet
+  assert.equal(pausedDays([{ level: 'B2', from: '2026-11-28', to: null }], 'B2', '2026-12-01', '2026-12-05'), 4);
+  assert.equal(openPause([{ level: 'B2', from: '2026-12-08', to: '2026-12-09' }], 'B2'), null);
+});
+
+test('an Eshit va yoz lesson left half-way counts what is done and says how far it got', () => {
+  const draft = Array.from({ length: 10 }, (_, i) => ({ firstTry: i < 8, hint: false, shown: false }));
+  const [first] = typingItems('A1', [{ level: 'A1', lesson: 1, draft, doneAt: null, plays: 0 }]);
+  assert.equal(first.done, false);
+  assert.equal(first.saved, 10);
+  assert.equal(first.pct, Math.round((8 / first.total) * 100));
+  const [fresh] = typingItems('A1', []);
+  assert.equal(fresh.pct, null);
+  assert.equal(fresh.saved, 0);
+});

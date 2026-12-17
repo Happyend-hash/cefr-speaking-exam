@@ -11,6 +11,11 @@ const courseSettingSchema = new mongoose.Schema({
   booksPerLevel: { type: Map, of: String, default: {} },
   /** Several books per level (2026-10-24), in order: { B1: ['destination-b1', 'essential-3'] }. Replaces booksPerLevel once saved. */
   levelBooks: { type: Map, of: [String], default: {} },
+  /**
+   * Homework paused for a group (2026-12-17, national holidays): { level, from, to } Tashkent days; `to` is the
+   * day it was turned back on (null while paused). Paused days don't count on the study plan's clock.
+   */
+  planPauses: { type: [{ level: String, from: String, to: { type: String, default: null }, by: { type: String, default: '' }, _id: false }], default: [] },
   /** The daily payment email: when it was last sent. */
   paymentReportAt: { type: Date, default: null },
   /** The Tashkent day ("2026-10-23") the automatic evening email last went. */
