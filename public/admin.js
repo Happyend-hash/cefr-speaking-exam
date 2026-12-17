@@ -451,7 +451,7 @@
         </div>
       </div>
       ${state.testPanel ? testPanel() : ''}
-      <main class="stack dash">
+      <main class="stack dash${f?.key === 'plan' ? ' is-wide' : ''}">
         ${f ? folderScreen(f) : homeScreen()}
       </main>`;
   }
@@ -1523,7 +1523,7 @@
     state.splTried = true;
     try {
       const [d, det] = await Promise.all([api(`/admin/study-plan?level=${encodeURIComponent(level || 'A2')}`), api(`/admin/study-plan/${id}`)]);
-      setState({ spl: d, splDetail: det, splShowContent: false });
+      setState({ spl: d, splDetail: det, splShowContent: false, splTab: 'students', splFilter: 'all' });
       setTimeout(() => document.querySelector('.spl-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     } catch (error) { setState({ error: error.message }); }
   }
@@ -1537,65 +1537,175 @@
     } catch (error) { setState({ splLoading: false, error: error.message }); }
   }
 
+  /*
+   * Study plan workspace (redesign 2026-12-17, Jamshid: "Admin panel is messy in study plan … everything in one
+   * place"; design canvas "Study plan admin redesign"). Group cards across the top; the open group's header with
+   * the holiday pause switch; tabs Students · Mark homework · This week's homework · Content · Settings; the
+   * Students tab is a heat table with filters, and a student's results open in a panel beside it.
+   */
+  const SPL_TABS = [['students', 'Students'], ['mark', 'Mark homework'], ['week', 'This week’s homework'], ['content', 'Content'], ['settings', 'Settings']];
+  const SPL_FILTERS = [['all', 'All'], ['behind', 'Behind'], ['idle', 'Nothing this week'], ['nogmail', 'No Gmail linked']];
+  const splDay = d => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '');
+  const splAgo = d => {
+    if (!d) return 'never';
+    const days = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(d)) / 864e5);
+    return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days < 7 ? `${days} days ago` : splDay(d);
+  };
+  const splIdle = x => !x.lastActive || (Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(x.lastActive)) / 864e5 >= 7;
+
+  async function splGroupsLoad() {
+    if (state.splGroupsLoading) return;
+    state.splGroupsLoading = true;
+    try { setState({ splGroups: (await api('/admin/study-plan/groups')).groups, splGroupsLoading: false }); }
+    catch (error) { setState({ splGroupsLoading: false, error: error.message }); }
+  }
+  async function splWeekLoad(level) {
+    state.splWeek = { level, loading: true };
+    try { setState({ splWeek: { level, ...(await api(`/admin/study-plan/week?level=${encodeURIComponent(level)}`)) } }); }
+    catch (error) { setState({ splWeek: { level, error: error.message } }); }
+  }
+
+  function splGroupCards(d) {
+    const groups = state.splGroups;
+    if (!groups) {
+      if (!state.splGroupsLoading) setTimeout(splGroupsLoad, 0);
+      return `<nav class="spw-groups" aria-label="Groups">${d.levels.map(l => `<button class="spw-group ${l === d.level ? 'is-on' : ''}" data-spl-level="${l}"><span class="spw-group-top"><b>${esc(l)}</b></span><span class="muted">…</span></button>`).join('')}</nav>`;
+    }
+    return `<nav class="spw-groups" aria-label="Groups">${groups.map(g => {
+      const status = g.paused ? ['⏸ Paused', 'is-paused'] : g.live ? ['Live', 'is-live'] : ['Pilot', 'is-pilot'];
+      const sub = g.paused ? `Paused since ${splDay(g.paused.from)}` : g.onPlan ? (g.behind ? `${g.behind} behind` : 'Nobody behind') : 'Nobody on the plan yet';
+      return `<button class="spw-group ${g.level === d.level ? 'is-on' : ''}" data-spl-level="${esc(g.level)}" aria-pressed="${g.level === d.level}">
+          <span class="spw-group-top"><b>${esc(g.level)}</b><span class="spw-chip ${status[1]}">${status[0]}</span></span>
+          <span class="muted">${g.onPlan} on the plan${g.students > g.onPlan ? ` of ${g.students}` : ''}${g.average === null ? '' : ` · avg ${g.average}%`}</span>
+          <span class="spw-group-sub ${!g.paused && g.behind ? 'is-bad' : ''}">${esc(sub)}</span>
+        </button>`;
+    }).join('')}</nav>`;
+  }
+
+  function splSearch() {
+    const q = String(state.splFind || '').trim().toLowerCase();
+    if (q.length < 2 || !state.splGroups) return '';
+    const hits = state.splGroups.flatMap(g => g.names.filter(n => n.name.toLowerCase().includes(q)).map(n => ({ ...n, level: g.level }))).slice(0, 8);
+    return `<div class="spw-hits" role="listbox" aria-label="Students found">${hits.length
+      ? hits.map(h => `<button role="option" class="spw-hit" data-spl-find-open="${esc(h.id)}" data-level="${esc(h.level)}"><b>${esc(h.name)}</b><span class="muted">${esc(h.level)}</span></button>`).join('')
+      : '<p class="muted" style="margin:0;padding:8px 10px">No student with that name.</p>'}</div>`;
+  }
+
+  function splStudentsTab(d) {
+    const pilots = d.students.filter(x => x.pilot);
+    if (!pilots.length) return `<p style="margin:0">No ${esc(d.level)} student is on the plan yet — add them in <button class="link-btn" data-spl-tab="settings">Settings</button>.</p>`;
+    const counts = { all: pilots.length, behind: pilots.filter(x => x.onPlan === false).length, idle: pilots.filter(splIdle).length, nogmail: pilots.filter(x => !x.account).length };
+    const f = SPL_FILTERS.some(([k]) => k === state.splFilter) ? state.splFilter : 'all';
+    const shown = pilots.filter(x => f === 'all' || (f === 'behind' && x.onPlan === false) || (f === 'idle' && splIdle(x)) || (f === 'nogmail' && !x.account))
+      .sort((a, b) => (a.overall ?? -1) - (b.overall ?? -1));
+    const secKeys = d.sections.map(x => x.key);
+    const cell = v => `<td><span class="spw-cell ${SPL_TONE(v) || 'is-none'}">${v === null || v === undefined ? '—' : `${v}%`}</span></td>`;
+    const status = x => (d.paused ? '<span class="spw-chip is-paused">Paused</span>'
+      : x.onPlan === false ? `<span class="spw-chip is-bad" title="${esc((x.sections || []).filter(sec => sec.state === 'behind').map(sec => `${sec.name}: ${sec.behind}`).join(', '))}">Behind · ${esc((x.sections || []).filter(sec => sec.state === 'behind').map(sec => sec.behind).join(', ') || '')}</span>`
+        : x.onPlan ? '<span class="spw-chip is-live">On plan</span>' : '<span class="spw-chip">Not started</span>');
+    const rows = shown.map(x => `<tr class="${state.splDetail?.id === x.id ? 'is-on' : ''}">
+        <td><button class="link-btn spw-name" data-spl-open="${esc(x.id)}">${esc(x.name)}</button>${x.auto ? ' <span class="tag">test profile</span>' : ''}</td>
+        ${secKeys.map(k => cell((x.sections || []).find(sec => sec.key === k)?.pct)).join('')}
+        <td><b>${x.overall === null || x.overall === undefined ? '—' : `${x.overall}%`}</b></td>
+        <td>${status(x)}</td>
+        <td class="muted">${esc(splAgo(x.lastActive))}</td>
+      </tr>`).join('');
+    return `<div class="spw-filters" role="group" aria-label="Filter students">${SPL_FILTERS.map(([k, label]) => `<button class="spw-filter ${k === f ? 'is-on' : ''}" data-spl-filter="${k}" aria-pressed="${k === f}">${label} <b>${counts[k]}</b></button>`).join('')}
+        <span class="muted spw-sort">Lowest overall first</span></div>
+      <div class="spw-table-wrap"><table class="spw-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th>${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Status</th><th>Last homework</th></tr></thead>
+        <tbody>${rows || `<tr><td colspan="${secKeys.length + 4}" class="muted">Nobody here.</td></tr>`}</tbody></table></div>
+      <p class="muted spw-note">Click a name to open their results beside the table. Green 80%+, yellow 60–79%, red below 60%, grey: nothing due yet.</p>`;
+  }
+
+  function splMarkTab(d) {
+    const pilots = d.students.filter(x => x.pilot);
+    const markKeys = Object.keys(d.marks || {});
+    if (!markKeys.length || !pilots.length) return '<p class="muted" style="margin:0">Nobody on the plan to mark yet.</p>';
+    const sec = markKeys.includes(state.splSec) ? state.splSec : markKeys[0];
+    return `<div class="row" style="gap:6px;flex-wrap:wrap">${markKeys.map(k => `<button class="btn btn-sm ${k === sec ? '' : 'btn-ghost'}" data-spl-sec="${k}">${esc(d.sections.find(x => x.key === k)?.name || k)}</button>`).join('')}</div>
+      <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center">
+        <label class="muted" for="spl-label" style="font-size:13px">Homework</label>
+        <input id="spl-label" value="${esc(d.marks[sec] || '')}" style="min-width:220px">
+        <label class="muted" for="spl-date" style="font-size:13px">Date</label>
+        <input id="spl-date" type="date" value="${new Date().toISOString().slice(0, 10)}">
+      </div>
+      <div class="spw-marks">${pilots.map(x => `<div class="spw-mark-row"><label for="spl-m-${esc(x.id)}">${esc(x.name)}</label>
+          <input id="spl-m-${esc(x.id)}" data-spl-mark="${esc(x.id)}" inputmode="numeric" placeholder="%"><span class="muted">%</span></div>`).join('')}</div>
+      <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn btn-sm" data-spl-save>Save marks</button>
+        <button class="btn btn-ghost btn-sm" data-spl-zero title="Empty boxes become 0% (homework not done)">Empty = not done (0%)</button>
+      </div>
+      <p class="muted spw-note">One % per homework. The section shows the average; students and parents see each mark. Empty boxes are skipped.</p>`;
+  }
+
+  const SPL_SEC_UZ = { vocab: 'Lug‘at', reading: 'Reading', listening: 'Listening', speaking: 'Speaking', grammar: 'Grammar', writing: 'Writing' };
+  function splWeekTab(d) {
+    const w = state.splWeek;
+    if (!w || w.level !== d.level) { setTimeout(() => splWeekLoad(d.level), 0); return '<span class="spinner"></span>'; }
+    if (w.loading) return '<span class="spinner"></span>';
+    if (w.error) return `<p class="error" style="margin:0">${esc(w.error)}</p>`;
+    if (!w.start) return '<p class="muted" style="margin:0">Nobody is on the plan in this group yet, so there is no schedule.</p>';
+    const days = w.days.map(day => `<div class="spw-day ${day.items.length ? '' : 'is-empty'}">
+        <div class="spw-day-h"><b>${day.date ? esc(new Date(`${day.date}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })) : `Plan day ${day.day}`}</b><span class="muted">day ${day.day}</span></div>
+        ${day.items.length ? `<ul>${day.items.map(it => `<li><span class="spw-sec is-${esc(it.section)}">${esc(SPL_SEC_UZ[it.section] || it.section)}</span>${esc(it.text)}</li>`).join('')}</ul>` : '<p class="muted">Nothing new</p>'}
+      </div>`).join('');
+    return `${w.paused ? `<p class="spw-paused-note">⏸ Paused since ${esc(splDay(w.paused.from))} — these come once you turn homework back on.</p>` : ''}
+      <p class="muted spw-note" style="margin-top:0">What becomes due each day for a student who started on ${esc(splDay(w.start))}. Students who started later are a few days behind this.</p>
+      <div class="spw-week">${days}</div>`;
+  }
+
+  function splSettingsTab(d) {
+    const pilots = d.students.filter(x => x.pilot);
+    const others = d.students.filter(x => !x.pilot);
+    const history = (d.pauses || []).slice().reverse();
+    return `<div class="spw-settings">
+      <div><h3>Who sees the plan</h3>
+        <p class="muted">${d.live ? `Live for every ${esc(d.level)} student since ${esc(splDay(d.live))}: their homework results are in this folder, and the daily homework entry in Course students is replaced by the plan.` : 'Pilot: only the students below see “Mening rejam”.'} Your test profile is always in it.</p>
+        ${pilots.length ? `<ul class="spw-list">${pilots.map(x => `<li><span>${esc(x.name)}${x.auto ? ' <span class="tag">test profile</span>' : ''}${x.account ? '' : ' <span class="muted">· no Gmail linked</span>'}</span>${x.auto || x.live ? '' : `<button class="btn btn-ghost btn-sm" data-spl-pilot="${esc(x.id)}" data-on="">Remove</button>`}</li>`).join('')}</ul>` : ''}
+        ${others.length ? `<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><label for="spl-add" class="muted" style="font-size:13px">Add to the pilot</label>
+          <select id="spl-add">${others.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.account ? '' : ' (no Gmail linked)'}</option>`).join('')}</select>
+          <button class="btn btn-ghost btn-sm" data-spl-add>Add</button></div>` : ''}
+      </div>
+      <div><h3>Vocabulary books</h3><p class="muted">${d.books.map(b => `${esc(b.title)} (${b.units} units)`).join(' → ') || 'None'}</p></div>
+      <div><h3>Holiday pauses</h3>${history.length ? `<ul class="spw-list">${history.map(p => `<li><span>${esc(splDay(p.from))} → ${p.to ? esc(splDay(p.to)) : '<b>now</b>'}</span></li>`).join('')}</ul>` : '<p class="muted">None yet.</p>'}</div>
+    </div>`;
+  }
+
   function studyPlanCard() {
     const d = state.spl;
     if (!d) {
       if (!state.splTried) { state.splTried = true; setTimeout(() => splLoad(), 0); }
       return `<div class="card">${state.splLoading || !state.error ? '<span class="spinner"></span>' : '<button class="btn btn-sm" data-spl-level="A2">Try again</button>'}</div>`;
     }
-    const pilots = d.students.filter(x => x.pilot);
-    const others = d.students.filter(x => !x.pilot);
-    const secKeys = d.sections.map(x => x.key);
-    const cell = v => `<td><span class="spl-pct ${SPL_TONE(v)}">${v === null || v === undefined ? '—' : `${v}%`}</span></td>`;
-    const rows = pilots.map(x => `<tr>
-        <td><button class="link-btn" data-spl-open="${esc(x.id)}"><b>${esc(x.name)}</b></button>${x.auto ? ' <span class="tag">test profile</span>' : ''}</td>
-        ${secKeys.map(k => cell((x.sections || []).find(sec => sec.key === k)?.pct)).join('')}
-        <td><b>${x.overall === null || x.overall === undefined ? '—' : `${x.overall}%`}</b></td>
-        <td class="${x.onPlan === false ? 'spl-behind' : 'spl-on'}">${x.onPlan === null || x.onPlan === undefined ? '—' : x.onPlan ? 'On plan' : (x.sections || []).filter(sec => sec.state === 'behind').map(sec => `${sec.name}: ${sec.behind}`).join(', ') || 'Behind'}</td>
-        <td>${x.auto || x.live ? '' : `<button class="btn btn-ghost btn-sm" data-spl-pilot="${esc(x.id)}" data-on="">Remove</button>`}</td>
-      </tr>`).join('');
-    const markKeys = Object.keys(d.marks || {});
-    const sec = markKeys.includes(state.splSec) ? state.splSec : markKeys[0];
-    const markBox = markKeys.length && pilots.length ? `<div class="card" style="margin-top:16px">
-        <h3 style="font-size:16px">Mark a homework</h3>
-        <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${markKeys.map(k => `<button class="btn btn-sm ${k === sec ? '' : 'btn-ghost'}" data-spl-sec="${k}">${esc(d.sections.find(x => x.key === k)?.name || k)}</button>`).join('')}</div>
-        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
-          <label class="muted" for="spl-label" style="font-size:13px">Homework</label>
-          <input id="spl-label" value="${esc(d.marks[sec] || '')}" style="min-width:220px">
-          <label class="muted" for="spl-date" style="font-size:13px">Date</label>
-          <input id="spl-date" type="date" value="${new Date().toISOString().slice(0, 10)}">
+    const tab = SPL_TABS.some(([k]) => k === state.splTab) ? state.splTab : 'students';
+    const g = (state.splGroups || []).find(x => x.level === d.level);
+    const meta = [d.live ? `Live since ${splDay(d.live)}` : 'Pilot', g ? `${g.onPlan} on the plan` : '', d.books.length ? d.books.map(b => b.title).join(' → ') : ''].filter(Boolean).join(' · ');
+    const body = tab === 'students' ? splStudentsTab(d) : tab === 'mark' ? splMarkTab(d) : tab === 'week' ? splWeekTab(d) : tab === 'settings' ? splSettingsTab(d)
+      : `<p class="muted spw-note">Everything the ${esc(d.level)} plan gives, section by section, is below: check it, add stories and videos, upload grammar and Kino videos.</p>`;
+    const aside = tab === 'students' && state.splDetail ? `<aside class="spw-aside" aria-label="Selected student">${splDetail(state.splDetail)}</aside>` : '';
+    return `<section class="spw">
+      <header class="spw-head">
+        <div><p class="spw-kicker">Study plan</p><h2 class="spw-title">Groups and homework</h2></div>
+        <div class="spw-find"><label for="spl-find" class="sr-only">Find a student</label>
+          <input id="spl-find" type="search" placeholder="Find a student in any group" value="${esc(state.splFind || '')}" autocomplete="off">
+          ${splSearch()}</div>
+      </header>
+      ${splGroupCards(d)}
+      <div class="spw-body">
+        <div class="card spw-main">
+          <div class="spw-group-head">
+            <div><h3>${esc(d.level)} group</h3><p class="muted">${esc(meta)}</p></div>
+            <div class="spw-pause ${d.paused ? 'is-paused' : ''}">
+              <span><b>${d.paused ? `Paused since ${esc(splDay(d.paused.from))}` : 'Homework is on'}</b><small>${d.paused ? 'Nothing new becomes due · nobody is “orqada”' : 'Pause for holidays — days stop counting'}</small></span>
+              <button class="spw-switch ${d.paused ? '' : 'is-on'}" role="switch" aria-checked="${!d.paused}" aria-label="${d.paused ? `Turn ${esc(d.level)} homework back on` : `Pause ${esc(d.level)} homework`}" data-spl-pause="${d.paused ? 'on' : 'off'}"><span></span></button>
+            </div>
+          </div>
+          <div class="spw-tabs" role="tablist">${SPL_TABS.map(([k, label]) => `<button role="tab" aria-selected="${k === tab}" class="spw-tab ${k === tab ? 'is-on' : ''}" data-spl-tab="${k}">${label}</button>`).join('')}</div>
+          <div class="spw-panel">${body}</div>
         </div>
-        <div style="margin-top:10px;display:grid;gap:6px;max-width:460px">
-          ${pilots.map(x => `<div class="row" style="gap:10px;align-items:center"><label for="spl-m-${esc(x.id)}" style="flex:1;font-weight:600">${esc(x.name)}</label>
-            <input id="spl-m-${esc(x.id)}" data-spl-mark="${esc(x.id)}" inputmode="numeric" placeholder="%" style="width:80px;text-align:right"><span class="muted">%</span></div>`).join('')}
-        </div>
-        <div class="row" style="gap:8px;margin-top:12px">
-          <button class="btn btn-sm" data-spl-save>Save marks</button>
-          <button class="btn btn-ghost btn-sm" data-spl-zero title="Empty boxes become 0% (homework not done)">Empty = not done (0%)</button>
-        </div>
-        <p class="muted" style="font-size:12.5px;margin-top:8px">One % per homework. The section shows the average; students and parents see each mark. Empty boxes are skipped.</p>
-      </div>` : '';
-    const detail = state.splDetail ? splDetail(state.splDetail) : '';
-    return `<div class="card">
-      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <h2 style="font-size:18px">Study plan · ${esc(d.level)}</h2>
-        <div class="row" style="gap:6px;flex-wrap:wrap">${d.levels.map(l => `<button class="btn btn-sm ${l === d.level ? '' : 'btn-ghost'}" data-spl-level="${l}">${(d.pausedLevels || []).includes(l) ? '⏸ ' : ''}${l}</button>`).join('')}
-          <button class="btn btn-sm ${state.splShowContent ? '' : 'btn-ghost'}" data-spl-content>${state.splShowContent ? 'Hide homework list' : 'Homework list'}</button></div>
+        ${aside}
       </div>
-      ${d.live ? `<p class="spl-live">● Live for every ${esc(d.level)} student since ${esc(d.live)} — their homework results are here; the daily homework entry in Course students is replaced by the plan.</p>` : ''}
-      <div class="spl-pause ${d.paused ? 'is-paused' : ''}">
-        <span>${d.paused
-          ? `<b>⏸ ${esc(d.level)} homework is paused since ${esc(d.paused.from)}.</b> Nothing new becomes due and nobody is “orqada”. Students can still do homework if they want.`
-          : `<b>${esc(d.level)} homework is on.</b> Pause it for holidays: the plan stops counting days and carries on where it stopped when you turn it back on.`}</span>
-        <button class="btn btn-sm ${d.paused ? '' : 'btn-ghost'}" data-spl-pause="${d.paused ? 'on' : 'off'}">${d.paused ? '▶ Turn homework back on' : '⏸ Pause homework'}</button>
-      </div>
-      <p class="muted" style="margin-top:6px">${d.live ? 'Every student below sees "Mening rejam".' : 'Pilot: only the students below see "Mening rejam".'} Your test profile is always in it (link it to a course student by its Gmail). Vocabulary books: ${d.books.map(b => esc(b.title)).join(' → ')}.</p>
-      ${pilots.length ? `<div style="overflow-x:auto;margin-top:12px"><table class="spl-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th style="color:${x.color}">${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Plan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
-        : `<p style="margin-top:12px">No ${esc(d.level)} student is in the pilot yet.</p>`}
-      ${others.length ? `<div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><label for="spl-add" class="muted" style="font-size:13px">Add to the pilot</label>
-        <select id="spl-add">${others.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.account ? '' : ' (no Gmail linked)'}</option>`).join('')}</select>
-        <button class="btn btn-ghost btn-sm" data-spl-add>Add</button></div>` : ''}
-    </div>${state.splShowContent ? splContentCard() : ''}${markBox}${detail}`;
+    </section>${tab === 'content' ? splContentCard() : ''}`;
   }
 
   /*
@@ -2544,11 +2654,13 @@
     const sections = (p.sections || []).map(sec => {
       const stateText = sec.state === 'behind' ? `<span class="spl-state is-behind">${esc(sec.behind || 'Behind')}</span>` : sec.state === 'on' ? '<span class="spl-state is-on">On plan</span>' : '';
       const body = online[sec.key].join('') + (sec.key === 'vocab' ? '' : yourPct(sec));
-      return `<section class="spl-sec" style="--sec:${esc(sec.color)}">
-        <div class="spl-sec-h"><h4>${esc(sec.name)}</h4><span class="spl-pct ${SPL_TONE(sec.pct)}">${sec.pct === null || sec.pct === undefined ? '—' : `${sec.pct}%`}</span>${stateText}
-          <small class="muted">${esc(sec.now || (sec.coming || []).join(', ') || (sec.pct === null ? 'Not counted yet' : ''))}</small></div>
+      // Folded (2026-12-17 redesign): a section opens when it is behind, or when the teacher opened it.
+      const open = state.splOpenSecs?.has(sec.key) ?? sec.state === 'behind';
+      return `<details class="spl-sec" style="--sec:${esc(sec.color)}" data-spl-sec-key="${esc(sec.key)}" ${open ? 'open' : ''}>
+        <summary class="spl-sec-h"><h4>${esc(sec.name)}</h4><span class="spl-pct ${SPL_TONE(sec.pct)}">${sec.pct === null || sec.pct === undefined ? '—' : `${sec.pct}%`}</span>${stateText}
+          <small class="muted">${esc(sec.now || (sec.coming || []).join(', ') || (sec.pct === null ? 'Not counted yet' : ''))}</small></summary>
         ${body || '<p class="muted spl-hint">Nothing here yet.</p>'}
-      </section>`;
+      </details>`;
     }).join('');
 
     return `<div class="card spl-detail" style="margin-top:16px">
@@ -2668,7 +2780,9 @@
 
   function wireStudyPlan() {
     wireSplContent();
-    const reloadDetail = async id => { try { const det = await api(`/admin/study-plan/${id}`); setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); } };
+    const reloadDetail = async id => {
+      try { const det = await api(`/admin/study-plan/${id}`); if (state.splDetail?.id !== det.id) state.splOpenSecs = null; setState({ splDetail: det }); } catch (error) { setState({ error: error.message }); }
+    };
     root.querySelectorAll('[data-spl-pause]').forEach(el => el.addEventListener('click', async () => {
       const on = el.dataset.splPause === 'on';
       const level = state.spl?.level;
@@ -2676,9 +2790,30 @@
       if (!on && !confirm(`Pause ${level} homework from today? Nothing new becomes due until you turn it back on.`)) return;
       el.disabled = true;
       try {
-        setState({ spl: await api('/admin/study-plan/pause', { method: 'POST', body: { level, on } }), notice: on ? `${level} homework is back on.` : `${level} homework is paused.` });
+        setState({ spl: await api('/admin/study-plan/pause', { method: 'POST', body: { level, on } }), splWeek: null, notice: on ? `${level} homework is back on.` : `${level} homework is paused.` });
+        splGroupsLoad();
       } catch (error) { el.disabled = false; setState({ error: error.message }); }
     }));
+    root.querySelectorAll('[data-spl-tab]').forEach(el => el.addEventListener('click', () => setState({ splTab: el.dataset.splTab })));
+    root.querySelectorAll('details[data-spl-sec-key]').forEach(el => el.addEventListener('toggle', () => {
+      if (!state.splOpenSecs) state.splOpenSecs = new Set([...root.querySelectorAll('details[data-spl-sec-key][open]')].map(x => x.dataset.splSecKey));
+      if (el.open) state.splOpenSecs.add(el.dataset.splSecKey); else state.splOpenSecs.delete(el.dataset.splSecKey);
+    }));
+    root.querySelectorAll('[data-spl-filter]').forEach(el => el.addEventListener('click', () => setState({ splFilter: el.dataset.splFilter })));
+    const find = root.querySelector('#spl-find');
+    find?.addEventListener('input', () => {
+      state.splFind = find.value;
+      const box = root.querySelector('.spw-hits');
+      const html = splSearch();
+      if (box) box.outerHTML = html || '<span hidden class="spw-hits"></span>'; else if (html) find.insertAdjacentHTML('afterend', html);
+      root.querySelectorAll('[data-spl-find-open]').forEach(wireFindHit);
+    });
+    const wireFindHit = el => el.addEventListener('click', async () => {
+      state.splFind = '';
+      await splLoad(el.dataset.level, { splTab: 'students', splFilter: 'all', splDetail: null });
+      reloadDetail(el.dataset.splFindOpen);
+    });
+    root.querySelectorAll('[data-spl-find-open]').forEach(wireFindHit);
     root.querySelectorAll('[data-spl-level]').forEach(el => el.addEventListener('click', () => splLoad(el.dataset.splLevel, { splDetail: null, splDraft: null, splView: null, splHwSel: null, splHwMonth: 0, gramDraft: null, gramPlay: null, dictEdit: null })));
     root.querySelectorAll('[data-spl-sec]').forEach(el => el.addEventListener('click', () => setState({ splSec: el.dataset.splSec })));
     root.querySelectorAll('[data-spl-open]').forEach(el => el.addEventListener('click', () => reloadDetail(el.dataset.splOpen)));

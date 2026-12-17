@@ -734,21 +734,74 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
 const overallCache = new Map();
 export async function planOveralls(students) {
   const out = new Map();
+  for (const [id, sum] of await planSummaries(students)) out.set(id, sum.overall);
+  return out;
+}
+
+/** Overall %, on plan, and what is behind, per pilot student (cached 2 minutes per student version). */
+export async function planSummaries(students) {
+  const out = new Map();
   for (const s of students || []) {
     if (!(await isPilot(s))) continue;
     const id = String(s._id);
     const ver = `${new Date(s.updatedAt || 0).getTime()}:${s.level}`;
     const hit = overallCache.get(id);
-    if (hit && hit.ver === ver && Date.now() - hit.at < 120_000) { out.set(id, hit.overall); continue; }
+    if (hit && hit.ver === ver && Date.now() - hit.at < 120_000) { out.set(id, hit.sum); continue; }
     try {
-      const { overall } = await progress(s, {});
-      overallCache.set(id, { ver, at: Date.now(), overall });
-      out.set(id, overall);
+      const p = await progress(s, {});
+      const sum = { overall: p.overall, onPlan: p.onPlan, behind: p.sections.filter(x => x.state === 'behind').map(x => `${x.name}: ${x.behind}`).join(' · ') };
+      overallCache.set(id, { ver, at: Date.now(), sum });
+      out.set(id, sum);
     } catch (error) { console.warn('Plan % unavailable for', s.name, error.message); }
   }
   return out;
 }
 export const forgetPlanOveralls = () => overallCache.clear();
+
+/**
+ * A group's homework for the next seven plan days (2026-12-17, the admin's "This week's homework"): what
+ * becomes due on each day — vocabulary units, reading passages, videos, Eshit va yoz lessons, speaking.
+ * `start` is the group's plan start (its go-live day, or a student's start). While the group is paused the
+ * days have no dates: nothing becomes due until it is turned back on.
+ */
+export async function weekSchedule(level, { start, today = dayOf(), pauses = null, days = 7 } = {}) {
+  const plan = planOf(level);
+  if (!plan || !start) return null;
+  const list = pauses ?? await planPauses();
+  const { day, paused } = planClock({ level, planStart: start }, today, list);
+  const books = planBooks(level);
+  const stories = storiesOf(level);
+  const videos = videosOf(level);
+  const lessons = typingLevel(level)?.lessons || [];
+  const tracks = await speakingTracks(level, null);
+  const mocks = await lesleyList(level, null);
+  const levelDays = (plan.months || 3) * PLAN_MONTH_DAYS;
+  const dueAt = d => (d < 0 ? books.map(() => 0) : unitsDue(books, start, addDay(start, d)));
+  const newOn = (fn, d) => fn(d) && !(d > 0 && fn(d - 1));
+  const out = [];
+  for (let k = 0; k < days; k += 1) {
+    const d = day + k;
+    const items = [];
+    const now = dueAt(d), before = dueAt(d - 1);
+    books.forEach((b, i) => {
+      if (now[i] > before[i]) items.push({ section: 'vocab', text: `${b.title} · unit ${before[i] + 1}${now[i] - before[i] > 1 ? `–${now[i]}` : ''}` });
+    });
+    for (const st of stories) if (newOn(x => storyDue(st, stories, x), d)) items.push({ section: 'reading', text: `Passage ${st.n} · ${st.title}` });
+    for (const v of videos) if (newOn(x => storyDue(v, videos, x), d)) items.push({ section: 'listening', text: `Video ${v.n} · ${v.title}` });
+    for (const l of lessons) if (typingDueDay(l.n).day === d) items.push({ section: 'listening', text: `Eshit va yoz ${l.n} · ${l.title}` });
+    for (const t of tracks) {
+      const qs = (t.items || []).filter(it => it.lesson - 1 === d);
+      if (qs.length) items.push({ section: 'speaking', text: `${t.name || `Part ${t.part}`}: ${qs.length} question${qs.length === 1 ? '' : 's'}` });
+    }
+    if (mocks.length) {
+      const was = d > 0 ? mocksDue(mocks.length, d - 1, levelDays) : 0;
+      const is = mocksDue(mocks.length, d, levelDays);
+      for (let n = was; n < is; n += 1) items.push({ section: 'speaking', text: `Lesley · ${mockName(mocks[n])}` });
+    }
+    out.push({ day: d + 1, date: paused ? null : addDay(today, k), items });
+  }
+  return { level, start, paused: paused ? { from: paused.from } : null, days: out };
+}
 
 export function summaryRow(p) {
   return {

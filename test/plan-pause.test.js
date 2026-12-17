@@ -49,3 +49,15 @@ test('an Eshit va yoz lesson left half-way counts what is done and says how far 
   assert.equal(fresh.pct, null);
   assert.equal(fresh.saved, 0);
 });
+
+test('a group\u2019s week: what becomes due each day, nothing while it is paused', async () => {
+  const { weekSchedule } = await import('../services/StudyPlan.js');
+  const w = await weekSchedule('A1', { start: '2026-12-15', today: '2026-12-15', pauses: [], days: 3 });
+  assert.equal(w.days.length, 3);
+  assert.equal(w.days[0].date, '2026-12-15');
+  assert.ok(w.days[0].items.some(i => i.section === 'vocab'), 'the first units are due on day 1');
+  const p = await weekSchedule('A1', { start: '2026-12-15', today: '2026-12-20', pauses: [{ level: 'A1', from: '2026-12-18', to: null }], days: 2 });
+  assert.deepEqual(p.paused, { from: '2026-12-18' });
+  assert.equal(p.days[0].date, null);
+  assert.equal(p.days[0].day, 3);                   // 15–17 December counted, then paused
+});

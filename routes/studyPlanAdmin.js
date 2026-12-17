@@ -20,7 +20,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -81,6 +81,16 @@ function otherVocabBooks(s) {
   }).sort((a, b) => a.title.localeCompare(b.title));
 }
 
+/** The last day the student did homework on the website (plan tests, vocabulary units, speaking mocks), or null. */
+export function lastActive(s) {
+  const days = [
+    ...(s.planTests || []).map(t => t.date),
+    ...(s.vocab || []).filter(r => r.via === 'online').map(r => r.date),
+    ...(s.speakingMocks || []).map(m => (m.startedAt ? new Date(m.startedAt).toISOString().slice(0, 10) : null))
+  ].filter(Boolean).sort();
+  return days.length ? days[days.length - 1] : null;
+}
+
 async function table(level) {
   const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data').sort({ name: 1 });
   const ids = await accountIds(list);
@@ -89,7 +99,7 @@ async function table(level) {
     const pilot = await isPilot(s);
     const p = pilot ? await progress(s, { userId: ids.get(s.accountEmail) || null }) : null;
     const live = liveLevel(s);
-    rows.push({ id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, ...(p ? summaryRow(p) : {}) });
+    rows.push({ id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, start: pilot ? levelStart(s) : null, lastActive: lastActive(s), ...(p ? summaryRow(p) : {}) });
   }
   const plan = STUDY_PLAN[level] || {};
   const pauses = await planPauses();
@@ -109,6 +119,52 @@ router.get('/', async (req, res, next) => {
   try {
     const level = STUDY_PLAN[req.query.level] ? req.query.level : 'A2';
     res.json({ success: true, data: await table(level) });
+  } catch (error) { next(error); }
+});
+
+/**
+ * Every plan group at a glance (2026-12-17, the redesigned Study plan): status, students on the plan, their
+ * average and how many are behind, plus names for the search box.
+ */
+router.get('/groups', async (req, res, next) => {
+  try {
+    const pauses = await planPauses();
+    const levels = LEVELS.filter(l => STUDY_PLAN[l]);
+    const all = await CourseStudent.find({ level: { $in: levels }, active: true, removedAt: null }).select('-photo.data').sort({ name: 1 });
+    const sums = await planSummaries(all);
+    const groups = levels.map(level => {
+      const list = all.filter(s => s.level === level);
+      const onPlan = list.filter(s => sums.has(String(s._id)));
+      const pcts = onPlan.map(s => sums.get(String(s._id)).overall).filter(v => v !== null && v !== undefined);
+      const paused = openPause(pauses, level);
+      return {
+        level, live: LIVE_LEVELS[level] || null, paused: paused ? { from: paused.from } : null,
+        students: list.length, onPlan: onPlan.length,
+        average: pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null,
+        behind: paused ? 0 : onPlan.filter(s => sums.get(String(s._id)).onPlan === false).length,
+        names: list.map(s => ({ id: String(s._id), name: s.name }))
+      };
+    });
+    res.json({ success: true, data: { groups } });
+  } catch (error) { next(error); }
+});
+
+/** What becomes due in a group over the next seven plan days ("This week's homework"). */
+router.get('/week', async (req, res, next) => {
+  try {
+    const level = STUDY_PLAN[req.query.level] ? req.query.level : null;
+    if (!level) throw new APIError('Unknown group', 400);
+    // The group's start: its go-live day, else the most common start among its plan students.
+    let start = LIVE_LEVELS[level] || null;
+    if (!start) {
+      const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data');
+      const starts = [];
+      for (const s of list) if (await isPilot(s)) starts.push(levelStart(s));
+      const count = new Map();
+      for (const d of starts) count.set(d, (count.get(d) || 0) + 1);
+      start = [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || null;
+    }
+    res.json({ success: true, data: start ? await weekSchedule(level, { start }) : { level, start: null, days: [] } });
   } catch (error) { next(error); }
 });
 
