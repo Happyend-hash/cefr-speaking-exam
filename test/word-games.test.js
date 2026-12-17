@@ -111,7 +111,7 @@ test('the page builds a crossword whose crossing letters agree', () => {
   assert.equal(close('banana', 'teacher'), false);
 });
 
-test('the word games are wired: route, page script, screen; test profile only', () => {
+test('the word games are wired: route, page script, screen; open to every student', () => {
   const server = fs.readFileSync(new URL('../server.js', import.meta.url), 'utf8');
   assert.match(server, /\/api\/word-games', authenticate/);
   const html = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
@@ -119,5 +119,15 @@ test('the word games are wired: route, page script, screen; test profile only', 
   const app = fs.readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
   assert.match(app, /'word-games': wordGamesScreen/);
   const route = fs.readFileSync(new URL('../routes/wordGames.js', import.meta.url), 'utf8');
-  assert.match(route, /isTestProfile/);
+  // 2026-12-17: every student; a course student's level, anyone else's chosen level.
+  assert.doesNotMatch(route, /isTestProfile|hali sinovda/);
+  assert.match(route, /LEVELS\.includes\(asked\)/);
+  assert.match(route, /course: Boolean\(student\)/);
+  // Entry points: the homework page (Lug'at and each book) and Klub → O'yinlar.
+  assert.match(app, /const wgOk = \(\) => Boolean\(state\.user\)/);
+  assert.match(app, /wgBookLink\(b\.key\)/);
+  assert.match(app, /\$\{wordCard\}/);
+  const games = fs.readFileSync(new URL('../public/word-games.js', import.meta.url), 'utf8');
+  assert.match(games, /data-level=/);
+  assert.match(games, /mount\(el, \{ api, token, book = null \}\)/);
 });

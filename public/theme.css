@@ -1484,3 +1484,9 @@ body.kp-lock { overflow: hidden; }
 .sw-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; max-width: 100%; }
 .sw-chip:hover:not(:disabled) { background: var(--ground); }
 .sw-chip .sw-av { width: 28px; height: 28px; flex-basis: 28px; font-size: 13px; }
+
+/* ---- Word games for every student (2026-12-17): a book's link on the homework page, the level chips ---- */
+.wg-book-link { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 14px; border: 1.5px dashed var(--indigo-200); background: var(--indigo-50); color: var(--indigo-700); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.wg-book-link:hover { border-style: solid; border-color: var(--indigo-500); }
+.wg-book-link:focus-visible { outline: 2px solid var(--indigo-500); outline-offset: 2px; }
+.wg-levels .wg-chips { display: flex; flex-wrap: wrap; gap: 8px; }

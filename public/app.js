@@ -7327,7 +7327,9 @@
       : `<button class="btn" data-gm="vr">${GM_UZ.vrJoinTile}</button>`;
     tyLoadMe();
     const typingCard = ty.me?.allowed ? card('is-green', 'pen', 'Eshit va yoz', `Gapni tinglang va so‘zma-so‘z yozing: ${ty.me.own ? `${ty.me.own} darajangizdagi` : 'darajangizdagi'} 36 dars, 720 gap. Barcha darslarni tugatsangiz, shu darajaga erishasiz.`, null, `<button class="btn" data-ty-open="1">Boshlash</button>`) : '';
+    const wordCard = wgOk() ? card('is-gold', 'star', 'So‘z o‘yinlari', 'Lug‘at kitoblaridagi so‘zlarni 12 xil o‘yinda yodlang: 60 soniya, So‘z yomg‘iri, Krossvord, Boss jangi va boshqalar. Har bir so‘z amerikacha talaffuzda, unutayotgan so‘zlaringiz o‘z vaqtida qaytadi.', null, '<button class="btn" data-wg-open>O‘ynash</button>') : '';
     return `
+      ${wordCard}
       ${typingCard}
       ${card('is-indigo', 'flag', GM_UZ.vrTitle, GM_UZ.vrBody, 'vocab-race', vrButton)}
       ${card('is-indigo', 'search', GM_UZ.ehTitle, GM_UZ.ehBody, 'error-hunter', `<button class="btn" data-gm="eh">${GM_UZ.play}</button>`)}
@@ -9031,7 +9033,7 @@
   const TABS = [
     { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
     { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
-    { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing'] },
+    { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing', 'word-games'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: ['profile', 'delete-account', 'results', 'result', 'writing-result', 'install', 'inbox', 'support', 'wall', 'my-results'] }
@@ -11439,7 +11441,7 @@
       }).join('');
       return `<details class="pl-book ${status}" ${i === v.current ? 'open' : ''}>
         <summary><span><small>${i + 1}-oy</small><b>${esc(b.title)}</b></span><span>${passed} / ${b.units.length}</span></summary>
-        <div class="pl-units">${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
+        <div class="pl-units">${wgBookLink(b.key)}${units}${hidden > 0 ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${hidden} ta unit qulflangan</p>` : ''}</div>
       </details>`;
     }).join('');
     return `${wgEntry()}<section class="pl-rule">${esc(v.gate === false ? PL_UZ.vocabRuleOpen : PL_UZ.vocabRule(v.pass || 80))}</section>${books}${planVocabPrevious(v)}`;
@@ -11464,26 +11466,41 @@
           </${open ? 'button' : 'div'}>`;
         }).join('');
         return `<details class="pl-book is-past"><summary><span><small>${esc(b.level)}</small><b>${esc(b.title)}</b></span><span>${done} / ${b.units.length}</span></summary>
-          <div class="pl-units">${units}</div></details>`;
+          <div class="pl-units">${wgBookLink(b.key)}${units}</div></details>`;
       }).join('')}
     </section>`;
   }
 
-  // ------------------------------------------------ word games (2026-12-14, public/word-games.js) — test profile only for now
-  const wgOk = () => Boolean(tl.data?.levels?.length) || state.user?.role === 'admin';
+  // ------------------------------------------------ word games (2026-12-14, public/word-games.js)
+  // Every student since 2026-12-17: on the homework page (Vazifalar → Lug'at, and on each book) and in Klub → O'yinlar.
+  const wgOk = () => Boolean(state.user);
   const wgEntry = () => (wgOk() ? `<button type="button" class="card wg-entry" data-wg-open>
-      <span class="wg-entry-ic" aria-hidden="true">🎮</span><span><b>So‘z o‘yinlari</b><small>12 ta o‘yin va kunlik so‘z · amerikacha talaffuz · sinov</small></span><span class="wg-go">›</span></button>` : '');
-  const wordGamesScreen = () => `<button class="crumb" data-plan-sec="vocab">${icon('left')} Lug‘at</button><div id="wg" data-persist="wg"></div>`;
+      <span class="wg-entry-ic" aria-hidden="true">🎮</span><span><b>So‘z o‘yinlari</b><small>12 ta o‘yin va kunlik so‘z · so‘zlarni o‘ynab yodlang · amerikacha talaffuz</small></span><span class="wg-go">›</span></button>` : '');
+  /** On a book of the homework page: its words in the games. */
+  const wgBookLink = key => (wgOk() ? `<button type="button" class="wg-book-link" data-wg-open data-wg-book="${esc(key)}">🎮 Shu kitob so‘zlarini o‘yinda takrorlash</button>` : '');
+  const wordGamesScreen = () => (state.wgFrom === 'speak'
+    ? `<button class="crumb" data-wg-back>${icon('left')} O‘yinlar</button>`
+    : `<button class="crumb" data-plan-sec="vocab">${icon('left')} Lug‘at</button>`) + '<div id="wg" data-persist="wg"></div>';
   function wgMount() {
     const el = document.getElementById('wg');
     if (!el || !window.WordGames) return;
-    window.WordGames.mount(el, { api, token: () => state.token });
+    const book = state.wgBook || null;
+    state.wgBook = null;
+    window.WordGames.mount(el, { api, token: () => state.token, book });
   }
-  function openWordGames() { go('word-games'); }
+  function openWordGames(book = null) {
+    state.wgBook = book;
+    // Back to where the student came from: Klub's games, or the vocabulary homework.
+    state.wgFrom = state.screen === 'speak' ? 'speak' : 'plan';
+    go('word-games');
+  }
   root.addEventListener('click', event => {
-    if (!event.target.closest('[data-wg-open]')) return;
+    if (event.target.closest('[data-wg-back]')) { event.preventDefault(); ch.tab = 'games'; go('speak'); return; }
+    const open = event.target.closest('[data-wg-open]');
+    if (!open) return;
     event.preventDefault();
-    openWordGames();
+    event.stopPropagation();
+    openWordGames(open.dataset.wgBook || null);
   });
 
   // ------------------------------------------------ reading stories (2026-12-02)

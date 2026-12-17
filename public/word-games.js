@@ -9,6 +9,8 @@
  * server's en-US neural voice; the browser's en-US voice when there is none).
  *
  * The app mounts it into <div id="wg" data-persist="wg"> (public/app.js, screen "word-games").
+ * Open to every student since 2026-12-17: a course student plays their level's plan books; anyone
+ * else picks a level (remembered in localStorage wgLevel) and any book.
  */
 (() => {
   'use strict';
@@ -97,7 +99,8 @@
   async function load() {
     G.loading = true; G.error = ''; draw();
     try {
-      G.me = await G.api('/word-games/me');
+      const lv = store.get('wgLevel');
+      G.me = await G.api(`/word-games/me${lv ? `?level=${encodeURIComponent(lv)}` : ''}`);
       const saved = store.get('wgBook');
       const pick = G.me.books.find(b => b.key === saved) || G.me.books.find(b => b.key === G.me.plan[0]) || G.me.books[0];
       if (!G.book || !G.me.books.some(b => b.key === G.book)) G.book = pick?.key || null;
@@ -124,12 +127,15 @@
     const unitChips = b ? b.units.map(u => `<button type="button" class="wg-chip ${G.units.has(u.id) ? 'is-on' : ''}" data-unit="${esc(u.id)}" aria-pressed="${G.units.has(u.id)}">${esc(u.id)}. ${esc(u.title)}</button>`).join('') : '';
     return `<div class="wg">
       <section class="wg-hero">
-        <div class="wg-hero-top"><div><p class="wg-kicker">So‘z o‘yinlari · ${esc(G.me.level)} · sinov</p><h1>O‘ynab yodlang</h1></div>
+        <div class="wg-hero-top"><div><p class="wg-kicker">So‘z o‘yinlari · ${esc(G.me.level)}</p><h1>O‘ynab yodlang</h1></div>
           <div class="wg-streak ${s.playedToday ? 'is-lit' : ''}" title="Kunlik seriya"><b>🔥 ${s.streak}</b><small>kun</small></div></div>
         <div class="wg-lvl"><span><b>${s.level}-daraja</b> · ${s.xp} XP</span><span>${s.to - s.xp} XP keyingi darajagacha</span></div>
         <div class="wg-bar"><span style="width:${Math.max(3, pct)}%"></span></div>
         <p class="wg-hero-note">${s.playedToday ? 'Bugun o‘ynadingiz — seriya davom etmoqda.' : 'Bugun bitta o‘yin o‘ynasangiz, seriya davom etadi.'}</p>
       </section>
+
+      ${G.me.course ? '' : `<section class="wg-card wg-levels"><div class="wg-h"><h2>Darajangiz</h2><span>kitoblar shu darajaga qarab tanlanadi</span></div>
+        <div class="wg-chips">${(G.me.levels || []).map(l => `<button type="button" class="wg-chip ${l === G.me.level ? 'is-on' : ''}" data-level="${esc(l)}" aria-pressed="${l === G.me.level}">${esc(l)}</button>`).join('')}</div></section>`}
 
       <section class="wg-card">
         <div class="wg-h"><h2>Kitob</h2>${b ? `<span>${b.mastered} / ${b.words} so‘z o‘zlashtirilgan${b.due ? ` · <b>${b.due} ta takrorlash vaqti keldi</b>` : ''}</span>` : ''}</div>
@@ -923,6 +929,14 @@
     if (G.view === 'play') return undefined;
     const g = e.target.closest('[data-game]');
     if (g) return startGame(g.dataset.game);
+    const lv = e.target.closest('[data-level]');
+    if (lv) {
+      if (lv.dataset.level === G.me?.level) return undefined;
+      store.set('wgLevel', lv.dataset.level);
+      store.set('wgBook', '');          // the new level's first plan book
+      G.book = null; G.units.clear();
+      return load();
+    }
     const b = e.target.closest('[data-book]');
     if (b) { G.book = b.dataset.book; G.units.clear(); store.set('wgBook', G.book); return draw(); }
     const u = e.target.closest('[data-unit]');
@@ -943,7 +957,9 @@
 
   window.WordGames = {
     /** Mount into the element (again after a redraw: nothing changes). */
-    mount(el, { api, token }) {
+    mount(el, { api, token, book = null }) {
+      // Opened from a book on the homework page: that book, smart unit choice.
+      if (book && book !== G.book) { G.book = book; G.units.clear(); store.set('wgBook', book); if (G.view !== 'play') { G.view = 'home'; G.result = null; } if (G.el === el) draw(); }
       if (G.el === el) return;
       G.el = el;
       G.api = api;

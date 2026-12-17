@@ -148,7 +148,16 @@ export function cleanSynonym(text, word) {
  * One simple example sentence for every word of a unit, made once by the AI and kept.
  * Returns [{ i, sentence, synonym }] (the word marked as [[…]]; either may be empty); words with neither are left out.
  */
-export async function unitExamples(packKey, unitId, { make = null } = {}) {
+// One AI request per unit at a time: with every student playing, the same unit is often asked
+// for at once, and the sentences are made only once and kept.
+const making = new Map();
+export function unitExamples(packKey, unitId, opts = {}) {
+  const key = `${packKey}|${unitId}`;
+  if (opts.make) return makeUnitExamples(packKey, unitId, opts);
+  if (!making.has(key)) making.set(key, makeUnitExamples(packKey, unitId, opts).finally(() => making.delete(key)));
+  return making.get(key);
+}
+async function makeUnitExamples(packKey, unitId, { make = null } = {}) {
   const pack = packOf(packKey);
   const unit = pack?.units.find(u => String(u.id) === String(unitId));
   if (!unit) return [];

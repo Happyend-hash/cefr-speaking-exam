@@ -3,7 +3,7 @@ import User from '../models/User.js';
 import { WordMemory, WordGameStats } from '../models/WordGame.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { isTestProfile, planBooks } from '../services/StudyPlan.js';
+import { planBooks } from '../services/StudyPlan.js';
 import { VOCAB_PACKS } from '../content/vocabPacks.js';
 import { recordAnswer } from '../services/VocabMistakes.js';
 import { sentenceAudio } from '../services/TypingAudio.js';
@@ -12,21 +12,22 @@ import {
 } from '../services/WordGames.js';
 
 /**
- * Word games (2026-12-14): /api/word-games. Jamshid's test profile (and admins) only, until he
- * has tried every game at every level. Words come from any vocabulary book; the student's level
- * plan books are offered first (the test bar's level for the test profile).
+ * Word games: /api/word-games. Built 2026-12-14 for Jamshid's test profile; open to every student
+ * since 2026-12-17 ("apply vocab games to all the website and the students homework page").
+ * Words come from any vocabulary book. A course student gets their level's plan books first (the
+ * test bar's level for the test profile); anyone else picks a level (?level=A1…B2) and any book.
  */
 const router = express.Router();
 
 export const GAMES = ['sprint', 'match', 'rain', 'balloon', 'scramble', 'listen', 'synonym', 'search', 'crossword', 'say', 'boss', 'gap', 'daily'];
+export const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 
 async function access(req) {
   const user = await User.findById(req.user.id).select('email role').lean();
   if (!user) throw new APIError('Hisob topilmadi', 404);
   const student = await linkedCourseStudent(req.user.id).catch(() => null);
-  const ok = user.role === 'admin' || (student && await isTestProfile(student));
-  if (!ok) throw new APIError('So‘z o‘yinlari hali sinovda', 403, 'not_open');
-  const level = student?.level || (['A1', 'A2', 'B1', 'B2'].includes(req.query.level) ? req.query.level : 'A1');
+  const asked = String(req.query.level || '').toUpperCase();
+  const level = (student && LEVELS.includes(student.level) ? student.level : null) || (LEVELS.includes(asked) ? asked : 'A1');
   return { user, student, level };
 }
 const guard = fn => async (req, res, next) => { try { await fn(req, res, await access(req)); } catch (error) { next(error); } };
@@ -56,7 +57,7 @@ router.get('/me', guard(async (req, res, { user, student, level }) => {
   const all = VOCAB_PACKS.map(p => ({ key: p.key, title: p.title, units: p.units.map(u => ({ id: String(u.id), title: u.title, words: u.words.length })), words: p.units.reduce((n, u) => n + u.words.length, 0), plan: plan.includes(p.key) }));
   const m = await mastery(user._id, all.map(b => b.key), today);
   for (const b of all) Object.assign(b, { mastered: m.get(b.key)?.mastered || 0, seen: m.get(b.key)?.seen || 0, due: m.get(b.key)?.due || 0 });
-  res.json({ success: true, data: { level, name: student?.name || '', plan, books: all, stats: statsView(await statsOf(user._id), today), games: GAMES } });
+  res.json({ success: true, data: { level, course: Boolean(student), levels: LEVELS, name: student?.name || '', plan, books: all, stats: statsView(await statsOf(user._id), today), games: GAMES } });
 }));
 
 /** Words for one game: ?book=&units=1,2&n=12&need=any|single|synonym|speak */
@@ -124,14 +125,17 @@ router.get('/daily', guard(async (req, res, { user, level }) => {
 }));
 
 /** One word read aloud by the American AI voice (mp3, made once and kept). 204: no voice service — the page uses the browser's en-US voice. */
-router.get('/audio/:id', guard(async (req, res) => {
-  const w = wordById(req.params.id);
-  if (!w) throw new APIError('So‘z topilmadi', 404);
-  let mp3 = null;
-  try { mp3 = await sentenceAudio(w.say); } catch (error) { console.warn('[word-games] voice failed:', error.message); }
-  if (!mp3) return res.status(204).end();
-  res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=2592000' }).send(mp3);
-}));
+// Signed in is enough here (authenticate runs before the router): no database look-up per word.
+router.get('/audio/:id', async (req, res, next) => {
+  try {
+    const w = wordById(req.params.id);
+    if (!w) throw new APIError('So‘z topilmadi', 404);
+    let mp3 = null;
+    try { mp3 = await sentenceAudio(w.say); } catch (error) { console.warn('[word-games] voice failed:', error.message); }
+    if (!mp3) return res.status(204).end();
+    res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=2592000' }).send(mp3);
+  } catch (error) { next(error); }
+});
 
 /**
  * A finished game: { game, book, answers: [{ id, correct }], score } → the words' boxes move, wrong words go to
