@@ -8896,7 +8896,7 @@
     return p;
   }
 
-  const navIsRoot = p => ['dashboard', 'social', 'rank', 'profile', 'writing', 'kurs', 'kurs-hw', 'kurs-res', 'fun'].includes(p.screen)
+  const navIsRoot = p => ['dashboard', 'social', 'rank', 'profile', 'writing', 'kurs', 'kurs-hw', 'kurs-res', 'fun', 'kurs-att', 'kurs-rank', 'kurs-pay', 'kurs-marks'].includes(p.screen)
     || (p.screen === 'exam-hub' && Boolean(p.sec) && examHubOn())
     || (p.screen === 'materials' && !p.folder)
     || (p.screen === 'mocks' && p.folder === 'speaking')
@@ -9077,7 +9077,13 @@
     { id: 'fun', go: 'fun', label: 'Ko‘ngilochar', icon: 'game', screens: ['fun', 'speak', 'eh', 'duel', 'typing', 'word-games', 'social', 'dm', 'person', 'rank'] },
     TABS[TABS.length - 1]
   ];
-  const activeTabs = () => (inKurs() ? KTABS : examHubOn() ? TABS_XH : TABS);
+  // Kurs design C (2026-12-18, test profile): Hafta, Natijalar, Profil.
+  const KTABS_C = [
+    { id: 'k-week', go: 'kurs', label: 'Hafta', icon: 'calendar', screens: ['kurs', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation', 'word-games'] },
+    { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res', 'kurs-hw', 'kurs-att', 'kurs-rank', 'kurs-pay', 'kurs-marks'] },
+    { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
+  ];
+  const activeTabs = () => (inKurs() ? (examHubOn() ? KTABS_C : KTABS) : examHubOn() ? TABS_XH : TABS);
   const currentTab = () => {
     const tabs = activeTabs();
     if (tabs === TABS_XH && ['exam-hub', 'materials'].includes(state.screen)) return tabs.find(t => t.xh && t.xh === state.xhSec)?.id || '';
@@ -9296,7 +9302,7 @@
     if (!showTabs()) return '';
     const tab = currentTab();
     const tabs = activeTabs();
-    return `<nav class="tabbar ${tabs === KTABS ? 'is-kurs' : ''} ${tabs === TABS_XH ? 'is-flat is-seven' : ''}" aria-label="Asosiy menyu">${tabs.map(t => `
+    return `<nav class="tabbar ${tabs === KTABS ? 'is-kurs' : ''} ${tabs === TABS_XH ? 'is-flat is-seven' : tabs === KTABS_C ? 'is-flat' : ''}" aria-label="Asosiy menyu">${tabs.map(t => `
       <button class="tab ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>
         <span class="tab-icon">${t.xh ? XH_ICON[t.xh] : icon(t.icon)}${tabBadge(t) ? `<span class="tab-badge">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</span><span class="tab-label" data-l="${t.label}">${t.label}</span>
       </button>`).join('')}</nav>`;
@@ -9364,7 +9370,11 @@
       'word-games': wordGamesScreen,
       kurs: kursScreen,
       'kurs-hw': kursHwScreen,
-      'kurs-res': kursResScreen
+      'kurs-res': kursResScreen,
+      'kurs-marks': kursResScreen,
+      'kurs-att': kcAttScreen,
+      'kurs-rank': kcRankScreen,
+      'kurs-pay': kcPayScreen
     }[state.screen] || landingScreen;
 
     const tabs = tabBarMarkup();
@@ -9553,6 +9563,9 @@
     flag: '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/>',
     sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    tick: '<path d="M5 12l5 5 9-10"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
     game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/>'
   };
@@ -10982,7 +10995,8 @@
    */
   function xhTheme() {
     const html = document.documentElement;
-    const on = state.screen === 'exam-hub';
+    // Design C's night colours: the exam hub, and the Kurs space's own pages on the test profile (2026-12-18).
+    const on = state.screen === 'exam-hub' || (examHubOn() && inKurs() && KURS_SCREENS.includes(state.screen));
     if (on && !html.dataset.xhKeep) {
       html.dataset.xhKeep = currentTheme();
       applyTheme('night', false);
@@ -11652,7 +11666,7 @@
   const courseOn = () => Boolean(state.course?.enabled) && isStudentShell();
   const currentSpace = () => (store.get('space') === 'imtihon' ? 'imtihon' : 'kurs');
   const inKurs = () => courseOn() && currentSpace() === 'kurs';
-  const KURS_SCREENS = ['kurs', 'kurs-hw', 'kurs-res'];
+  const KURS_SCREENS = ['kurs', 'kurs-hw', 'kurs-res', 'kurs-att', 'kurs-rank', 'kurs-pay', 'kurs-marks'];
   /** The fresher of the two copies of the plan (a finished story or video refreshes state.plan). */
   const ksPlan = () => (state.plan?.pilot ? state.plan : state.course?.plan || null);
 
@@ -11729,6 +11743,7 @@
   }
 
   function kursScreen() {
+    if (examHubOn()) return kcWeekScreen();
     const c = state.course;
     if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
     const p = ksPlan();
@@ -11766,6 +11781,228 @@
     </div>`;
   }
 
+  // ------------------------------------------------------------ Kurs, design C (2026-12-18)
+  //
+  // Jamshid picked design C for the Kurs space (test profile first): "Hafta" is this calendar week, Monday to
+  // Sunday, with a dot on each day (green: all done, red: something missed), and the chosen day's tasks under
+  // it; a missed task can be done from its day. "Natijalar" holds the sections and leads to Davomat, Reyting,
+  // To'lov and the teacher's own marks. Night colours, like the exam hub.
+
+  const KC_UZ = {
+    week: 'Bu hafta', results: 'Natijalar', back: 'Natijalar', marks: 'Ustoz baholari', marksSub: 'Uy vazifalari va lug‘at unitlari',
+    days: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'],
+    dayNames: ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba', 'Yakshanba'],
+    legendDone: 'hammasi', legendMissed: 'qolib ketgan', legendToday: 'bugun',
+    count: (a, b) => `${a} / ${b}`, nextGo: 'Keyingisini boshlash',
+    missedNote: 'Bajarilmagan vazifa 0% hisoblanadi. Hozir bajarsangiz, natijangiz yangilanadi.',
+    missedBanner: (d, n) => `${d}: ${n} ta vazifa qolib ketgan`,
+    missedTag: 'qolib ketgan', soon: 'shu kuni ochiladi', doIt: 'Bajarish', noTasks: 'Bu kunga vazifa yo‘q.',
+    paused: 'Guruh hozir dam olishda: yangi vazifa berilmaydi.',
+    sections: 'Bo‘limlar', avg: 'O‘rtacha', att: 'Davomat', rank: 'Reyting', pay: 'To‘lov',
+    lessons: (a, b) => `${a} / ${b} dars`, ofN: n => `${n} nafardan`, place: r => `${r}-o‘rin`,
+    attDays: list => `dars kunlari: ${list}`, came: 'Keldi', late: 'Kechikdi', absent: 'Kelmadi', lessonWord: 'dars',
+    rankBy: plan => (plan ? 'O‘quv reja natijasi bo‘yicha' : 'Oylik uy vazifalari bo‘yicha'),
+    gap: (place, pts) => `${place}-o‘ringa ${pts}% qoldi`, first: 'Guruhda birinchisiz!',
+    group: lvl => `${lvl} guruhi`, people: n => `${n} nafar`, payEvery: d => `Har oy ${d}-sanagacha`,
+    paid: m => `${m} uchun to‘langan`, partial: m => `${m}: qisman to‘langan`, due: m => `${m} uchun to‘lov`, overdue: m => `${m} uchun to‘lov qilinmagan`,
+    history: 'Tarix', nextPay: (m, d) => `Keyingi to‘lov: ${m}, ${d}-sanagacha`
+  };
+  const kcCrumb = () => `<button type="button" class="crumb kc-crumb" data-go="kurs-res">${icon('left')} ${KC_UZ.back}</button>`;
+  const kcDate = iso => { const d = new Date(`${iso}T12:00:00`); return `${d.getDate()}-${UZ_MONTHS_LOWER[d.getMonth()]}`; };
+  const kcTone = p => (p === null || p === undefined ? 'is-none' : p >= KS_PASS ? 'is-ok' : p >= 60 ? 'is-mid' : 'is-bad');
+
+  function kcRow({ sec, title, sub, mark, btn = '' }) {
+    return `<div class="kc-row is-${mark}">
+      <span class="kc-mark" aria-hidden="true">${mark === 'done' ? icon('tick') : mark === 'soon' ? icon('lock') : ''}</span>
+      <span class="kc-row-t"><small>${esc(sec)}</small><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</span>${btn}</div>`;
+  }
+
+  function kcWeekScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const p = ksPlan();
+    const w = c.week;
+    if (!p || !w) return `<div class="kc"><h1 class="kc-h1">${KC_UZ.week}</h1><section class="kc-card kc-pad"><p class="kc-muted">${KS_UZ.noPlan}</p></section></div>`;
+    const all = w.days.filter(d => !d.today).flatMap(d => (d.past ? d.items : []));
+    const todayList = p.today || [];
+    const weekDone = all.filter(i => i.done).length + todayList.filter(t => t.done).length;
+    const weekTotal = w.days.filter(d => !d.today).flatMap(d => d.items).length + todayList.length;
+    const sel = Number.isInteger(state.kcDay) && w.days[state.kcDay] ? state.kcDay : w.today;
+    const day = w.days[sel];
+    const missedOf = d => (d.past ? d.items.filter(i => !i.done).length : 0);
+    const strip = w.days.map((d, i) => {
+      const dot = d.today ? 'is-today' : !d.items.length ? '' : d.past ? (missedOf(d) ? 'is-bad' : 'is-ok') : 'is-soon';
+      return `<button type="button" class="kc-day ${i === sel ? 'is-sel' : ''} ${d.today ? 'is-now' : ''}" data-kc-day="${i}" aria-pressed="${i === sel}" aria-label="${KC_UZ.dayNames[i]}, ${kcDate(d.date)}">
+        <small>${KC_UZ.days[i]}</small><b>${new Date(`${d.date}T12:00:00`).getDate()}</b><span class="kc-dot ${dot}"></span></button>`;
+    }).join('');
+
+    let list;
+    let done;
+    let total;
+    let cta = '';
+    if (day.today) {
+      total = todayList.length;
+      done = todayList.filter(t => t.done).length;
+      const first = todayList.findIndex(t => !t.done && t.action && t.cta);
+      list = todayList.map((t, i) => kcRow({ sec: plSecName(t.section), title: t.title, sub: t.sub, mark: t.done ? 'done' : i === first ? 'now' : 'todo',
+        btn: !t.done && t.action && t.cta ? `<button type="button" class="kc-btn ${i === first ? '' : 'is-soft'}" data-plan-task="${i}">${esc(t.cta)}</button>` : '' })).join('');
+      if (first >= 0) cta = `<button type="button" class="kc-cta" data-plan-task="${first}">${KC_UZ.nextGo}</button>`;
+    } else {
+      total = day.items.length;
+      done = day.items.filter(i => i.done).length;
+      list = day.items.map((it, j) => kcRow({ sec: day.past && !it.done ? `${plSecName(it.section)} · ${KC_UZ.missedTag}` : plSecName(it.section), title: it.title,
+        sub: !day.past ? KC_UZ.soon : '', mark: it.done ? 'done' : day.past ? 'miss' : 'soon',
+        btn: day.past && !it.done && it.action ? `<button type="button" class="kc-btn" data-kc-item="${sel}|${j}">${KC_UZ.doIt}</button>` : '' })).join('');
+    }
+    const missedHere = missedOf(day);
+    const other = w.days.findIndex((d, i) => i !== sel && missedOf(d));
+    const pct = weekTotal ? Math.round((weekDone / weekTotal) * 100) : 0;
+    return `<div class="kc">
+      <div class="kc-head">
+        <h1 class="kc-h1">${KC_UZ.week}</h1>
+        <div class="kc-sub"><span>${esc(c.level)} · ${esc(String(p.month))}-oy / ${esc(String(p.months))} · ${esc(kcDate(w.from))} – ${esc(kcDate(w.to))}</span><b>${KC_UZ.count(weekDone, weekTotal)}</b></div>
+        <span class="kc-bar" role="img" aria-label="${pct}%"><span style="width:${pct}%"></span></span>
+      </div>
+      ${w.paused ? `<p class="kc-note is-mid">${KC_UZ.paused}</p>` : ''}
+      <section class="kc-card kc-strip">${strip}</section>
+      <div class="kc-legend"><span><i class="is-ok"></i>${KC_UZ.legendDone}</span><span><i class="is-bad"></i>${KC_UZ.legendMissed}</span><span><i class="is-today"></i>${KC_UZ.legendToday}</span></div>
+      ${missedHere ? `<p class="kc-note is-bad">${KC_UZ.missedNote}</p>` : ''}
+      <section class="kc-card">
+        <div class="kc-card-h"><b>${KC_UZ.dayNames[sel]}, ${esc(kcDate(day.date))}</b><span>${total ? KC_UZ.count(done, total) : ''}</span></div>
+        ${list || `<p class="kc-muted kc-pad">${day.today ? KS_UZ.todayDone : KC_UZ.noTasks}</p>`}
+        ${cta ? `<div class="kc-pad">${cta}</div>` : ''}
+      </section>
+      ${other >= 0 ? `<button type="button" class="kc-banner is-bad" data-kc-day="${other}"><span>${esc(KC_UZ.missedBanner(KC_UZ.dayNames[other], missedOf(w.days[other])))}</span>${icon('chevron')}</button>` : ''}
+    </div>`;
+  }
+
+  function kcStat(label, value, sub, tone, go = '') {
+    const tag = go ? 'button' : 'div';
+    return `<${tag} ${go ? `type="button" data-go="${go}"` : ''} class="kc-card kc-stat"><small>${label}</small><b class="${tone}">${value}</b><small>${sub}</small></${tag}>`;
+  }
+
+  function kcLink(go, iconName, title, sub, value, tone) {
+    return `<button type="button" class="kc-link" data-go="${go}"><span class="kc-link-ic ${tone}">${icon(iconName)}</span>
+      <span class="kc-link-t"><b>${title}</b><small>${esc(sub)}</small></span><b class="${tone}">${value}</b>${icon('chevron')}</button>`;
+  }
+
+  function kcResScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const p = ksPlan();
+    const month = ksMonthName(c.attendance?.month || new Date().toISOString().slice(0, 7));
+    const overall = p ? p.overall : c.month?.percent ?? null;
+    const a = c.attendance;
+    const me = c.leaderboard?.rows?.find(r => r.self);
+    const ranked = (c.leaderboard?.rows || []).filter(r => r.rank).length;
+    const rows = p?.sections?.length
+      ? p.sections.map(s => ({ key: s.key, name: s.name, pct: s.pct }))
+      : (c.skills || []).map(k => ({ key: null, name: KS_UZ.skills[k] || k, pct: c.latest?.[k] ?? null }));
+    const pay = c.payment;
+    const payTone = !pay ? 'is-none' : pay.status === 'paid' || pay.status === 'advance' ? 'is-ok' : pay.status === 'partial' ? 'is-mid' : 'is-bad';
+    return `<div class="kc">
+      <div class="kc-head"><h1 class="kc-h1">${KC_UZ.results}</h1><p class="kc-muted">${esc(ksCap(month))}</p></div>
+      <div class="kc-stats">
+        ${kcStat(KC_UZ.avg, ksPct(overall), esc(ksCap(month)), kcTone(overall))}
+        ${kcStat(KC_UZ.att, ksPct(a?.percent), a?.lessons ? KC_UZ.lessons(a.attended, a.lessons) : '—', kcTone(a?.percent), 'kurs-att')}
+        ${kcStat(KC_UZ.rank, me?.rank ? String(me.rank) : '—', ranked ? KC_UZ.ofN(ranked) : '', 'is-gold', 'kurs-rank')}
+      </div>
+      <p class="kc-label">${KC_UZ.sections}</p>
+      <section class="kc-card">${rows.map(r => `<${r.key ? 'button type="button"' : 'div'} class="kc-sec" ${r.key ? `data-kurs-sec="${esc(r.key)}"` : ''}>
+          <span><b>${esc(r.name)}</b><b class="${kcTone(r.pct)}">${ksPct(r.pct)}</b></span>
+          <span class="kc-bar ${kcTone(r.pct)}"><span style="width:${Math.max(0, Math.min(100, Math.round(r.pct || 0)))}%"></span></span></${r.key ? 'button' : 'div'}>`).join('')}</section>
+      <section class="kc-card">
+        ${kcLink('kurs-att', 'calendar', KC_UZ.att, `${ksCap(month)}${a?.lessons ? ` · ${KC_UZ.lessons(a.attended, a.lessons)}` : ''}`, ksPct(a?.percent), kcTone(a?.percent))}
+        ${kcLink('kurs-rank', 'trophy', KC_UZ.rank, KC_UZ.group(c.level), me?.rank ? KC_UZ.place(me.rank) : '—', 'is-gold')}
+        ${kcLink('kurs-pay', 'card', KC_UZ.pay, ksCap(ksMonthName(pay?.month)) || ksCap(month), pay ? (payTone === 'is-ok' ? '✓' : payTone === 'is-mid' ? '½' : '!') : '—', payTone)}
+        ${kcLink('kurs-marks', 'pen', KC_UZ.marks, KC_UZ.marksSub, '', '')}
+      </section>
+    </div>`;
+  }
+
+  function kcAttScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const a = c.attendance;
+    const m = ksMonthName(a?.month);
+    // The lesson days, from the days the teacher marked (Monday first).
+    const wd = [...new Set((a?.days || []).map(d => (new Date(`${d.date}T12:00:00`).getDay() + 6) % 7))].sort();
+    let cal = `<p class="kc-muted">${KS_UZ.noLessons}</p>`;
+    if (a?.lessons) {
+      const [y, mo] = a.month.split('-').map(Number);
+      const days = new Date(y, mo, 0).getDate(); const lead = (new Date(y, mo - 1, 1).getDay() + 6) % 7;
+      const marks = Object.fromEntries(a.days.map(d => [d.date, d.status]));
+      const cells = Array.from({ length: lead }, () => '<span></span>');
+      for (let d = 1; d <= days; d += 1) { const st = marks[`${a.month}-${String(d).padStart(2, '0')}`]; cells.push(`<span class="${st ? `is-${st}` : ''}">${d}</span>`); }
+      cal = `<div class="kc-cal">${KC_UZ.days.map(d => `<i>${d}</i>`).join('')}${cells.join('')}</div>
+        <div class="kc-legend"><span><i class="is-ok"></i>keldi</span><span><i class="is-mid"></i>kechikdi</span><span><i class="is-bad"></i>kelmadi</span></div>`;
+    }
+    return `<div class="kc">
+      ${kcCrumb()}
+      <div class="kc-head"><h1 class="kc-h1">${KC_UZ.att}</h1><p class="kc-muted">${esc(ksCap(m))}${wd.length ? ` · ${esc(KC_UZ.attDays(wd.map(i => KC_UZ.days[i]).join(', ')))}` : ''}</p></div>
+      ${a?.lessons ? `<div class="kc-stats">${kcStat(KC_UZ.came, String(a.present), KC_UZ.lessonWord, 'is-ok')}${kcStat(KC_UZ.late, String(a.late), KC_UZ.lessonWord, 'is-mid')}${kcStat(KC_UZ.absent, String(a.absent), KC_UZ.lessonWord, 'is-bad')}</div>` : ''}
+      <section class="kc-card kc-pad">
+        <div class="kc-card-h is-flat"><b>${esc(ksCap(m))}</b><b class="${kcTone(a?.percent)}">${ksPct(a?.percent)}</b></div>
+        ${cal}
+      </section>
+      ${(c.attendanceHistory || []).length ? `<section class="kc-card">${c.attendanceHistory.map(h => `<div class="kc-line"><span>${esc(ksCap(ksMonthName(h.month)))}</span><b class="${kcTone(h.percent)}">${h.attended} / ${h.lessons} · ${ksPct(h.percent)}</b></div>`).join('')}</section>` : ''}
+    </div>`;
+  }
+
+  function kcRankScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const board = (c.leaderboard?.rows || []).filter(r => r.rank);
+    const me = board.find(r => r.self);
+    const above = me ? [...board].reverse().find(r => r.rank < me.rank) : null;
+    const gap = above ? Math.max(1, Math.round(above.percent - me.percent)) : 0;
+    const byPlan = board.some(r => r.plan);
+    return `<div class="kc">
+      ${kcCrumb()}
+      <div class="kc-head"><h1 class="kc-h1">${KC_UZ.rank} · ${esc(c.level)}</h1><p class="kc-muted">${esc(ksCap(ksMonthName(c.leaderboard?.month)))} · ${KC_UZ.rankBy(byPlan)}</p></div>
+      ${me ? `<section class="kc-gold"><span class="kc-gold-ic">${icon('trophy')}</span><span><b>${KC_UZ.place(me.rank)}</b><small>${above ? esc(KC_UZ.gap(above.rank, gap)) : KC_UZ.first}</small></span></section>` : ''}
+      <section class="kc-card">
+        <div class="kc-card-h"><b>${esc(KC_UZ.group(c.level))}</b><span>${KC_UZ.people(board.length)}</span></div>
+        ${board.map(r => `<div class="kc-rank ${r.self ? 'is-me' : ''}"><b class="kc-rank-n is-${r.rank <= 3 ? `m${r.rank}` : 'n'}">${r.rank}</b><span>${esc(r.name)}${r.self ? ` <small>(${KS_UZ.you})</small>` : ''}</span><b class="${kcTone(r.percent)}">${ksPct(r.percent)}</b></div>`).join('') || `<p class="kc-muted kc-pad">—</p>`}
+      </section>
+    </div>`;
+  }
+
+  function kcPayScreen() {
+    const c = state.course;
+    if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
+    const pay = c.payment;
+    const money = n => `${Number(n || 0).toLocaleString('ru-RU')} so‘m`;
+    const toneOf = x => (x.status === 'paid' || x.status === 'advance' ? 'is-ok' : x.status === 'partial' ? 'is-mid' : x.status === 'upcoming' ? 'is-none' : 'is-bad');
+    const word = x => ({ paid: '✓ to‘langan', advance: '✓ oldindan', partial: 'qisman', due: 'to‘lanmagan', overdue: 'to‘lanmagan', upcoming: '—' }[x.status] || x.status);
+    const dueDay = pay?.dueDay || 10;
+    const head = pay ? (() => {
+      const m = ksCap(ksMonthName(pay.month));
+      const tone = toneOf(pay);
+      const text = tone === 'is-ok' ? KC_UZ.paid(m) : pay.status === 'partial' ? KC_UZ.partial(m) : pay.overdue ? KC_UZ.overdue(m) : KC_UZ.due(m);
+      const sub = [pay.fee ? money(pay.fee) : '', pay.paid && tone !== 'is-ok' ? `to‘langan ${money(pay.paid)}` : '', pay.lastPaidAt && tone === 'is-ok' ? kcDate(String(pay.lastPaidAt).slice(0, 10)) : ''].filter(Boolean).join(' · ');
+      return `<section class="kc-card kc-pay"><span class="kc-pay-ic ${tone}">${tone === 'is-ok' ? icon('tick') : icon('clock')}</span><span><b>${esc(text)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></section>`;
+    })() : '';
+    const nextMonth = pay?.month ? (() => { const [y, mo] = pay.month.split('-').map(Number); return ksMonthName(`${mo === 12 ? y + 1 : y}-${String(mo === 12 ? 1 : mo + 1).padStart(2, '0')}`); })() : '';
+    const list = [pay, ...(c.paymentHistory || [])].filter(Boolean);
+    return `<div class="kc">
+      ${kcCrumb()}
+      <div class="kc-head"><h1 class="kc-h1">${KC_UZ.pay}</h1><p class="kc-muted">${esc(KC_UZ.payEvery(dueDay))}</p></div>
+      ${head}
+      ${pay && (pay.status === 'paid' || pay.status === 'advance') && nextMonth ? `<p class="kc-note is-mid">${esc(KC_UZ.nextPay(nextMonth, dueDay))}</p>` : ''}
+      ${list.length ? `<p class="kc-label">${KC_UZ.history}</p><section class="kc-card">${list.map(x => `<div class="kc-line"><span>${esc(ksCap(ksMonthName(x.month)))}</span><b class="${toneOf(x)}">${x.paid && x.status !== 'paid' ? `${esc(money(x.paid))} · ` : ''}${esc(word(x))}</b></div>`).join('')}</section>` : `<section class="kc-card kc-pad"><p class="kc-muted">—</p></section>`}
+    </div>`;
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-kc-day], [data-kc-item]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.dataset.kcDay !== undefined) { state.kcDay = Number(el.dataset.kcDay); return render(); }
+    const [d, j] = el.dataset.kcItem.split('|').map(Number);
+    return runPlanAction(state.course?.week?.days?.[d]?.items?.[j]?.action);
+  });
+
   function kursHwScreen() {
     const c = state.course;
     if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
@@ -11773,6 +12010,7 @@
     if (!p?.pilot || !p.sections?.length) return `<div class="ks"><div class="ks-page-h"><h1>${KS_UZ.hwTitle}</h1></div><section class="card ks-card"><p class="muted">${KS_UZ.noPlan}</p></section></div>`;
     const sec = p.sections.find(s => s.key === state.planSec) || p.sections[0];
     return `<div class="ks">
+      ${examHubOn() ? kcCrumb() : ''}
       <div class="ks-page-h"><h1>${KS_UZ.hwTitle}</h1><span>${esc(p.level)} · ${esc(String(p.month))}-oy</span></div>
       <div class="ks-pills" role="tablist" aria-label="${KS_UZ.sections}">${p.sections.map(s => `<button role="tab" aria-selected="${s.key === sec.key}" class="${s.key === sec.key ? 'is-on' : ''}" data-kurs-sec="${esc(s.key)}">${esc(s.name)}</button>`).join('')}</div>
       <section class="card ks-card ks-sec-head">
@@ -11791,6 +12029,7 @@
   }
 
   function kursResScreen() {
+    if (examHubOn() && state.screen === 'kurs-res') return kcResScreen();
     const c = state.course;
     if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
     const months = ksMonths(c);
@@ -11846,7 +12085,8 @@
       <ol>${board.map(r => `<li class="${r.self ? 'is-me' : ''}"><span>${r.rank}</span><span>${esc(r.name)}${r.self ? ` <small>(${KS_UZ.you})</small>` : ''}</span><b style="color:${ksInk(r.percent)}">${ksPct(r.percent)}</b></li>`).join('')}</ol></details>` : '';
 
     return `<div class="ks">
-      <div class="ks-page-h"><h1>${KS_UZ.resTitle}</h1>
+      ${examHubOn() ? kcCrumb() : ''}
+      <div class="ks-page-h"><h1>${examHubOn() ? KC_UZ.marks : KS_UZ.resTitle}</h1>
         ${months.length > 1 ? `<label class="ks-month"><span class="sr-only">Oy</span><select data-kurs-month>${months.map(m => `<option value="${m}" ${m === month ? 'selected' : ''}>${esc(ksCap(ksMonthName(m)))} ${m.slice(0, 4)}</option>`).join('')}</select></label>` : `<span>${esc(ksCap(ksMonthName(month)))}</span>`}</div>
       <div class="ks-stat3">
         <span><small>O‘rtacha</small><b style="color:${avg === null ? 'inherit' : ksInk(avg)}">${ksPct(avg)}</b><small>${inMonth.length} ta vazifa</small></span>
@@ -12370,16 +12610,23 @@
     }
     if (el.dataset.planMist) { openVocabRace(); return openMistakeBook(el.dataset.planMist); }
     const t = state.plan?.today?.[Number(el.dataset.planTask)];
-    if (!t?.action) return;
-    if (t.action.type === 'vocab-unit') return startUnit(t.action.book, t.action.unit);
-    if (t.action.type === 'xatolarim') { openVocabRace(); return openMistakeBook(t.action.book); }
-    if (t.action.type === 'story') return openStory(t.action.n);
-    if (t.action.type === 'speaking') return openSpeak(t.action.part);
-    if (t.action.type === 'video') return openVideo(t.action.n);
-    if (t.action.type === 'grammar') return openGrammar(t.action.n);
-    if (t.action.type === 'kino') return openKino(t.action.n);
-    if (t.action.type === 'typing') return openTypingLesson(t.action.level, t.action.n);
+    return runPlanAction(t?.action);
   });
+
+  /** Opens the page for one piece of plan work: today's tasks and the Kurs week share it. */
+  function runPlanAction(a) {
+    if (!a) return undefined;
+    const startUnit = (book, unit) => { openVocabRace(); vrChooseHomework(); vr.hwConfirm = { unit, book }; vr.hwOpenBook = book; render(); };
+    if (a.type === 'vocab-unit') return startUnit(a.book, a.unit);
+    if (a.type === 'xatolarim') { openVocabRace(); return openMistakeBook(a.book); }
+    if (a.type === 'story') return openStory(a.n);
+    if (a.type === 'speaking') return openSpeak(a.part);
+    if (a.type === 'video') return openVideo(a.n);
+    if (a.type === 'grammar') return openGrammar(a.n);
+    if (a.type === 'kino') return openKino(a.n);
+    if (a.type === 'typing') return openTypingLesson(a.level, a.n);
+    return undefined;
+  }
 
   // ------------------------------------------------ listening: short videos (2026-12-03)
   //

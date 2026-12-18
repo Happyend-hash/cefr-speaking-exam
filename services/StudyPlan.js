@@ -938,6 +938,87 @@ export async function weekSchedule(level, { start, today = dayOf(), pauses = nul
   return { level, start, paused: paused ? { from: paused.from } : null, days: out };
 }
 
+/**
+ * The student's own week (2026-12-18, Kurs design C): Monday to Sunday of this calendar week, each day with the
+ * plan work that becomes due on it and whether it is done now. `p` is the student's progress() result.
+ * Items carry the same `action` as today's tasks, so a missed one can be done from the day it was due.
+ */
+export async function courseWeek(student, p, { now = Date.now(), pauses = null } = {}) {
+  const level = student.level;
+  const plan = planOf(level);
+  if (!plan || !p) return null;
+  const today = dayOf(now);
+  const list = pauses ?? await planPauses();
+  const { start, day, paused } = planClock(student, today, list);
+  const books = planBooks(level);
+  const stories = storiesOf(level);
+  const videos = videosOf(level);
+  const lessons = typingLevel(level)?.lessons || [];
+  const tracks = await speakingTracks(level, null);
+  const mocks = await lesleyList(level, null);
+  const levelDays = (plan.months || 3) * PLAN_MONTH_DAYS;
+  const dueAt = d => (d < 0 ? books.map(() => 0) : vocabDueAt(level, books, start, d));
+  const newOn = (fn, d) => fn(d) && !(d > 0 && fn(d - 1));
+  const vb = p.vocab?.books || [];
+  const rd = p.reading?.stories || [];
+  const vd = p.listening?.videos || [];
+  const ty = p.listening?.typing?.lessons || [];
+  const gr = p.grammar?.units || [];
+  const sp = p.speaking?.tracks || [];
+  const ml = p.speaking?.lesley?.list || [];
+  const weekday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;   // 0 = Monday
+  const days = [];
+  for (let k = 0; k < 7; k += 1) {
+    const off = k - weekday;
+    const date = addDay(today, off);
+    const d = day + off;
+    const items = [];
+    // Nothing becomes due while the group is paused, nor before the plan starts.
+    if (d >= 0 && !(paused && off > 0)) {
+      const nowDue = dueAt(d), before = dueAt(d - 1);
+      books.forEach((b, i) => {
+        const units = vb.find(x => x.key === b.key)?.units || [];
+        for (let n = before[i] + 1; n <= nowDue[i]; n += 1) {
+          const u = units.find(x => x.n === n);
+          items.push({ section: 'vocab', title: `${b.title} — Unit ${n}`, done: Boolean(u && (u.teacher || u.current !== null)), action: { type: 'vocab-unit', book: b.key, unit: n } });
+        }
+      });
+      for (const st of stories) {
+        if (!newOn(x => storyDue(st, stories, x), d)) continue;
+        const r = rd.find(x => x.n === st.n);
+        items.push({ section: 'reading', title: `Hikoya ${st.n}: “${st.title}”`, done: Boolean(r?.passed), action: { type: 'story', n: st.n } });
+      }
+      for (const v of videos) {
+        if (!newOn(x => storyDue(v, videos, x), d)) continue;
+        const r = vd.find(x => x.n === v.n);
+        items.push({ section: 'listening', title: `Video ${v.n}: “${v.title}”`, done: Boolean(r?.passed), action: { type: 'video', n: v.n } });
+      }
+      for (const l of lessons) {
+        if (typingDueDay(l.n).day !== d) continue;
+        items.push({ section: 'listening', title: `Eshit va yoz ${l.n}-dars: “${l.title}”`, done: Boolean(ty.find(x => x.n === l.n)?.done), action: { type: 'typing', level, n: l.n } });
+      }
+      for (const g of gr) {
+        if (!g.lesson || lessonDay(g.lesson) !== d) continue;
+        items.push({ section: 'grammar', title: `Grammar ${g.n}: “${g.title}”`, done: Boolean(g.passed || g.teacher), action: { type: 'grammar', n: g.n } });
+      }
+      for (const t of tracks) {
+        const qs = (t.items || []).filter(it => it.lesson - 1 === d);
+        if (!qs.length) continue;
+        const upTo = (t.items || []).filter(it => it.lesson - 1 <= d).length;
+        const done = (sp.find(x => x.part === t.part)?.passed ?? 0) >= upTo;
+        items.push({ section: 'speaking', title: `${t.name || `Part ${t.part}`}: ${qs.length} ta savol`, done, action: { type: 'speaking', part: t.part } });
+      }
+      if (mocks.length) {
+        const was = d > 0 ? mocksDue(mocks.length, d - 1, levelDays) : 0;
+        const is = mocksDue(mocks.length, d, levelDays);
+        for (let n = was; n < is; n += 1) items.push({ section: 'speaking', title: `Lesley bilan ${mockName(mocks[n])}`, done: Boolean(ml[n]?.passed), action: { type: 'speaking', part: 'lesley' } });
+      }
+    }
+    days.push({ date, today: off === 0, past: off < 0, items });
+  }
+  return { from: days[0].date, to: days[6].date, today: weekday, paused: Boolean(paused), days };
+}
+
 export function summaryRow(p) {
   return {
     overall: p.overall, onPlan: p.onPlan, month: p.month, months: p.months, start: p.start,

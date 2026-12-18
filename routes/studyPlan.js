@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { planOveralls, isPilot, courseSpaceOn, isTestProfile, progress, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { planOveralls, isPilot, courseSpaceOn, courseWeek, isTestProfile, progress, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -73,6 +73,7 @@ router.get('/course', async (req, res, next) => {
     const board = leaderboard(sameLevel, student.level, monthOf(), await planOveralls(sameLevel));
     const me = String(student._id);
     const { id, ...view } = dashboard(student);
+    const plan = (await isPilot(student)) ? await progress(student, { userId: req.user.id }) : null;
     res.json({
       success: true,
       data: {
@@ -80,7 +81,9 @@ router.get('/course', async (req, res, next) => {
         ...view,
         vocab: vocabSummary(student, (await unitsPerLevel())[student.level], student.level, (await booksPerLevel())[student.level]),
         leaderboard: { ...board, rows: board.rows.map(({ id: rowId, ...r }) => ({ ...r, self: rowId === me })) },
-        plan: (await isPilot(student)) ? await progress(student, { userId: req.user.id }) : null
+        plan,
+        // This calendar week, day by day (2026-12-18, Kurs design C); a fault here never costs the page.
+        week: plan ? await courseWeek(student, plan).catch(error => { console.warn('Kurs week unavailable:', error.message); return null; }) : null
       }
     });
   } catch (error) { next(error); }

@@ -52,7 +52,7 @@ test('Listening = videos due + Eshit va yoz due + the teacher’s marks, only wi
 test('the student page and the teacher panel show Eshit va yoz in Listening', () => {
   const app = fs.readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
   assert.match(app, /function planTyping\(p\)/);
-  assert.match(app, /t\.action\.type === 'typing'/);
+  assert.match(app, /(t\.action|\ba)\.type === 'typing'/);
   const admin = fs.readFileSync(new URL('../public/admin.js', import.meta.url), 'utf8');
   assert.match(admin, /kind: 'typing'/);
   const route = fs.readFileSync(new URL('../routes/typing.js', import.meta.url), 'utf8');
