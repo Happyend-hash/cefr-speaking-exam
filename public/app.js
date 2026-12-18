@@ -9032,7 +9032,7 @@
 
   const TABS = [
     { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
-    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
+    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing', 'word-games'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
@@ -9217,6 +9217,7 @@
       'my-results': myResultsScreen,
       news: newsScreen,
       materials: materialsScreen,
+      'exam-hub': examHubScreen,
       'delete-account': deleteAccountScreen,
       plan: planScreen,
       story: storyScreen,
@@ -10708,6 +10709,7 @@
 
   /** Speaking and Writing tests, one switch apart, under the Testlar tab. */
   function openTests(tab = 'speaking') {
+    if (examHubOn() && tab !== 'materials') return openExamHub(tab);
     state.testsTab = tab;
     if (tab === 'writing') return loadWritingHome();
     if (tab === 'materials') return openMaterials();
@@ -10715,6 +10717,12 @@
   }
 
   function testsHeader(active) {
+    // With the new hub (design C) the hub is the switch: these pages get a way back to it instead.
+    if (examHubOn()) {
+      const sec = active === 'materials' ? null : active;
+      return `<button class="crumb" data-xh-sec="${sec || ''}">${icon('left')} ${sec ? XH_UZ.names[sec] : XH_UZ.back}</button>
+        <div class="page-head"><h1>${active === 'materials' ? XH_UZ.materials : esc(XH_UZ.names[active] || 'Testlar')}</h1></div>`;
+    }
     const btn = (id, label) =>
       `<button class="seg-btn ${active === id ? 'is-current' : ''}" data-tests="${id}" aria-pressed="${active === id}">${label}</button>`;
     return `<div class="page-head">
@@ -10722,6 +10730,319 @@
       </div>
       <div class="seg" role="group" aria-label="Bo'lim">${btn('speaking', 'Speaking')}${btn('writing', 'Writing')}${btn('materials', 'Materiallar')}</div>`;
   }
+
+  // ----------------------------------------------------- exam hub (design C, 2026-12-18)
+  //
+  // Jamshid chose design C: one clear next step on top (Tavsiya), four round
+  // doors under it (Speaking, Writing, Reading, Lug'at) and this week's goal.
+  // Each door opens a short page: the score ring, one main button, chips for
+  // the other practice, and the latest results. Only the teacher's test profile
+  // sees it until EXAM_HUB_ALL is turned on; everyone else keeps the old Testlar.
+
+  const EXAM_HUB_ALL = false;
+  const examHubOn = () => EXAM_HUB_ALL || Boolean(tl.data?.levels?.length);
+  const XH_GOAL = 5;
+  const XH_SECS = ['speaking', 'writing', 'reading', 'vocab'];
+
+  const XH_UZ = {
+    title: 'Testlar',
+    sub: 'Bugun uchun bitta aniq qadam',
+    tip: 'Tavsiya',
+    back: 'Testlar',
+    week: 'Haftalik maqsad',
+    weekLine: (n, goal) => `Bu hafta ${n} / ${goal} ta test`,
+    weekDone: 'Bu haftalik maqsad bajarildi',
+    names: { speaking: 'Speaking', writing: 'Writing', reading: 'Reading', vocab: 'Lug‘at' },
+    notYet: 'Hali topshirilmagan',
+    soon: 'Tez kunda',
+    history: 'Tarix',
+    noHistory: 'Hali natija yo‘q. Birinchi testdan keyin shu yerda chiqadi.',
+    materials: 'Materiallar',
+    materialsSub: 'Ustozning PDF, audio va havolalari',
+    toNext: (pts, lvl) => `${lvl} gacha ${pts} ball qoldi`,
+    top: 'Eng yuqori daraja',
+    countMocks: n => `${n} ta mock topshirilgan`,
+    countWriting: n => `${n} ta writing topshirilgan`,
+    allMocks: 'Barcha mocklar',
+    speakStart: 'Speaking mockni boshlash',
+    speakAgain: 'Yangi mock topshirish',
+    wrStart: 'Writing mockni boshlash',
+    wrResume: 'Writing mockni davom ettirish',
+    wrCheck: 'Tayyor ishimni tekshirish',
+    wrAll: 'Barcha writing testlar',
+    rdNext: n => `${n}-matnni o‘qish`,
+    rdAll: 'Barcha matnlar',
+    rdDone: 'Barcha matnlar o‘tildi',
+    rdCount: (a, b) => `${b} ta matndan ${a} tasi o‘tildi`,
+    rdAvg: p => `O‘rtacha natija: ${p}%`,
+    rdSoon: 'Reading mashqlari hozircha o‘quv rejasi ichida. Rejangiz ochilganda matnlar shu yerda chiqadi.',
+    vcNext: n => `Unit ${n} ni topshirish`,
+    vcLearn: 'Xatolarimni o‘rganish',
+    vcCount: (a, b) => `${b} ta unitdan ${a} tasi o‘tildi`,
+    vcBook: t => `Kitob: ${t}`,
+    vcTest: 'Vocabulary test',
+    vcGames: 'So‘z o‘yinlari',
+    vcMist: 'Xatolarim',
+    vcAll: 'Barcha unitlar',
+    vcDone: 'Bu kitob tugadi',
+    vcOpen: 'So‘z o‘yinlari va Vocabulary test bilan mashq qiling.',
+    tipVocab: (n, book) => ({ title: `Lug‘at: Unit ${n}`, why: `${book} kitobidan keyingi unit sizni kutyapti.` }),
+    tipLearn: book => ({ title: 'Lug‘at: Xatolarim', why: `${book}: xato so‘zlarni o‘rganib, unitni qayta topshiring.` }),
+    tipSpeakFirst: { title: 'Birinchi speaking mock', why: 'Darajangizni bilish uchun to‘liq mockdan boshlang.' },
+    tipWriteFirst: { title: 'Birinchi writing mock', why: 'Speaking natijangiz bor. Endi writing darajangizni bilib oling.' },
+    tipWriteWeak: { title: 'Writing mock', why: 'Writing natijangiz speakingdan pastroq. Shunga e’tibor bering.' },
+    tipRead: n => ({ title: `Reading: ${n}-matn`, why: 'Keyingi matn ochiq. 10 ta savolga javob bering.' }),
+    tipSpeak: { title: 'Speaking mock', why: 'Eng yaxshi natijangizni oshirish uchun yangi mock topshiring.' },
+    go: 'Boshlash'
+  };
+
+  const xhColor = key => ({ speaking: '#e9a91f', writing: '#5b5fe9', reading: '#7c3aed', vocab: '#0f9f6e' }[key] || '#5b5fe9');
+
+  async function openExamHub(sec = null) {
+    const want = XH_SECS.includes(sec) ? sec : null;
+    state.testsTab = 'speaking';
+    go('exam-hub', { xhSec: want });
+    const jobs = [
+      state.exams?.length ? null : api('/exam').then(exams => { state.exams = exams; }),
+      api('/exam/results').then(history => { state.history = history; }),
+      api('/writing/attempts').then(list => { state.writingHistory = list; }),
+      api('/plan/me').then(d => { state.plan = d; }),
+      state.writingTests ? null : api('/writing/tests').then(list => { state.writingTests = list; }),
+      state.stats ? null : api('/user/profile').then(p => {
+        if (p?.stats) state.stats = p.stats;
+        if (p?.access) state.access = p.access;
+      })
+    ].map(p => (p ? p.catch(() => {}) : null));
+    await Promise.all(jobs);
+    if (state.screen === 'exam-hub') render();
+  }
+
+  /** Everything the hub shows, worked out once from what the site already loaded. */
+  function xhData() {
+    const max = state.stats?.maxScore || MAX_SCORE;
+    const best = typeof state.stats?.bestScore === 'number' ? state.stats.bestScore : null;
+    const speakDone = (state.history || []).filter(h => h.status === 'completed' && typeof h.overallScore === 'number');
+    const speakMocks = speakDone.filter(h => h.mode !== 'practice');
+    const wrDone = (state.writingHistory || []).filter(h => h.complete && typeof h.score === 'number');
+    const wrBest = wrDone.reduce((top, h) => (!top || h.score > top.score ? h : top), null);
+
+    const attempts = attemptsByExam();
+    const byNumber = (a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' });
+    const mocks = (state.exams || []).filter(e => (e.module || 'speaking') === 'speaking').sort(byNumber);
+    const rank = e => ({ not_started: 0, in_progress: 1, completed: 2 }[mockStatus(e, attempts)]);
+    const nextMock = [...mocks].sort((a, b) => rank(a) - rank(b) || byNumber(a, b))[0] || null;
+    const nextMockDone = nextMock ? mockStatus(nextMock, attempts) === 'completed' : false;
+    const wrTest = (state.writingTests || [])[0] || null;
+
+    const p = state.plan?.pilot ? state.plan : null;
+    const stories = p?.reading?.stories || [];
+    const rdPassed = stories.filter(s => s.passed).length;
+    const rdScores = stories.map(s => s.best).filter(v => typeof v === 'number');
+    const rdAvg = rdScores.length ? Math.round(rdScores.reduce((a, b) => a + b, 0) / rdScores.length) : null;
+    const rdNext = stories.find(s => s.state !== 'locked' && !s.passed) || null;
+
+    const book = p?.vocab?.books?.[p.vocab.current] || null;
+    const units = book?.units || [];
+    const vcPassed = units.filter(u => u.passed).length;
+    const vcNext = units.find(u => u.state === 'open' || u.state === 'retake') || null;
+    const vcLearn = units.find(u => u.state === 'learn') || null;
+
+    // This week: tests finished since Monday (speaking mocks and parts, writing mocks).
+    const now = new Date();
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    const since = d => d && new Date(d) >= monday;
+    const week = speakDone.filter(h => since(h.completedAt)).length + wrDone.filter(h => since(h.date)).length;
+
+    return { max, best, speakDone, speakMocks, wrDone, wrBest, nextMock, nextMockDone, wrTest, plan: p,
+      stories, rdPassed, rdAvg, rdNext, book, units, vcPassed, vcNext, vcLearn, week };
+  }
+
+  /** The one next step: homework first, then whatever skill has no result or is weaker. */
+  function xhTip(d) {
+    if (d.vcNext && d.book) return { sec: 'vocab', ...XH_UZ.tipVocab(d.vcNext.n, d.book.title), attrs: `data-plan-unit="${esc(d.book.key)}|${d.vcNext.n}"` };
+    if (d.vcLearn && d.book) return { sec: 'vocab', ...XH_UZ.tipLearn(d.book.title), attrs: `data-plan-mist="${esc(d.book.key)}"` };
+    if (d.best === null && d.nextMock) return { sec: 'speaking', ...XH_UZ.tipSpeakFirst, attrs: `data-start="${esc(d.nextMock.id)}" data-mode="mock"` };
+    if (d.wrTest && (!d.wrBest || (d.best !== null && d.wrBest.score < d.best))) {
+      return { sec: 'writing', ...(d.wrBest ? XH_UZ.tipWriteWeak : XH_UZ.tipWriteFirst), attrs: `data-xh-wr-start="${esc(d.wrTest.id)}"` };
+    }
+    if (d.rdNext) return { sec: 'reading', ...XH_UZ.tipRead(d.rdNext.n), attrs: `data-plan-story="${d.rdNext.n}"` };
+    if (d.nextMock) return { sec: 'speaking', ...XH_UZ.tipSpeak, attrs: `data-start="${esc(d.nextMock.id)}" data-mode="mock"` };
+    return null;
+  }
+
+  /** A score ring; pct 0-100, or null for "not yet". */
+  function xhRing(pct, inner, size = 'sm') {
+    const r = size === 'lg' ? 52 : 26;
+    const box = size === 'lg' ? 124 : 64;
+    const c = 2 * Math.PI * r;
+    const has = typeof pct === 'number';
+    const off = c * (1 - (has ? Math.max(0, Math.min(100, pct)) / 100 : 0));
+    const mid = box / 2;
+    return `<span class="xh-ring is-${size}"><svg viewBox="0 0 ${box} ${box}" aria-hidden="true">
+      <circle cx="${mid}" cy="${mid}" r="${r}" class="xh-ring-bg"/>
+      ${has ? `<circle cx="${mid}" cy="${mid}" r="${r}" class="xh-ring-fg" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${mid} ${mid})"/>` : ''}
+    </svg><span class="xh-ring-in">${inner}</span></span>`;
+  }
+
+  function examHubScreen() {
+    if (!state.exams?.length && !state.plan && !state.stats) {
+      return `<div class="center-note"><span class="spinner"></span></div>`;
+    }
+    const d = xhData();
+    if (state.xhSec) return xhSection(d, state.xhSec);
+
+    const tip = xhTip(d);
+    const tipCard = tip ? `<section class="xh-tip">
+        <span class="xh-kicker">${icon('sparkle')} ${XH_UZ.tip} · ${esc(XH_UZ.names[tip.sec])}</span>
+        <h2>${esc(tip.title)}</h2>
+        <p>${esc(tip.why)}</p>
+        <button class="btn btn-lg xh-tip-btn" ${tip.attrs}>${XH_UZ.go} ${icon('right')}</button>
+      </section>` : '';
+
+    const door = (sec, pct, inner, status) => `<button class="xh-door" data-xh-sec="${sec}" style="--xh:${xhColor(sec)}">
+        ${xhRing(pct, inner)}
+        <span class="xh-door-t"><b>${esc(XH_UZ.names[sec])}</b><small>${esc(status)}</small></span>
+      </button>`;
+    const lvlOf = s => cefrPosition(s)?.current?.level || '';
+    const doors = `<section class="xh-doors" aria-label="Bo‘limlar">
+      ${door('speaking', d.best === null ? null : (d.best / d.max) * 100, d.best === null ? icon('mic') : `<b>${d.best}</b>`,
+        d.best === null ? XH_UZ.notYet : `${d.best}/${d.max}${lvlOf(d.best) ? ` · ${lvlOf(d.best)}` : ''}`)}
+      ${door('writing', d.wrBest ? (d.wrBest.score / d.max) * 100 : null, d.wrBest ? `<b>${d.wrBest.score}</b>` : icon('pen'),
+        d.wrBest ? `${d.wrBest.score}/${d.max}${d.wrBest.level ? ` · ${d.wrBest.level}` : ''}` : XH_UZ.notYet)}
+      ${door('reading', d.stories.length ? (d.rdPassed / d.stories.length) * 100 : null, d.stories.length ? `<b>${d.rdPassed}</b>` : icon('book'),
+        d.stories.length ? `${d.rdPassed} / ${d.stories.length} matn` : XH_UZ.soon)}
+      ${door('vocab', d.units.length ? (d.vcPassed / d.units.length) * 100 : null, d.units.length ? `<b>${d.vcPassed}</b>` : icon('grid'),
+        d.units.length ? `${d.vcPassed} / ${d.units.length} unit` : XH_UZ.vcTest)}
+    </section>`;
+
+    const wk = Math.min(d.week, XH_GOAL);
+    const weekCard = `<section class="card xh-week">
+      <div class="xh-week-h"><b>${XH_UZ.week}</b><span>${d.week >= XH_GOAL ? XH_UZ.weekDone : esc(XH_UZ.weekLine(d.week, XH_GOAL))}</span></div>
+      <div class="xh-week-bar" role="img" aria-label="${esc(XH_UZ.weekLine(d.week, XH_GOAL))}">${Array.from({ length: XH_GOAL }, (_, i) => `<span class="${i < wk ? 'is-on' : ''}"></span>`).join('')}</div>
+    </section>`;
+
+    const more = `<section class="card list-card">
+      ${listRow({ attrs: 'data-xh-mat="1"', badge: icon('download'), title: XH_UZ.materials, sub: XH_UZ.materialsSub })}
+    </section>`;
+
+    return `<div class="xh">
+      <div class="page-head xh-head"><h1>${XH_UZ.title}</h1><p class="muted">${XH_UZ.sub}</p></div>
+      ${tipCard}${doors}${weekCard}${more}${adSlot('tests')}
+    </div>`;
+  }
+
+  /** One door's page: ring, the main button, chips, latest results. */
+  function xhSection(d, sec) {
+    const head = `<button class="crumb" data-xh-sec="">${icon('left')} ${XH_UZ.back}</button>
+      <h1 class="xh-sec-title">${esc(XH_UZ.names[sec])}</h1>`;
+    const stat = (pct, inner, lines) => `<section class="card xh-stat" style="--xh:${xhColor(sec)}">
+        ${xhRing(pct, inner, 'lg')}
+        <div class="xh-stat-t">${lines.filter(Boolean).map((l, i) => i ? `<p>${l}</p>` : `<b>${l}</b>`).join('')}</div>
+      </section>`;
+    const cta = (attrs, label, note = '') => `<button class="btn btn-lg btn-block xh-cta" ${attrs}>${esc(label)}</button>${note ? `<p class="xh-note">${note}</p>` : ''}`;
+    const chips = list => list.length ? `<div class="xh-chips">${list.map(c => `<button class="xh-chip" ${c.attrs}>${c.html}</button>`).join('')}</div>` : '';
+    const hist = rows => `<section class="card xh-hist"><h2>${XH_UZ.history}</h2>
+        ${rows.length ? `<ul>${rows.join('')}</ul>` : `<p class="muted">${XH_UZ.noHistory}</p>`}</section>`;
+    const row = (attrs, title, sub, right) => `<li><button class="xh-row" ${attrs}><span><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="xh-row-r">${right}</span>${icon('chevron')}</button></li>`;
+    const byDate = key => (a, b) => new Date(b[key] || 0) - new Date(a[key] || 0);
+
+    if (sec === 'speaking') {
+      const pos = d.best === null ? null : cefrPosition(d.best);
+      const acc = state.access || {};
+      const have = typeof acc.remaining === 'number' ? esc(TESTS_UZ.have(acc.credits ?? acc.remaining)) : '';
+      const rows = d.speakDone.slice().sort(byDate('completedAt')).slice(0, 5)
+        .map(h => row(`data-result="${esc(h.id)}"`, h.examTitle || 'Speaking',
+          `${fmtDate(h.completedAt)}${h.mode === 'practice' ? ` · ${attemptLabel(h.mode, h.part)}` : ''}`,
+          `<b>${h.overallScore}</b>${h.overallLevel ? ` <small>${esc(h.overallLevel)}</small>` : ''}`));
+      return `${head}
+        ${stat(d.best === null ? null : (d.best / d.max) * 100, d.best === null ? icon('mic') : `<b>${d.best}</b><small>/${d.max}</small>`, [
+          d.best === null ? XH_UZ.notYet : `Eng yaxshi: ${d.best} · ${esc(pos?.current?.level || '')}`,
+          pos ? esc(pos.next ? XH_UZ.toNext(pos.pointsToNext, pos.next.level) : XH_UZ.top) : '',
+          esc(XH_UZ.countMocks(d.speakMocks.length))
+        ])}
+        ${d.nextMock ? cta(`data-start="${esc(d.nextMock.id)}" data-mode="mock"`, d.best === null ? XH_UZ.speakStart : XH_UZ.speakAgain, `${esc(d.nextMock.title)}${have ? ` · ${have}` : ''}`) : `<p class="muted">${TESTS_UZ.none}</p>`}
+        <h2 class="xh-sub">${PARTS_UZ.title}</h2>
+        ${chips([...SPEAKING_PART_KEYS.map(p => ({ attrs: `data-parts="${p}"`, html: `<b>Part ${p}</b><small>${esc(TESTS_UZ.partNames[p][1])}</small>` })),
+          { attrs: 'data-folder="speaking"', html: `<b>${XH_UZ.allMocks}</b><small>${d.speakMocks.length ? XH_UZ.countMocks(d.speakMocks.length) : `${(state.exams || []).length} ta`}</small>` }])}
+        ${hist(rows)}`;
+    }
+
+    if (sec === 'writing') {
+      const t = d.wrTest;
+      const credits = state.access?.writing?.credits;
+      const rows = d.wrDone.slice().sort(byDate('date')).slice(0, 5)
+        .map(h => row(`data-home-wr="${esc(h.id)}"`, h.title || 'Writing', fmtDate(h.date), `<b>${h.score}</b>${h.level ? ` <small>${esc(h.level)}</small>` : ''}`));
+      const pos = d.wrBest ? cefrPosition(d.wrBest.score) : null;
+      return `${head}
+        ${stat(d.wrBest ? (d.wrBest.score / d.max) * 100 : null, d.wrBest ? `<b>${d.wrBest.score}</b><small>/${d.max}</small>` : icon('pen'), [
+          d.wrBest ? `Eng yaxshi: ${d.wrBest.score}${d.wrBest.level ? ` · ${esc(d.wrBest.level)}` : ''}` : XH_UZ.notYet,
+          pos ? esc(pos.next ? XH_UZ.toNext(pos.pointsToNext, pos.next.level) : XH_UZ.top) : '',
+          esc(XH_UZ.countWriting(d.wrDone.length))
+        ])}
+        ${t ? cta(`data-xh-wr-start="${esc(t.id)}"`, t.inProgress ? XH_UZ.wrResume : XH_UZ.wrStart,
+          `60 min · Part 1.1 · 1.2 · 2${credits !== undefined && credits !== null ? ` · ${esc(WR_UZ.balance(credits))}` : ''}`) : ''}
+        ${chips([{ attrs: 'data-xh-wr-check="1"', html: `<b>${XH_UZ.wrCheck}</b><small>${esc(WR_UZ.checkCost)}</small>` },
+          ...((state.writingTests || []).length > 1 ? [{ attrs: 'data-go="writing"', html: `<b>${XH_UZ.wrAll}</b><small>${state.writingTests.length} ta</small>` }] : [])])}
+        ${hist(rows)}`;
+    }
+
+    if (sec === 'reading') {
+      if (!d.stories.length) return `${head}${stat(null, icon('book'), [XH_UZ.soon, esc(XH_UZ.rdSoon)])}`;
+      const rows = d.stories.filter(s => typeof s.best === 'number').slice(-5).reverse()
+        .map(s => row(`data-plan-story="${s.n}"`, s.title, `${s.week}-hafta${s.passed ? ' · o‘tdi' : ''}`, `<b>${s.best}%</b>`));
+      return `${head}
+        ${stat((d.rdPassed / d.stories.length) * 100, `<b>${d.rdPassed}</b><small>/${d.stories.length}</small>`, [
+          esc(XH_UZ.rdCount(d.rdPassed, d.stories.length)),
+          d.rdAvg === null ? '' : esc(XH_UZ.rdAvg(d.rdAvg)),
+          d.rdNext ? esc(d.rdNext.title) : ''
+        ])}
+        ${d.rdNext ? cta(`data-plan-story="${d.rdNext.n}"`, XH_UZ.rdNext(d.rdNext.n), '10 ta savol · 80% bilan keyingi matn ochiladi') : `<p class="xh-note">${XH_UZ.rdDone}</p>`}
+        ${chips([{ attrs: 'data-plan-sec="reading"', html: `<b>${XH_UZ.rdAll}</b><small>${d.stories.length} ta</small>` }])}
+        ${hist(rows)}`;
+    }
+
+    // Lug'at
+    if (!d.book) {
+      return `${head}
+        ${stat(null, icon('grid'), [XH_UZ.vcTest, esc(XH_UZ.vcOpen)])}
+        ${cta('data-xh-vr="1"', XH_UZ.vcTest)}
+        ${chips([{ attrs: 'data-wg-open="1"', html: `<b>${XH_UZ.vcGames}</b><small>12 ta o‘yin</small>` }])}`;
+    }
+    const b = d.book;
+    const tried = d.units.filter(u => u.state !== 'locked' && u.state !== 'open' && (u.current ?? null) !== null).slice(-5).reverse()
+      .map(u => row(u.state === 'retake' ? `data-plan-unit="${esc(b.key)}|${u.n}"` : 'data-plan-sec="vocab"', `Unit ${u.n}`, `${u.words} ta so‘z · ${PL_UZ.state[u.state] || ''}`, `<b>${u.current}%</b>`));
+    const mainBtn = d.vcNext ? cta(`data-plan-unit="${esc(b.key)}|${d.vcNext.n}"`, XH_UZ.vcNext(d.vcNext.n), `${d.vcNext.words} ta so‘z${state.plan?.vocab?.gate === false ? '' : ` · ${state.plan?.vocab?.pass || 80}% bilan keyingi unit ochiladi`}`)
+      : d.vcLearn ? cta(`data-plan-mist="${esc(b.key)}"`, XH_UZ.vcLearn)
+      : `<p class="xh-note">${XH_UZ.vcDone}</p>`;
+    return `${head}
+      ${stat((d.vcPassed / d.units.length) * 100, `<b>${d.vcPassed}</b><small>/${d.units.length}</small>`, [
+        esc(XH_UZ.vcCount(d.vcPassed, d.units.length)),
+        esc(XH_UZ.vcBook(b.title))
+      ])}
+      ${mainBtn}
+      ${chips([
+        { attrs: 'data-xh-vr="1"', html: `<b>${XH_UZ.vcTest}</b><small>Barcha so‘zlar</small>` },
+        { attrs: `data-wg-open="1" data-wg-book="${esc(b.key)}"`, html: `<b>${XH_UZ.vcGames}</b><small>12 ta o‘yin</small>` },
+        { attrs: `data-plan-mist="${esc(b.key)}"`, html: `<b>${XH_UZ.vcMist}</b><small>Xato so‘zlar</small>` },
+        { attrs: 'data-plan-sec="vocab"', html: `<b>${XH_UZ.vcAll}</b><small>${d.units.length} ta</small>` }
+      ])}
+      ${hist(tried)}`;
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-xh-sec], [data-xh-wr-start], [data-xh-wr-check], [data-xh-vr], [data-xh-mat]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.dataset.xhSec !== undefined) {
+      const sec = XH_SECS.includes(el.dataset.xhSec) ? el.dataset.xhSec : null;
+      if (state.screen === 'exam-hub') { state.xhSec = sec; window.scrollTo(0, 0); return render(); }
+      return openExamHub(sec);
+    }
+    if (el.dataset.xhWrStart) return startWritingMock(el.dataset.xhWrStart);
+    if (el.dataset.xhWrCheck) return openWritingCheck();
+    if (el.dataset.xhVr) return openVocabRace();
+    if (el.dataset.xhMat) { state.testsTab = 'materials'; return openMaterials(); }
+  });
 
   // ------------------------------------------------------------ Materiallar
   //
@@ -15235,7 +15556,7 @@
         else if (KURS_SCREENS.includes(target)) openKurs(target);
         else if (target === 'writing') loadWritingHome();
         else if (target === 'speak') openVoice();
-        else if (target === 'tests') openTests(state.testsTab || 'speaking');
+        else if (target === 'tests') { if (examHubOn()) openExamHub(); else openTests(state.testsTab || 'speaking'); }
         else if (target === 'rank') openRank();
         else if (target === 'profile') openProfile();
         else if (target === 'topup') openTopup();
