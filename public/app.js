@@ -8835,6 +8835,7 @@
     if (state.screen === 'kino-part') kinoMount();
     if (state.screen === 'typing') tyMount();
     if (state.screen === 'word-games') wgMount();
+    i18nApply();
   }
 
   /** Signed in, but still required to enter the code emailed at sign-up. */
@@ -9139,6 +9140,99 @@
   const themeSwitch = () => `<button type="button" class="theme-switch" data-theme-toggle aria-label="${currentTheme() === 'night' ? 'Kunduzgi rejimga o‘tish' : 'Tungi rejimga o‘tish'}" title="Kunduz / Kecha">
       <span class="is-day">${icon('sun')}</span><span class="is-night">${icon('moon')}</span></button>`;
 
+  // ------------------------------------------------------------ languages
+  //
+  // O'zbekcha, English, Русский (2026-12-18, the teacher's test profile first).
+  // The page is written in Uzbek; i18n.js swaps each piece of text it knows
+  // for English or Russian once it is on the screen, and anything it does not
+  // know stays Uzbek. Exam questions and what people write are left alone.
+
+  const LANGS = [
+    { id: 'uz', name: 'O‘zbekcha', short: 'UZ' },
+    { id: 'en', name: 'English', short: 'EN' },
+    { id: 'ru', name: 'Русский', short: 'RU' }
+  ];
+  const lg = { open: false, obs: null, busy: false };
+  const langOn = () => examHubOn() && Boolean(window.EH_I18N);
+  const curLang = () => {
+    const l = langOn() ? store.get('lang') : 'uz';
+    return LANGS.some(x => x.id === l) ? l : 'uz';
+  };
+  const I18N_SKIP = 'script, style, textarea, input, [contenteditable], [data-no-i18n], .wg-word, .exam-q, .dm-bubble, .ch-msg, .so-post-text';
+
+  function i18nNode(node, lang) {
+    if (node.nodeType === 3) {
+      const p = node.parentElement;
+      if (!p || p.closest(I18N_SKIP)) return;
+      const v = node.nodeValue;
+      const t = window.EH_I18N.translate(v, lang);
+      if (t !== v) node.nodeValue = t;
+      return;
+    }
+    if (node.nodeType !== 1 || node.closest(I18N_SKIP)) return;
+    const els = [node, ...node.querySelectorAll('[placeholder], [aria-label], [title], [data-l]')];
+    for (const el of els) {
+      for (const a of ['placeholder', 'aria-label', 'title', 'data-l']) {
+        const v = el.getAttribute?.(a);
+        if (!v) continue;
+        const t = window.EH_I18N.translate(v, lang);
+        if (t !== v) el.setAttribute(a, t);
+      }
+    }
+    const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walk.nextNode())) i18nNode(n, lang);
+  }
+
+  function i18nApply() {
+    const lang = curLang();
+    document.documentElement.lang = lang;
+    if (lang === 'uz') { lg.obs?.disconnect(); return; }
+    i18nNode(document.body, lang);
+    // Text that changes after the page is drawn (a timer, a list that loads) is translated as it arrives.
+    if (!lg.obs) {
+      lg.obs = new MutationObserver(muts => {
+        const l = curLang();
+        if (l === 'uz' || lg.busy) return;
+        lg.busy = true;
+        try {
+          for (const m of muts) {
+            if (m.type === 'characterData') i18nNode(m.target, l);
+            else m.addedNodes.forEach(nd => i18nNode(nd, l));
+          }
+        } finally { lg.busy = false; }
+      });
+    }
+    lg.obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  }
+
+  function langSwitch() {
+    if (!langOn()) return '';
+    const cur = LANGS.find(l => l.id === curLang());
+    return `<div class="lang-wrap" data-no-i18n>
+        <button type="button" class="lang-btn" data-lang-toggle aria-haspopup="true" aria-expanded="${lg.open}" aria-label="Til / Language / Язык">${icon('globe')}<span>${cur.short}</span></button>
+        ${lg.open ? `<div class="lang-menu" role="menu">${LANGS.map(l => `
+          <button type="button" role="menuitemradio" aria-checked="${l.id === cur.id}" class="lang-item ${l.id === cur.id ? 'is-on' : ''}" data-lang="${l.id}"><b>${l.short}</b>${l.name}${l.id === cur.id ? icon('check') : ''}</button>`).join('')}
+        </div>` : ''}
+      </div>`;
+  }
+
+  document.addEventListener('click', event => {
+    const t = event.target.closest?.('[data-lang-toggle], [data-lang]');
+    if (t) {
+      event.preventDefault();
+      if (t.dataset.lang) {
+        store.set('lang', t.dataset.lang);
+        lg.open = false;
+        // Back to Uzbek needs the page drawn again from scratch.
+        return render();
+      }
+      lg.open = !lg.open;
+      return render();
+    }
+    if (lg.open && !event.target.closest?.('.lang-wrap')) { lg.open = false; render(); }
+  });
+
   function navMarkup() {
     if (!state.user) {
       return `<nav class="nav">
@@ -9188,8 +9282,9 @@
       <div class="nav-right">
         ${canLeave() ? themeSwitch() : ''}
         ${canLeave()
-          ? `<button class="nav-inbox ${['inbox', 'support'].includes(state.screen) ? 'is-current' : ''}" data-go="inbox" aria-label="Xabarlar${mailN ? ` — ${mailN} ta yangi` : ''}">${icon('mail')}${mailN ? `<span class="nav-badge">${mailN > 9 ? '9+' : mailN}</span>` : ''}</button>`
+          ? `<button class="nav-inbox ${['inbox', 'support'].includes(state.screen) ? 'is-current' : ''}" data-go="inbox" aria-label="Xabarlar${mailN ? ` — ${mailN} ta yangi` : ''}">${icon('mail')}${!mailN ? '' : examHubOn() ? '<span class="nav-red-dot"></span>' : `<span class="nav-badge">${mailN > 9 ? '9+' : mailN}</span>`}</button>`
           : ''}
+        ${canLeave() ? langSwitch() : ''}
         ${canLeave()
           ? `<button class="nav-me${premiumClass(me)}" data-go="profile" aria-label="Profil">${safePic(me.avatar) ? picInner(me) : `<span>${esc(initials)}</span>`}</button>`
           : ''}
@@ -9457,6 +9552,7 @@
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
     flag: '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/>',
     sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
     game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/>'
   };
 
@@ -10251,7 +10347,7 @@
 
     return `
       ${accessNotice()}
-      ${inboxBanner()}
+      ${examHubOn() ? '' : inboxBanner()}
       <div class="hx">
         <div class="hx-desk">
           <div class="hx-col">

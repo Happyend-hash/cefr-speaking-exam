@@ -1620,3 +1620,38 @@ main[data-screen="exam-hub"] { max-width: 520px; }
 .fun-badge { flex: none; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #ef4444; color: #fff; font-size: 12px; font-weight: 800; line-height: 22px; text-align: center; }
 .fun-box-row { margin-bottom: 12px; min-height: 72px; }
 .fun-crumb { margin-bottom: 4px; }
+
+/* Test profile (2026-12-18): new teacher messages show as a red dot on the mail icon. */
+.nav-inbox { position: relative; }
+.nav-red-dot { position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 2px var(--ground); }
+
+/* Language menu beside the account icon (2026-12-18, test profile). */
+.lang-wrap { position: relative; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 9px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; cursor: pointer;
+}
+.lang-btn svg { width: 17px; height: 17px; }
+:root[data-theme="night"] .lang-btn { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .1); color: #cfd3f0; }
+.lang-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lang-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 80; min-width: 190px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg);
+}
+:root[data-theme="night"] .lang-menu { background: #171d45; border-color: rgba(255, 255, 255, .1); }
+.lang-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: 11px;
+  background: none; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.lang-item b { width: 26px; color: var(--ink-faint); font-size: 12px; font-weight: 800; }
+.lang-item svg { width: 16px; height: 16px; margin-left: auto; color: var(--gold-text); }
+.lang-item:hover, .lang-item.is-on { background: var(--gold-tint); }
+:root[data-theme="night"] .lang-item:hover, :root[data-theme="night"] .lang-item.is-on { background: rgba(245, 196, 81, .12); }
+:root[data-theme="night"] .lang-item svg { color: #f5c451; }
+@media (max-width: 899px) {
+  /* Room on a phone: the language button is a circle with the code, like the mail icon. */
+  .lang-btn { width: 36px; padding: 0; justify-content: center; font-size: 12px; }
+  .lang-btn svg { display: none; }
+  .nav-right:has(.lang-wrap) { gap: 8px; }
+}
