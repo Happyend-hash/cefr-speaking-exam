@@ -8770,6 +8770,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sendDoing(true); });
 
   function render() {
+    xhTheme();
     navTrack();
     sendDoing();
     const kept = [...root.querySelectorAll('[data-keep][id]')].map(el => ({
@@ -10751,7 +10752,7 @@
     back: 'Testlar',
     week: 'Haftalik maqsad',
     weekLine: (n, goal) => `Bu hafta ${n} / ${goal} ta test`,
-    weekDone: 'Bu haftalik maqsad bajarildi',
+    weekDone: 'Bu haftalik maqsad bajarildi.',
     names: { speaking: 'Speaking', writing: 'Writing', reading: 'Reading', vocab: 'Lug‘at' },
     notYet: 'Hali topshirilmagan',
     soon: 'Tez kunda',
@@ -10768,10 +10769,10 @@
     speakAgain: 'Yangi mock topshirish',
     wrStart: 'Writing mockni boshlash',
     wrResume: 'Writing mockni davom ettirish',
-    wrCheck: 'Tayyor ishimni tekshirish',
+    wrCheck: 'Tayyor ishni tekshirish',
     wrAll: 'Barcha writing testlar',
     rdNext: n => `${n}-matnni o‘qish`,
-    rdAll: 'Barcha matnlar',
+    rdAll: 'Matnlar',
     rdDone: 'Barcha matnlar o‘tildi',
     rdCount: (a, b) => `${b} ta matndan ${a} tasi o‘tildi`,
     rdAvg: p => `O‘rtacha natija: ${p}%`,
@@ -10793,10 +10794,45 @@
     tipWriteWeak: { title: 'Writing mock', why: 'Writing natijangiz speakingdan pastroq. Shunga e’tibor bering.' },
     tipRead: n => ({ title: `Reading: ${n}-matn`, why: 'Keyingi matn ochiq. 10 ta savolga javob bering.' }),
     tipSpeak: { title: 'Speaking mock', why: 'Eng yaxshi natijangizni oshirish uchun yangi mock topshiring.' },
-    go: 'Boshlash'
+    go: 'Boshlash',
+    tipGo: 'Mashqni boshlash',
+    weekLeft: n => `Yana ${n} ta mashq qilsangiz, hafta yopiladi.`,
+    lastOne: (score, day) => `Oxirgi natija: ${score}${day ? ` · ${day}` : ''}`,
+    speakParts: 'Qism bo‘yicha mashq',
+    wrParts: 'Qism yoki tekshiruv',
+    avg: 'o‘rtacha',
+    rdRead: n => `${n} ta matn o‘qilgan`,
+    rdWeek: t => `Bu hafta: ${t}`,
+    rdMock: 'Reading mock tez kunda',
+    rdSecs: 'Bo‘limlar',
+    vcUnits: n => `/ ${n} unit`,
+    vcPass: p => `O‘tish uchun ${p}%`,
+    vcAllOpen: 'Barcha unitlar ochiq',
+    vcWaiting: n => `${n} ta so‘z takrorlashni kutmoqda`,
+    vcOther: 'Boshqa mashqlar',
+    vcBooks: 'Kitoblarim'
   };
 
-  const xhColor = key => ({ speaking: '#e9a91f', writing: '#5b5fe9', reading: '#7c3aed', vocab: '#0f9f6e' }[key] || '#5b5fe9');
+  const xhColor = key => ({ speaking: '#f5c451', writing: '#8b8ff8', reading: '#c4a7ff', vocab: '#5eead4' }[key] || '#f5c451');
+  const xhInk = key => ({ speaking: '#1a1300', writing: '#0a0d22', reading: '#140a2a', vocab: '#032a25' }[key] || '#1a1300');
+
+  /**
+   * Design C is drawn in the night colours (Midnight Gold), so the hub shows
+   * them whatever the switch says; leaving the hub puts the student's own
+   * theme back. The choice saved on the phone is never touched.
+   */
+  function xhTheme() {
+    const html = document.documentElement;
+    const on = state.screen === 'exam-hub';
+    if (on && !html.dataset.xhKeep) {
+      html.dataset.xhKeep = currentTheme();
+      applyTheme('night', false);
+    } else if (!on && html.dataset.xhKeep) {
+      const keep = html.dataset.xhKeep;
+      delete html.dataset.xhKeep;
+      applyTheme(keep, false);
+    }
+  }
 
   async function openExamHub(sec = null) {
     const want = XH_SECS.includes(sec) ? sec : null;
@@ -10870,18 +10906,26 @@
     return null;
   }
 
-  /** A score ring; pct 0-100, or null for "not yet". */
-  function xhRing(pct, inner, size = 'sm') {
-    const r = size === 'lg' ? 52 : 26;
-    const box = size === 'lg' ? 124 : 64;
-    const c = 2 * Math.PI * r;
+  // The design C mockup, drawn as it is: its own icons, colours and sizes.
+  const XH_ICON = {
+    speaking: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    writing: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+    reading: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>',
+    vocab: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 2h11a2 2 0 0 1 2 2v13"/><path d="M7 15l2.5-6 2.5 6M8 13h3"/></svg>',
+    tip: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
+  };
+  const xhDay = at => { const d = new Date(at); return Number.isNaN(d.getTime()) ? '' : `${d.getDate()}-${UZ_MONTHS_LOWER[d.getMonth()]}`; };
+
+  /** The mockup's 112 px ring: track, coloured arc, the number and a small line under it. */
+  function xhRing(pct, big, small) {
+    const c = 2 * Math.PI * 44;
     const has = typeof pct === 'number';
     const off = c * (1 - (has ? Math.max(0, Math.min(100, pct)) / 100 : 0));
-    const mid = box / 2;
-    return `<span class="xh-ring is-${size}"><svg viewBox="0 0 ${box} ${box}" aria-hidden="true">
-      <circle cx="${mid}" cy="${mid}" r="${r}" class="xh-ring-bg"/>
-      ${has ? `<circle cx="${mid}" cy="${mid}" r="${r}" class="xh-ring-fg" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${mid} ${mid})"/>` : ''}
-    </svg><span class="xh-ring-in">${inner}</span></span>`;
+    return `<span class="xh-ring"><svg width="112" height="112" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="7"/>
+      ${has ? `<circle cx="50" cy="50" r="44" fill="none" stroke="var(--xh)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ''}
+    </svg><span class="xh-ring-in"><b>${big}</b>${small ? `<small>${small}</small>` : ''}</span></span>`;
   }
 
   function examHubScreen() {
@@ -10893,140 +10937,142 @@
 
     const tip = xhTip(d);
     const tipCard = tip ? `<section class="xh-tip">
-        <span class="xh-kicker">${icon('sparkle')} ${XH_UZ.tip} · ${esc(XH_UZ.names[tip.sec])}</span>
-        <h2>${esc(tip.title)}</h2>
+        <small>${XH_ICON.tip} ${XH_UZ.tip}</small>
+        <b>${esc(tip.title)}</b>
         <p>${esc(tip.why)}</p>
-        <button class="btn btn-lg xh-tip-btn" ${tip.attrs}>${XH_UZ.go} ${icon('right')}</button>
+        <button type="button" ${tip.attrs}>${XH_UZ.tipGo}</button>
       </section>` : '';
 
-    const door = (sec, pct, inner, status) => `<button class="xh-door" data-xh-sec="${sec}" style="--xh:${xhColor(sec)}">
-        ${xhRing(pct, inner)}
-        <span class="xh-door-t"><b>${esc(XH_UZ.names[sec])}</b><small>${esc(status)}</small></span>
+    const door = (sec, score) => `<button type="button" class="xh-door" data-xh-sec="${sec}" style="--xh:${xhColor(sec)}">
+        <span class="xh-door-ic">${XH_ICON[sec]}</span>
+        <b>${esc(XH_UZ.names[sec])}</b><small>${esc(score)}</small>
       </button>`;
-    const lvlOf = s => cefrPosition(s)?.current?.level || '';
-    const doors = `<section class="xh-doors" aria-label="Bo‘limlar">
-      ${door('speaking', d.best === null ? null : (d.best / d.max) * 100, d.best === null ? icon('mic') : `<b>${d.best}</b>`,
-        d.best === null ? XH_UZ.notYet : `${d.best}/${d.max}${lvlOf(d.best) ? ` · ${lvlOf(d.best)}` : ''}`)}
-      ${door('writing', d.wrBest ? (d.wrBest.score / d.max) * 100 : null, d.wrBest ? `<b>${d.wrBest.score}</b>` : icon('pen'),
-        d.wrBest ? `${d.wrBest.score}/${d.max}${d.wrBest.level ? ` · ${d.wrBest.level}` : ''}` : XH_UZ.notYet)}
-      ${door('reading', d.stories.length ? (d.rdPassed / d.stories.length) * 100 : null, d.stories.length ? `<b>${d.rdPassed}</b>` : icon('book'),
-        d.stories.length ? `${d.rdPassed} / ${d.stories.length} matn` : XH_UZ.soon)}
-      ${door('vocab', d.units.length ? (d.vcPassed / d.units.length) * 100 : null, d.units.length ? `<b>${d.vcPassed}</b>` : icon('grid'),
-        d.units.length ? `${d.vcPassed} / ${d.units.length} unit` : XH_UZ.vcTest)}
-    </section>`;
+    const doors = `<div class="xh-doors">
+      ${door('speaking', d.best === null ? '—' : `${d.best}/${d.max}`)}
+      ${door('writing', d.wrBest ? `${d.wrBest.score}/${d.max}` : '—')}
+      ${door('reading', d.rdAvg === null ? '—' : `${d.rdAvg}%`)}
+      ${door('vocab', d.units.length ? `${d.vcPassed}/${d.units.length}` : '—')}
+    </div>`;
 
-    const wk = Math.min(d.week, XH_GOAL);
-    const weekCard = `<section class="card xh-week">
-      <div class="xh-week-h"><b>${XH_UZ.week}</b><span>${d.week >= XH_GOAL ? XH_UZ.weekDone : esc(XH_UZ.weekLine(d.week, XH_GOAL))}</span></div>
-      <div class="xh-week-bar" role="img" aria-label="${esc(XH_UZ.weekLine(d.week, XH_GOAL))}">${Array.from({ length: XH_GOAL }, (_, i) => `<span class="${i < wk ? 'is-on' : ''}"></span>`).join('')}</div>
-    </section>`;
-
-    const more = `<section class="card list-card">
-      ${listRow({ attrs: 'data-xh-mat="1"', badge: icon('download'), title: XH_UZ.materials, sub: XH_UZ.materialsSub })}
+    const left = Math.max(0, XH_GOAL - d.week);
+    const weekCard = `<section class="xh-card xh-week">
+      <div class="xh-week-h"><b>${XH_UZ.week}</b><small>${Math.min(d.week, XH_GOAL)} / ${XH_GOAL} mashq</small></div>
+      <span class="xh-week-bar"><span style="width:${Math.round((Math.min(d.week, XH_GOAL) / XH_GOAL) * 100)}%"></span></span>
+      <small>${left ? esc(XH_UZ.weekLeft(left)) : XH_UZ.weekDone}</small>
     </section>`;
 
     return `<div class="xh">
-      <div class="page-head xh-head"><h1>${XH_UZ.title}</h1><p class="muted">${XH_UZ.sub}</p></div>
-      ${tipCard}${doors}${weekCard}${more}${adSlot('tests')}
+      <div class="xh-head"><h1>${XH_UZ.title}</h1><p>${XH_UZ.sub}</p></div>
+      ${tipCard}${doors}${weekCard}
+      <button type="button" class="xh-mat" data-xh-mat="1">${XH_UZ.materials}</button>
     </div>`;
   }
 
-  /** One door's page: ring, the main button, chips, latest results. */
+  /** One door's page, as in the mockup: ring card, one coloured button, chips, Tarix. */
   function xhSection(d, sec) {
-    const head = `<button class="crumb" data-xh-sec="">${icon('left')} ${XH_UZ.back}</button>
-      <h1 class="xh-sec-title">${esc(XH_UZ.names[sec])}</h1>`;
-    const stat = (pct, inner, lines) => `<section class="card xh-stat" style="--xh:${xhColor(sec)}">
-        ${xhRing(pct, inner, 'lg')}
-        <div class="xh-stat-t">${lines.filter(Boolean).map((l, i) => i ? `<p>${l}</p>` : `<b>${l}</b>`).join('')}</div>
+    const head = `<button type="button" class="xh-back" data-xh-sec="" aria-label="Testlar sahifasiga qaytish">${XH_ICON.back}${XH_UZ.back}</button>
+      <h1 class="xh-h1">${esc(XH_UZ.names[sec])}</h1>`;
+    const stat = (pct, big, small, lines) => `<section class="xh-stat">
+        ${xhRing(pct, big, small)}
+        <div>${lines.filter(Boolean).map((l, i) => `<small>${i ? l : `<b>${l}</b>`}</small>`).join('')}</div>
       </section>`;
-    const cta = (attrs, label, note = '') => `<button class="btn btn-lg btn-block xh-cta" ${attrs}>${esc(label)}</button>${note ? `<p class="xh-note">${note}</p>` : ''}`;
-    const chips = list => list.length ? `<div class="xh-chips">${list.map(c => `<button class="xh-chip" ${c.attrs}>${c.html}</button>`).join('')}</div>` : '';
-    const hist = rows => `<section class="card xh-hist"><h2>${XH_UZ.history}</h2>
-        ${rows.length ? `<ul>${rows.join('')}</ul>` : `<p class="muted">${XH_UZ.noHistory}</p>`}</section>`;
-    const row = (attrs, title, sub, right) => `<li><button class="xh-row" ${attrs}><span><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="xh-row-r">${right}</span>${icon('chevron')}</button></li>`;
+    const cta = (attrs, label) => `<button type="button" class="xh-cta" ${attrs}>${esc(label)}</button>`;
+    const label = text => `<h2 class="xh-label">${esc(text)}</h2>`;
+    const chips = list => `<div class="xh-chips">${list.map(c => `<button type="button" class="xh-chip" ${c.attrs}>${esc(c.text)}</button>`).join('')}</div>`;
+    const hist = rows => `${label(XH_UZ.history)}<section class="xh-card xh-list">
+        ${rows.length ? rows.join('') : `<p class="xh-empty">${XH_UZ.noHistory}</p>`}</section>`;
+    const row = (attrs, title, sub, right) => `<button type="button" class="xh-row" ${attrs}><span><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="xh-row-r">${esc(right)}</span></button>`;
     const byDate = key => (a, b) => new Date(b[key] || 0) - new Date(a[key] || 0);
+    const wrap = body => `<div class="xh" style="--xh:${xhColor(sec)};--xh-ink:${xhInk(sec)}">${head}${body}</div>`;
 
     if (sec === 'speaking') {
       const pos = d.best === null ? null : cefrPosition(d.best);
-      const acc = state.access || {};
-      const have = typeof acc.remaining === 'number' ? esc(TESTS_UZ.have(acc.credits ?? acc.remaining)) : '';
+      const last = d.speakDone.slice().sort(byDate('completedAt'))[0];
       const rows = d.speakDone.slice().sort(byDate('completedAt')).slice(0, 5)
         .map(h => row(`data-result="${esc(h.id)}"`, h.examTitle || 'Speaking',
-          `${fmtDate(h.completedAt)}${h.mode === 'practice' ? ` · ${attemptLabel(h.mode, h.part)}` : ''}`,
-          `<b>${h.overallScore}</b>${h.overallLevel ? ` <small>${esc(h.overallLevel)}</small>` : ''}`));
-      return `${head}
-        ${stat(d.best === null ? null : (d.best / d.max) * 100, d.best === null ? icon('mic') : `<b>${d.best}</b><small>/${d.max}</small>`, [
-          d.best === null ? XH_UZ.notYet : `Eng yaxshi: ${d.best} · ${esc(pos?.current?.level || '')}`,
-          pos ? esc(pos.next ? XH_UZ.toNext(pos.pointsToNext, pos.next.level) : XH_UZ.top) : '',
+          `${xhDay(h.completedAt)}${h.mode === 'practice' ? ` · ${attemptLabel(h.mode, h.part)}` : ''}`,
+          `${h.overallScore}${h.overallLevel ? ` · ${h.overallLevel}` : ''}`));
+      return wrap(`
+        ${stat(d.best === null ? null : (d.best / d.max) * 100, d.best === null ? '—' : d.best, d.best === null ? `/ ${d.max}` : `/ ${d.max}${pos?.current?.level ? ` · ${esc(pos.current.level)}` : ''}`, [
+          pos ? esc(pos.next ? XH_UZ.toNext(pos.pointsToNext, pos.next.level) : XH_UZ.top) : XH_UZ.notYet,
+          last ? esc(XH_UZ.lastOne(last.overallScore, xhDay(last.completedAt))) : '',
           esc(XH_UZ.countMocks(d.speakMocks.length))
         ])}
-        ${d.nextMock ? cta(`data-start="${esc(d.nextMock.id)}" data-mode="mock"`, d.best === null ? XH_UZ.speakStart : XH_UZ.speakAgain, `${esc(d.nextMock.title)}${have ? ` · ${have}` : ''}`) : `<p class="muted">${TESTS_UZ.none}</p>`}
-        <h2 class="xh-sub">${PARTS_UZ.title}</h2>
-        ${chips([...SPEAKING_PART_KEYS.map(p => ({ attrs: `data-parts="${p}"`, html: `<b>Part ${p}</b><small>${esc(TESTS_UZ.partNames[p][1])}</small>` })),
-          { attrs: 'data-folder="speaking"', html: `<b>${XH_UZ.allMocks}</b><small>${d.speakMocks.length ? XH_UZ.countMocks(d.speakMocks.length) : `${(state.exams || []).length} ta`}</small>` }])}
-        ${hist(rows)}`;
+        ${d.nextMock ? cta(`data-start="${esc(d.nextMock.id)}" data-mode="mock"`, `To‘liq mock · ${d.nextMock.title}`) : `<p class="xh-empty">${TESTS_UZ.none}</p>`}
+        ${label(XH_UZ.speakParts)}
+        ${chips([...SPEAKING_PART_KEYS.map(p => ({ attrs: `data-parts="${p}"`, text: `Part ${p}` })), { attrs: 'data-folder="speaking"', text: XH_UZ.allMocks }])}
+        ${hist(rows)}`);
     }
 
     if (sec === 'writing') {
       const t = d.wrTest;
-      const credits = state.access?.writing?.credits;
-      const rows = d.wrDone.slice().sort(byDate('date')).slice(0, 5)
-        .map(h => row(`data-home-wr="${esc(h.id)}"`, h.title || 'Writing', fmtDate(h.date), `<b>${h.score}</b>${h.level ? ` <small>${esc(h.level)}</small>` : ''}`));
       const pos = d.wrBest ? cefrPosition(d.wrBest.score) : null;
-      return `${head}
-        ${stat(d.wrBest ? (d.wrBest.score / d.max) * 100 : null, d.wrBest ? `<b>${d.wrBest.score}</b><small>/${d.max}</small>` : icon('pen'), [
-          d.wrBest ? `Eng yaxshi: ${d.wrBest.score}${d.wrBest.level ? ` · ${esc(d.wrBest.level)}` : ''}` : XH_UZ.notYet,
-          pos ? esc(pos.next ? XH_UZ.toNext(pos.pointsToNext, pos.next.level) : XH_UZ.top) : '',
+      const last = d.wrDone.slice().sort(byDate('date'))[0];
+      const rows = d.wrDone.slice().sort(byDate('date')).slice(0, 5)
+        .map(h => row(`data-home-wr="${esc(h.id)}"`, h.title || 'Writing', xhDay(h.date), `${h.score}${h.level ? ` · ${h.level}` : ''}`));
+      return wrap(`
+        ${stat(d.wrBest ? (d.wrBest.score / d.max) * 100 : null, d.wrBest ? d.wrBest.score : '—', d.wrBest ? `/ ${d.max}${d.wrBest.level ? ` · ${esc(d.wrBest.level)}` : ''}` : `/ ${d.max}`, [
+          pos ? esc(pos.next ? XH_UZ.toNext(pos.pointsToNext, pos.next.level) : XH_UZ.top) : XH_UZ.notYet,
+          last ? esc(XH_UZ.lastOne(last.score, xhDay(last.date))) : '',
           esc(XH_UZ.countWriting(d.wrDone.length))
         ])}
-        ${t ? cta(`data-xh-wr-start="${esc(t.id)}"`, t.inProgress ? XH_UZ.wrResume : XH_UZ.wrStart,
-          `60 min · Part 1.1 · 1.2 · 2${credits !== undefined && credits !== null ? ` · ${esc(WR_UZ.balance(credits))}` : ''}`) : ''}
-        ${chips([{ attrs: 'data-xh-wr-check="1"', html: `<b>${XH_UZ.wrCheck}</b><small>${esc(WR_UZ.checkCost)}</small>` },
-          ...((state.writingTests || []).length > 1 ? [{ attrs: 'data-go="writing"', html: `<b>${XH_UZ.wrAll}</b><small>${state.writingTests.length} ta</small>` }] : [])])}
-        ${hist(rows)}`;
+        ${t ? cta(`data-xh-wr-start="${esc(t.id)}"`, t.inProgress ? `${t.title} · davom ettirish` : `${t.title} · 60 daqiqa`) : ''}
+        ${label(XH_UZ.wrParts)}
+        ${chips([
+          ...['1.1', '1.2', '2'].map(p => ({ attrs: 'data-xh-wr-check="1"', text: `Part ${p}` })),
+          { attrs: 'data-xh-wr-check="1"', text: XH_UZ.wrCheck },
+          ...((state.writingTests || []).length > 1 ? [{ attrs: 'data-go="writing"', text: XH_UZ.wrAll }] : [])
+        ])}
+        ${hist(rows)}`);
     }
 
     if (sec === 'reading') {
-      if (!d.stories.length) return `${head}${stat(null, icon('book'), [XH_UZ.soon, esc(XH_UZ.rdSoon)])}`;
-      const rows = d.stories.filter(s => typeof s.best === 'number').slice(-5).reverse()
-        .map(s => row(`data-plan-story="${s.n}"`, s.title, `${s.week}-hafta${s.passed ? ' · o‘tdi' : ''}`, `<b>${s.best}%</b>`));
-      return `${head}
-        ${stat((d.rdPassed / d.stories.length) * 100, `<b>${d.rdPassed}</b><small>/${d.stories.length}</small>`, [
-          esc(XH_UZ.rdCount(d.rdPassed, d.stories.length)),
-          d.rdAvg === null ? '' : esc(XH_UZ.rdAvg(d.rdAvg)),
-          d.rdNext ? esc(d.rdNext.title) : ''
+      if (!d.stories.length) {
+        return wrap(`${stat(null, '—', XH_UZ.avg, [XH_UZ.soon, esc(XH_UZ.rdSoon)])}`);
+      }
+      const read = d.stories.filter(s => typeof s.best === 'number');
+      const rows = read.slice(-5).reverse().map(s => row(`data-plan-story="${s.n}"`, s.title, `${s.week}-hafta`, `${s.best}%`));
+      return wrap(`
+        ${stat(d.rdAvg, d.rdAvg === null ? '—' : `${d.rdAvg}%`, XH_UZ.avg, [
+          esc(XH_UZ.rdRead(read.length)),
+          d.rdNext ? esc(XH_UZ.rdWeek(d.rdNext.title)) : XH_UZ.rdDone,
+          XH_UZ.rdMock
         ])}
-        ${d.rdNext ? cta(`data-plan-story="${d.rdNext.n}"`, XH_UZ.rdNext(d.rdNext.n), '10 ta savol · 80% bilan keyingi matn ochiladi') : `<p class="xh-note">${XH_UZ.rdDone}</p>`}
-        ${chips([{ attrs: 'data-plan-sec="reading"', html: `<b>${XH_UZ.rdAll}</b><small>${d.stories.length} ta</small>` }])}
-        ${hist(rows)}`;
+        ${d.rdNext ? cta(`data-plan-story="${d.rdNext.n}"`, `${d.rdNext.title} · 10 savol`) : ''}
+        ${label(XH_UZ.rdSecs)}
+        ${chips([{ attrs: 'data-plan-sec="reading"', text: XH_UZ.rdAll }])}
+        ${hist(rows)}`);
     }
 
     // Lug'at
     if (!d.book) {
-      return `${head}
-        ${stat(null, icon('grid'), [XH_UZ.vcTest, esc(XH_UZ.vcOpen)])}
+      return wrap(`
+        ${stat(null, '—', XH_UZ.vcUnits(0), [XH_UZ.vcTest, esc(XH_UZ.vcOpen)])}
         ${cta('data-xh-vr="1"', XH_UZ.vcTest)}
-        ${chips([{ attrs: 'data-wg-open="1"', html: `<b>${XH_UZ.vcGames}</b><small>12 ta o‘yin</small>` }])}`;
+        ${label(XH_UZ.vcOther)}
+        ${chips([{ attrs: 'data-wg-open="1"', text: XH_UZ.vcGames }])}`);
     }
     const b = d.book;
-    const tried = d.units.filter(u => u.state !== 'locked' && u.state !== 'open' && (u.current ?? null) !== null).slice(-5).reverse()
-      .map(u => row(u.state === 'retake' ? `data-plan-unit="${esc(b.key)}|${u.n}"` : 'data-plan-sec="vocab"', `Unit ${u.n}`, `${u.words} ta so‘z · ${PL_UZ.state[u.state] || ''}`, `<b>${u.current}%</b>`));
-    const mainBtn = d.vcNext ? cta(`data-plan-unit="${esc(b.key)}|${d.vcNext.n}"`, XH_UZ.vcNext(d.vcNext.n), `${d.vcNext.words} ta so‘z${state.plan?.vocab?.gate === false ? '' : ` · ${state.plan?.vocab?.pass || 80}% bilan keyingi unit ochiladi`}`)
-      : d.vcLearn ? cta(`data-plan-mist="${esc(b.key)}"`, XH_UZ.vcLearn)
-      : `<p class="xh-note">${XH_UZ.vcDone}</p>`;
-    return `${head}
-      ${stat((d.vcPassed / d.units.length) * 100, `<b>${d.vcPassed}</b><small>/${d.units.length}</small>`, [
-        esc(XH_UZ.vcCount(d.vcPassed, d.units.length)),
-        esc(XH_UZ.vcBook(b.title))
+    const waiting = d.units.reduce((n, u) => n + (u.openMistakes || 0), 0);
+    const rows = d.units.filter(u => typeof u.current === 'number').slice(-5).reverse()
+      .map(u => row(u.state === 'retake' ? `data-plan-unit="${esc(b.key)}|${u.n}"` : 'data-plan-sec="vocab"', `Unit ${u.n}`, `${u.words} ta so‘z${PL_UZ.state[u.state] ? ` · ${PL_UZ.state[u.state]}` : ''}`, `${u.current}%`));
+    const mainBtn = d.vcNext ? cta(`data-plan-unit="${esc(b.key)}|${d.vcNext.n}"`, `Unit ${d.vcNext.n} testini boshlash`)
+      : d.vcLearn ? cta(`data-plan-mist="${esc(b.key)}"`, XH_UZ.vcLearn) : '';
+    return wrap(`
+      ${stat((d.vcPassed / d.units.length) * 100, d.vcPassed, XH_UZ.vcUnits(d.units.length), [
+        esc(b.title),
+        state.plan?.vocab?.gate === false ? XH_UZ.vcAllOpen : esc(XH_UZ.vcPass(state.plan?.vocab?.pass || 80)),
+        waiting ? esc(XH_UZ.vcWaiting(waiting)) : d.vcNext ? '' : XH_UZ.vcDone
       ])}
       ${mainBtn}
+      ${label(XH_UZ.vcOther)}
       ${chips([
-        { attrs: 'data-xh-vr="1"', html: `<b>${XH_UZ.vcTest}</b><small>Barcha so‘zlar</small>` },
-        { attrs: `data-wg-open="1" data-wg-book="${esc(b.key)}"`, html: `<b>${XH_UZ.vcGames}</b><small>12 ta o‘yin</small>` },
-        { attrs: `data-plan-mist="${esc(b.key)}"`, html: `<b>${XH_UZ.vcMist}</b><small>Xato so‘zlar</small>` },
-        { attrs: 'data-plan-sec="vocab"', html: `<b>${XH_UZ.vcAll}</b><small>${d.units.length} ta</small>` }
+        { attrs: 'data-xh-vr="1"', text: XH_UZ.vcTest },
+        { attrs: `data-wg-open="1" data-wg-book="${esc(b.key)}"`, text: XH_UZ.vcGames },
+        { attrs: `data-plan-mist="${esc(b.key)}"`, text: XH_UZ.vcMist },
+        { attrs: 'data-plan-sec="vocab"', text: XH_UZ.vcBooks }
       ])}
-      ${hist(tried)}`;
+      ${hist(rows)}`);
   }
 
   root.addEventListener('click', event => {
