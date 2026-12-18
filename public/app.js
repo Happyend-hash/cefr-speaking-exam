@@ -10378,7 +10378,7 @@
             ${/* Qismlar, Vocabulary test, Klub and Reyting tiles removed (2026-11-03):
                  each is a tab away — Testlar (part practice), Klub (Vocabulary test
                  and games), Klub, Reyting. */ ''}
-            ${pushBanner()}
+            ${examHubOn() ? '' : pushBanner()}
             ${examHubOn() ? '' : wlInvite()}
             ${adSlot('home')}
           </div>
