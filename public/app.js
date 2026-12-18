@@ -9552,6 +9552,7 @@
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
     flag: '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/>',
     sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
     game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/>'
   };
@@ -10524,7 +10525,11 @@
     denied: 'Bildirishnomalar telefon sozlamalarida o‘chirilgan. Sozlamalar → Ilovalar → English Hub → Bildirishnomalar orqali yoqing.',
     failed: 'Bildirishnomani yoqib bo‘lmadi',
     dismissed: 'Ruxsat berilmadi. «Yoqish»ni qayta bosing va «Ruxsat berish»ni tanlang.',
-    retry: 'Qayta urinish'
+    retry: 'Qayta urinish',
+    rowTitle: 'Bildirishnomalarni yoqish',
+    rowSub: 'Do‘stlar, Yordam markazi va ustoz xabarlari telefoningizga keladi',
+    rowOn: 'Bildirishnomalar yoqilgan ✓',
+    rowOnSub: 'Yangi xabar kelganda telefoningizga bildirishnoma keladi'
   };
 
   /** Tell the teacher panel what went wrong on this phone (best effort). */
@@ -10617,6 +10622,15 @@
       .catch(() => {});
     pu.sent = '';
     try { if (window.matchMedia?.('(display-mode: standalone)').matches) navigator.clearAppBadge?.()?.catch(() => {}); } catch { /* fine */ }
+  }
+
+  // On the test profile the Home card is gone (2026-12-18); notifications are turned on from Profil.
+  function pushRow(row) {
+    if (!examHubOn() || !pushSupported() || !isStudentShell()) return '';
+    const perm = Notification.permission;
+    const label = pu.busy ? PUSH_UZ.busy : perm === 'granted' ? PUSH_UZ.rowOn : PUSH_UZ.rowTitle;
+    const sub = pu.note && pu.note !== PUSH_UZ.done ? pu.note : perm === 'granted' ? PUSH_UZ.rowOnSub : perm === 'denied' ? PUSH_UZ.denied : PUSH_UZ.rowSub;
+    return row('data-push="on"', 'bell', label, sub, perm === 'granted' ? 'is-green' : 'is-gold');
   }
 
   function pushBanner() {
@@ -11571,6 +11585,7 @@
         ${row('data-go="my-results"', 'trophy', WL_UZ.upload, WL_UZ.inviteSub, 'is-gold')}
         ${row('data-go="wall"', 'star', WL_UZ.title, WL_UZ.reviews)}
         ${isStandalone() ? '' : row('data-install="open"', 'download', IN_UZ.menu, IN_UZ.menuSub)}
+        ${pushRow(row)}
       </section>
       ${skills}
       ${state.user?.role === 'student' ? `<section class="card prof-nick">${nicknameRow()}</section>` : ''}

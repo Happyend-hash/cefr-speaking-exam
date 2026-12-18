@@ -68,6 +68,12 @@
     ['Do‘stlaringiz yozganda, Yordam markazi javob berganda yoki ustoz xabar yuborganda telefoningizga bildirishnoma keladi — ilova belgisida qizil raqam bilan.', 'When friends write, the Help centre answers or the teacher sends a message, your phone gets a notification, with a red number on the app icon.', 'Когда пишут друзья, отвечает центр помощи или учитель отправляет сообщение, на телефон приходит уведомление, а на значке приложения появляется красная цифра.'],
     ['Yoqish', 'Turn on', 'Включить'],
     ['Keyinroq', 'Later', 'Позже'],
+    ['Bildirishnomalarni yoqish', 'Turn on notifications', 'Включить уведомления'],
+    ['Do‘stlar, Yordam markazi va ustoz xabarlari telefoningizga keladi', 'Messages from friends, the Help centre and the teacher come to your phone', 'Сообщения от друзей, центра помощи и учителя приходят на телефон'],
+    ['Bildirishnomalar yoqilgan ✓', 'Notifications are on ✓', 'Уведомления включены ✓'],
+    ['Yangi xabar kelganda telefoningizga bildirishnoma keladi', 'Your phone gets a notification when a new message arrives', 'Когда приходит новое сообщение, на телефон приходит уведомление'],
+    ['Yoqilmoqda…', 'Turning on…', 'Включение…'],
+    ['Bildirishnomalar telefon sozlamalarida o‘chirilgan. Sozlamalar → Ilovalar → English Hub → Bildirishnomalar orqali yoqing.', 'Notifications are off in the phone settings. Turn them on in Settings → Apps → English Hub → Notifications.', 'Уведомления выключены в настройках телефона. Включите их: Настройки → Приложения → English Hub → Уведомления.'],
 
     // ---- exam sections (Speaking, Writing, Reading, Vocabulary)
     ['# gacha # ball qoldi', '{2} points left to {1}', 'До {1} осталось {2} баллов'],
