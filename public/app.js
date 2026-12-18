@@ -2223,8 +2223,10 @@
         <span class="inbox-row-main"><span class="inbox-row-title">${SP_UZ.team}</span><span class="inbox-row-text">${SP_UZ.pinned}</span></span>
         ${state.supportUnread ? `<span class="nav-badge is-inline">${state.supportUnread}</span>` : `<span class="inbox-support-go">${icon('right')}</span>`}
       </button>`;
+    const news = examHubOn() && state.news?.visible ? state.news.news || [] : [];
     return `<div class="page-head"><h1>${INBOX_UZ.title}</h1></div>
       ${support}
+      ${news.length ? newsList(news) : ''}
       ${rows ? `<div class="card inbox-list">${rows}</div>` : `<div class="card"><p class="muted">${INBOX_UZ.empty}</p></div>`}`;
   }
 
@@ -9143,6 +9145,7 @@
     const sw = spaceSwitch();
     const pageTitle = !sw && tab && tab !== 'home' ? activeTabs().find(t => t.id === tab).label : '';
     const back = navShowsArrow();
+    const mailN = (state.unread || 0) + newsUnseen();
     return `<nav class="nav nav-student ${pageTitle ? 'has-title' : ''} ${back ? 'has-back' : ''} ${sw ? 'has-switch' : ''}">
       ${back ? `<button class="nav-back" data-nav-back aria-label="Orqaga" title="Orqaga">${icon('left')}</button>` : ''}
       ${brandMarkup()}
@@ -9152,7 +9155,7 @@
       <div class="nav-right">
         ${canLeave() ? themeSwitch() : ''}
         ${canLeave()
-          ? `<button class="nav-inbox ${['inbox', 'support'].includes(state.screen) ? 'is-current' : ''}" data-go="inbox" aria-label="Xabarlar${state.unread ? ` — ${state.unread} ta yangi` : ''}">${icon('mail')}${state.unread ? `<span class="nav-badge">${state.unread > 9 ? '9+' : state.unread}</span>` : ''}</button>`
+          ? `<button class="nav-inbox ${['inbox', 'support'].includes(state.screen) ? 'is-current' : ''}" data-go="inbox" aria-label="Xabarlar${mailN ? ` — ${mailN} ta yangi` : ''}">${icon('mail')}${mailN ? `<span class="nav-badge">${mailN > 9 ? '9+' : mailN}</span>` : ''}</button>`
           : ''}
         ${canLeave()
           ? `<button class="nav-me${premiumClass(me)}" data-go="profile" aria-label="Profil">${safePic(me.avatar) ? picInner(me) : `<span>${esc(initials)}</span>`}</button>`
@@ -10188,7 +10191,7 @@
           </div>
           ${nexts.length ? `<p class="hx-ring-note">${esc(nexts[0].label)}: <b>${esc(nexts[0].text)}</b></p>` : both ? `<p class="hx-ring-note"><b>${HOME_UZ.top}</b></p>` : ''}
         </section>`
-      : `<section class="card hx-first">
+      : examHubOn() ? '' : `<section class="card hx-first">
           <div class="icon-tile">${icon('tests')}</div>
           <div><h2>${HOME_UZ.first}</h2><p class="muted">${HOME_UZ.firstSub}</p></div>
         </section>`;
@@ -10222,7 +10225,7 @@
               <p>${HOME_UZ.sub}</p>
             </section>
             ${planHome()}
-            ${newsCard()}
+            ${examHubOn() ? '' : newsCard()}
             ${streak}
             ${level}
             ${homeRecent()}
@@ -10244,7 +10247,7 @@
                  each is a tab away — Testlar (part practice), Klub (Vocabulary test
                  and games), Klub, Reyting. */ ''}
             ${pushBanner()}
-            ${wlInvite()}
+            ${examHubOn() ? '' : wlInvite()}
             ${adSlot('home')}
           </div>
         </div>
@@ -10328,10 +10331,19 @@
     return newsList(list, { home: true });
   }
 
+  /** News the student has not opened yet: counted on the message box when news lives there (Testlar C). */
+  function newsUnseen() {
+    if (!examHubOn() || !state.news?.visible || state.screen === 'news' || state.screen === 'inbox') return 0;
+    const list = state.news.news || [];
+    if (!list.length) return 0;
+    const i = list.findIndex(n => n.id === (store.get('newsSeen') || ''));
+    return i === -1 ? list.length : i;
+  }
+
   /** The news section: every item, the newest open. */
   function newsScreen() {
     const list = state.news?.visible ? state.news.news || [] : [];
-    return `<button class="crumb" data-go="dashboard">${icon('left')} ${NEWS_UZ.home}</button>
+    return `${examHubOn() ? `<button class="crumb" data-go="inbox">${icon('left')} ${INBOX_UZ.title}</button>` : `<button class="crumb" data-go="dashboard">${icon('left')} ${NEWS_UZ.home}</button>`}
       <div class="page-head"><h1>${NEWS_UZ.title}</h1></div>
       ${list.length ? newsList(list) : `<p class="muted">${NEWS_UZ.empty}</p>`}`;
   }
@@ -11357,6 +11369,7 @@
       ${accountCard()}
       ${premiumStrip()}
       ${balance}
+      ${examHubOn() ? wlInvite() : ''}
       ${priceCard()}
       <section class="card menu-card">
         ${row('data-go="results"', 'chart', PROF_UZ.results, PROF_UZ.resultsSub(done))}
