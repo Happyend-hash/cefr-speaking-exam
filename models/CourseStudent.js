@@ -179,6 +179,8 @@ const planMarkSchema = new mongoose.Schema({
   date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
   percent: { type: Number, required: true, min: 0, max: 100 },
   note: { type: String, trim: true, maxlength: 200, default: '' },
+  // The plan lesson it was set for (2026-12-18: the teacher's box in the main Study plan view); absent on older marks.
+  lesson: { type: Number, min: 1, default: undefined },
   by: { type: String, default: '' }
 }, { timestamps: true });
 

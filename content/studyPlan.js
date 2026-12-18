@@ -35,6 +35,14 @@ export const GRAMMAR_PASS = PASS;
 export const READING_PASS = PASS;
 export const LISTENING_PASS = PASS;   // short videos: 4 of 5
 
+/**
+ * Lessons (Jamshid, 2026-12-18): the group meets three times a week, on plan days 0, 2 and 4 of each
+ * week, and each lesson's homework is fixed: vocabulary 2 units (A1, A2, B1), grammar 1 unit, reading 1
+ * passage, listening 1 short video + Listen and Write + 1 Eshit va yoz lesson, writing and speaking.
+ * Levels not listed here keep one vocabulary book a month.
+ */
+export const VOCAB_PER_LESSON = { A1: 2, A2: 2, B1: 2 };
+
 export const SECTIONS = [
   { key: 'vocab', name: 'Lug‘at', color: '#4f46e5' },
   { key: 'grammar', name: 'Grammar', color: '#0f766e' },
@@ -94,4 +102,4 @@ export const STUDY_PLAN = {
   }
 };
 
-export default { LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, PASS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };
+export default { VOCAB_PER_LESSON, LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, PASS, VOCAB_PASS, VOCAB_GATE, GRAMMAR_PASS, READING_PASS, LISTENING_PASS };

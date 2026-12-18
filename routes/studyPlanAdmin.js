@@ -20,7 +20,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { planClock, lessonsBy, forgetPlanOveralls, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -710,29 +710,52 @@ router.post('/:id/start', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+/** The plan lesson the student is at today (2026-12-18): the latest lesson held by their plan's day. */
+export async function currentLesson(s) {
+  const { day } = planClock(s, dayOf(), await planPauses());
+  return lessonsBy(day);
+}
+
 /**
  * Marks for one homework, for several students at once:
- * { section, label, date, marks: [{ id, percent, note }] }. An empty percent skips that student.
+ * { section, label, date, lesson?, marks: [{ id, percent, note }] }. An empty percent skips that student.
+ * `lesson` (2026-12-18, the boxes in the main Study plan view): a lesson number, or "current" for each student's
+ * lesson today. The mark is that lesson's homework: it replaces the mark already given for that lesson, and with
+ * `clear: true` an empty percent takes it away. `quiet: true` answers without the group's table.
  */
 router.post('/marks', async (req, res, next) => {
   try {
     const { section, date, marks } = req.body || {};
     if (!SECTION_KEYS.includes(section)) throw new APIError('Unknown section', 400);
     if (!Array.isArray(marks) || !marks.length) throw new APIError('No marks', 400);
+    const lessonArg = req.body.lesson;
+    if (lessonArg !== undefined && lessonArg !== null && lessonArg !== '' && lessonArg !== 'current' && !(Number.isInteger(Number(lessonArg)) && Number(lessonArg) >= 1)) throw new APIError('Unknown lesson', 400);
+    const byLesson = lessonArg !== undefined && lessonArg !== null && lessonArg !== '';
     let level = null;
     let saved = 0;
+    let removed = 0;
     for (const m of marks.slice(0, 80)) {
-      if (m?.percent === '' || m?.percent === null || m?.percent === undefined) continue;
+      const empty = m?.percent === '' || m?.percent === null || m?.percent === undefined;
+      if (empty && !(byLesson && req.body.clear)) continue;
       const pct = Number(m.percent);
-      if (!Number.isFinite(pct) || pct < 0 || pct > 100) throw new APIError('Each mark must be 0–100', 400);
+      if (!empty && (!Number.isFinite(pct) || pct < 0 || pct > 100)) throw new APIError('Each mark must be 0–100', 400);
       const s = await load(m.id);
       level = s.level;
-      const label = String(req.body.label || STUDY_PLAN[s.level]?.[section]?.marks || '').slice(0, 80);
-      s.planMarks.push({ level: s.level, section, label, date: cleanDay(date), percent: Math.round(pct), note: String(m.note || '').slice(0, 200), by: req.user.email || '' });
+      const lesson = byLesson ? (lessonArg === 'current' ? await currentLesson(s) : Number(lessonArg)) : undefined;
+      if (byLesson) {
+        const before = (s.planMarks || []).length;
+        s.planMarks = (s.planMarks || []).filter(x => !(x.level === s.level && x.section === section && x.lesson === lesson));
+        removed += before - s.planMarks.length;
+      }
+      if (!empty) {
+        const label = String(req.body.label || STUDY_PLAN[s.level]?.[section]?.marks || '').slice(0, 80);
+        s.planMarks.push({ level: s.level, section, label: byLesson ? `${label}${label ? ' · ' : ''}lesson ${lesson}`.slice(0, 80) : label, date: cleanDay(date), percent: Math.round(pct), note: String(m.note || '').slice(0, 200), ...(byLesson ? { lesson } : {}), by: req.user.email || '' });
+        saved += 1;
+      }
       await s.save();
-      saved += 1;
     }
-    res.json({ success: true, data: { saved, ...(level ? await table(level) : {}) } });
+    forgetPlanOveralls();
+    res.json({ success: true, data: { saved, removed, ...(level && !req.body.quiet ? await table(level) : {}) } });
   } catch (error) { next(error); }
 });
 

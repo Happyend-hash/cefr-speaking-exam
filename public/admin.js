@@ -1591,30 +1591,62 @@
       : '<p class="muted" style="margin:0;padding:8px 10px">No student with that name.</p>'}</div>`;
   }
 
+  // Main view columns (Jamshid, 2026-12-18): only the homework set for the latest lesson counts here. Work done ahead
+  // never does; the averages over all homework open with the student's name.
+  const SPL_HW_COLS = [
+    { key: 'vocab', name: 'Lug‘at' }, { key: 'grammar', name: 'Grammar' },
+    { key: 'video', name: 'Video', group: 'Listening' }, { key: 'listenwrite', name: 'Listen & write', group: 'Listening', box: 'listening' }, { key: 'typing', name: 'Eshit va yoz', group: 'Listening' },
+    { key: 'reading', name: 'Reading' }, { key: 'writing', name: 'Writing', box: 'writing' }, { key: 'speaking', name: 'Speaking', box: 'speaking' },
+  ];
+  const splPctText = v => (v === null || v === undefined ? '—' : `${v}%`);
+  function splHwCell(x, col) {
+    const hw = x.homework;
+    const part = hw?.parts?.[col.key];
+    if (part?.box) {
+      const title = `Lesson ${part.lesson}: type the % you checked (empty = not marked yet)`;
+      return `<td><span class="spw-box-wrap"><input class="spw-box ${SPL_TONE(part.pct) || ''}" data-spl-box="${esc(x.id)}|${col.box}|${part.lesson}" value="${part.pct ?? ''}" inputmode="numeric" maxlength="3" placeholder="%" title="${esc(title)}" aria-label="${esc(`${x.name}: ${col.name}, lesson ${part.lesson}`)}"></span></td>`;
+    }
+    if (!part) return `<td><span class="spw-cell is-none" title="Nothing set yet">—</span></td>`;
+    const title = [`Set for lesson ${part.lesson}: ${part.label}`, ...(part.items || []).map(i => `${i.label}: ${i.pct === null || i.pct === undefined ? 'not done' : `${i.pct}%`}`)].join('\n');
+    return `<td><span class="spw-cell ${SPL_TONE(part.pct) || 'is-none'}" title="${esc(title)}">${splPctText(part.pct)}</span></td>`;
+  }
+
   function splStudentsTab(d) {
     const pilots = d.students.filter(x => x.pilot);
     if (!pilots.length) return `<p style="margin:0">No ${esc(d.level)} student is on the plan yet — add them in <button class="link-btn" data-spl-tab="settings">Settings</button>.</p>`;
     const counts = { all: pilots.length, behind: pilots.filter(x => x.onPlan === false).length, idle: pilots.filter(splIdle).length, nogmail: pilots.filter(x => !x.account).length };
     const f = SPL_FILTERS.some(([k]) => k === state.splFilter) ? state.splFilter : 'all';
+    const lessonPct = x => x.homework?.pct ?? null;
     const shown = pilots.filter(x => f === 'all' || (f === 'behind' && x.onPlan === false) || (f === 'idle' && splIdle(x)) || (f === 'nogmail' && !x.account))
-      .sort((a, b) => (a.overall ?? -1) - (b.overall ?? -1));
-    const secKeys = d.sections.map(x => x.key);
-    const cell = v => `<td><span class="spw-cell ${SPL_TONE(v) || 'is-none'}">${v === null || v === undefined ? '—' : `${v}%`}</span></td>`;
+      .sort((a, b) => (lessonPct(a) ?? -1) - (lessonPct(b) ?? -1));
     const status = x => (d.paused ? '<span class="spw-chip is-paused">Paused</span>'
       : x.onPlan === false ? `<span class="spw-chip is-bad" title="${esc((x.sections || []).filter(sec => sec.state === 'behind').map(sec => `${sec.name}: ${sec.behind}`).join(', '))}">Behind · ${esc((x.sections || []).filter(sec => sec.state === 'behind').map(sec => sec.behind).join(', ') || '')}</span>`
         : x.onPlan ? '<span class="spw-chip is-live">On plan</span>' : '<span class="spw-chip">Not started</span>');
+    // Which columns this level has: a column shows when any student has homework there.
+    const cols = SPL_HW_COLS.filter(c => pilots.some(x => x.homework?.parts?.[c.key]));
     const rows = shown.map(x => `<tr class="${state.splDetail?.id === x.id ? 'is-on' : ''}">
-        <td><button class="link-btn spw-name" data-spl-open="${esc(x.id)}">${esc(x.name)}</button>${x.auto ? ' <span class="tag">test profile</span>' : ''}</td>
-        ${secKeys.map(k => cell((x.sections || []).find(sec => sec.key === k)?.pct)).join('')}
-        <td><b>${x.overall === null || x.overall === undefined ? '—' : `${x.overall}%`}</b></td>
+        <td><button class="link-btn spw-name" data-spl-open="${esc(x.id)}">${esc(x.name)}</button>${x.auto ? ' <span class="tag">test profile</span>' : ''}${x.homework?.lesson ? `<div class="muted spw-lesson">Lesson ${x.homework.lesson}</div>` : ''}</td>
+        ${cols.map(c => splHwCell(x, c)).join('')}
+        <td><b data-spl-hw-pct="${esc(x.id)}">${splPctText(lessonPct(x))}</b></td>
         <td>${status(x)}</td>
         <td class="muted">${esc(splAgo(x.lastActive))}</td>
       </tr>`).join('');
+    // The group's lesson: the one most of its students are on.
+    const lessons = pilots.map(x => x.homework?.lesson).filter(Boolean);
+    const L = lessons.sort((a, b) => lessons.filter(v => v === b).length - lessons.filter(v => v === a).length)[0];
+    const ref = pilots.find(x => x.homework?.lesson === L)?.homework;
+    const set = ref ? cols.map(c => ref.parts?.[c.key]).filter(pt => pt && !pt.box && pt.lesson === L).map(pt => pt.label) : [];
+    const head = ref ? `<p class="spw-hw-head"><b>Lesson ${L}</b>${ref.date ? ` · ${esc(splDay(ref.date))}` : ''}${set.length ? ` · <span class="muted">${esc(set.join(' · '))}</span>` : ''}</p>` : '';
+    const groups = [];
+    cols.forEach(c => { const last = groups[groups.length - 1]; if (c.group && last?.group === c.group) last.n += 1; else groups.push({ group: c.group, n: 1, col: c }); });
+    const top = groups.map(g => (g.group ? `<th colspan="${g.n}" class="spw-th-group">${esc(g.group)}</th>` : `<th rowspan="2">${esc(g.col.name)}</th>`)).join('');
+    const sub = cols.filter(c => c.group).map(c => `<th>${esc(c.name)}</th>`).join('');
     return `<div class="spw-filters" role="group" aria-label="Filter students">${SPL_FILTERS.map(([k, label]) => `<button class="spw-filter ${k === f ? 'is-on' : ''}" data-spl-filter="${k}" aria-pressed="${k === f}">${label} <b>${counts[k]}</b></button>`).join('')}
-        <span class="muted spw-sort">Lowest overall first</span></div>
-      <div class="spw-table-wrap"><table class="spw-table"><thead><tr><th>Student</th>${d.sections.map(x => `<th>${esc(x.name)}</th>`).join('')}<th>Overall</th><th>Status</th><th>Last homework</th></tr></thead>
-        <tbody>${rows || `<tr><td colspan="${secKeys.length + 4}" class="muted">Nobody here.</td></tr>`}</tbody></table></div>
-      <p class="muted spw-note">Click a name to open their results beside the table. Green 80%+, yellow 60–79%, red below 60%, grey: nothing due yet.</p>`;
+        <span class="muted spw-sort">Lowest this-lesson result first</span></div>
+      ${head}
+      <div class="spw-table-wrap"><table class="spw-table"><thead><tr><th rowspan="2">Student</th>${top}<th rowspan="2">This lesson</th><th rowspan="2">Status</th><th rowspan="2">Last homework</th></tr>${sub ? `<tr>${sub}</tr>` : ''}</thead>
+        <tbody>${rows || `<tr><td colspan="${cols.length + 4}" class="muted">Nobody here.</td></tr>`}</tbody></table></div>
+      <p class="muted spw-note">Each cell is the homework set for the student's latest lesson only — units done ahead don't count here. Hover a cell to see what was set. Type your % in the white boxes (Listen & write, Writing${pilots.some(x => x.homework?.parts?.speaking?.box) ? ', A1 Speaking' : ''}); it saves when you leave the box. Click a name for the averages over all homework. Green 80%+, yellow 60–79%, red below 60%, grey: nothing set yet.</p>`;
   }
 
   function splMarkTab(d) {
@@ -2674,8 +2706,21 @@
         <button class="btn btn-ghost btn-sm" data-spl-start>Save date</button>
         <span class="muted" style="font-size:12.5px">(empty = the start of their current level) · not done = 0% · a section with nothing to count is left out of the overall</span>
       </div>
+      ${splDetailHomework(p)}
       ${sections}
     </div>`;
+  }
+
+  /** This lesson's homework and the averages over all homework (2026-12-18), above the folded sections. */
+  function splDetailHomework(p) {
+    const hw = p.homework;
+    const cols = SPL_HW_COLS.filter(c => hw?.parts?.[c.key]);
+    const lesson = cols.length ? `<div class="spl-block"><div class="spl-block-h"><b>Lesson ${hw.lesson} homework</b><span class="muted">${hw.date ? `${esc(splDay(hw.date))} · ` : ''}only what was set for the lesson counts${hw.pct === null || hw.pct === undefined ? '' : ` · ${hw.pct}%`}</span></div>
+      <div class="spl-marks">${cols.map(c => { const pt = hw.parts[c.key]; return `<div class="spl-mark"><span><b>${esc(c.name)}</b>${pt.box ? ' · your %' : ` · ${pt.lesson === hw.lesson ? '' : `lesson ${pt.lesson} · `}${esc(pt.label)}`}</span><b class="spl-pct ${SPL_TONE(pt.pct)}">${splPctText(pt.pct)}</b></div>`; }).join('')}</div></div>` : '';
+    const avgs = [...(p.sections || []).filter(sec => sec.key !== 'listening').map(sec => [sec.name, sec.pct]), ...(p.listeningParts || []).map(x => [`Listening · ${x.name}`, x.pct])];
+    const all = avgs.length ? `<div class="spl-block"><div class="spl-block-h"><b>All homework averages</b><span class="muted">every unit, lesson and mark set so far · not done = 0%</span></div>
+      <div class="spl-marks">${avgs.map(([name, v]) => `<div class="spl-mark"><span>${esc(name)}</span><b class="spl-pct ${SPL_TONE(v)}">${splPctText(v)}</b></div>`).join('')}</div></div>` : '';
+    return lesson + all;
   }
 
   /** Speaking with Lesley (2026-12-11): the level's mocks in order (A2 Part 1.1; B1 Part 1.2 then Part 2; B2 Part 2 then Part 3), 60% opens the next; each finished attempt with its answers. */
@@ -2826,13 +2871,43 @@
       if (!id) return;
       try { setState({ spl: await api(`/admin/study-plan/${id}/pilot`, { method: 'POST', body: { on: true } }), notice: 'Added to the pilot.' }); } catch (error) { setState({ error: error.message }); }
     });
+    root.querySelectorAll('[data-spl-box]').forEach(el => {
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') el.blur(); });
+      el.addEventListener('change', async () => {
+        const [id, section, lesson] = el.dataset.splBox.split('|');
+        const raw = el.value.trim().replace('%', '');
+        const n = Number(raw);
+        if (raw && (!Number.isFinite(n) || n < 0 || n > 100)) { el.classList.add('is-low'); el.title = 'Type a number from 0 to 100'; return; }
+        el.disabled = true;
+        try {
+          await api('/admin/study-plan/marks', { method: 'POST', body: { section, lesson: Number(lesson), quiet: true, clear: true, marks: [{ id, percent: raw }] } });
+          // Keep the table as it is (no redraw, so the next box keeps its place); refresh the numbers quietly.
+          el.className = `spw-box ${raw ? SPL_TONE(Math.round(n)) || '' : ''}`;
+          const x = state.spl?.students?.find(st => String(st.id) === id);
+          const key = section === 'listening' ? 'listenwrite' : section;
+          if (x?.homework?.parts?.[key]) {
+            x.homework.parts[key].pct = raw ? Math.round(n) : null;
+            const vals = Object.values(x.homework.parts).map(pt => pt.pct).filter(v => v !== null && v !== undefined);
+            x.homework.pct = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+            const tot = root.querySelector(`[data-spl-hw-pct="${CSS.escape(id)}"]`);
+            if (tot) tot.textContent = splPctText(x.homework.pct);
+          }
+          if (state.splDetail?.id === id) reloadDetail(id);
+        } catch (error) { setState({ error: error.message }); }
+        finally { el.disabled = false; }
+      });
+    });
     root.querySelector('[data-spl-zero]')?.addEventListener('click', () => root.querySelectorAll('[data-spl-mark]').forEach(i => { if (!i.value.trim()) i.value = '0'; }));
     root.querySelector('[data-spl-save]')?.addEventListener('click', async () => {
       const d = state.spl;
       const sec = Object.keys(d.marks || {}).includes(state.splSec) ? state.splSec : Object.keys(d.marks || {})[0];
       const marks = [...root.querySelectorAll('[data-spl-mark]')].map(i => ({ id: i.dataset.splMark, percent: i.value.trim() }));
       try {
-        const out = await api('/admin/study-plan/marks', { method: 'POST', body: { section: sec, label: root.querySelector('#spl-label')?.value || '', date: root.querySelector('#spl-date')?.value, marks } });
+        const date = root.querySelector('#spl-date')?.value;
+        // A mark typed for today is this lesson's homework, the same as the boxes in the Students table (2026-12-18).
+        const boxSec = sec === 'listening' || sec === 'writing' || (sec === 'speaking' && d.level === 'A1');
+        const lesson = boxSec && date === new Date().toISOString().slice(0, 10) ? { lesson: 'current' } : {};
+        const out = await api('/admin/study-plan/marks', { method: 'POST', body: { section: sec, label: root.querySelector('#spl-label')?.value || '', date, marks, ...lesson } });
         setState({ spl: out.students ? out : d, notice: `${out.saved} mark(s) saved.` });
       } catch (error) { setState({ error: error.message }); }
     });

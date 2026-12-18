@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import User from '../models/User.js';
 import CourseSetting from '../models/CourseSetting.js';
 import VocabMistake from '../models/VocabMistake.js';
-import { LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
+import { LIVE_LEVELS, STUDY_PLAN, SECTIONS, PLAN_MONTH_DAYS, VOCAB_PER_LESSON, VOCAB_PASS, VOCAB_GATE, READING_PASS, LISTENING_PASS, GRAMMAR_PASS } from '../content/studyPlan.js';
 import { grammarUnitsOf, grammarItems } from './GrammarUnits.js';
 import { kinoPartsOf, kinoItems, KINO_PASS } from './Kino.js';
 import { VIDEOS_B1 } from '../content/videos/videosB1.js';
@@ -166,6 +166,67 @@ export function planClock(student, today, pauses = []) {
   return { start, day, planToday: addDay(start, day), paused: openPause(pauses, student.level) };
 }
 const addDay = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+
+// ------------------------------------------------------------ lessons (2026-12-18)
+//
+// Jamshid: each lesson the students come with a fixed homework (vocabulary 2 units, grammar 1 unit, reading
+// 1 passage, listening's three tasks, writing, speaking), and his main Study plan view shows only the result
+// of the homework set for the latest lesson; work done ahead never counts there. The group meets three times
+// a week, on plan days 0, 2 and 4 of each plan week (the rhythm the videos, passages and Eshit va yoz already
+// keep). Lesson 1 is plan day 0.
+
+/** The plan day of lesson `k` (1 = the first). */
+export const lessonDay = k => Math.floor((k - 1) / 3) * 7 + 2 * ((k - 1) % 3);
+/** How many lessons have been held by plan day `day` (lesson days up to and including it). */
+export const lessonsBy = day => (day < 0 ? 0 : Math.floor(day / 7) * 3 + Math.min(3, Math.floor((day % 7) / 2) + 1));
+/** The lesson a homework due on plan day `day` is checked at: that day's lesson, or the next one. */
+export const lessonFor = day => lessonsBy(Math.max(0, day) - 1) + 1;
+
+/**
+ * How many units of each book are due by plan day `day`: 2 a lesson where the level has a per-lesson count
+ * (VOCAB_PER_LESSON), book after book; else one book per PLAN_MONTH_DAYS days.
+ */
+export function vocabDueAt(level, books, start, day) {
+  const per = VOCAB_PER_LESSON[level];
+  if (!per) return unitsDue(books, start, addDay(start, Math.max(0, day)));
+  let left = per * lessonsBy(day);
+  return books.map(b => { const n = Math.min(b.units.length, left); left -= n; return n; });
+}
+
+/** The lesson each vocabulary unit is set for, in plan order (one number per unit of every book). */
+export function vocabLessons(level, books, start) {
+  const per = VOCAB_PER_LESSON[level];
+  const total = books.reduce((a, b) => a + b.units.length, 0);
+  if (per) return Array.from({ length: total }, (_, i) => Math.ceil((i + 1) / per));
+  const out = [];
+  const last = books.length * PLAN_MONTH_DAYS + 1;
+  for (let d = 0; d <= last && out.length < total; d += 1) {
+    const due = vocabDueAt(level, books, start, d).reduce((a, b) => a + b, 0);
+    while (out.length < due) out.push(lessonFor(d));
+  }
+  while (out.length < total) out.push(lessonFor(last));
+  return out;
+}
+
+/** The plan day a story or video is due on: days 0, 2 and 4 of its week (see storyDue). */
+export function storyDay(story, stories) {
+  const sameWeek = stories.filter(x => x.week === story.week).map(x => x.n);
+  return (story.week - 1) * 7 + 2 * Math.max(0, sameWeek.indexOf(story.n));
+}
+
+/** The plan day Lesley's mock number `n` (1 = the first) becomes due (see LesleyMocks.mocksDue). */
+export const mockDueDay = (n, total, levelDays) => (n <= 1 ? 0 : Math.ceil(((n - 1) * Math.max(1, levelDays)) / Math.max(1, total)));
+
+/**
+ * The homework of the latest lesson that set any, out of `items` ([{ lesson, … }]): { lesson, items }, or
+ * null when nothing has been set by lesson `upTo` yet.
+ */
+export function latestSet(items, upTo) {
+  const set = items.filter(x => x.lesson <= upTo);
+  if (!set.length) return null;
+  const at = Math.max(...set.map(x => x.lesson));
+  return { lesson: at, items: set.filter(x => x.lesson === at) };
+}
 
 /** How many units of each book are due by `today` (one book per PLAN_MONTH_DAYS days). */
 export function unitsDue(books, start, today) {
@@ -468,7 +529,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   const books = planBooks(level);
   const mistakes = await openMistakesByUnit(userId);
   const vocab = vocabUnits(student, books, mistakes);
-  const due = unitsDue(books, start, planToday);
+  const due = vocabDueAt(level, books, start, day);
 
   // Vocabulary: every unit due so far, not done = 0.
   const dueUnits = vocab.flatMap((b, i) => b.units.slice(0, due[i]));
@@ -588,15 +649,18 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   }
 
   // Grammar (2026-12-06): the teacher's uploaded video units with their tests — only where the Kurs space is on (test profile).
-  // Not paced: units the student has tried count (best attempt), averaged with the teacher's marks.
+  // One unit a lesson (2026-12-18, Jamshid: "har bir darsda bitta unitni bajarib kelishi kerak"): unit k is set for lesson k;
+  // the units set so far count (best attempt, not done = 0), averaged with the teacher's marks.
   const grammarUnits = await grammarUnitsOf(level);
-  const grammar = grammarUnits.length && (await courseSpaceOn(student)) ? grammarItems(student, grammarUnits) : [];
+  const grammar = (grammarUnits.length && (await courseSpaceOn(student)) ? grammarItems(student, grammarUnits) : []).map((g, i) => ({ ...g, lesson: i + 1 }));
+  const grammarPct = g => (g.teacher ? Math.max(g.best ?? 0, GRAMMAR_PASS) : g.best ?? 0);
   let grammarSection = markSection('grammar');
   if (grammar.length) {
-    const tried = grammar.filter(g => g.attempts.length || g.teacher);
-    const unitPct = tried.length ? avg(tried.map(g => (g.teacher ? Math.max(g.best ?? 0, GRAMMAR_PASS) : g.best ?? 0))) : null;
+    const dueGrammar = grammar.filter(g => g.lesson <= lessonsBy(day));
+    const unitPct = dueGrammar.length ? avg(dueGrammar.map(grammarPct)) : null;
+    const behindGrammar = dueGrammar.filter(g => !g.passed).length;
     const both = [unitPct, grammarSection.pct].filter(v => v !== null);
-    grammarSection = { ...grammarSection, active: true, pct: both.length ? avg(both) : null, now: `Video darslar · ${grammar.filter(g => g.passed).length} / ${grammar.length} dars`, coming: [] };
+    grammarSection = { ...grammarSection, active: true, pct: both.length ? avg(both) : null, behind: behindGrammar > 1 ? `${behindGrammar} dars orqada` : '', now: `Video darslar · ${grammar.filter(g => g.passed).length} / ${grammar.length} dars`, coming: [] };
   }
 
   // Kino (2026-12-06): the level's film in parts — writing from the sound. Test profile only (Kurs space), like grammar.
@@ -615,7 +679,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   const sections = SECTIONS.map(s => {
     const x = byKey[s.key];
     // On plan / behind only where there is a pace to keep (vocabulary for now); marked sections show their average.
-    const paced = s.key === 'vocab' || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && (speaking.length > 0 || lesley.length > 0)) || (s.key === 'listening' && (videos.length > 0 || typing.length > 0));
+    const paced = s.key === 'vocab' || (s.key === 'grammar' && grammar.length > 0) || (s.key === 'reading' && stories.length > 0) || (s.key === 'speaking' && (speaking.length > 0 || lesley.length > 0)) || (s.key === 'listening' && (videos.length > 0 || typing.length > 0));
     // While the group's homework is paused, nobody is "orqada".
     const behind = paused ? '' : x.behind;
     return { ...s, ...x, behind, state: x.pct === null || !paced ? null : behind ? 'behind' : 'on' };
@@ -626,8 +690,17 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
 
   // Today's tasks: the next vocabulary step, and what was already done today.
   const tasks = [];
-  const next = vocab.flatMap(b => b.units.map(u => ({ ...u, book: b.key, bookTitle: b.title }))).find(u => !u.passed);
-  if (next) {
+  const allUnits = vocab.flatMap(b => b.units.map(u => ({ ...u, book: b.key, bookTitle: b.title })));
+  const next = allUnits.find(u => !u.passed);
+  if (VOCAB_PER_LESSON[level] && !VOCAB_GATE) {
+    // 2 units a lesson (2026-12-18): the units set up to the next lesson that have no result yet, so the student sees
+    // exactly which units to bring to class.
+    const L = lessonsBy(day);
+    const setFor = vocabLessons(level, books, start);
+    allUnits.map((u, i) => ({ ...u, lesson: setFor[i] }))
+      .filter(u => u.lesson <= L + 1 && u.current === null && !u.teacher).slice(0, 4)
+      .forEach(u => tasks.push({ section: 'vocab', title: `${u.bookTitle} — Unit ${u.n}`, sub: `${u.words} ta so‘z · ${u.lesson <= L ? `${u.lesson}-dars uyga vazifasi (kechikdi)` : `${u.lesson}-dars uchun uyga vazifa`}`, action: { type: 'vocab-unit', book: u.book, unit: u.n }, cta: 'Topshirish' }));
+  } else if (next) {
     const label = `${next.bookTitle} — Unit ${next.n}`;
     if (next.state === 'open') tasks.push({ section: 'vocab', title: label, sub: VOCAB_GATE ? `${next.words} ta so‘z · o‘tish uchun ${VOCAB_PASS}%` : `${next.words} ta so‘z`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
     if (next.state === 'retake') tasks.push({ section: 'vocab', title: `${label} (qayta)`, sub: `Oxirgi imkoniyat · o‘tish uchun ${VOCAB_PASS}%`, action: { type: 'vocab-unit', book: next.book, unit: next.n }, cta: 'Topshirish' });
@@ -679,7 +752,16 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     tasks.push({ section: 'vocab', title: `${b?.title || ''} — Unit ${r.unit}`, sub: `Bugun topshirildi · ${r.percent}%`, action: null, cta: '', done: true });
   }
 
-  return { ...base, overall, onPlan, sections, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE, previous: previousVocab(student) }, reading: { stories: reading, pass: READING_PASS },
+  const homework = lessonHomework(student, { day, today, paused, books, vocab, stories, reading, videos, listening, typing, grammar, lesley, levelDays: months * PLAN_MONTH_DAYS, start });
+  // Listening's three tasks on their own (2026-12-18), for the teacher's student view: the average of everything set so far.
+  const dueVideoList = listening.filter(v => storyDue(videos.find(x => x.n === v.n), videos, day));
+  const listeningParts = [
+    ...(videos.length ? [{ key: 'video', name: 'Short videos', pct: dueVideoList.length ? avg(dueVideoList.map(v => (v.teacher ? Math.max(v.best ?? 0, LISTENING_PASS) : v.best ?? 0))) : null }] : []),
+    { key: 'listenwrite', name: 'Listen and Write', pct: markSection('listening').pct },
+    ...(typing.length ? [{ key: 'typing', name: 'Eshit va yoz', pct: (d => (d.length ? avg(d.map(t => t.pct ?? 0)) : null))(typing.filter(t => typingDueDay(t.n).day <= day)) }] : [])
+  ];
+
+  return { ...base, overall, onPlan, sections, homework, listeningParts, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE, previous: previousVocab(student) }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS, dictation,
       typing: typing.length ? { level, total: typing.length, done: typing.filter(t => t.done).length, due: typing.filter(t => typingDueDay(t.n).day <= day).length, lessons: typing } : null },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
@@ -687,6 +769,59 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     speaking: { pass: SPEAKING_PASS_PCT, tracks: speaking.map(t => ({ part: t.part, name: t.name, max: t.max, total: t.items.length, passed: t.items.filter(it => it.passed).length, due: t.items.filter(it => it.lesson - 1 <= day).length })),
       lesley: lesley.length ? { pass: MOCK_PASS, max: MOCK_MAX, total: lesley.length, passed: lesley.filter(m => m.passed).length, due: lesleyDue, next: nextMock?.n ?? null, nextName: nextMock ? mockName(nextMock) : null, parts: [...new Set(lesley.map(m => m.part))],
         list: lesley.map(m => ({ n: m.n, part: m.part, mock: m.mock, max: m.max, best: m.best, passed: m.passed, teacher: m.teacher, state: m.state })) } : null } };
+}
+
+/**
+ * The homework set for the latest lesson, section by section (2026-12-18, the teacher's main Study plan view).
+ * Each part is the latest lesson that set something for it (vocabulary units, a grammar unit, a video, an Eshit
+ * va yoz lesson, a passage, Lesley's mocks): { lesson, label, pct, items: [{ label, pct, done }] }; not done = 0
+ * and work done ahead of the plan is left out. Listen and Write, Writing and Speaking without website homework
+ * (A1) are the teacher's own % for this lesson: { lesson, box: true, pct, id }.
+ */
+export function lessonHomework(student, { day, today, paused, books, vocab, stories, reading, videos, listening, typing, grammar, lesley, levelDays, start }) {
+  const L = lessonsBy(day);
+  const out = { lesson: L, date: paused ? null : addDay(today, lessonDay(L) - day), parts: {} };
+  const part = (key, items, label) => {
+    const got = latestSet(items, L);
+    if (!got) return;
+    out.parts[key] = { lesson: got.lesson, label: label(got.items), pct: avg(got.items.map(x => x.pct)), items: got.items.map(x => ({ label: x.label, pct: x.pct, done: x.done })) };
+  };
+  const range = list => (list.length > 1 ? `${list[0]}–${list[list.length - 1]}` : `${list[0]}`);
+
+  // Vocabulary: the lesson's units (2 at A1–B1), book by book.
+  const lessons = vocabLessons(student.level, books, start);
+  const units = vocab.flatMap(b => b.units.map(u => ({ ...u, bookTitle: b.title }))).map((u, i) => ({
+    lesson: lessons[i], label: `${u.bookTitle} · Unit ${u.n}`, book: u.bookTitle, n: u.n,
+    pct: u.teacher ? Math.max(u.current ?? 0, VOCAB_PASS) : u.current ?? 0, done: u.teacher || u.current !== null
+  }));
+  part('vocab', units, set => [...new Set(set.map(u => u.book))].map(b => `${b} · Unit ${range(set.filter(u => u.book === b).map(u => u.n))}`).join(' + '));
+
+  part('grammar', grammar.map(g => ({ lesson: g.lesson, label: `Unit ${g.n}: ${g.title}`, pct: g.teacher ? Math.max(g.best ?? 0, GRAMMAR_PASS) : g.best ?? 0, done: g.teacher || g.best !== null })), set => set.map(x => x.label).join(' + '));
+
+  const storyLike = (rows, list, pass, name) => rows.map(r => {
+    const item = list.find(x => x.n === r.n);
+    return { lesson: lessonFor(storyDay(item, list)), label: `${name} ${r.n}: ${r.title}`, pct: r.teacher ? Math.max(r.best ?? 0, pass) : r.best ?? 0, done: r.teacher || r.best !== null };
+  });
+  if (videos.length) part('video', storyLike(listening, videos, LISTENING_PASS, 'Video'), set => set.map(x => x.label).join(' + '));
+  if (typing.length) part('typing', typing.map(t => ({ lesson: lessonFor(typingDueDay(t.n).day), label: `Lesson ${t.n}: ${t.title}`, pct: t.pct ?? 0, done: t.done })), set => set.map(x => x.label).join(' + '));
+  if (stories.length) part('reading', storyLike(reading, stories, READING_PASS, 'Passage'), set => set.map(x => x.label).join(' + '));
+  if (lesley.length) {
+    part('speaking', lesley.map(m => ({ lesson: lessonFor(mockDueDay(m.n, lesley.length, levelDays)), label: mockName(m), pct: mockPct(m), done: m.teacher || (m.best !== null && m.best !== undefined) })), set => set.map(x => x.label).join(' + '));
+  }
+
+  // The teacher's boxes: Listen and Write, Writing, and Speaking where the level has no website speaking (A1).
+  const box = section => {
+    const m = (student.planMarks || []).filter(x => x.level === student.level && x.section === section && x.lesson === L)
+      .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0))[0];
+    return { lesson: L, box: true, pct: m ? m.percent : null, id: m ? String(m._id) : null };
+  };
+  out.parts.listenwrite = box('listening');
+  out.parts.writing = box('writing');
+  if (!lesley.length) out.parts.speaking = box('speaking');
+
+  const shown = Object.values(out.parts).map(x => x.pct).filter(v => v !== null && v !== undefined);
+  out.pct = avg(shown);
+  return out;
 }
 
 /** What the student did in the last `days` days: vocabulary attempts and marked homework, newest first. */
@@ -776,7 +911,7 @@ export async function weekSchedule(level, { start, today = dayOf(), pauses = nul
   const tracks = await speakingTracks(level, null);
   const mocks = await lesleyList(level, null);
   const levelDays = (plan.months || 3) * PLAN_MONTH_DAYS;
-  const dueAt = d => (d < 0 ? books.map(() => 0) : unitsDue(books, start, addDay(start, d)));
+  const dueAt = d => (d < 0 ? books.map(() => 0) : vocabDueAt(level, books, start, d));
   const newOn = (fn, d) => fn(d) && !(d > 0 && fn(d - 1));
   const out = [];
   for (let k = 0; k < days; k += 1) {
@@ -806,8 +941,9 @@ export async function weekSchedule(level, { start, today = dayOf(), pauses = nul
 export function summaryRow(p) {
   return {
     overall: p.overall, onPlan: p.onPlan, month: p.month, months: p.months, start: p.start,
-    sections: p.sections.map(s => ({ key: s.key, name: s.name, color: s.color, active: s.active, pct: s.pct, state: s.state, behind: s.behind, now: s.now, coming: s.coming }))
+    sections: p.sections.map(s => ({ key: s.key, name: s.name, color: s.color, active: s.active, pct: s.pct, state: s.state, behind: s.behind, now: s.now, coming: s.coming })),
+    ...(p.homework ? { homework: p.homework } : {})
   };
 }
 
-export default { previousPlanBooks, previousVocab, typingItems, typingDueDay, videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };
+export default { lessonDay, lessonsBy, lessonFor, vocabDueAt, vocabLessons, latestSet, lessonHomework, previousPlanBooks, previousVocab, typingItems, typingDueDay, videosOf, videoItems, markVideo, storiesOf, storyDue, readingItems, markStory, normAnswer, recentActivity, isPilot, planOf, planBooks, levelStart, unitsDue, vocabUnits, vocabGate, progress, summaryRow, openMistakesByUnit, forgetTestProfiles };

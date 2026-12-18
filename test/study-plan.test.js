@@ -70,11 +70,11 @@ test('section % counts everything due (not done = 0); overall averages the secti
   const book = A2[0].key;
   online(st, book, 1, 90); online(st, book, 2, 86); online(st, book, 3, 100);
   st.planMarks.push({ level: 'A2', section: 'writing', date: '2026-11-04', percent: 80 }, { level: 'A2', section: 'writing', date: '2026-11-05', percent: 60 });
-  const p = await progress(st, { now: at('2026-11-05'), bank: [], typingRows: [] });   // 5 units due
+  const p = await progress(st, { now: at('2026-11-05'), bank: [], typingRows: [] });   // plan day 4: 3 lessons × 2 units = 6 units due (2026-12-18)
   const vocab = p.sections.find(s => s.key === 'vocab');
-  assert.equal(vocab.pct, Math.round((90 + 86 + 100 + 0 + 0) / 5));
+  assert.equal(vocab.pct, Math.round((90 + 86 + 100 + 0 + 0 + 0) / 6));
   assert.equal(vocab.state, 'behind');
-  assert.equal(vocab.behind, '2 unit orqada');
+  assert.equal(vocab.behind, '3 unit orqada');
   assert.equal(p.sections.find(s => s.key === 'writing').pct, 70);
   assert.equal(p.sections.find(s => s.key === 'grammar').pct, null, 'no content yet: not counted');
   const reading = p.sections.find(s => s.key === 'reading');
