@@ -1565,18 +1565,58 @@ main[data-screen="exam-hub"] { max-width: 520px; }
 @media (max-width: 899px) {
   :root[data-xh-keep] .nav-student { display: none; }
   :root[data-xh-keep] main[data-screen="exam-hub"] { padding-top: 18px; padding-left: 18px; padding-right: 18px; }
-  :root[data-xh-keep] .tabbar {
+  /* The flat bar of design C. The test profile has it on every page
+     (2026-12-18, seven places); night colors come from design C. */
+  .tabbar.is-flat {
     left: 0; right: 0; bottom: 0; border-radius: 0;
-    padding: 0 6px calc(6px + env(safe-area-inset-bottom, 0px)); min-height: 66px;
-    background: rgba(13, 17, 42, .96); border: 0; border-top: 1px solid rgba(255, 255, 255, .09);
+    padding: 0 4px calc(6px + env(safe-area-inset-bottom, 0px)); min-height: 66px;
+    background: var(--tab-bg); border: 0; border-top: 1px solid var(--line);
     box-shadow: none; align-items: stretch;
   }
-  :root[data-xh-keep] .tab {
+  :root[data-theme="night"] .tabbar.is-flat { background: rgba(13, 17, 42, .96); border-top-color: rgba(255, 255, 255, .09); box-shadow: none; }
+  .tabbar.is-flat .tab {
     justify-content: center; gap: 3px; min-height: 48px; border-radius: 0; padding: 0;
-    background: none; color: #9399c4; font-size: 10.5px; font-weight: 600;
+    background: none; color: var(--ink-faint); font-size: 10.5px; font-weight: 600;
   }
-  :root[data-xh-keep] .tab.is-current { background: none; color: #f5c451; font-weight: 800; }
-  :root[data-xh-keep] .tab-icon { height: 21px; }
-  :root[data-xh-keep] .tab-icon svg { width: 21px; height: 21px; }
+  :root[data-theme="night"] .tabbar.is-flat .tab { color: #9399c4; }
+  .tabbar.is-flat .tab.is-current { background: none; color: var(--gold-text); font-weight: 800; }
+  :root[data-theme="night"] .tabbar.is-flat .tab.is-current { color: #f5c451; }
+  .tabbar.is-flat .tab-icon { position: relative; height: 21px; }
+  .tabbar.is-flat .tab-icon svg { width: 21px; height: 21px; }
+  /* Seven places on a phone: each tab is as wide as its word, so the long
+     ones (Vocabulary, Ko'ngilochar) get the room the short ones leave. The
+     hidden bold copy keeps a tab from growing when it becomes the current one. */
+  .tabbar.is-seven .tab { flex: 1 1 auto; min-width: 44px; padding: 0 1px; font-size: 9.5px; letter-spacing: -.1px; }
+  .tabbar.is-seven .tab-label { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+  .tabbar.is-seven .tab-label::after { content: attr(data-l); font-weight: 800; height: 0; overflow: hidden; visibility: hidden; }
+  main.has-tabs:has(+ .tabbar.is-flat) { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 }
 :root[data-xh-keep], :root[data-xh-keep] body { background: #0a0d22; }
+
+/* ---------------------------------------------------------- Ko'ngilochar (2026-12-18) */
+.fun-grid { display: grid; gap: 12px; }
+@media (min-width: 700px) { .fun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fun-box {
+  position: relative; display: flex; align-items: center; gap: 14px; width: 100%;
+  min-height: 84px; padding: 16px; text-align: left; font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.fun-box:hover { border-color: var(--gold-line); }
+.fun-box:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fun-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; }
+.fun-ic svg { width: 24px; height: 24px; }
+.fun-box.is-gold .fun-ic { background: var(--gold-tint); color: var(--gold-text); }
+.fun-box.is-indigo .fun-ic { background: var(--indigo-50); color: var(--indigo-600); }
+.fun-box.is-teal .fun-ic { background: rgba(20, 184, 166, .13); color: #0f9488; }
+.fun-box.is-coral .fun-ic { background: rgba(244, 114, 96, .14); color: #e0533f; }
+:root[data-theme="night"] .fun-box.is-teal .fun-ic { color: #4fd1c5; }
+:root[data-theme="night"] .fun-box.is-coral .fun-ic { color: #ff8a78; }
+.fun-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.fun-text strong { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+.fun-text span { color: var(--ink-soft); font-size: 13px; line-height: 1.35; }
+.fun-go { flex: none; color: var(--ink-faint); }
+.fun-go svg { width: 18px; height: 18px; }
+.fun-badge { flex: none; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #ef4444; color: #fff; font-size: 12px; font-weight: 800; line-height: 22px; text-align: center; }
+.fun-box-row { margin-bottom: 12px; min-height: 72px; }
+.fun-crumb { margin-bottom: 4px; }

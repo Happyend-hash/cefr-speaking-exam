@@ -3172,7 +3172,7 @@
 
   function socialScreen() {
     const body = so.tab === 'chats' ? chatsView() : so.tab === 'feed' ? feedView() : peopleView();
-    return `<section class="so-page">
+    return `${funCrumb()}<section class="so-page">
       <header class="so-head">
         <div><h1>${SO_UZ.title}</h1><p>${esc(SO_UZ.privacy)}</p></div>
         <button class="so-me" data-so="me" aria-label="${SO_UZ.profile}">${soAvatar({ id: state.user?.id || state.user?._id || 'me', name: pr.state?.name || state.user?.firstName || '', avatar: pr.state?.avatar, premium: pr.state?.active }, 'sm')}</button>
@@ -3207,7 +3207,12 @@
   }
 
   function chatsView() {
-    if (!so.chats) return soSpinner();
+    const club = examHubOn() ? `<button class="fun-box fun-box-row is-teal" data-fun="club-chat">
+        <span class="fun-ic">${icon('users')}</span>
+        <span class="fun-text"><strong>${FUN_UZ.clubChat}</strong><span>${FUN_UZ.clubChatSub}</span></span>
+        <span class="fun-go">${icon('chevron')}</span>
+      </button>` : '';
+    if (!so.chats) return club + soSpinner();
     const req = so.requests.length ? `<details class="so-card so-requests" ${so.requestsOpen !== false ? 'open' : ''}>
         <summary><span>${SO_UZ.requestsTitle(so.requests.length)}</span><small>${SO_UZ.requestsSub}</small></summary>
         ${so.requests.map(c => chatRow(c, { request: true })).join('')}
@@ -3216,7 +3221,7 @@
       ? `<div class="so-card so-list">${so.chats.map(c => chatRow(c)).join('')}</div>`
       : `<div class="so-empty"><div class="so-empty-art">💬</div><h3>${SO_UZ.noChats}</h3><p>${SO_UZ.noChatsSub}</p>
           <button class="btn" data-so="tab" data-tab="people">${SO_UZ.findPeople}</button></div>`;
-    return `${req}${list}`;
+    return `${club}${req}${list}`;
   }
 
   function relationButton(p, { big = false } = {}) {
@@ -4732,6 +4737,13 @@
     const tab = ['chat', 'games', 'ai'].includes(ch.tab) ? ch.tab : 'voice';
     // Inside a chat room the room is the whole screen, like a messenger.
     if (tab === 'chat' && ch.view === 'room' && ch.room) return chatScreen();
+    if (examHubOn()) {
+      const title = { ai: AI_UZ.tab, voice: CH_UZ.tabVoice, chat: FUN_UZ.clubChat, games: GM_UZ.tab }[tab];
+      const sub = tab === 'chat' ? CH_UZ.sub : tab === 'games' ? GM_UZ.sub : tab === 'ai' ? AI_UZ.sub : VC_UZ.sub;
+      return `${tab === 'chat' ? funCrumb('social', SO_UZ.title) : funCrumb()}
+        <div class="page-head"><h1>${title}</h1><p class="muted">${sub}</p></div>
+        ${tab === 'chat' ? chatScreen() : tab === 'games' ? gamesHubScreen() : tab === 'ai' ? aiScreen() : !vc.status.consented ? consentScreen() : lobbyScreen()}`;
+    }
     const tabBtn = (id, label, iconName) =>
       `<button class="ch-tab ${tab === id ? 'is-current' : ''}" data-ch-tab="${id}" aria-pressed="${tab === id}">${icon(iconName)} ${label}</button>`;
     return `
@@ -8869,6 +8881,7 @@
     else if (s === 'vr') { p.phase = VR_RUN.has(vr.phase) ? 'run' : vr.phase; if (vr.phase === 'mist-book') p.book = vr.mistBook; }
     else if (s === 'inbox') p.sel = state.inboxSel || null;
     else if (s === 'materials') { p.folder = mt.folder || null; p.section = mt.section || ''; }
+    else if (s === 'exam-hub') p.sec = state.xhSec || null;
     else if (s === 'dm') p.id = so.withId;
     else if (s === 'person') p.id = so.personId;
     else if (s === 'plan' || s === 'kurs-hw') p.sec = state.planSec || 'vocab';
@@ -8882,7 +8895,8 @@
     return p;
   }
 
-  const navIsRoot = p => ['dashboard', 'social', 'rank', 'profile', 'writing', 'kurs', 'kurs-hw', 'kurs-res'].includes(p.screen)
+  const navIsRoot = p => ['dashboard', 'social', 'rank', 'profile', 'writing', 'kurs', 'kurs-hw', 'kurs-res', 'fun'].includes(p.screen)
+    || (p.screen === 'exam-hub' && Boolean(p.sec) && examHubOn())
     || (p.screen === 'materials' && !p.folder)
     || (p.screen === 'mocks' && p.folder === 'speaking')
     || (p.screen === 'speak' && !p.room);
@@ -8979,6 +8993,8 @@
       case 'wall': return openWall();
       case 'my-results': return openMyResults();
       case 'materials': return openMaterials(p.folder || null, p.section || '');
+      case 'exam-hub': return openExamHub(p.sec || null);
+      case 'fun': return openFun();
       case 'social': return openSocial();
       case 'dm': return p.id ? openDm(p.id) : openSocial('chats');
       case 'person': return p.id ? openPerson(p.id) : openSocial();
@@ -9048,8 +9064,25 @@
     { id: 'k-res', go: 'kurs-res', label: 'Natijalar', icon: 'chart', screens: ['kurs-res'] },
     { id: 'profile', go: 'profile', label: 'Profil', icon: 'user', screens: TABS[TABS.length - 1].screens }
   ];
-  const activeTabs = () => (inKurs() ? KTABS : TABS);
-  const currentTab = () => activeTabs().find(t => t.screens.includes(state.screen))?.id || '';
+  // The teacher's test profile (2026-12-18): seven places. The four exam
+  // sections each get their own tab, and Klub, Do'stlar and Reyting move
+  // into Ko'ngilochar.
+  const TABS_XH = [
+    TABS[0],
+    { id: 'xs', go: 'xh-speaking', label: 'Speaking', xh: 'speaking', screens: ['mocks', 'parts', 'briefing'] },
+    { id: 'xw', go: 'xh-writing', label: 'Writing', xh: 'writing', screens: ['writing', 'writing-check'] },
+    { id: 'xr', go: 'xh-reading', label: 'Reading', xh: 'reading', screens: [] },
+    { id: 'xv', go: 'xh-vocab', label: 'Vocabulary', xh: 'vocab', screens: [] },
+    { id: 'fun', go: 'fun', label: 'Ko‘ngilochar', icon: 'game', screens: ['fun', 'speak', 'eh', 'duel', 'typing', 'word-games', 'social', 'dm', 'person', 'rank'] },
+    TABS[TABS.length - 1]
+  ];
+  const activeTabs = () => (inKurs() ? KTABS : examHubOn() ? TABS_XH : TABS);
+  const currentTab = () => {
+    const tabs = activeTabs();
+    if (tabs === TABS_XH && ['exam-hub', 'materials'].includes(state.screen)) return tabs.find(t => t.xh && t.xh === state.xhSec)?.id || '';
+    return tabs.find(t => t.screens.includes(state.screen))?.id || '';
+  };
+  const tabBadge = t => (t.id === 'friends' || t.id === 'fun') && so.unread.total;
   const isStudentShell = () => Boolean(state.user) && state.user.role !== 'admin';
 
   /**
@@ -9138,7 +9171,7 @@
     // answer, so canLeave() gates the whole set rather than some of it.
     const tab = currentTab();
     const links = canLeave()
-      ? activeTabs().map(t => `<button class="nav-link ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>${t.label}${t.id === 'friends' && so.unread.total ? `<span class="nav-dot">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</button>`).join('')
+      ? activeTabs().map(t => `<button class="nav-link ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>${t.label}${tabBadge(t) ? `<span class="nav-dot">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</button>`).join('')
       : '';
     const me = { name: pr.state?.name || state.user.firstName || '', premium: pr.state?.active, avatar: pr.state?.avatar };
 
@@ -9167,9 +9200,10 @@
   function tabBarMarkup() {
     if (!showTabs()) return '';
     const tab = currentTab();
-    return `<nav class="tabbar ${activeTabs() === KTABS ? 'is-kurs' : ''}" aria-label="Asosiy menyu">${activeTabs().map(t => `
+    const tabs = activeTabs();
+    return `<nav class="tabbar ${tabs === KTABS ? 'is-kurs' : ''} ${tabs === TABS_XH ? 'is-flat is-seven' : ''}" aria-label="Asosiy menyu">${tabs.map(t => `
       <button class="tab ${tab === t.id ? 'is-current' : ''}" data-go="${t.go}" ${tab === t.id ? 'aria-current="page"' : ''}>
-        <span class="tab-icon">${icon(t.icon)}${t.id === 'friends' && so.unread.total ? `<span class="tab-badge">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</span><span class="tab-label">${t.label}</span>
+        <span class="tab-icon">${t.xh ? XH_ICON[t.xh] : icon(t.icon)}${tabBadge(t) ? `<span class="tab-badge">${so.unread.total > 9 ? '9+' : so.unread.total}</span>` : ''}</span><span class="tab-label" data-l="${t.label}">${t.label}</span>
       </button>`).join('')}</nav>`;
   }
 
@@ -9222,6 +9256,7 @@
       news: newsScreen,
       materials: materialsScreen,
       'exam-hub': examHubScreen,
+      fun: funScreen,
       'delete-account': deleteAccountScreen,
       plan: planScreen,
       story: storyScreen,
@@ -9421,7 +9456,8 @@
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/>',
     flag: '<path d="M4 22V4"/><path d="M4 4h13l-2.5 4L17 12H4"/>',
-    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'
+    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/>'
   };
 
   const icon = name =>
@@ -10982,7 +11018,9 @@
 
   /** One door's page, as in the mockup: ring card, one coloured button, chips, Tarix. */
   function xhSection(d, sec) {
-    const head = `<button type="button" class="xh-back" data-xh-sec="" aria-label="Testlar sahifasiga qaytish">${XH_ICON.back}${XH_UZ.back}</button>
+    // With the seven-tab bar each section is a place of its own, so no way back to the hub.
+    const back = activeTabs() === TABS_XH ? '' : `<button type="button" class="xh-back" data-xh-sec="" aria-label="Testlar sahifasiga qaytish">${XH_ICON.back}${XH_UZ.back}</button>`;
+    const head = `${back}
       <h1 class="xh-h1">${esc(XH_UZ.names[sec])}</h1>`;
     const stat = (pct, big, small, lines) => `<section class="xh-stat">
         ${xhRing(pct, big, small)}
@@ -11263,7 +11301,7 @@
   function rankScreen() {
     const seg = (id, label) => `<button class="seg-btn ${rk.tab === id ? 'is-current' : ''}" data-rk-tab="${id}" aria-pressed="${rk.tab === id}">${label}</button>`;
     if (rk.tab === 'games' && !rk.data) loadGameRank();
-    return `
+    return `${funCrumb()}
       <div class="page-head"><h1>${LB_UZ.title}</h1><p class="muted">${rk.tab === 'games' ? "O'yinlardagi ballar: Error Hunter, Word Duel va Taboo" : LB_UZ.sub}</p></div>
       <div class="seg" role="group" aria-label="Reyting turi">${seg('mock', 'Mock')}${seg('games', "O'yinlar")}</div>
       ${rk.tab === 'games'
@@ -11271,6 +11309,58 @@
         : state.leaderboard ? leaderboardCard() : '<div class="center-note"><span class="spinner"></span></div>'}
       ${adSlot('rank')}`;
   }
+
+  // ---------------------------------------------------------- Ko'ngilochar
+  //
+  // The test profile's seventh place (2026-12-18): Klub, Do'stlar and Reyting
+  // live here, each part in its own box. The club chat rooms open from
+  // Do'stlar, since both are for writing to other students.
+
+  const FUN_UZ = {
+    title: 'Ko‘ngilochar',
+    sub: 'Gaplashing, yozishing, o‘ynang va reytingda o‘rningizni ko‘ring.',
+    back: 'Ko‘ngilochar',
+    clubChat: 'Klub chat xonalari',
+    clubChatSub: 'Hamma uchun ochiq xonalarda ingliz tilida yozishing.',
+    items: [
+      { id: 'ai', title: 'AI Ustoz', sub: 'AI bilan ovozli suhbat, mock savollari va o‘zbekcha izoh.', icon: 'sparkle', tone: 'gold' },
+      { id: 'voice', title: 'Ovozli xonalar', sub: 'Boshqa o‘quvchilar bilan jonli ingliz tilida gaplashing.', icon: 'mic', tone: 'indigo' },
+      { id: 'friends', title: 'Do‘stlar', sub: 'Suhbatlar, lenta va Klub chat xonalari bir joyda.', icon: 'message', tone: 'teal' },
+      { id: 'games', title: 'O‘yinlar', sub: 'Error Hunter, Word Duel va boshqa o‘yinlar.', icon: 'target', tone: 'coral' },
+      { id: 'rank', title: 'Reyting', sub: 'Mock va o‘yinlardagi o‘rningiz.', icon: 'trophy', tone: 'gold' }
+    ]
+  };
+
+  function openFun() { go('fun'); }
+
+  function funScreen() {
+    const n = so.unread.total;
+    return `<div class="page-head"><h1>${FUN_UZ.title}</h1><p class="muted">${FUN_UZ.sub}</p></div>
+      <div class="fun-grid">${FUN_UZ.items.map(it => `
+        <button class="fun-box is-${it.tone}" data-fun="${it.id}">
+          <span class="fun-ic">${icon(it.icon)}</span>
+          <span class="fun-text"><strong>${it.title}</strong><span>${it.sub}</span></span>
+          ${it.id === 'friends' && n ? `<span class="fun-badge">${n > 99 ? '99+' : n}</span>` : ''}
+          <span class="fun-go">${icon('chevron')}</span>
+        </button>`).join('')}
+      </div>`;
+  }
+
+  /** "‹ Ko'ngilochar" over Klub, Do'stlar and Reyting on the test profile. */
+  const funCrumb = (to = 'fun', label = FUN_UZ.back) =>
+    (examHubOn() ? `<button class="crumb fun-crumb" data-go="${to}">${icon('left')} ${label}</button>` : '');
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-fun]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    const id = el.dataset.fun;
+    if (id === 'friends') return openSocial('chats');
+    if (id === 'rank') return openRank();
+    if (id === 'club-chat') return openVoice('chat');
+    if (['ai', 'voice', 'games'].includes(id)) return openVoice(id);
+    return undefined;
+  });
 
   // ------------------------------------------------------------- profile
 
@@ -15616,6 +15706,8 @@
         else if (target === 'writing') loadWritingHome();
         else if (target === 'speak') openVoice();
         else if (target === 'tests') { if (examHubOn()) openExamHub(); else openTests(state.testsTab || 'speaking'); }
+        else if (target.startsWith('xh-')) openExamHub(target.slice(3));
+        else if (target === 'fun') openFun();
         else if (target === 'rank') openRank();
         else if (target === 'profile') openProfile();
         else if (target === 'topup') openTopup();
