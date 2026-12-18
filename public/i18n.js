@@ -77,6 +77,7 @@
     ['To‘liq mock', 'Full mock', 'Полный mock'],
     ['Qism bo‘yicha mashq', 'Practise by part', 'Практика по частям'],
     ['Barcha mocklar', 'All mocks', 'Все mock-экзамены'],
+    ['🎲 Tasodifiy speaking mock', '🎲 Random speaking mock', '🎲 Случайный speaking mock'],
     ['Tarix', 'History', 'История'],
     ['Hali natija yo‘q. Birinchi testdan keyin shu yerda chiqadi.', 'No results yet. They will show here after your first test.', 'Результатов пока нет. Они появятся здесь после первого теста.'],
     ['Speaking mockni boshlash', 'Start a speaking mock', 'Начать speaking mock'],

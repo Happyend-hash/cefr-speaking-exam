@@ -10909,6 +10909,7 @@
     countMocks: n => `${n} ta mock topshirilgan`,
     countWriting: n => `${n} ta writing topshirilgan`,
     allMocks: 'Barcha mocklar',
+    randomMock: '🎲 Tasodifiy speaking mock',
     speakStart: 'Speaking mockni boshlash',
     speakAgain: 'Yangi mock topshirish',
     wrStart: 'Writing mockni boshlash',
@@ -11033,7 +11034,7 @@
     const since = d => d && new Date(d) >= monday;
     const week = speakDone.filter(h => since(h.completedAt)).length + wrDone.filter(h => since(h.date)).length;
 
-    return { max, best, speakDone, speakMocks, wrDone, wrBest, nextMock, nextMockDone, wrTest, plan: p,
+    return { max, best, speakDone, speakMocks, wrDone, wrBest, nextMock, nextMockDone, wrTest, plan: p, speakList: mocks,
       stories, rdPassed, rdAvg, rdNext, book, units, vcPassed, vcNext, vcLearn, week };
   }
 
@@ -11144,7 +11145,7 @@
           last ? esc(XH_UZ.lastOne(last.overallScore, xhDay(last.completedAt))) : '',
           esc(XH_UZ.countMocks(d.speakMocks.length))
         ])}
-        ${d.nextMock ? cta(`data-start="${esc(d.nextMock.id)}" data-mode="mock"`, `To‘liq mock · ${d.nextMock.title}`) : `<p class="xh-empty">${TESTS_UZ.none}</p>`}
+        ${d.speakList.length ? cta('data-xh-random="1"', XH_UZ.randomMock) : `<p class="xh-empty">${TESTS_UZ.none}</p>`}
         ${label(XH_UZ.speakParts)}
         ${chips([...SPEAKING_PART_KEYS.map(p => ({ attrs: `data-parts="${p}"`, text: `Part ${p}` })), { attrs: 'data-folder="speaking"', text: XH_UZ.allMocks }])}
         ${hist(rows)}`);
@@ -11222,13 +11223,20 @@
   }
 
   root.addEventListener('click', event => {
-    const el = event.target.closest('[data-xh-sec], [data-xh-wr-start], [data-xh-wr-check], [data-xh-vr], [data-xh-mat]');
+    const el = event.target.closest('[data-xh-sec], [data-xh-wr-start], [data-xh-wr-check], [data-xh-vr], [data-xh-mat], [data-xh-random]');
     if (!el || !root.contains(el)) return;
     event.preventDefault();
     if (el.dataset.xhSec !== undefined) {
       const sec = XH_SECS.includes(el.dataset.xhSec) ? el.dataset.xhSec : null;
       if (state.screen === 'exam-hub') { state.xhSec = sec; window.scrollTo(0, 0); return render(); }
       return openExamHub(sec);
+    }
+    // Random speaking mock (2026-12-18): any one of the site's speaking mocks, picked at the moment of the tap.
+    if (el.dataset.xhRandom) {
+      const list = xhData().speakList;
+      if (!list.length) return undefined;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      return startExam(pick.id, 'mock', null);
     }
     if (el.dataset.xhWrStart) return startWritingMock(el.dataset.xhWrStart);
     if (el.dataset.xhWrCheck) return openWritingCheck();
