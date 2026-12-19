@@ -12999,11 +12999,14 @@
   }
 
   /** Redraws the reading page and, on a phone, shows the pane asked for; then brings an element into view. */
-  function cbShow(pane, target) {
+  function cbShow(pane, target, { phoneOnly = false, block = 'center' } = {}) {
     if (pane && cbNarrow()) cb.pane = pane;
     render();
+    // Marking never moves the page on a computer (2026-12-19, Jamshid: the button "is directing me to some
+    // parts of the text"): the text sits beside the questions there. On a phone it only flips to the text.
+    if (phoneOnly && !cbNarrow()) return;
     const el = target && root.querySelector(target);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block, behavior: 'smooth' }));
   }
 
   // Answers are kept as they are chosen, so the page can redraw (marking a sentence) without losing them.
@@ -13034,10 +13037,11 @@
       const i = Number(d.cbMark);
       cb.marking = cb.marking === i ? null : i;
       rdClosePop();
-      return cbShow('text', cb.marking === null ? null : cb.spots[i] !== undefined && cb.spots[i] !== null ? `.cb-s[data-s="${cb.spots[i]}"]` : '#rd-passage');
+      // The page does not move to any sentence (that would hint where the answer is); a phone shows the text from its top.
+      return cb.marking === null ? cbShow('q', null) : cbShow('text', '.rd-switch', { phoneOnly: true, block: 'start' });
     }
     if (d.cbClear !== undefined) { delete cb.spots[Number(d.cbClear)]; return render(); }
-    if (d.cbCancel !== undefined) { const i = cb.marking; cb.marking = null; return cbShow('q', i === null ? null : `#cbq${i}`); }
+    if (d.cbCancel !== undefined) { const i = cb.marking; cb.marking = null; return cbShow('q', i === null ? null : `#cbq${i}`, { phoneOnly: true }); }
     if (d.cbPane !== undefined) { cb.pane = d.cbPane; render(); return root.querySelector('.rd-switch')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     if (d.cbFocus !== undefined) {
       cb.focus = d.cbFocus === '' ? null : Number(d.cbFocus);
@@ -13062,7 +13066,7 @@
       cb.spots[i] = Number(s.dataset.s);
       cb.marking = null;
       cb.error = '';
-      return cbShow('q', `#cbq${i}`);
+      return cbShow('q', `#cbq${i}`, { phoneOnly: true });
     }
     const pop = root.querySelector('#rd-pop');
     const w = event.target.closest('.rd-w');
