@@ -1310,6 +1310,13 @@ body.kp-lock { overflow: hidden; }
 .cb-test h2 { margin: 0 0 8px; font-size: 16px; font-family: var(--font-display); }
 .cb-test { margin-bottom: 12px; }
 .pl-unit-r small { display: block; font-size: 11.5px; color: #a16207; }
+.cb-summary { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--ground-2); font-size: 15.5px; line-height: 2.3; }
+.cb-summary .rd-gap { width: 8.5em; }
+.cb-inq { display: inline-flex; width: 24px; height: 24px; margin-left: 2px; vertical-align: 1px; }
+.cb-inq.is-ok { background: #15803d; } .cb-inq.is-no { background: #b91c1c; }
+.cb-sumq { display: flex; gap: 10px; align-items: flex-start; }
+.cb-sumbody { flex: 1; min-width: 0; }
+.cb-sumq .cb-spot, .cb-sumq .cb-review { padding-left: 0; margin-top: 0; }
 
 /* Speaking homework: with Lesley or alone like in the real exam (2026-12-14) */
 .lhw-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 12px; }

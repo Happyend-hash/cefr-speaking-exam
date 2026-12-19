@@ -1,0 +1,1763 @@
+# Multilevel MOCK Achiever C1, first edition: the Part 4 and Part 5 readings of its 10 tests
+# (Jamshid's PDF, 2026-12-19). The book prints no answer key: the answers, spots and explanations
+# here were worked out from the texts (2026-12-19). Typing slips of the book's own text are kept.
+BOOK: achiever-c1 | Multilevel MOCK Achiever C1 first edition | Part 4 · Part 5 · 10 ta test
+
+## TEST 1 | PART 4 | Icon's life | 21
+Hillary Clinton is certainly the incarnation of the dreams of many American women of her generation. She has got "everything": a family, a fine career, and a husband who not only supports her and approves of what she does, but also allows her to use her talents to the full. Hillary Rodham was born in Chicago in 1947, the daughter of a textile manufacturer. Her family was comfortably off, but not rich; she had two brothers, and her mother did not work.
+
+At school, she was always a brilliant student, though not the kind of girl who spent all her time in her books. On the contrary, she spent a lot of time on outside activities, something which is always greatly appreciated in American schools. It was while she was still at high school that Hillary began to take an interest in social issues, working in the poorer districts of town among immigrant families, and helping them to participate in elections. After graduating from high school, she went on to study at Wellesley College, one of the best universities on the East Coast, where she was elected President of the Students' Union. Photos taken at the time show her as a fairly plump young woman, dressed in rather shapeless clothes, and wearing large glasses. Looking smart was not one of her major concerns.
+
+It was at Yale Law School that Hillary first met Bill Clinton, a good-looking young man who, in spite of his reputation as a dilettante, was actually one of the brightest students in his year. The legend says that Bill finally "noticed" Hillary because she spoke so well. At the time, Hillary was actively involved in the Women's Liberation movement, and seemed to be much more interested in her career than in marriage. When, several years later, she was asked how it was that, after a long-complicated relationship, she finally ended up marrying Bill Clinton, she answered: "Because he was the only guy I dated who wasn't afraid of me!"
+
+Meanwhile, while Bill had gone back to his native Arkansas, intending to follow a career in politics, Hillary became a brilliant lawyer in Washington, where she took part in the famous Watergate hearings. Though several major firms of lawyers asked her to join them, she decided in 1973 to leave Washington and join Bill in Arkansas. They got married in 1975, and Hillary joined a firm of lawyers in Little Rock (the capital of Arkansas). In 1979, at the age of 32, Bill Clinton was elected Governor of Arkansas, becoming the youngest state Governor in the U.S.A. A year later, Hillary gave birth to their daughter Chelsea, named after a favorite hit song of the 1960's. During Bill's twelve years in office as Governor of Arkansas, Hillary helped him to radically reform the state's public-school system, and establish a school medical welfare system that had no equivalent anywhere else in the United States.
+
+As a solitary concession to the powerful conservative lobby in the Deep South, who were not accustomed to seeing wives working in partnership with their husbands, she agreed to add her husband's name to her own, and be called Hillary Rodham Clinton just to show that she really was married. She also changed her look, began to dress much more smartly, got a new hairstyle and replaced her glasses with contact lenses. She was ready for Washington.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | Hillary was a bright learner at school who ....... | was busy with trade | had good handwriting skills | *was always busy with social interactions | had few friends and reserved
+SPOT: On the contrary, she spent a lot of time on outside activities
+WHY: Matnda Hillary faqat kitob bilan o‘tiradigan qiz bo‘lmagani, aksincha, darsdan tashqari ishlarga ko‘p vaqt sarflagani aytilgan: "she spent a lot of time on outside activities". "Outside activities" — odamlar bilan bo‘ladigan faoliyat, shuning uchun C. D varianti matnga zid.
+MC | She was a fairly chubby young woman...... | *wearing oversized glasses and formless clothing | with reserved character | with classical output and hat | with looking smart lady
+SPOT: Photos taken at the time show her as a fairly plump young woman
+WHY: Savoldagi "chubby" — matndagi "plump" (to‘lagina), "oversized glasses" — "large glasses", "formless clothing" — "shapeless clothes". Bu paraphrase, javob A. D varianti tuzoq: matnda chiroyli ko‘rinish uni qiziqtirmagani aytilgan.
+MC | Bill had returned to his native Arkansas at the time with plans.... | to finance his deputy | to collaborate with native land | *to pursue a career in politics | to start his new life
+SPOT: while Bill had gone back to his native Arkansas, intending to follow a career in politics
+WHY: "Intending to follow a career in politics" — siyosatda martaba qilish niyatida. Savoldagi "plans" = "intending", "pursue" = "follow". Javob C.
+MC | A program specialized for school medical services was implemented by .... | Bill Clinton | *Hillary Rodham | a group of lawyers | the governor of Arkansas
+SPOT: Hillary helped him to radically reform the state's public-school system, and establish a school medical welfare system
+WHY: Matnda maktab tibbiy xizmati tizimini Hillary tuzgani aytiladi: "Hillary helped him to ... establish a school medical welfare system". A va D bir odam (Bill Clinton — Arkanzas gubernatori), ikkalasi bir vaqtda to‘g‘ri bo‘la olmaydi, shuning uchun kitob kutgan javob — B (Hillary).
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | Hillary and Bill contributed actively in the struggle for women's liberation. | NG
+WHY: Matnda faqat Hillary Ayollar ozodligi harakatida faol bo‘lgani aytilgan ("Hillary was actively involved in the Women's Liberation movement"). Bill haqida bu borada hech narsa yo‘q, shuning uchun "ikkalasi" haqidagi gapni tekshirib bo‘lmaydi — No Information.
+TFNI | Chelsea got her name from a popular 1960s hit song. | T
+SPOT: Hillary gave birth to their daughter Chelsea, named after a favorite hit song of the 1960's
+WHY: "Named after a favorite hit song of the 1960's" — 1960-yillardagi mashhur qo‘shiq nomi bilan atalgan. Gap matnga mos — True.
+TFNI | Bill Clinton rejected to become the youngest state governor in American history when he was appointed governor of Arkansas at the age of thirty-two. | F
+SPOT: In 1979, at the age of 32, Bill Clinton was elected Governor of Arkansas, becoming the youngest state Governor in the U.S.A.
+WHY: Matnda Bill 32 yoshida gubernator etib saylangani va AQShdagi eng yosh gubernator bo‘lgani aytilgan. U rad etmagan ("rejected" emas, "was elected"), shuning uchun False.
+TFNI | At Students Union, Hillary encountered a handsome young man named Bill Clinton for the first time. | F
+SPOT: It was at Yale Law School that Hillary first met Bill Clinton
+WHY: Ular birinchi marta Talabalar uyushmasida emas, Yale huquq maktabida tanishgan: "It was at Yale Law School that Hillary first met Bill Clinton". Talabalar uyushmasi Wellesley kollejida edi. Shuning uchun False.
+TFNI | Every year, the Students Union recognized the most distinguished individuals in the field with scholarships. | NG
+WHY: Matnda Talabalar uyushmasi haqida faqat Hillary uning prezidenti etib saylangani aytilgan. Stipendiya yoki mukofotlar haqida hech narsa yo‘q — No Information.
+
+GLOSS:
+hillary = Hillari (ism)
+clinton = Klinton (familiya)
+rodham = Rodem (familiya)
+chicago = Chikago (shahar)
+wellesley = Uelsli (kollej nomi)
+yale = Yel (universitet nomi)
+arkansas = Arkanzas (AQSh shtati)
+washington = Vashington
+watergate = Uotergeyt (mashhur siyosiy janjal)
+chelsea = Chelsi (ism)
+bill, bill's = Bill (ism)
+incarnation = timsoli, mujassami
+manufacturer = ishlab chiqaruvchi
+comfortably = farovon (comfortably off — ancha badavlat)
+plump = to‘lagina, semizroq
+shapeless = shaklsiz
+dilettante = havaskor, yuzaki odam
+liberation = ozodlik
+hearings = sud tinglovlari
+solitary = yagona
+concession = yon berish
+lobby = lobbi, bosim guruhi
+accustomed = o‘rgangan
+hairstyle = soch turmagi
+lenses = linzalar
+rock = qoya (Little Rock — shahar nomi)
+deep = chuqur (Deep South — AQSh janubi)
+equivalent = o‘xshashi, teng keladigani
+welfare = ijtimoiy yordam, farovonlik
+marriage = nikoh, turmush
+join, joined = qo‘shilmoq
+governor = gubernator
+u = U.S.A. — AQSh
+favorite = sevimli
+conservative = konservativ, eskicha qarashli
+partnership = sheriklik
+
+## TEST 1 | PART 5 | Rodeo | 30
+At 1 p.m. the air is still, heavy with a confusion of smells that drifts among the stalls and the barbeques, the animal enclosures and the ice-cream vendors. In the hot midday sun, the fair throngs with visitors, but there's little shade to sit in, just narrow strips of shadow alongside the buildings and the tents. All around, the music is playing while kids run riot and stall-holders beckon passing visitors with their colorful displays. Then, as the time moves towards 2.30, there is a new sense of excitement in the air: people are no longer moving round randomly, but heading in the same direction, towards the dusty arena to the south of the showground. It's almost time for the rodeo! Here at last there is shade for everyone: the grandstand, with its tiered seating, rapidly fills up, as thousands of fair-goers pile in, eager for a good view of the excitement that is soon to begin.
+
+For some people it has already begun. Microlight kids on minuscule ponies are cavorting round the empty arena, while a handful of cowboys impeccably trained horses, walk or trot sedately round the ring. Suddenly a little blonde girl, hardly four feet tall, careers into view, riding bareback at the speed of light on bright white pony. No-one pays much attention. The folk in the stands are too busy talking about horses and rodeo-riders, discussing the last rodeo, predicting the winners of the next. Somehow, as someone who has not been brought up in the company of horses, I feel slightly out of place, as if everyone here except me knows everything about what is going on.
+
+I had been to a couple of rodeos before, including the biggest of them all, Canada's Calgary Stampede; but the other rodeos I had been to were put on for the tourists. Not this one; in central Oregon, there are few tourists. Rodeos here are for the locals, people who know them and understand them; most of the folk round me are from Redmond, or Prineville or Madras or Bend, certainly not from Europe! Then action: suddenly the gates at the end of the arena burst open, and a posse of flag-carrying girls erupts into view, circling the arena in formation on shining dark ponies. Dressed in patriotic red white and blue, courtesy of Pepsi-Cola, the girls come to a stop in the middle of the ring, as the crowd rise to their feet, the men take off their Stetson hats, and everyone joins in the singing of God Bless America.
+
+The rodeo has begun! For the next couple of hours, spectators watch with excitement as local heroes perform feats of dexterity on the backs of bucking animals! While some show their skills at calf roping - catching a running calf with a lasso and tying it up in just a few seconds - others demonstrate their daredevil skills by riding untamed broncos or bounding round on the backs of enormous raging bulls. As intrepid riders master or fall off their wild mounts, the crowd cheer wildly or air in apprehension, then burst into laughter as the obligatory clown, the matador of the rodeo, distracts the attention of the raging animals while mounted cowboys round them up and calm them down, coaxing them away into the pens from which they originally emerged, their day's work finished.
+
+Katie Sharpe, 21, the local Rodeo Queen, does a lap of honor, then participates in the ladies' events; but in this macho part of the world, the ladies do not get to pit themselves against untamed bulls and broncs! That's men's stuff! Katie and the other young ladies show their skills at "barrel racing", hurling their horses at breakneck speed round a triangular shaped race-course, marked out with barrels, in the middle of the arena. It's not as dramatic as bull-riding, but it's exciting, and the crowd roar their approval.
+
+As the sun falls lower in the sky and the shadows begin to lengthen, the final rounds of calf-roping and saddle-bronc riding bring another half hour of thrills and spills before the commentator finally announces that the Rodeo is drawing to an end. The last prizes are handed out, the last riders leave the arena, and the show is over. As the spectators pick up their belongings and move slowly towards the exits, the kids on their ponies come back again for another few minutes as imaginary champions, tomorrow's local heroes in the arena of the stars. Here, it seems, if rodeo does not flow in the blood, at least it's all in the family.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Microlight kids were involved in their lovely sport in an empty arena, whereas horses were trained by ___ around the ring. | cowboys
+SPOT: while a handful of cowboys impeccably trained horses, walk or trot sedately round the ring
+WHY: 2-xatboshi: "a handful of cowboys impeccably trained horses, walk or trot sedately round the ring". Bo‘sh joydan oldingi "trained by" — kim tomonidan? Kovboylar: "cowboys".
+GAP | All young boys standing discussing winners, sharing their ideas with others around the ring came all around the continent except ___. | Europe
+SPOT: most of the folk round me are from Redmond, or Prineville or Madras or Bend, certainly not from Europe!
+WHY: 3-xatboshi: tomoshabinlar mahalliy shaharlardan kelgan, "certainly not from Europe" — Yevropadan emas. Summary’dagi "except" (…dan tashqari) shu "not from" ga mos keladi: "Europe".
+GAP | God Bless America was played in the arena by young fellows not wearing their ___ hats, with red white and blue outfits mostly, like brand drinks color. | Stetson
+SPOT: the men take off their Stetson hats, and everyone joins in the singing of God Bless America
+WHY: Madhiya paytida erkaklar shlyapalarini yechadi: "the men take off their Stetson hats". "Not wearing" — "take off" ning paraphrase’i. Javob — shlyapa turi: "Stetson".
+GAP | During the rodeo different performance were acted with many spectators by showing their talents to rope calf with a ___, riding untamed bulls and broncs. | lasso
+SPOT: catching a running calf with a lasso and tying it up in just a few seconds
+WHY: 4-xatboshi: "calf roping — catching a running calf with a lasso". Buzoqni arqon-sirtmoq bilan ushlashadi: "lasso".
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | Katie Sharpe, who was the local Rodeo Queen, demonstrated her talents by acting all types of rodeo apart from .... | calf roping | *saddle-bronc riding | triangular shaped race-course | dexterity on the backs
+SPOT: the ladies do not get to pit themselves against untamed bulls and broncs!
+WHY: Ayollar yovvoyi buqa va otlarga ("untamed bulls and broncs") minmaydi — "that's men's stuff". "Saddle-bronc riding" aynan yovvoyi otga minish, shuning uchun Katie qilmaydigan ish — B. C (uchburchak yo‘lakdagi poyga) — Katie aynan shuni qiladi.
+MC | Who turns up in the arena when there is a failure with wild mounts? | former cowboys | spectators roar | *clowns | rodeo -riders
+SPOT: then burst into laughter as the obligatory clown, the matador of the rodeo, distracts the attention of the raging animals
+WHY: Chavandoz yovvoyi hayvondan yiqilganda ("fall off their wild mounts") masxaraboz chiqib hayvonlarning e’tiborini chalg‘itadi: "the obligatory clown ... distracts the attention of the raging animals". Javob C.
+
+GLOSS:
+rodeo, rodeos = rodeo (yovvoyi ot va buqalarga minish musobaqasi)
+oregon = Oregon (AQSh shtati)
+calgary = Kalgari (Kanada shahri)
+stampede = Stampid (rodeo bayrami nomi); to‘zg‘ib qochish
+redmond, prineville, madras, bend = Oregondagi kichik shahar nomi
+pepsi, cola = Pepsi-Cola (ichimlik)
+stetson = Stetson (kovboy shlyapasi)
+katie = Keyti (ism)
+sharpe = Sharp (familiya)
+barbeques = barbekyu, kabobpazlik
+enclosures = qo‘ralar, o‘ralgan joylar
+vendors = sotuvchilar
+throngs = gavjum bo‘ladi
+riot = to‘polon (run riot — sho‘xlik qilib yugurmoq)
+beckon = imlab chaqirmoq
+showground = ko‘rgazma maydoni
+grandstand = tribuna
+tiered = qavatma-qavat
+microlight = juda kichkina
+minuscule = juda kichik
+ponies = poni (kichik otlar)
+cavorting = sakrab o‘ynamoq
+impeccably = benuqson
+trot = yo‘rtmoq
+sedately = sekin, vazmin
+careers = shiddat bilan yelib kelmoq
+bareback = egarsiz
+folk = odamlar
+posse = guruh, to‘da
+erupts = otilib chiqadi
+patriotic = vatanparvar
+courtesy = …ning hisobidan
+feats = jasoratlar
+dexterity = epchillik
+bucking = sakrab tepinadigan
+calf = buzoq
+roping = arqon bilan ushlash
+lasso = arqon sirtmoq (lasso)
+daredevil = jasur, tavakkalchi
+untamed = qo‘lga o‘rgatilmagan, yovvoyi
+broncos, broncs, bronc = yovvoyi ot
+raging = quturgan
+intrepid = qo‘rqmas
+mounts = minadigan hayvonlar
+apprehension = xavotir
+obligatory = majburiy, odatiy
+clown = masxaraboz
+matador = matador (buqa bilan olishuvchi)
+mounted = otliq
+coaxing = yumshoqlik bilan ko‘ndirib
+pens = qo‘ralar
+macho = erkakcha, erkaklarga xos
+barrel, barrels = bochka
+hurling = otmoq, haydamoq
+breakneck = juda tez, xavfli tezlikda
+spills = yiqilishlar (thrills and spills — hayajon va yiqilishlar)
+thrills = hayajon
+commentator = sharhlovchi
+p, m = p.m. — tushdan keyin
+midday = tush payti
+tents = chodirlar
+holders = egalari (stall-holders — rasta egalari)
+colorful = rang-barang
+round = atrofida; bosqich
+rounds = bosqichlar
+dusty = changli
+goers = boruvchilar (fair-goers — yarmarkaga kelganlar)
+handful = bir hovuch, bir nechta
+cowboys = kovboylar
+pony = poni (kichik ot)
+hats = shlyapalar
+joins = qo‘shiladi
+god = Xudo
+tying = bog‘lash
+bounding = sakrab-sakrab chopish
+bulls, bull = buqa
+lap = aylana (lap of honor — sharaf aylanasi)
+ladies = xonimlar, ayollar
+triangular = uchburchak shaklidagi
+roar = gulduros qilmoq, qichqirmoq
+lengthen = uzaymoq
+saddle = egar
+pick = olmoq (pick up — yig‘ishtirib olmoq)
+
+## TEST 2 | PART 4 | Joanna Paresi | 21
+Joanna Paresi was the last one left - the last living person in a family who had been market traders for hundreds of years. She was born at the foot of the mountains that stood over her home like giants, and she had lived there all her life. On the highest of those mountains, the stone fruit grew. Late in the year, the fruit fell. Most of it rolled and fell down the mountains and was never seen again. But some rolled down into a small valley, hidden deep in the mountains. Joanna's family were the only people who knew about the valley. When the stone fruit dropped from the trees, they were black and hard. Over four long months, they slowly turned from black to grey and, at last, to silver. Then their skin would break open easily to show the sweet, sun-colored fruit inside.
+
+When they were ripe, the stone fruit were the most popular food in the whole region. On market day, people got up really early and queued for hours to buy them. Joanna's family always had more to sell than anyone else. The fruit had made her family plenty of money over the years, but they were not as wealthy as the market sellers in the distant capital city. Joanna had always wondered why her family never sold the stone fruit there, at the most important market in the country. Her mother said that someone foolish had tried once, and failed. Nevertheless, as the years passed, Joanna dreamed about trying. The spring after her mother died, she finally prepared for the long, long journey. It would take almost four months to reach the capital city, which left no time to spare.
+
+When the people of the city tasted stone fruit for the first time, ripe just in time for market, she would make her fortune. Joanna walked all the way to the capital, pushing a wooden cart full of stone fruit. She carried with her a beautiful wooden market stall that had been in her family for generations. On this stall, she would sell her fruit. When she finally arrived at the city, she was exhausted after months on the road. But her timing could not have been better. The stone fruit were almost ripe. So far, her plan was a success. Of course, there was a tax to pay to enter the city gates. And there were market fees to pay. Plus, strange, new foods like hers needed to be officially tested and declared safe before they could be sold. The tests were not cheap and they took days to complete.
+
+Joanna spent all her money on the tests and a place to sleep while she waited. To raise more money, she was forced to sell her beautiful family stall. She felt both guilty and sad, but it had to be done. Besides, after she sold the fruit, she could always buy the stall back before she returned home. Finally, the tests were finished and she was allowed to sell her fruit. She used the last of her cash to rent a cheap ordinary stall. However, while she had been waiting, the perfect, silver stone fruit had turned white. The skin became tough, and their sweet flavor was lost. With her boring stall and, worst of all, her overripe fruit, no customers wanted to buy. In the end, she sold all the half-rotten stone fruit to a farmer to feed his pigs. He bought her cart too, and paid her much less than its value. She had lost everything.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | Joanna resided all her life in .... | a successful traders' family | the valley with few residence | a big garden with variety fruits | *the mountain where unusual fruits grown
+SPOT: She was born at the foot of the mountains that stood over her home like giants, and she had lived there all her life.
+WHY: "She had lived there all her life" — u butun umri tog‘lar etagida yashagan, keyingi gapda shu tog‘larda "stone fruit" (g‘alati meva) o‘sishi aytiladi. "Resided" = "lived". Javob D. B tuzoq: vodiy haqida faqat oilasi bilgani aytiladi, u yerda yashagani emas.
+MC | The stone fruit gradually changed from black to grey and then, eventually, to silver over the course of ...... | *four long months | winter month | seven years | over the hundred years
+SPOT: Over four long months, they slowly turned from black to grey and, at last, to silver.
+WHY: "Over four long months, they slowly turned from black to grey and, at last, to silver". Savoldagi "gradually" = "slowly", "eventually" = "at last". Javob A. D tuzoq: "hundreds of years" oila savdogar bo‘lgan vaqt haqida.
+MC | All of Joanna's money went toward .... | *compulsory bills in the city and accommodation | for the new output to wear in the city | to purchase new cart | to rent a family stall
+SPOT: Joanna spent all her money on the tests and a place to sleep while she waited.
+WHY: Pulning hammasi majburiy tekshiruvlar va tunash joyiga ketgan: "spent all her money on the tests and a place to sleep". "Compulsory bills" — majburiy to‘lovlar (testlar), "accommodation" — "a place to sleep". Javob A.
+MC | Why did Joanna go bankrupt? | since no one wanted her fruits | *all her fruits lost flavor | as they were too expensive | due to the rejection of the declaration
+SPOT: The skin became tough, and their sweet flavor was lost.
+WHY: Kutib turgan paytda mevalar oqarib, po‘sti qattiqlashgan va shirin ta’mi yo‘qolgan: "their sweet flavor was lost". Muallif "worst of all, her overripe fruit" deydi — asosiy sabab mevaning buzilgani. A ("hech kim olmadi") — bu sababning natijasi, shuning uchun kitob kutgan javob B.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | Joanna's family was well off with trade of the fruits. | T
+SPOT: The fruit had made her family plenty of money over the years
+WHY: "The fruit had made her family plenty of money" — meva oilaga ko‘p pul keltirgan. "Well off" — badavlat. Poytaxtdagilar kabi boy bo‘lmasa ham, ular yaxshi yashagan — True.
+TFNI | There was a successful trade with the stone fruit in the country where she spent her childhood. | T
+SPOT: When they were ripe, the stone fruit were the most popular food in the whole region.
+WHY: Joanna o‘sgan hududda bu meva eng mashhur taom bo‘lgan, odamlar soatlab navbatda turgan va oilasi hammadan ko‘p sotgan. Demak savdo muvaffaqiyatli bo‘lgan — True.
+TFNI | Big market stall employed Joanna as a shop assistant. | NG
+WHY: Matnda Joanna o‘z mevasini sotgani va arzon rasta ijaraga olgani aytiladi. Uni kimdir sotuvchi qilib ishga olgani haqida hech narsa yo‘q — No Information.
+TFNI | She was compelled to sell her lovely family stall in order to raise more cash. | T
+SPOT: To raise more money, she was forced to sell her beautiful family stall.
+WHY: "Compelled" = "forced", "lovely" = "beautiful", "raise more cash" = "raise more money". Gap matndagi gapning paraphrase’i — True.
+TFNI | She ultimately sold the entire batch of partially rotten stone fruit to a farmer so he could feed his animals. | T
+SPOT: In the end, she sold all the half-rotten stone fruit to a farmer to feed his pigs.
+WHY: "Ultimately" = "in the end", "the entire batch" = "all", "partially rotten" = "half-rotten", "animals" = "pigs". True.
+
+GLOSS:
+joanna = Joanna (ism)
+paresi = Paresi (familiya)
+traders = savdogarlar
+giants = devlar
+rolled = dumaladi
+valley = vodiy
+silver = kumush rang
+ripe = pishgan
+region = hudud, mintaqa
+queued = navbatda turdi
+wealthy = boy
+distant = uzoq
+foolish = ahmoq, aqlsiz
+nevertheless = shunga qaramay
+spare = ortiqcha (no time to spare — ortiqcha vaqt yo‘q)
+fortune = boylik (make her fortune — boyib ketmoq)
+cart = arava
+stall = rasta, peshtaxta
+generations = avlodlar
+exhausted = juda charchagan
+timing = vaqtni to‘g‘ri tanlash
+fees = to‘lovlar
+officially = rasman
+declared = e’lon qilingan
+guilty = aybdor
+overripe = o‘ta pishib ketgan
+rotten = chirigan
+pigs = cho‘chqalar
+stone = tosh (stone fruit — "tosh meva", ertakdagi meva nomi)
+colored = rangli (sun-colored — quyosh rangidagi)
+sellers = sotuvchilar
+
+## TEST 2 | PART 5 | The electric car | 30
+Electric vehicles have arrived. With technology led by Tesla, and all of the world's major car manufacturers following along behind, electric vehicles are now a common sight on the roads of most developed countries. Yet the situation in less developed countries is rather different. The only African country to have started the change to electric vehicles is South Africa, and even there, electric vehicles still account for less than 0.01% of the total number of cars on the roads. In South America, the situation is better, with all Latin American countries beginning the move towards electric vehicles, particularly Columbia which, in 2020, had a third of the continent's total electric car fleet. In Russia, the wealthy are investing in imported electric cars, but no electric cars are yet manufactured locally, while in India the government is promoting the purchase of electric vehicles with tax exemptions and other incentives. So electric cars have arrived, and their share of the market is increasing almost worldwide.
+
+Does this mean, therefore, that the world is on track to phase out the use of petrol-driven vehicles in less than thirty years? And does it mean that electric vehicles are the sustainable solution to our transport needs for the second half of the century? Unfortunately, to the disappointment of some people, the answer to both of these questions has to be "no". The massive development of electric vehicles can only be possible if two conditions are met. Firstly, the expansion of electric vehicle manufacturing is dependent on the fragile ability of manufacturers to source vastly increased quantities of vital components and elements without which electric vehicles cannot operate; these include lithium, cobalt and "rare earths" such as neodymium and tantalum, as well as silicon chips which have already been in short supply since 2020. Secondly, few countries currently have electricity grids that are anywhere near being able to cope with the huge increase in demand for electricity that will accompany any rapid growth in electric vehicle ownership. Without adequate supplies of all the vital ingredients of electric motors and batteries, or without power supplies that are able to provide the electricity needed to recharge millions of electric batteries every day as well as supplying the current we need for everything else, such as lighting, heating, trains and electric devices, the electric car revolution will run up against insoluble issues.
+
+Governments and vehicle manufacturers are fully aware of these issues, but the consensus among policy-makers seems to be that somehow technology will come up with the answers, as it often has in the past. Analysts also predict that changing social attitudes and environmental awareness will lead to a reduction in private vehicle use and a fall in the numbers of vehicles on the roads. This prediction is likely to be right, though not necessarily for those reasons alone; any shortage of essential components will force up the cost of electric vehicles, and any shortage of battery recharging facilities or capacity will discourage people from buying electric vehicles, leading to a fall in the number of vehicles on the roads.
+
+Thus, battery exchange stations, rather than battery recharging points, may perhaps solve the problem of slow recharging times which currently prevents owners taking their electric vehicles on long trips. Yet battery exchange is not an option with today's large heavy batteries. While the latest generation of Lithium-ion batteries are almost twice as efficient as the batteries being used just five years ago, they remain big and heavy. Before batteries can become easy to exchange, a quantum leap in battery technology is needed, one which will allow batteries to store much larger amounts of electricity in much smaller and lighter units.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Currently the condition in South Africa is clearing up and this era has witnessed the third steps of ___ under the new term of electric vehicles. | Columbia/Colombia
+SPOT: particularly Columbia which, in 2020, had a third of the continent's total electric car fleet
+WHY: Summary’dagi "the third" matndagi "a third of the continent's total electric car fleet" ga ishora qiladi: qit’adagi elektromobillarning uchdan biri Kolumbiyada bo‘lgan. Javob — "Columbia" (kitobdagi yozilishi). Summary’ning boshi chalkash yozilgan, kalit so‘z — "third".
+GAP | Tax dispensation and ___ are leading the principal role in purchasing of electric cars comparing to local bargain. | incentives
+SPOT: in India the government is promoting the purchase of electric vehicles with tax exemptions and other incentives
+WHY: "Tax dispensation" — matndagi "tax exemptions" (soliq imtiyozlari). Ular bilan birga sanalgan narsa — "other incentives" (rag‘batlar). Javob: "incentives".
+GAP | Not only feasible ___ can be the response to the massive usage of vehicles in our century | solution
+SPOT: And does it mean that electric vehicles are the sustainable solution to our transport needs for the second half of the century?
+WHY: "Feasible ___" — matndagi "the sustainable solution to our transport needs". Bo‘sh joyga bitta so‘z: "solution" (yechim).
+GAP | but electricity ___ are also considered to be as few sources to provide only few countries which own electric cars. | grids
+SPOT: Secondly, few countries currently have electricity grids that are anywhere near being able to cope with the huge increase in demand
+WHY: "Few countries currently have electricity grids that are anywhere near being able to cope" — kam davlatda elektr tarmoqlari bu talabga dosh bera oladi. "Electricity ___" dan keyin keladigan so‘z: "grids".
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | According to the prophecy of analysts... | road condition will be reconstructed | environmental awareness will be varied | *there will be a downfall in the number of cars in privacy | people will be encouraged in purchasing petrol-driven cars
+SPOT: Analysts also predict that changing social attitudes and environmental awareness will lead to a reduction in private vehicle use and a fall in the numbers of vehicles on the roads.
+WHY: "Prophecy" = "predict". Tahlilchilar shaxsiy avtomobillardan foydalanish kamayishini aytadi: "a reduction in private vehicle use and a fall in the numbers of vehicles". Javob C. B tuzoq: ekologik ong o‘zgarishi sabab sifatida aytilgan, natija emas.
+MC | What is the main puzzling matters of electric car revolt? | recharging facilities and driving capacity | vital supplies such as heating, lighting | *power supply and electric motors | reduction the cost of cars
+SPOT: Without adequate supplies of all the vital ingredients of electric motors and batteries, or without power supplies
+WHY: Elektromobil inqilobi "insoluble issues" (yechib bo‘lmaydigan muammolar)ga duch keladi: elektr motorlar va batareyalar uchun xomashyo yetishmasa yoki elektr ta’minoti ("power supplies") yetmasa. Javob C. B tuzoq: yoritish va isitish — elektr kerak bo‘lgan boshqa sohalar misoli.
+
+GLOSS:
+tesla = Tesla (avtomobil kompaniyasi)
+columbia = Kolumbiya (mamlakat)
+latin = lotin (Latin America — Lotin Amerikasi)
+russia = Rossiya
+india = Hindiston
+african = afrikalik
+fleet = avtopark
+imported = import qilingan
+exemptions = imtiyozlar, ozod qilishlar
+incentives = rag‘batlar
+phase = bosqich (phase out — bosqichma-bosqich to‘xtatmoq)
+petrol = benzin
+sustainable = barqaror
+disappointment = hafsalasi pir bo‘lishi
+massive = juda katta
+expansion = kengayish
+fragile = mo‘rt, nozik
+source = manba; topmoq, ta’minlamoq
+vastly = juda katta miqdorda
+components = qismlar
+lithium = litiy
+cobalt = kobalt
+neodymium = neodim (kimyoviy element)
+tantalum = tantal (kimyoviy element)
+silicon = kremniy
+chips = mikrosxemalar
+grids = tarmoqlar (electricity grids — elektr tarmoqlari)
+cope = bardosh bermoq, uddalamoq
+ownership = egalik
+adequate = yetarli
+ingredients = tarkibiy qismlar
+recharge, recharging = qayta zaryadlash
+insoluble = yechib bo‘lmaydigan
+consensus = umumiy fikr, kelishuv
+analysts = tahlilchilar
+awareness = xabardorlik, ong
+shortage = tanqislik
+discourage = qaytarmoq, xohishini so‘ndirmoq
+quantum = kvant (quantum leap — katta sakrash)
+leap = sakrash
+ion = ion
+
+## TEST 3 | PART 4 | Food miles | 21
+Recently, campaigners have encouraged us to buy local food. This reduces 'food miles', that is, the distance food travels to get from the producer to the retailer. They reason that the higher the food miles, the more carbon emissions. Buying local food, therefore, has a lower carbon footprint and is more environmentally friendly. However, the real story is not as simple as that. If our aim is to reduce carbon emissions, we must look at the whole farming process, not just transportation. According to a 2008 study, only 11% of carbon emissions in the food production process result from transportation, and only 4% originated from the final delivery of the product from the producer to the retailer. Other processes, including fertilization, storage, heating and irrigation, contribute much more.
+
+In fact, imported food often has a lower carbon footprint than locally grown food. Take apples, for example. In autumn, when apples are harvested, the best option for a British resident is to buy British apples. However, the apples we buy in winter or spring have been kept refrigerated for months, and this uses up a lot of energy. In spring, therefore, it is more energy-efficient to import them from New Zealand, where they are in season. Heating also uses a lot of energy, which is why growing tomatoes in heated greenhouses in the UK is less environmentally friendly than importing them from Spain, where the crop grows well in the local climate.
+
+We must also consider the type of transport. Transporting food by air creates about 50 times more emissions than shipping it. However, only a small proportion of goods are flown to the consumer country, and these are usually high value, perishable items which we cannot produce locally, such as seafood and out-of-season berries. Even then, these foods may not have a higher carbon footprint than locally grown food. For example, beans flown in from Kenya are grown in sunny fields using manual labor and natural fertilizers, unlike in Britain, where we use oil-based fertilizers and diesel machinery. Therefore, the total carbon footprint is still lower.
+
+It's also worth remembering that a product's journey does not end at the supermarket. The distance consumers travel to buy their food, and the kind of transport they use will also add to its carbon footprint. So, driving a long way to shop for food will negate any environmental benefits of buying locally grown produce. Furthermore, choosing local over imported food can also badly affect people in developing countries. Many of them work in agriculture because they have no other choice. If they are unable to sell produce overseas, they will have less income to buy food, clothes, medicine and to educate their children. Recently, some supermarkets have been trying to raise awareness of food miles by labelling foods with stickers that show it has been imported by air. But ultimately, the message this gives is too simple. Lots of different factors contribute to a food's carbon footprint besides the distance it has travelled.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | The journey that food must travel from its source to its destination | Carbon footprint | *Food miles | Proportion of goods | shipping food
+SPOT: This reduces 'food miles', that is, the distance food travels to get from the producer to the retailer.
+WHY: Matnda atama ta’rifi berilgan: "'food miles', that is, the distance food travels to get from the producer to the retailer". "That is" — "ya’ni", ta’rif belgisi. Savoldagi "source" = "producer", "destination" = "retailer". Javob B.
+MC | If the objective is to lower carbon emissions we .... | *must examine the entire farming process | ought to transport food by air | talk with distance consumers | have to broaden agriculture sphere
+SPOT: If our aim is to reduce carbon emissions, we must look at the whole farming process, not just transportation.
+WHY: "If our aim is to reduce carbon emissions, we must look at the whole farming process". "Objective" = "aim", "examine" = "look at", "entire" = "whole". Javob A.
+MC | What distinguishes locally farmed food from food that is imported? | its reduction in carbon footprint | its affect in developed countries | *no natural fertilizers | low heating and irrigation
+SPOT: unlike in Britain, where we use oil-based fertilizers and diesel machinery
+WHY: Keniyadan keltiriladigan loviya tabiiy o‘g‘it bilan o‘stiriladi, Britaniyada esa neft asosidagi o‘g‘itlar ishlatiladi: "unlike in Britain, where we use oil-based fertilizers". Demak mahalliy mahsulotda tabiiy o‘g‘it yo‘q — C. A tuzoq: matnga ko‘ra uglerod izi ko‘pincha import mahsulotda kamroq.
+MC | Only a small portion of goods are flown to the consumer nations and these are primarily pricey, that we are unwilling to produce locally, including.... | vegetables and fruits | pork and beef types | *fish and berries | half-frozen meals
+SPOT: However, only a small proportion of goods are flown to the consumer country, and these are usually high value, perishable items which we cannot produce locally, such as seafood and out-of-season berries.
+WHY: Samolyotda keltiriladigan qimmat mahsulotlar: "such as seafood and out-of-season berries". "Seafood" — dengiz mahsulotlari (baliq), "berries" — rezavorlar. Javob C.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | In Britain, beans are typically farmed. | NG
+WHY: Matnda loviya Keniyadan keltirilishi va Britaniyada neft asosidagi o‘g‘itlar ishlatilishi aytilgan. Britaniyada loviya odatda yetishtiriladimi yoki yo‘qmi — aytilmagan. No Information.
+TFNI | Transporting foods by ship is more beneficial than other types of transports. | T
+SPOT: Transporting food by air creates about 50 times more emissions than shipping it.
+WHY: Havo orqali tashish dengiz orqali tashishdan taxminan 50 barobar ko‘p chiqindi chiqaradi. Matnda dengiz transporti afzalligi shu taqqoslash orqali ko‘rsatilgan, kitob buni True deb hisoblaydi.
+TFNI | There is no job vacancy in agriculture sphere in developing countries. | F
+SPOT: Many of them work in agriculture because they have no other choice.
+WHY: Matnga ko‘ra rivojlanayotgan davlatlarda ko‘p odam qishloq xo‘jaligida ishlaydi: "Many of them work in agriculture". Demak bu sohada ish bor — gap matnga zid, False.
+TFNI | The main data about food miles are usually informed by supermarket owners by labelling them. | F
+SPOT: Recently, some supermarkets have been trying to raise awareness of food miles by labelling foods with stickers that show it has been imported by air.
+WHY: Matnda "usually" emas, "recently, some supermarkets" — yaqinda ba’zi supermarketlar deyilgan. Muallif bu yorliqlar berayotgan ma’lumot juda sodda ekanini ham aytadi. Miqdor so‘zlari mos kelmaydi — False.
+TFNI | Most of the seafood have been damaged cause of the food miles from long distance. | NG
+WHY: Matnda dengiz mahsulotlari tez buziladigan ("perishable") qimmat mahsulot sifatida tilga olinadi, lekin ularning ko‘pi uzoq yo‘lda buzilgani haqida hech narsa yo‘q — No Information.
+
+GLOSS:
+campaigners = targ‘ibotchilar
+retailer = chakana sotuvchi
+emissions = chiqindilar (havoga chiqariladigan gazlar)
+footprint = iz (carbon footprint — uglerod izi)
+fertilization = o‘g‘itlash
+irrigation = sug‘orish
+harvested = yig‘ib olinadi
+refrigerated = sovutgichda saqlangan
+zealand = Zelandiya (New Zealand — Yangi Zelandiya)
+greenhouses = issiqxonalar
+uk = Buyuk Britaniya
+spain = Ispaniya
+perishable = tez buziladigan
+seafood = dengiz mahsulotlari
+berries = rezavorlar
+kenya = Keniya
+manual = qo‘l (manual labor — qo‘l mehnati)
+fertilizers = o‘g‘itlar
+diesel = dizel
+negate = yo‘qqa chiqarmoq
+overseas = chet elga
+labelling = yorliq yopishtirish
+stickers = yopishqoq yorliqlar
+ultimately = oxir-oqibat
+miles = millar (food miles — oziq-ovqat bosib o‘tgan masofa)
+flown = samolyotda olib kelingan
+machinery = texnika, mashinalar
+
+## TEST 3 | PART 5 | Bananas under the threat | 30
+In the 1950s, Central American commercial banana growers were facing the death of their most lucrative product, the Gros Michel banana, known as Big Mike. And now it's happening again to Big Mike's successor - the Cavendish. With its easily transported, thick-skinned and sweet-tasting fruit, the Gros Michel banana plant dominated the plantations of Central America. United Fruit, the main grower and exporter in South America at the time, mass-produced its bananas in the most efficient way possible: it cloned shoots from the stems of plants instead of growing plants from seeds, and cultivated them in densely packed fields.
+
+Unfortunately, these conditions are also perfect for the spread of the fungus Fusarium oxysporum f sp cubense, which attacks the plant's roots and prevents it from transporting water to the stem and leaves. The TR-1 strain of the fungus was resistant to crop sprays and travelled around on boots or the tyres of trucks, slowly infecting plantations across the region. In an attempt to escape the fungus, farmers abandoned infected fields, flooded them and then replanted crops somewhere else, often cutting down rainforest to do so.
+
+Their efforts failed. So, instead, they searched for a variety of banana that the fungus didn't affect. They found the Cavendish, as it was called, in the greenhouse of a British duke. It wasn't as well suited to shipping as the Gros Michel, but its bananas tasted good enough to keep consumers happy. Most importantly, TR-1 didn't seem to affect it. In a few years, United Fruit had saved itself from bankruptcy by filling its plantations with thousands of the new plants, copying the same monoculture growing conditions Gros Michel had thrived in.
+
+While the operation was a huge success for the Latin American industry, the Cavendish banana itself is far from safe. In 2014, South East Asia, another major banana producer, exported four million tons of Cavendish bananas. But, in 2015, its exports had dropped by 46 per cent thanks to a combination of another strain of the fungus, TR-4, and bad weather. Growing practices in South East Asia haven't helped matters. Growers can't always afford the expensive lab-based methods to clone plants from shoots without spreading the disease. Also, they often aren't strict enough about cleaning farm equipment and quarantining infected fields. As a result, the fungus has spread to Australia, the Middle East and Mozambique - and Latin America, heavily dependent on its monoculture Cavendish crops, could easily be next.
+
+Racing against the inevitable, scientists are working on solving the problem by genetically modifying the Cavendish with genes from TR-4-resistant banana species. Researchers at the Queensland University of Technology have successfully grown two kinds of modified plant which have remained resistant for three years so far. But some experts think this is just a sophisticated version of the same temporary solution the original Cavendish provided. If the new bananas are planted in the same monocultures as the Cavendish and the Gros Michel before it, the risk is that another strain of the disease may rise up to threaten the modified plants too.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Shockingly, these conditions are moreover culminating for the spread of the organism Fusarium oxysporum and cubense, that assaults the plant's ___ and anticipates it from transporting water to the stem and takes off. The strain of the organism was safe to trim splashes and voyage around on boots or the tires of trucks, gradually tainting manors over the locale. | roots
+SPOT: Unfortunately, these conditions are also perfect for the spread of the fungus Fusarium oxysporum f sp cubense, which attacks the plant's roots
+WHY: Summary matnning 2-xatboshisini sinonimlar bilan qayta yozgan: "assaults" = "attacks". Zamburug‘ o‘simlikning ildizlariga hujum qiladi: "attacks the plant's roots". Javob: "roots".
+GAP | In an endeavor to elude the organism, ranchers deserted tainted areas, overflowed them and after that replanted crops someplace else, regularly cutting down ___ to do so. | rainforest
+SPOT: often cutting down rainforest to do so
+WHY: "Ranchers deserted tainted areas, overflowed them" = "farmers abandoned infected fields, flooded them". Davomi: "often cutting down rainforest to do so". Javob: "rainforest".
+GAP | Producers can't continuously manage the costly ___ strategies to clone plants from shoots without spreading the malady. | lab-based/lab
+SPOT: Growers can't always afford the expensive lab-based methods to clone plants from shoots without spreading the disease.
+WHY: "Costly ___ strategies" = "expensive lab-based methods". Bitta so‘z (chiziqcha bilan yozilgan so‘z bitta hisoblanadi): "lab-based".
+GAP | Moreover, they regularly aren't strict sufficient almost cleaning cultivate hardware and ___ contaminated areas. | quarantining
+SPOT: Also, they often aren't strict enough about cleaning farm equipment and quarantining infected fields.
+WHY: "Cleaning cultivate hardware and ___ contaminated areas" = "cleaning farm equipment and quarantining infected fields". Javob: "quarantining" (karantinga olish).
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | Researchers at the Queensland University.... | *have effectively developed two sorts of altered plant which have remained safe for three a long time so distant. | said that a different kind of the illness may appear and harm the changed plants as well. | exported four million tons of Cavendish bananas. | All answers correct
+SPOT: Researchers at the Queensland University of Technology have successfully grown two kinds of modified plant which have remained resistant for three years so far.
+WHY: Kvinslend universiteti tadqiqotchilari ikki xil o‘zgartirilgan o‘simlik o‘stirgan, ular uch yildan beri kasallikka chidamli. A shu gapning (g‘alati) paraphrase’i. B — boshqa mutaxassislarning fikri, C — Janubi-Sharqiy Osiyo haqida. Javob A.
+MC | If the fresh bananas are put in the ground.... | genetically modifying the Cavendish with genes will appear | Cavendish and the Gros Michel become expensive | *the danger is that a different type of illness could appear and harm the changed plants as well | monoculture Cavendish crops may be the next sort
+SPOT: If the new bananas are planted in the same monocultures as the Cavendish and the Gros Michel before it, the risk is that another strain of the disease may rise up to threaten the modified plants too.
+WHY: "If the new bananas are planted ... the risk is that another strain of the disease may rise up to threaten the modified plants too". "Danger" = "risk", "illness" = "disease". Javob C.
+
+GLOSS:
+gros, michel = Gro Mishel (banan navi)
+cavendish = Kavendish (banan navi)
+mike, mike's = Mayk (Big Mike — banan navining laqabi)
+lucrative = foydali, daromadli
+successor = vorisi
+plantations = plantatsiyalar
+exporter = eksportchi
+cloned = klonlashtirdi
+shoots = novdalar
+stems = poyalar
+densely = zich
+fungus = zamburug‘
+fusarium, oxysporum, cubense = Fusarium oxysporum f. sp. cubense (zamburug‘ning lotincha nomi)
+f, sp = f. sp. (lotincha nomning qismi)
+tr = TR (zamburug‘ turi, "tropical race")
+strain = turi, shtamm
+resistant = chidamli
+sprays = purkagichlar, dorilar
+tyres = shinalar
+infecting = yuqtirish
+abandoned = tashlab ketdi
+flooded = suv bostirdi
+rainforest = tropik o‘rmon
+duke = gersog
+monoculture, monocultures = monokultura (bir xil ekin)
+thrived = gullab-yashnadi
+quarantining = karantinga olish
+mozambique = Mozambik
+inevitable = muqarrar
+genetically = genetik
+modifying = o‘zgartirish
+genes = genlar
+queensland = Kvinslend (Avstraliya shtati)
+sophisticated = murakkab
+temporary = vaqtinchalik
+growers = yetishtiruvchilar
+replanted = qayta ekdi
+somewhere = qayerdadir
+tons = tonna
+cent = per cent — foiz
+haven't = have not — …magan
+lab = laboratoriya (lab-based — laboratoriyaga asoslangan)
+
+## TEST 4 | PART 4 | Where are the Harry Potter stars now? | 21
+The actors who played the children in the Harry Potter movies are now adults. So how have their early experiences shaped their lives?
+
+Daniel Radcliffe, who played Harry Potter in the eight films, has recently been reading memes featuring him in his famous role and has only just realized that many people considered him cool. At the time, he felt as insecure as anyone that age. The English actor says that although he now has a successful acting career, he always finds the early Harry Potter movies difficult to watch because he admits he wasn't very good at acting. The young actors received coaching in singing and dancing on set, but never any acting training in all the time they were on set, so he feels his early films are very one-dimensional. It wasn't until he met actor Gary Oldman on set in Harry Potter and the Prisoner of Azkaban that he began to understand how to approach a role. Daniel says he never particularly wanted an acting career but fell into the job. In fact, in an early interview, Daniel told viewers that he wanted to be a professional wrestler!
+
+Rupert Grint, who played Harry's friend Ron Weasley, found being a famous actor very isolating as a child and teenager. Being around adults so much, he felt very strange when returning to his peers to do exams, as he thought he had little in common with them. After filming the fourth film in the series, he even considered quitting the series, as it was "a bit of a drag". Rupert also found being well-known a big sacrifice and even scary. He was instantly recognizable whenever he went out, and people he didn't know took photos of him. The young actor says he disliked being known as Ron Weasley and nothing else. But he has got used to the attention, and, despite these negative aspects, says that the Harry Potter films were an amazing part of his life which he is proud to be a part of.
+
+Emma Watson, who played Hermione Granger in the series, always felt a great connection to her character, as both were perfect students and neither were very cool. She admits to having become rather obsessed with her character to the extent that she could not separate her own identity from hers. Watson feels that she has missed out on her own teenage years as she was "being Hermione" all that time. Since the series ended, Emma has been able to focus more on herself. She continued her studies, getting top grades, in case her acting career didn't work out, but has gone on to star in a number of films. No longer seeking blockbuster films, she chooses smaller, high-quality films that mean something to her personally. She has also become a well-respected ambassador for women's rights. Despite her success, Emma has had to undergo a lot of therapy due to her fame. As a teenager, she often felt that her life as Hermione was so "big" that she lost her own identity. She also feels guilty for not enjoying the fame and attention that she has received. However, by focusing on her family and home life, she has managed to form an identity for herself beyond Hermione.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | What was Daniel Radcliffe's initial view about his acting skills in the early Harry Potter movies? | He believed he was a natural actor from the start. | He felt confident and proud of his performances. | *He found his early performances to be lacking. | He was indifferent to his acting abilities.
+SPOT: he always finds the early Harry Potter movies difficult to watch because he admits he wasn't very good at acting
+WHY: Daniel ilk filmlarni ko‘rishga qiynaladi, chunki "he wasn't very good at acting" — o‘shanda yaxshi o‘ynay olmagan. "Lacking" — yetishmaydigan, kamchilikli. Javob C.
+MC | How did Rupert Grint feel about his fame as a young actor? | He enjoyed the attention and found it empowering. | *He felt isolated and considered fame a sacrifice. | He always wanted to be famous since childhood. | He was indifferent to his fame.
+SPOT: Rupert Grint, who played Harry's friend Ron Weasley, found being a famous actor very isolating as a child and teenager.
+SPOT: Rupert also found being well-known a big sacrifice and even scary.
+WHY: Ikki gap kerak: mashhurlik uni yolg‘iz qilib qo‘ygan ("very isolating") va u buni katta qurbonlik deb bilgan ("a big sacrifice"). Ikkalasi B variantida bor.
+MC | What influenced Daniel Radcliffe's understanding of acting? | His natural talent and confidence. | The acting training he received on set. | *Meeting and working with actor Gary Oldman. | His desire to become a professional wrestler.
+SPOT: It wasn't until he met actor Gary Oldman on set in Harry Potter and the Prisoner of Azkaban that he began to understand how to approach a role.
+WHY: "It wasn't until he met actor Gary Oldman ... that he began to understand how to approach a role" — faqat Gari Oldman bilan tanishgachgina rolga qanday yondashishni tushungan. Javob C. B tuzoq: matnda ularga aktyorlik ta’limi umuman berilmagani aytilgan.
+MC | Why did Rupert Grint consider quitting the Harry Potter series after the fourth film? | He wanted to pursue a career in wrestling. | *He felt the role was becoming repetitive and uninteresting. | He had disagreements with the film directors. | He was offered a better acting opportunity elsewhere.
+SPOT: After filming the fourth film in the series, he even considered quitting the series, as it was "a bit of a drag".
+WHY: "A bit of a drag" — zerikarli, jonga tegadigan ish degani. B ("takrorlanib, qiziqarsiz bo‘lib qolgan") shu iboraning ma’nosi. A tuzoq: kurashchi bo‘lishni Daniel istagan, Rupert emas.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | Emma Watson felt a strong connection to her character Hermione Granger because they were both perfect students. | T
+SPOT: always felt a great connection to her character, as both were perfect students
+WHY: "Always felt a great connection to her character, as both were perfect students". "Strong" = "great", "because" = "as". True.
+TFNI | Emma Watson chooses to star only in blockbuster films after the Harry Potter series. | F
+SPOT: No longer seeking blockbuster films, she chooses smaller, high-quality films that mean something to her personally.
+WHY: Matnda aksi: u endi blokbasterlarni izlamaydi ("no longer seeking blockbuster films"), kichikroq, sifatli filmlarni tanlaydi. False.
+TFNI | Emma Watson was not being able to separate her identity from her character while filming the Harry Potter series. | T
+SPOT: She admits to having become rather obsessed with her character to the extent that she could not separate her own identity from hers.
+WHY: "She could not separate her own identity from hers" — o‘zini qahramonidan ajrata olmagan. True.
+TFNI | Emma Watson feels guilty for enjoying the fame and attention she received from the Harry Potter series. | F
+SPOT: She also feels guilty for not enjoying the fame and attention that she has received.
+WHY: Tuzoq bitta so‘zda: matnda "guilty for NOT enjoying the fame" — shon-shuhratdan zavqlanmagani uchun o‘zini aybdor his qiladi. Gapda "not" yo‘q, ma’no teskari — False.
+TFNI | Emma Watson has written a book about her experiences as Hermione Granger. | NG
+WHY: Matnda Emmaning o‘qishi, filmlari, ayollar huquqlari bo‘yicha faoliyati va terapiyasi haqida aytiladi, kitob yozgani haqida hech narsa yo‘q — No Information.
+
+GLOSS:
+harry = Garri (ism)
+potter = Potter (familiya)
+daniel = Daniel (ism)
+radcliffe = Redkliff (familiya)
+memes = memlar (internetdagi kulgili rasmlar)
+featuring = ishtirok etgan, tasvirlangan
+insecure = o‘ziga ishonchsiz
+coaching = murabbiylik, o‘rgatish
+dimensional = o‘lchamli (one-dimensional — bir xil, sayoz)
+gary = Geri (ism)
+oldman = Oldman (familiya)
+prisoner = mahbus
+azkaban = Azkaban (qamoqxona nomi)
+wrestler = kurashchi
+rupert = Rupert (ism)
+grint = Grint (familiya)
+ron = Ron (ism)
+weasley = Uizli (familiya)
+isolating = yolg‘izlantiruvchi
+peers = tengdoshlar
+quitting = tashlab ketish
+drag = zerikarli ish (a bit of a drag)
+sacrifice = qurbonlik
+recognizable = tanib bo‘ladigan
+emma = Emma (ism)
+watson = Uotson (familiya)
+hermione = Germiona (ism)
+granger = Grenjer (familiya)
+obsessed = berilib ketgan, mukkasidan ketgan
+identity = shaxsiyat, o‘zlik
+blockbuster = blokbaster (juda mashhur, katta film)
+ambassador = elchi
+therapy = terapiya, davolanish
+movies = filmlar
+scary = qo‘rqinchli
+whenever = har safar, qachon bo‘lmasin
+
+## TEST 4 | PART 5 | Life on Mars | 30
+A new study published in the journal Science shows definitive evidence of organic matter on the surface of Mars. The data was collected by NASA's nuclear-powered rover Curiosity. It confirms earlier findings that the Red Planet once contained carbon-based compounds. These compounds - also called organic molecules - are essential ingredients for life as scientists understand it. The organic molecules were found in Mars's Gale Crater, a large area that may have been a watery lake over three billion years ago. The rover encountered traces of the molecule in rocks extracted from the area. The rocks also contain sulfur, which scientists speculate helped preserve the organics even when the rocks were exposed to the harsh radiation on the surface of the planet.
+
+Scientists are quick to state that the presence of these organic molecules is not sufficient evidence for ancient life on Mars, as the molecules could have been formed by non-living processes. But it's still one of the most astonishing discoveries, which could lead to future revelations. Especially when one considers the other startling find that Curiosity uncovered around five years ago. The rover analyses the air around it periodically, and in 2014 it found the air contained another of the most basic organic molecules and a key ingredient of natural gas: methane. One of the characteristics of methane is that it only survives a few hundred years. This means that something, somewhere on Mars, is replenishing the supply. According to NASA, Mars emits thousands of tons of methane at a time. The level of methane rises and falls at seasonal intervals in the year, almost as if the planet is breathing it.
+
+NASA suspects the methane comes from deep under the surface of the planet. The variations in temperature on the surface of Mars cause the molecule to flow upwards at higher or lower levels. For example, in the Martian winter the gas could get trapped in underground icy crystals. These crystals, called clathrates, melt in the summer and release the gas. However, the source of the methane is still a complete mystery. The world of astrobiology considers both of these studies as historical milestones. According to this information, Mars is not a dead planet. On the contrary, it is quite active and may be changing and becoming more habitable. Of course, this means further research is necessary. Scientists say they need to send new equipment to Mars, equipment that can measure the air and soil with more precision. There are already missions underway. The European Space Agency's ExoMars ship lands in 2020 and will be able to drill into the ground on Mars to analyses what it finds. Additionally, NASA is sending another Mars Rover in the same year to collect samples of Martian soil and return them to Earth. The possibility of life on Mars has fascinated humans for generations. It has been the subject of endless science-fiction novels and films. Are we alone in the universe or have there been other life forms within our Solar System? If the current missions to the Red Planet continue, it looks as if we may discover the answer very soon.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Scientists discovered organic molecules in a big area on Mars called Gale Crater. This area might have been a lake with water more than three billion years ago. The robot found signs of the molecule in ___ taken from the area. | rocks
+SPOT: The rover encountered traces of the molecule in rocks extracted from the area.
+WHY: "The robot found signs of the molecule in ___ taken from the area" = "The rover encountered traces of the molecule in rocks extracted from the area". "Taken" = "extracted". Javob: "rocks".
+GAP | The rocks also have sulfur in them. Scientists think that the sulfur protected the organics even when the rocks were exposed to the strong ___ on the planet's surface. | radiation
+SPOT: which scientists speculate helped preserve the organics even when the rocks were exposed to the harsh radiation on the surface of the planet
+WHY: "Strong ___" = "harsh radiation". Oltingugurt organik moddalarni kuchli radiatsiyadan saqlagan. Javob: "radiation".
+GAP | There is a life in Mars. Scientists want to send better tools to Mars that can ___ the air and soil more accurately. | measure
+SPOT: Scientists say they need to send new equipment to Mars, equipment that can measure the air and soil with more precision.
+WHY: "Better tools ... that can ___ the air and soil more accurately" = "equipment that can measure the air and soil with more precision". Fe’l kerak: "measure" (o‘lchamoq).
+GAP | Do we live alone or have there been other living things in our Solar System? If ___ to Mars keep going, we might find out the answer soon. | missions
+SPOT: If the current missions to the Red Planet continue, it looks as if we may discover the answer very soon.
+WHY: "If ___ to Mars keep going" = "If the current missions to the Red Planet continue". Javob: "missions" (ko‘plikda, chunki "keep" fe’li ko‘plikda).
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | The planet Mars used to have.... | *organic molecules | the air and soil | icy crystals | clathrates
+SPOT: It confirms earlier findings that the Red Planet once contained carbon-based compounds.
+SPOT: These compounds - also called organic molecules - are essential ingredients for life as scientists understand it.
+WHY: "Used to have" = "once contained". Qizil sayyorada bir paytlar uglerod birikmalari bo‘lgan, ular "organic molecules" deb ham ataladi. Javob A. C va D — hozir ham bor bo‘lishi mumkin bo‘lgan muz kristallari.
+MC | What was the last purpose of NASA? | to create another Mars robots | to finance all companies | *to find other soils form the Mars | to discover science-fiction novels
+SPOT: Additionally, NASA is sending another Mars Rover in the same year to collect samples of Martian soil and return them to Earth.
+WHY: NASA yangi roverni Mars tuprog‘idan namunalar yig‘ib, Yerga olib kelish uchun yuboradi: "to collect samples of Martian soil". Maqsad — tuproq olish (C). A tuzoq: rover — maqsad emas, vosita.
+
+GLOSS:
+mars, mars's = Mars (sayyora)
+nasa, nasa's = NASA (AQSh kosmik agentligi)
+definitive = aniq, qat’iy
+organic, organics = organik (modda)
+nuclear = yadroviy
+rover = rover (sayyora bo‘ylab yuradigan robot)
+curiosity = Curiosity (roverning nomi); qiziquvchanlik
+compounds = birikmalar
+molecules, molecule = molekula
+gale = Geyl (krater nomi)
+crater = krater
+watery = suvli
+traces = izlar
+extracted = qazib olingan
+sulfur = oltingugurt
+speculate = taxmin qilmoq
+harsh = qattiq, og‘ir
+radiation = radiatsiya, nurlanish
+sufficient = yetarli
+astonishing = hayratlanarli
+revelations = kashfiyotlar
+startling = hayratlanarli
+periodically = vaqti-vaqti bilan
+methane = metan
+replenishing = to‘ldirish
+emits = chiqaradi
+intervals = oraliqlar
+variations = o‘zgarishlar
+martian = Marsga oid
+icy = muzli
+crystals = kristallar
+clathrates = klatratlar (gazni ushlab turadigan muz kristallari)
+astrobiology = astrobiologiya
+milestones = muhim bosqichlar
+habitable = yashash mumkin bo‘lgan
+precision = aniqlik
+underway = boshlangan, davom etayotgan
+exomars = ExoMars (kosmik kema nomi)
+drill = burg‘ulamoq
+analyses = tahlil qiladi
+fascinated = maftun qilgan
+novels = romanlar
+universe = koinot
+solar = quyosh (Solar System — Quyosh tizimi)
+uncovered = topdi, ochdi
+somewhere = qayerdadir
+tons = tonna
+seasonal = mavsumiy
+
+## TEST 5 | PART 4 | The Yukon Quest | 21
+Imagine mushing along broken snowy trails behind some of the toughest, sure-footed little athletes in the world; the only sounds to be heard are those of crunching snow, the hiss of the sled's runners, and the puffing of the team of dogs out front. This is life on the Yukon Quest, a ten-to-fourteen-day dog-sled race across one of the coldest parts of the world - the northern parts of North America. As the teams battle across the frozen wastes, temperatures can vary from freezing on the warmest of days, down to -62°C if cold weather really sets in. Hard packed snow, rough gravel, frozen rivers and mountain terrain can make the trail fast at times, or else slow to a crawl.
+
+There are other long-distance sled-dog races; but none quite like the Yukon Quest, which follows a trail across some of the most sparsely populated and undeveloped terrain in North America. Named after the Yukon river, the Quest takes teams from Fairbanks, Alaska, to Whitehorse, Canada in even-numbered years, and the other way around over the same route in odd-numbered years - a trail once followed by miners and trappers on their way to and from the icy North.
+
+Teams come from all over North America to take part in this the hardest of sled-dog races. Depending on the year, up to 35 teams take part - each team being composed of a "musher" and up to 14 dogs. Training for the race is long and hard and the teams that start out on the Quest in mid-February have been training since August. Dogs and men have to be in tip-top condition, to confront the 1000 miles of the race, which take them almost up to the Arctic Circle.
+
+Running 1000 miles - about the same as running 3 marathons a day for 11 days in a row - would be impossible for humans; but this is the challenge that faces the dogs. In order to cover up to 100 miles some days, much of the time in darkness, the teams generally alternate six to eight-hour periods of running and resting - mushers sleeping on their sleds, the dogs in the snow.
+
+Since the race was first run in 1984, teams and equipment have improved; in 1984, the winning team completed the race in just 12 days. For the next twenty-five years, winning times were mostly ten or eleven days, depending on the weather conditions. But then, in 2009 Canadian musher Sebastian Schnuelle first finished in less than 10 days; then five years later American musher Allen Moore had a winning time of under 8 days and 15 hours.
+
+The interdependence between a musher and his animals is total - the dogs relying totally on their musher to take care of them, and the musher depending totally on the dogs to get the sled across the snowy miles, and ultimately to the distant destination. The Yukon Quest is probably not the only claimant to the title of "the toughest race in the world". There can be few others however - if any at all - that can have such a valid claim to this superlative.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | What makes trail fast at times in Yukon Quest? | *severe cool and frozen weather in winter | melting rivers and hails | good sled-dog | good musher with experience
+SPOT: Hard packed snow, rough gravel, frozen rivers and mountain terrain can make the trail fast at times, or else slow to a crawl.
+WHY: Yo‘lni ba’zan tez qiladigan narsalar: qattiq muzlagan qor, muzlagan daryolar ("hard packed snow ... frozen rivers ... can make the trail fast at times"). Bu sovuq, muzlagan ob-havo bilan bog‘liq — A. B tuzoq: daryolar eriydi emas, muzlaydi.
+MC | The Quest which is considered the hardest of sled-dog races named after the .... | Whitehorse mountain | *Yukon river | Arctic Circle | Canadian mushers
+SPOT: Named after the Yukon river, the Quest takes teams from Fairbanks, Alaska, to Whitehorse, Canada in even-numbered years
+WHY: "Named after the Yukon river" — poyga Yukon daryosi nomi bilan atalgan. Javob B. A tuzoq: Whitehorse — tog‘ emas, Kanadadagi shahar.
+MC | How long does this Quest last usually? | about five months | less than six months | *almost 7 months | in early fall
+SPOT: Training for the race is long and hard and the teams that start out on the Quest in mid-February have been training since August.
+WHY: Poygaga tayyorgarlik avgustdan fevral o‘rtasigacha, ya’ni taxminan 6,5 oy — "almost 7 months" davom etadi. Poyganing o‘zi 10–14 kun, variantlarda esa oylar berilgan, shuning uchun savol tayyorgarlik bilan birga butun "Quest" davri haqida. Javob C.
+MC | Why were Quest days decreased coming to Canadian and American mushers in 2009? | since they had more dogs | *cause of the air conditions | cause of the short destination | as they were the best champions
+SPOT: For the next twenty-five years, winning times were mostly ten or eleven days, depending on the weather conditions.
+SPOT: Since the race was first run in 1984, teams and equipment have improved
+WHY: Matnga ko‘ra g‘olib vaqti ob-havo sharoitiga bog‘liq ("depending on the weather conditions"), jamoa va jihozlar ham yaxshilangan. Variantlar ichida matnda asosi bor javob — B ("air conditions" = ob-havo). A va C matnda yo‘q.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | Teams came from Canada won the double bonus for the next hardest of sled-dog races. | NG
+WHY: Matnda jamoalar butun Shimoliy Amerikadan kelishi aytilgan, lekin hech qanday "double bonus" (ikki baravar mukofot) haqida gap yo‘q — No Information.
+TFNI | The race preparation process is lengthy and arduous, with teams commencing their Quest training in last month of winter after having been preparing since late summer. | T
+SPOT: Training for the race is long and hard and the teams that start out on the Quest in mid-February have been training since August.
+WHY: "Lengthy and arduous" = "long and hard". Jamoalar qishning oxirgi oyi — fevralda yo‘lga chiqadi, yozning oxiri — avgustdan beri tayyorlanadi. True.
+TFNI | In the following five years, Allen Moore, an American musher, broke the record time of less than eight days and fifteen hours. | T
+SPOT: then five years later American musher Allen Moore had a winning time of under 8 days and 15 hours
+WHY: "Five years later American musher Allen Moore had a winning time of under 8 days and 15 hours". "Less than" = "under". Gap matnga mos — True.
+TFNI | In order to ensure the health and wellbeing of each animal, blood tests, urine specimens, weight gain and body temperature measurements are all conducted thoroughly. | NG
+WHY: Matnda it va haydovchi bir-biriga bog‘liqligi aytilgan, lekin qon tahlili, harorat o‘lchash kabi tekshiruvlar haqida hech narsa yo‘q — No Information.
+TFNI | Mushers, who gained up to the Arctic Circle in 8 days, were paid big amount of money. | NG
+WHY: Matnda g‘oliblarning vaqti bor, lekin pul mukofoti haqida hech narsa aytilmagan — No Information.
+
+GLOSS:
+yukon = Yukon (daryo nomi)
+quest = izlanish, sarguzasht (Yukon Quest — poyga nomi)
+mushing = itlar qo‘shilgan chanada yurish
+musher, mushers = it chanasi haydovchisi
+trails = so‘qmoqlar, yo‘llar
+toughest = eng chidamli
+sure = ishonchli (sure-footed — oyog‘i mustahkam)
+footed = oyoqli
+athletes = sportchilar
+crunching = g‘archillagan
+hiss = vishillash
+sled, sled's, sleds = chana
+runners = chana tagidagi sirpanchiq
+puffing = hansirash
+wastes = cho‘l, huvillagan joylar
+gravel = shag‘al
+terrain = joy, relyef
+crawl = emaklash (slow to a crawl — juda sekinlashmoq)
+sparsely = siyrak
+fairbanks = Ferbenks (Alyaskadagi shahar)
+alaska = Alyaska
+whitehorse = Uaytxors (Kanadadagi shahar)
+miners = konchilar
+trappers = tuzoq qo‘yib ov qiluvchilar
+tip = uch (tip-top — a’lo darajadagi)
+arctic = Arktika (Arctic Circle — Shimoliy qutb doirasi)
+marathons = marafonlar
+alternate = navbatlashtirmoq
+sebastian = Sebastyan (ism)
+schnuelle = Shnyulle (familiya)
+allen = Allen (ism)
+moore = Mur (familiya)
+interdependence = o‘zaro bog‘liqlik
+claimant = da’vogar
+superlative = eng yuqori daraja (sifat)
+snowy = qorli
+dog = it
+undeveloped = o‘zlashtirilmagan
+icy = muzli
+miles = millar (1 mil ≈ 1,6 km)
+
+## TEST 5 | PART 5 | The Mississippi | 30
+For three or four months in the year, you can walk across long parts of the Mississippi; in fact, you can walk along it too, or drive horses across it. Motionless in the winter's icy grip, the surface of North America's most famous river lies hidden for weeks on end beneath a cold white blanket of snow. But below the surface the water flows on in silence, moving relentlessly through the frozen heartland of North America, towards warmer and more colorful lands. "Old Man River" is no more than a child in the state of Minnesota, where he is born among the lakes and the forests not far from the Canadian border. If he had chosen to move north or west, he would have finished up in the Atlantic Ocean, part of America's other great river, the Saint Lawrence. But the child that is to turn into Old Man River moves south.
+
+He makes his way towards the Gulf of Mexico. It's a distance of 1,500 miles as the crow flies, but more like 2,500 miles along the meandering course that he chooses. It will be several weeks before the waters that rise in Minnesota eventually flow out past the ocean-going ships tied up at New Orleans, and mingle with the salt of the sea. Of course, Old Man River has been making more or less the same southward journey for thousands of years: long before anyone thought of calling him "Old Man River", he had no name. It was the Algonquin Indians who gave him the name "Mississippi"; in their language, the name meant Great River. The name has stuck.
+
+The first European to set eyes on the great river was a Spanish explorer, called De Soto, who came across the mouth of the river in 1541; yet it was not until over a century later that the Mississippi river began to take a significant place in the history of North America. In 1682 a French explorer called La Salle set off from the Great Lakes region, followed the Ohio river, and eventually reached the coast. Having established an alternate route from the Great Lakes to the sea, La Salle claimed the whole of the Mississippi basin for the French king Louis XIV, and called it Louisiana in his honor.
+
+For almost a century, the Mississippi valley was French territory, sandwiched between the British colonies to the east, and "New Spain" and the unexplored prairies to the west. Little French colonies appeared along the banks of the river, but in most cases their names are the only things about them that remain from their early days: St. Cloud, La Crosse, Prairie du Chien, St. Louis, and many more. It is only at the mouth of the river, round New Orleans and Baton Rouge, that the river's French past still lives on, to a limited degree. New Orleans' "Mardi Gras" celebrations are among the most colorful in the United States, a hybrid fusion of old French tradition and Afro-American celebration.
+
+In 1783, the land to the east of the Mississippi became the western frontier of the newly born United States of America. As for the much larger area of land to the west, it was sold to the United States by Napoleon in 1803, for the sum of $11.8 million, in the historic "Louisiana Purchase". Nevertheless, even before the Louisiana Purchase, American settlers had begun pushing across the river, searching for places to settle in the virgin territory beyond. And as the great wide valley filled up with more and more farms, towns and markets, so the importance of the river grew. During the cotton boom of the early nineteenth century, the river and its tributaries allowed plantation owners to get their produce easily down to New Orleans, where it could be exported to markets all over the world, and particularly to the textile mills of Lancashire, England.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Certainly, Old Man River has been traveling towards the south for many years, even before he was given the name "Old Man River". De Soto, a Spanish explorer, came across the river's ___ in 1541 and was the first European to see the great river. | mouth
+SPOT: The first European to set eyes on the great river was a Spanish explorer, called De Soto, who came across the mouth of the river in 1541
+WHY: "De Soto ... came across the mouth of the river in 1541". Summary’da "the river's ___" — daryoning qayeri? "Mouth" (daryoning quyilish joyi, og‘zi).
+GAP | The Mississippi valley, located between "New Spain" and the uncharted prairies to the west and the British colonies to the east, was French territory for almost a century. The "Mardi Gras" celebrations in New Orleans are among the most vibrant in the country; they combine an Afro-American holiday with a ___ French custom. | old
+SPOT: New Orleans' "Mardi Gras" celebrations are among the most colorful in the United States, a hybrid fusion of old French tradition and Afro-American celebration.
+WHY: "A hybrid fusion of old French tradition and Afro-American celebration". Summary’dagi "French custom" = "French tradition", oldidagi sifat: "old".
+GAP | But even before the Louisiana Purchase, American settlers had started crossing the river in search of settlement sites in the ___ land beyond. | virgin
+SPOT: searching for places to settle in the virgin territory beyond
+WHY: "Searching for places to settle in the virgin territory beyond". "Land" = "territory", oldidagi so‘z: "virgin" (qo‘l tegmagan, o‘zlashtirilmagan).
+GAP | And as the large, open ___ grew denser with farms, towns, and markets, the river's significance increased. | valley
+SPOT: And as the great wide valley filled up with more and more farms, towns and markets, so the importance of the river grew.
+WHY: "As the great wide valley filled up with more and more farms, towns and markets". "Large, open" = "great wide". Javob: "valley".
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | The name Mississippi was given by .... | Napoleon | La Salle | *Algonquin Indians | New Orleans
+SPOT: It was the Algonquin Indians who gave him the name "Mississippi"; in their language, the name meant Great River.
+WHY: "It was the Algonquin Indians who gave him the name 'Mississippi'". Javob C. B tuzoq: La Salle hududni Luiziana deb atagan.
+MC | What was the cost of "Louisiana Purchase" in the history? | more than $ 10 million | exact $ 11 million | *almost $ 12 million | above $ 12 million
+SPOT: it was sold to the United States by Napoleon in 1803, for the sum of $11.8 million, in the historic "Louisiana Purchase"
+WHY: Narx — 11,8 million dollar, ya’ni deyarli 12 million ("almost $12 million"). B ("aniq 11 million") va D ("12 milliondan ko‘p") noto‘g‘ri. A ham rost, lekin eng aniq javob — C.
+
+GLOSS:
+mississippi = Missisipi (daryo)
+motionless = harakatsiz
+grip = changal, siqib turish
+relentlessly = tinimsiz
+heartland = markaziy hudud
+minnesota = Minnesota (AQSh shtati)
+atlantic = Atlantika (okean)
+saint, st = avliyo (shahar nomlarida)
+lawrence = Lorens (Saint Lawrence — daryo nomi)
+gulf = ko‘rfaz
+mexico = Meksika
+crow = qarg‘a (as the crow flies — to‘g‘ri chiziq bo‘yicha)
+meandering = egri-bugri oqadigan
+orleans = Orlean (New Orleans — Yangi Orlean shahri)
+mingle = aralashmoq
+southward = janub tomon
+algonquin = algonkin (hindu qabilasi)
+indians = hindular (Amerika tub aholisi)
+de, soto = De Soto (ispan sayyohi)
+explorer = tadqiqotchi, sayyoh
+la, salle = La Sal (fransuz sayyohi)
+ohio = Ogayo (daryo nomi)
+basin = havza
+louis = Lyudovik; Luis (shahar nomi)
+xiv = XIV (o‘n to‘rtinchi)
+louisiana = Luiziana
+honor = sharaf
+sandwiched = o‘rtada qolgan
+colonies = mustamlakalar
+prairies, prairie = dasht, preriya
+cloud = Kloud (St. Cloud — shahar nomi)
+crosse = Kross (La Crosse — shahar nomi)
+du, chien = Prairie du Chien (shahar nomi)
+baton, rouge = Baton-Ruj (shahar nomi)
+mardi, gras = Mardi Gra (karnaval bayrami)
+hybrid = duragay, aralash
+fusion = qo‘shilish
+afro = afro (Afro-American — afroamerikalik)
+frontier = chegara
+napoleon = Napoleon
+purchase = xarid
+settlers = ko‘chib kelganlar
+virgin = qo‘l tegmagan
+cotton = paxta
+boom = gurkirash, keskin o‘sish
+tributaries = irmoqlar
+mills = fabrikalar
+lancashire = Lankashir (Angliyadagi graflik)
+icy = muzli
+colorful = rang-barang
+miles = millar (1 mil ≈ 1,6 km)
+stuck = yopishib qoldi, saqlanib qoldi
+mouth = og‘iz; daryoning quyilish joyi
+french = fransuz
+king = qirol
+unexplored = o‘rganilmagan
+round = atrofida
+western = g‘arbiy
+
+## TEST 6 | PART 4 | Artificial Intelligence | 21
+As soon as a computer achieves a level of intelligence comparable to human intelligence, it will necessarily soar past it. A key advantage is that when one computer learns a skill or gains an insight, it is able to share that wisdom immediately with billions of other machines. My knowledge, skills and memories are embedded in a vast pattern of neurotransmitter concentrations and inter-neuronal connections and cannot be quickly accessed or transmitted. But when we construct the non-biological equivalents of human neuron clusters, we will almost certainly include built-in, quick-downloading ports.
+
+However, as Moore's law reaches its limit and computing power no longer doubles roughly every 12 to 18 months, conventional silicon chips may not be able to deliver the kind of processing power needed to stimulate the human brain. More important, however, is the software of intelligence. There is no reason why we cannot reverse-engineer the human brain and copy its design. We can peer inside someone's brain today with non-invasive scanners. In the future, to capture the salient neural details of the human brain, the most practical approach would be to scan it from inside.
+
+By 2030, nanobot technology should be available for brain scanning. Nanobots are robots that are the size of human blood cells or even smaller. Billions of them could travel through every brain capillary scanning neural details and compile a brain-scan database. Armed with this information, we can design biologically inspired recreations of the methods used by the human brain. We will be in a position to create highly detailed maps of the human brain - including all the neural details that play a role in the behaviour and functionality of the brain and to re-create these designs in suitable advanced neural computers. By that time, computers will greatly exceed the basic computational power of the human brain. The result will be machines that combine the complex and rich skills of humans with the speed, accuracy and knowledge-sharing ability that machines excel in.
+
+The same nanobots that will scan our brains will also be able to expand our thinking and our experiences. Nanobot technology will provide fully immersive, totally convincing virtual reality by suppressing inputs coming from the real senses and replacing them with the signals that would be appropriate for a virtual environment.
+
+By 2040, "going to an Internet website" will mean entering a virtual-reality environment. The implant will generate the streams of sensory input that would otherwise come from our real senses, thus creating an all-encompassing virtual environment that will respond to the behaviour of our own virtual body (and those of others) in that environment.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | When we speak of something being 'built-in', it means it is... | housed within | included with | embedded within | *incorporated
+SPOT: But when we construct the non-biological equivalents of human neuron clusters, we will almost certainly include built-in, quick-downloading ports.
+WHY: "Built-in" — biror narsaning ajralmas qismi sifatida ichiga o‘rnatilgan, ya’ni "incorporated". Bu so‘z ma’nosi savoli: matnda kompyuterlar ichiga o‘rnatilgan tez yuklash portlari haqida gap boradi. Javob D. C ("embedded") matnda inson bilimi haqida ishlatilgan.
+MC | Moore's Law involves... | the doubling in size of computers over time | *the doubling in computing power every 12-18 months | the doubling in numbers of people buying and using computers over time | the doubling in the number of computer parts every 12-18 months
+SPOT: However, as Moore's law reaches its limit and computing power no longer doubles roughly every 12 to 18 months
+WHY: Mur qonuni — hisoblash quvvati har 12–18 oyda ikki baravar oshishi: "computing power ... doubles roughly every 12 to 18 months". Javob B.
+MC | How can man begin to understand the workings of the human brain? | by scanning it using invasive techniques | *by scanning it from the inside using nanotechnology | by reverse-engineering | by scanning it from the outside
+SPOT: In the future, to capture the salient neural details of the human brain, the most practical approach would be to scan it from inside.
+WHY: Miyaning muhim tafsilotlarini bilishning eng amaliy yo‘li — uni ichkaridan skanerlash ("to scan it from inside"), keyingi xatboshida bu nanobotlar bilan qilinishi aytiladi. Javob B. C tuzoq: "reverse-engineer" — miyani nusxalash, tushunish yo‘li skanerlash orqali.
+MC | Before 2030, 'nanobots' will be capable of... | communicating with the brain | communicating with computers | communicating with one another | *travelling through brain capillaries
+SPOT: Billions of them could travel through every brain capillary scanning neural details and compile a brain-scan database.
+WHY: "Billions of them could travel through every brain capillary" — milliardlab nanobotlar miyaning har bir kapillyari bo‘ylab harakatlana oladi. Javob D. Boshqa variantlardagi "communicating" matnda yo‘q.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | Computers by 2040 will possess computational power surpassing that of the human brain. | T
+SPOT: By that time, computers will greatly exceed the basic computational power of the human brain.
+WHY: "By that time" — 2030-yilga kelib kompyuterlar inson miyasining hisoblash quvvatidan ancha oshib ketadi. Demak 2040-yilda ham oshgan bo‘ladi. "Surpassing" = "exceed". True.
+TFNI | Nanobots scanning our brains will not have the capability to enhance our thinking and experiences. | F
+SPOT: The same nanobots that will scan our brains will also be able to expand our thinking and our experiences.
+WHY: Matnda aksi: o‘sha nanobotlar fikrlash va tajribamizni kengaytira oladi ("will also be able to expand our thinking"). Gapdagi "not" ma’noni teskari qiladi — False.
+TFNI | The virtual-reality environment generated by nanobot technology will rely on real sensory inputs. | F
+SPOT: Nanobot technology will provide fully immersive, totally convincing virtual reality by suppressing inputs coming from the real senses and replacing them with the signals that would be appropriate for a virtual environment.
+WHY: Virtual reallik haqiqiy sezgilardan kelayotgan signallarni bosib, ularni boshqa signallar bilan almashtiradi ("suppressing inputs coming from the real senses"). Ya’ni haqiqiy sezgilarga tayanmaydi — False.
+TFNI | The passage suggests that nanobots will not be able to create highly detailed maps of the human brain. | F
+SPOT: We will be in a position to create highly detailed maps of the human brain
+WHY: Matnda: "We will be in a position to create highly detailed maps of the human brain" — miyaning batafsil xaritasini yarata olamiz. Gap buning aksini aytyapti — False.
+TFNI | According to the passage, accessing an Internet website by 2040 will not involve entering a virtual-reality environment. | F
+SPOT: By 2040, "going to an Internet website" will mean entering a virtual-reality environment.
+WHY: 2040-yilga kelib saytga kirish virtual reallikka kirishni anglatadi. Gapdagi "not" ma’noni teskari qilgan — False.
+
+GLOSS:
+soar = parvoz qilmoq, keskin oshmoq
+insight = tushuncha, anglash
+wisdom = donolik, bilim
+embedded = joylashgan, singdirilgan
+neurotransmitter = neyromediator (miyadagi kimyoviy modda)
+concentrations = konsentratsiyalar
+inter = o‘zaro (inter-neuronal — neyronlararo)
+neuronal = neyronga oid
+transmitted = uzatiladi
+biological = biologik
+neuron = neyron (nerv hujayrasi)
+clusters = to‘plamlar
+built = qurilgan (built-in — ichiga o‘rnatilgan)
+downloading = yuklab olish
+ports = portlar, ulagichlar
+moore's = Murning (Moore's law — Mur qonuni)
+conventional = odatiy, an’anaviy
+stimulate = rag‘batlantirmoq (bu yerda: simulate — taqlid qilib yaratmoq)
+reverse = teskari (reverse-engineer — tayyor narsadan tuzilishini o‘rganib olish)
+engineer = loyihalamoq
+peer = sinchiklab qaramoq
+invasive = tanaga kiradigan (non-invasive — tanaga kirmaydigan)
+scanners = skanerlar
+salient = eng muhim, ko‘zga tashlanadigan
+neural = nerv tizimiga oid
+nanobot, nanobots = nanobot (juda mayda robot)
+capillary = kapillyar (eng mayda qon tomiri)
+compile = to‘plamoq
+database = ma’lumotlar bazasi
+biologically = biologik jihatdan
+recreations = qayta yaratishlar
+functionality = ishlash qobiliyati
+computational = hisoblash
+excel = ustun bo‘lmoq
+immersive = ichiga tortadigan
+suppressing = bostirish
+implant = implant (tanaga o‘rnatiladigan qurilma)
+streams = oqimlar
+encompassing = qamrab oladigan (all-encompassing — hammasini qamrab olgan)
+computing = hisoblash
+silicon = kremniy
+chips = mikrosxemalar
+re = qayta (re-create — qayta yaratmoq)
+
+## TEST 6 | PART 5 | The impact of climate change on biodiversity | 30
+Climate change poses a significant threat to biodiversity, exerting adverse effects on ecosystems and species across the globe. The complex interplay between rising temperatures, changing precipitation patterns, and extreme weather events has disrupted natural habitats and triggered a range of ecological challenges.
+
+One of the most concerning consequences of climate change is the alteration of species distributions. As temperatures shift, many plant and animal species are forced to adapt by moving to new habitats. This phenomenon, known as range shift, can lead to the displacement of species from their historical ranges and exacerbate competition with native species in the new areas they inhabit.
+
+Moreover, climate change has been linked to phenological shifts, altering the timing of key biological events such as flowering, migration, and hibernation. These shifts can desynchronize critical ecological interactions, such as pollination and predator-prey relationships, potentially leading to population declines and ecosystem instability.
+
+Rising temperatures and ocean acidification have had profound impacts on marine biodiversity. Coral reefs, critical marine ecosystems, are particularly vulnerable to the effects of climate change. Warming seas have resulted in coral bleaching, a harmful process in which corals expel the algae living in their tissues, leading to widespread coral mortality and the degradation of reef habitats. Furthermore, ocean acidification, driven by the absorption of excess carbon dioxide, poses a threat to marine organisms with calcium carbonate shells, such as shellfish and some planktonic species.
+
+In terrestrial ecosystems, climate change is altering vegetation patterns and species composition. Changes in precipitation and temperature regimes are influencing the distribution of plant communities and driving shifts in the abundance and distribution of wildlife. This disruption can have cascading effects on food webs, as alterations in vegetation cover and phenological events impact the availability of resources for herbivores and higher trophic levels.
+
+Conservation efforts are challenged by the dynamic nature of climate change impacts on biodiversity. Species may struggle to keep pace with the rate of environmental change, particularly in fragmented landscapes where habitat connectivity is limited. As a result, conservation practitioners are increasingly focusing on strategies such as assisted migration and habitat restoration to facilitate species movement and promote ecosystem resilience in the face of climate change.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Range shift is a consequence of climate change, forcing species to adapt by moving to new ___. | habitats
+SPOT: As temperatures shift, many plant and animal species are forced to adapt by moving to new habitats.
+WHY: "Many plant and animal species are forced to adapt by moving to new habitats". Summary’da ham "forcing species to adapt by moving to new ___" — javob: "habitats" (yashash joylari).
+GAP | Phenological shifts can lead to the desynchronization of critical ecological interactions, impacting key events such as flowering, migration, and ___. | hibernation
+SPOT: Moreover, climate change has been linked to phenological shifts, altering the timing of key biological events such as flowering, migration, and hibernation.
+WHY: Sanab o‘tilgan uchta voqea: "flowering, migration, and hibernation". Summary’da ikkitasi bor, uchinchisi: "hibernation" (qishki uyqu).
+GAP | Warming seas have resulted in coral bleaching, a harmful process where corals expel the algae living in their ___, leading to widespread coral mortality. | tissues
+SPOT: Warming seas have resulted in coral bleaching, a harmful process in which corals expel the algae living in their tissues
+WHY: "Corals expel the algae living in their tissues" — marjonlar to‘qimalarida yashovchi suvo‘tlarni chiqarib yuboradi. Javob: "tissues".
+GAP | Conservation practitioners are increasingly focusing on strategies like assisted migration and habitat restoration to facilitate species movement and promote ecosystem resilience in the face of ___ change. | climate
+SPOT: As a result, conservation practitioners are increasingly focusing on strategies such as assisted migration and habitat restoration to facilitate species movement and promote ecosystem resilience in the face of climate change.
+WHY: Oxirgi gap deyarli so‘zma-so‘z: "in the face of climate change". Javob: "climate".
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | What is the term used to describe the alteration of species distributions due to climate change? | Phenological shift | *Range shift | Habitat disruption | Species displacement
+SPOT: This phenomenon, known as range shift, can lead to the displacement of species from their historical ranges
+WHY: Turlarning tarqalishi o‘zgarishi hodisasi "known as range shift" deb ataladi. Javob B. D tuzoq: "displacement" — bu hodisaning natijasi. A — biologik voqealar vaqtining o‘zgarishi.
+MC | How does climate change affect coral reefs? | Promotes algae growth | *Causes coral bleaching | Enhances reef habitats | Reduces ocean acidity
+SPOT: Warming seas have resulted in coral bleaching, a harmful process in which corals expel the algae living in their tissues
+WHY: Iliqlashgan dengizlar marjonlarning oqarishiga ("coral bleaching") olib kelgan. Javob B. A teskari: suvo‘tlar ko‘paymaydi, chiqarib yuboriladi; D teskari: okean kislotaliligi oshadi.
+
+GLOSS:
+biodiversity = biologik xilma-xillik
+exerting = ko‘rsatib (ta’sir)
+adverse = salbiy
+ecosystems, ecosystem = ekotizim
+interplay = o‘zaro ta’sir
+precipitation = yog‘ingarchilik
+disrupted = buzgan
+habitats, habitat = yashash muhiti
+triggered = boshlab yuborgan
+ecological = ekologik
+alteration, alterations = o‘zgarish
+distributions, distribution = tarqalish
+phenomenon = hodisa
+displacement = siljish, o‘rnidan ketish
+exacerbate = kuchaytirmoq, yomonlashtirmoq
+inhabit = yashamoq
+phenological = fenologik (tabiat hodisalari vaqtiga oid)
+migration = ko‘chish, migratsiya
+hibernation = qishki uyqu
+desynchronize = moslikni buzmoq
+pollination = changlanish
+predator = yirtqich
+prey = o‘lja
+declines = kamayishlar
+instability = beqarorlik
+acidification = kislotalanish
+profound = chuqur, katta
+marine = dengizga oid
+coral = marjon
+reefs, reef = rif
+vulnerable = zaif, himoyasiz
+bleaching = oqarish
+expel = chiqarib yubormoq
+algae = suvo‘tlar
+tissues = to‘qimalar
+mortality = o‘lim
+degradation = yemirilish
+absorption = shimilish
+dioxide = dioksid (carbon dioxide — karbonat angidrid)
+calcium = kalsiy
+carbonate = karbonat
+shells = chig‘anoqlar
+shellfish = chig‘anoqli dengiz jonivorlari
+planktonic = planktonli
+terrestrial = quruqlikdagi
+vegetation = o‘simlik qoplami
+regimes = rejimlar
+abundance = ko‘plik
+cascading = zanjirsimon
+webs = to‘rlar (food webs — oziq zanjirlari)
+herbivores = o‘txo‘r hayvonlar
+trophic = trofik (oziqlanish darajasiga oid)
+conservation = tabiatni muhofaza qilish
+fragmented = parchalangan
+connectivity = bog‘lanish
+practitioners = amaliyotchilar
+restoration = tiklash
+facilitate = osonlashtirmoq
+resilience = chidamlilik
+flowering = gullash
+
+## TEST 7 | PART 4 | Earthquakes in California | 21
+California may be in danger of losing its major cities. Several along the coast were built upon a dangerous section of fault line known for ferocity and speed. Some faults can send earthquakes zooming along the ground faster than the speed of sound, scientists say - and California's San Andreas Fault may be one of them. Most earthquake faults "unzip" at around 3 kilometers a second. But evidence is growing that some faults can send quakes zooming much faster - up to 6 kilometers a second. "They are moving faster than the speed of sound, like a sonic boom," said Reah Kapur, a seismologist at Wentworth University in the U.K. These hasty earthquakes cause much more damage on the ground and are more likely to topple buildings, snap bridges, and crinkle highways than regular upheavals. Now it turns out that the San Andreas Fault may be one of these earthquake "superhighways." It has taken Kapur nearly 30 years to prove their existence because superfast earthquakes are rare. But on February 12, 2006, a magnitude 7.6 earthquake struck the Khatota coastal region of Madagascar. That quake unzipped over 500 kilometers of fault, providing the long-awaited opportunity.
+
+Kapur and her colleagues, by studying the seismic activity, have been able to map out the earthquake's trek. "The quake started slowly, but then accelerated to speeds of a super shear-wave speed, traveling for more than 100 kilometers at a speed of nearly 6 kilometers per second," Kapur said. Kapur and colleagues also realized that the fast section of the Madagascar fault happened to be very long and straight, like a true beam. "When a fault has curves and bends in it, then the earthquake slows," Kapur said. "But on a long straightaway, it can reach breakneck speeds."
+
+Theories are now abound concerning the reason for the colossal damage caused by California's 1904 earthquake. "Directly beneath San Francisco is a long straight section," Kapur said. Efforts are underway to effectively utilize this information. "Much can be done to ensure buildings can cope with the higher frequencies of a faster wave," said Lacy Underawl, a seismologist at Nebraska State University, who wasn't involved in Kapur's work. "New buildings can be built on balls and located on bedrock rather than soft sediments," she added.
+
+San Francisco isn't the only major city at risk. Further down the San Andreas Fault, another section of "freeway" exists underneath the Carrizo Plain down to the Baja Peninsula, Kapur and colleagues say. "As an earthquake moves along this section it is likely to send out shock waves in front, which may focus on cities like Modesto, Santa Cruz, and Los Angeles, some of the most densely populated parts of California," Kapur said. In a presentation to the National Academy of Subterranean Associates, Kapur outlined the need to classify all the world's fissures according to their probable earthquake speed. She believes that communities can be better prepared if faults are better categorized.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | California ... | *is in danger of losing its cities. | has already been badly damaged by earthquakes. | is the most densely populated area. | is located above the San Andreas fault.
+SPOT: California may be in danger of losing its major cities.
+WHY: Matnning birinchi gapi: "California may be in danger of losing its major cities" — Kaliforniya yirik shaharlarini yo‘qotish xavfi ostida. Javob A. C tuzoq: matnda faqat ba’zi shaharlar eng zich joylar ekani aytiladi.
+MC | The major cities of California are in danger, because ... | the earthquakes are too frequent in the region. | *a number of them are located above faults. | the faults are ferocious and zoom faster than sound. | San Andreas is an active fault.
+SPOT: Several along the coast were built upon a dangerous section of fault line known for ferocity and speed.
+WHY: Sababi: sohildagi bir nechta shahar xavfli yoriq chizig‘i ustiga qurilgan ("several along the coast were built upon a dangerous section of fault line"). "A number of them" = "several". Javob B. C — faqat "some faults" haqida, aniq emas.
+MC | Faults ... | open up faster than the speed of sound. | like San Andreas can send earthquakes at a 6 kilometer per second speed. | *can act like a sonic boom. | provide no clear evidence that earthquakes can be as fast as sound.
+SPOT: "They are moving faster than the speed of sound, like a sonic boom," said Reah Kapur
+WHY: Ba’zi yoriqlar zilzilani tovushdan tez yuboradi — "like a sonic boom" (tovush to‘sig‘ini yorib o‘tgandagi portlash kabi). C da "can" bor, ya’ni hamma yoriq emas. A noto‘g‘ri: ko‘p yoriqlar soniyasiga 3 km tezlikda ochiladi. B: San Andreas haqida "may be" — aniq emas.
+MC | Superfast earthquakes ... | in San Andreas cause more damage than other faults. | are stronger than regular highway upheavals. | are devastating because they are fast. | *can happen in California as it possibly lies along an earthquake superhighway.
+SPOT: Now it turns out that the San Andreas Fault may be one of these earthquake "superhighways."
+WHY: "The San Andreas Fault may be one of these earthquake superhighways" — Kaliforniyadagi San Andreas yorig‘i o‘ta tez zilzilalar "magistrali" bo‘lishi mumkin. D dagi "possibly" = "may be". A tuzoq: San Andreasdagi zilzilalar boshqalarga taqqoslanmagan.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | The 1904 earthquake in California is the main subject of Kapur's work. | F
+SPOT: It has taken Kapur nearly 30 years to prove their existence because superfast earthquakes are rare.
+WHY: Kapurning ishi o‘ta tez zilzilalar mavjudligini isbotlash, uning asosiy dalili 2006-yilgi Madagaskar zilzilasi. 1904-yilgi zilzila keyinroq faqat taxminlar mavzusi sifatida tilga olinadi. False.
+TFNI | Lacy Underawl believes that new buildings should be constructed on soft sediments for better earthquake resistance. | F
+SPOT: "New buildings can be built on balls and located on bedrock rather than soft sediments," she added.
+WHY: Leysi aksini aytadi: binolar yumshoq cho‘kindi jinslar emas, qattiq tog‘ jinsi ustiga qurilishi kerak ("on bedrock rather than soft sediments"). False.
+TFNI | According to Kapur, the focus of earthquake shock waves is likely to be on less populated areas of California. | F
+SPOT: which may focus on cities like Modesto, Santa Cruz, and Los Angeles, some of the most densely populated parts of California
+WHY: Zarba to‘lqinlari Kaliforniyaning eng zich joylariga ("some of the most densely populated parts") yo‘nalishi mumkin. Gapda "less populated" — aksi. False.
+TFNI | Kapur believes that communities can be better prepared if faults are categorized based on their probable earthquake speed. | T
+SPOT: She believes that communities can be better prepared if faults are better categorized.
+WHY: Oldingi gapda tasniflash zilzila tezligiga qarab bo‘lishi aytilgan, bu gapda esa yoriqlar yaxshiroq tasniflansa, aholi yaxshiroq tayyor bo‘lishi aytilgan. True.
+TFNI | The presentation on earthquake risk classification was made to the National Academy of Subterranean Associates. | T
+SPOT: In a presentation to the National Academy of Subterranean Associates, Kapur outlined the need to classify all the world's fissures according to their probable earthquake speed.
+WHY: "In a presentation to the National Academy of Subterranean Associates, Kapur outlined the need to classify..." — taqdimot aynan shu akademiyada bo‘lgan. True.
+
+GLOSS:
+california, california's = Kaliforniya
+fault, faults = yoriq (yer qobig‘idagi siniq chiziq)
+ferocity = shafqatsizlik, kuch
+zooming = shiddat bilan uchmoq
+andreas = Andreas (San Andreas — yoriq nomi)
+san = San (joy nomlarida)
+unzip, unzipped = ochilmoq, yorilib ketmoq
+quakes, quake, quake's = zilzila
+sonic = tovushga oid (sonic boom — tovush portlashi)
+boom = gumburlash
+reah = Riya (ism)
+kapur, kapur's = Kapur (familiya)
+seismologist = seysmolog
+wentworth = Uentvort (universitet nomi)
+k = U.K. — Buyuk Britaniya
+hasty = shoshqaloq, tez
+topple = qulatmoq
+snap = sindirmoq
+crinkle = g‘ijimlamoq, egmoq
+upheavals = silkinishlar
+superhighways = juda tez yo‘llar
+superfast = o‘ta tez
+magnitude = magnituda, kuch darajasi
+khatota = Xatota (hudud nomi)
+madagascar = Madagaskar
+seismic = seysmik
+trek = yo‘l
+accelerated = tezlashdi
+shear = siljish (shear-wave — siljish to‘lqini)
+beam = nur; to‘sin
+bends = burilishlar
+straightaway = to‘g‘ri yo‘l
+breakneck = juda tez, xavfli tezlikda
+abound = mo‘l-ko‘l
+colossal = ulkan
+francisco = Fransisko (San Francisco)
+utilize = foydalanmoq
+frequencies = chastotalar
+lacy = Leysi (ism)
+underawl = Anderoul (familiya)
+nebraska = Nebraska (AQSh shtati)
+bedrock = tub qattiq tog‘ jinsi
+sediments = cho‘kindilar
+freeway = katta yo‘l
+carrizo = Karrizo (Carrizo Plain — tekislik nomi)
+baja = Baxa (Baja Peninsula — yarim orol nomi)
+peninsula = yarim orol
+modesto = Modesto (shahar)
+santa, cruz = Santa-Krus (shahar)
+los, angeles = Los-Anjeles
+densely = zich
+subterranean = yer osti
+fissures = yoriqlar
+categorized = toifalarga ajratilgan
+upon = ustiga
+kilometers = kilometr
+u = U.K. — Buyuk Britaniya
+highways = katta yo‘llar, avtomagistrallar
+existence = mavjudlik
+struck = urdi, sodir bo‘ldi
+straight = to‘g‘ri
+underway = boshlangan, davom etayotgan
+
+## TEST 7 | PART 5 | The Western | 30
+Westerns are the major defining genre of the American film industry, even though, the 21st century has been the least prolific period of producing such films. The popularity of westerns has waxed and waned over the years and whether the genre will emerge from today's trough and again reach its former dizzy heights of popularity remains to be seen. The western is possibly the prime means by which America interprets and represents its history to itself. This American art form focuses on the frontier West that existed in North America. Usually set during the last part of the 19th century following the Civil War, westerns often portray the conquest of the wilderness in the name of civilisation alongside the removal of the territorial rights of the original inhabitants.
+
+For fans of the western, the allure is the lack of a complicated plot. That said, within westerns there are often complex moral issues that need to be resolved - different issues but all based on a small staple of situations and plots: ranchers v. farmers, Native Americans v. settlers, outlaws v. civilised communities. The western has left an indelible mark on the world. Thanks to Hollywood, we are all aware of the iconic elements of the western - the gun, the Stetson hat, the stagecoach, the myths and legends of the West. The specific settings, such as ranch houses, isolated forts, saloons and the small town in the middle of nowhere are ubiquitous in everyone's images of a western film. Nevertheless, the eye marvels at the vast, empty prairies, the snow-capped peaks and, most memorable of all, the red rock monoliths of Monument Valley.
+
+It's interesting to note that the first commercial, narrative film was a western: The Great Train Robbery, which came out in 1903. Yet the setting for Sam Peckinpah's controversial and graphically violent film The Wild Bunch is set in 1913, a full decade after audiences watched the first western film. One result of this overlap was that some of the real heroes of the West actually ended up in Hollywood. Wyatt Earp, a major subject of many western films and TV programmes, best known for his participation in the gunfight at the OK Corral, died in 1929, a consultant in the film industry. The western itself grew in status with the development of the Hollywood studio system. But the early western films, devoid of the sound of gunfire and horses' hoof-beats, were limited in scope, although the best ones established the archetypes that are part of the genre today: good versus bad, a wrongdoing such as a robbery, pursuit and the final showdown.
+
+The genre was hardly prominent in the 1930s. This was not surprising given the technical difficulties at the time with sound recording in the open air - an issue that took time to surmount. Moreover, the studios wanted to exploit the spoken word and the cowboy, like most western heroes, was seldom a loquacious man. What happened was a change to non-violent westerns called 'singing cowboy films' which highlighted the musical and singing talent of their stars. This sub-genre made the studios and stars rich but did little for the integrity of the western itself. Yet in the following decades, the genre was revived to such a point that the 1940s and 1950s became the heyday of the classic western film, with emphasis on action and character now filmed in glorious colour. From the 1960s, Westerns began to change: the genre became more violent; revisionist films began to show an increasingly positive image of the Native Americans, who had been treated as savages in earlier films; no longer would heroes simply wear a white and villains a black hat.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | Westerns are significant means through which America interprets its ___. | history
+SPOT: The western is possibly the prime means by which America interprets and represents its history to itself.
+WHY: "The prime means by which America interprets and represents its history to itself" — vestern Amerika o‘z tarixini talqin qiladigan asosiy vosita. Javob: "history".
+GAP | The appeal of westerns lies in their simple plots, addressing complex ___ issues. | moral
+SPOT: That said, within westerns there are often complex moral issues that need to be resolved
+WHY: "Appeal" = "allure" (jozibasi), "simple plots" = "lack of a complicated plot". Keyingi gap: "complex moral issues". Javob: "moral".
+GAP | Hollywood has played a crucial role in popularizing iconic elements like guns and ___ hats. | Stetson
+SPOT: Thanks to Hollywood, we are all aware of the iconic elements of the western - the gun, the Stetson hat, the stagecoach, the myths and legends of the West.
+WHY: Gollivud tufayli hammamiz biladigan ramziy narsalar: "the gun, the Stetson hat, the stagecoach". Shlyapa turi: "Stetson".
+GAP | Monument Valley's red rock ___, vast prairies, and snow-capped peaks contribute to the visual impact of westerns. | monoliths
+SPOT: Nevertheless, the eye marvels at the vast, empty prairies, the snow-capped peaks and, most memorable of all, the red rock monoliths of Monument Valley.
+WHY: "The red rock monoliths of Monument Valley". Summary’da tartib o‘zgargan: "Monument Valley's red rock ___". Javob: "monoliths" (ulkan yaxlit qoyalar).
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | What contributed to the limited scope of early western films? | Lack of archetypes | *Absence of sound effects | Overuse of spoken word | Non-violent storylines
+SPOT: But the early western films, devoid of the sound of gunfire and horses' hoof-beats, were limited in scope
+WHY: Ilk vesternlarda o‘q va tuyoq tovushlari yo‘q edi ("devoid of the sound of gunfire and horses' hoof-beats"), shuning uchun imkoniyati cheklangan edi. "Devoid of" = "absence of". Javob B. A teskari: eng yaxshilari arxetiplarni yaratgan.
+MC | What change occurred in Westerns from the 1960s? | Increased emphasis on action | Introduction of black and white filming | *Positive portrayal of Native Americans | Decrease in violence
+SPOT: revisionist films began to show an increasingly positive image of the Native Americans
+WHY: 1960-yillardan boshlab filmlar tub amerikaliklarni tobora ijobiy ko‘rsata boshladi ("an increasingly positive image of the Native Americans"). Javob C. D teskari: janr zo‘ravonroq bo‘ldi. A — 1940–50-yillarga tegishli.
+
+GLOSS:
+westerns, western = vestern (Yovvoyi G‘arb haqidagi film)
+genre = janr
+prolific = sermahsul
+waxed = o‘sdi (waxed and waned — goh oshdi, goh kamaydi)
+waned = kamaydi
+trough = chuqurlik, pasayish davri
+dizzy = bosh aylantiradigan
+interprets = talqin qiladi
+frontier = chegara
+civil = fuqarolik (Civil War — fuqarolar urushi)
+portray = tasvirlamoq
+conquest = zabt etish
+wilderness = yovvoyi tabiat
+civilisation = sivilizatsiya
+territorial = hududiy
+inhabitants = aholi
+allure = jozibasi
+staple = asosiy to‘plam
+ranchers = ranchochilar, fermerlar
+v = qarshi (versus)
+settlers = ko‘chib kelganlar
+outlaws = qonundan tashqari kishilar, qaroqchilar
+civilised = madaniyatli
+indelible = o‘chmas
+hollywood = Gollivud
+iconic = ramziy
+stetson = Stetson (kovboy shlyapasi)
+stagecoach = pochta aravasi
+myths = afsonalar
+legends = rivoyatlar
+ranch = rancho
+forts = qal’alar
+saloons = salunlar (qovoqxonalar)
+ubiquitous = hamma joyda uchraydigan
+marvels = hayratlanadi
+prairies = dashtlar, preriyalar
+capped = qoplangan (snow-capped — cho‘qqisi qorli)
+peaks = cho‘qqilar
+monoliths = monolitlar (ulkan yaxlit qoyalar)
+monument = yodgorlik (Monument Valley — vodiy nomi)
+narrative = hikoyaviy
+robbery = talonchilik
+sam = Sem (ism)
+peckinpah's = Pekinpaning (rejissyor familiyasi)
+controversial = munozarali
+graphically = ochiq-oydin
+bunch = to‘da (The Wild Bunch — film nomi)
+overlap = ustma-ust tushish
+wyatt = Vayatt (ism)
+earp = Erp (familiya)
+programmes = dasturlar
+gunfight = otishma
+ok = OK (OK Corral — joy nomi)
+corral = otxona, qo‘ra
+consultant = maslahatchi
+devoid = mahrum
+gunfire = otishma ovozi
+hoof = tuyoq
+beats = zarblar
+archetypes = arxetiplar, andozalar
+wrongdoing = jinoyat, yomon ish
+pursuit = ta’qib
+showdown = hal qiluvchi to‘qnashuv
+prominent = ko‘zga ko‘ringan
+surmount = yengib o‘tmoq
+exploit = foydalanmoq
+cowboy = kovboy
+seldom = kamdan-kam
+loquacious = sergap
+integrity = yaxlitlik, obro‘
+revived = qayta tiklandi
+heyday = gullagan davr
+glorious = ajoyib
+revisionist = qayta ko‘rib chiquvchi
+savages = yovvoyilar
+villains = yovuz qahramonlar
+st, th = 21st — yigirma birinchi; 19th — o‘n to‘qqizinchi
+popularity = mashhurlik
+removal = olib tashlash, mahrum qilish
+fans = muxlislar
+hat = shlyapa
+settings = sahna joylari
+versus = qarshi
+spoken = og‘zaki (the spoken word — og‘zaki nutq)
+musical = musiqiy
+sub = ost (sub-genre — kichik janr)
+
+## TEST 8 | PART 4 | Positive feedback | 21
+Your manager stops you and says she needs to have a word about your performance in the recent project. You worry about it all weekend, wondering what you might have done wrong. When you step into her office on Monday morning she begins by praising you for the good work you've done on the project, and you wonder if this is the obligatory praise that starts off the typical 'feedback sandwich'. You know how the feedback sandwich goes: say something nice, say what you really want to say, say something nice again.
+
+In an attempt to inject some positivity into their feedback, many managers rely on sandwiching negative feedback between two positive comments. However, when feedback becomes such a routine, employees can start to perceive positive feedback as simply a form of sugarcoating the negatives, thus diminishing its value. Instead, positive feedback should not simply be seen as something to cushion the negative, but should be delivered so as to reinforce and encourage good performance. Below are three tips to help you make positive feedback count.
+
+Tip one: Don't always follow positive feedback with negative feedback
+
+When positive and negative feedback always appear to go hand in hand, the positives can become devalued and ignored. Ensure there are times when positive feedback is given for its own sake and resist the temptation to offer constructive criticism.
+
+Tip two: Cultivate a 'growth mindset'
+
+Psychologist and 'growth mindset' proponent Carol Dweck spoke of the plasticity of the brain and our ability to develop skills and talents that we might not have been good at to start with. Many of us tend to focus our praise on the end result and seemingly innate talents, for example 'You really have an eye for details' or 'You have a real talent for organising events'. However, research suggests that by focusing on the process of how things are done - praising effort, experimentation and problem-solving strategies - we can encourage the development of new skills and the continued honing of talents.
+
+Tip three: Create a culture of offering positive feedback
+
+Make giving positive feedback part of your team/department/company culture. Don't just wait for special moments like appraisals to give feedback. Offer informal positive feedback when making small talk or when walking down a corridor. Feedback doesn't have to only come from the higher ranks either. Encourage peer feedback among team members and colleagues and actively ask them for positive comments on each other's performances on tasks.
+
+It might take time to counter the effects of an environment where there is a cynical view of positive feedback, but in the long run, by embracing positive feedback, you can not only enhance working performance but also enrich the quality of life in the workplace.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | What does the 'feedback sandwich' involve? | Giving positive feedback by accompanying it with negative feedback | *Giving negative feedback by accompanying it with positive feedback | Creating a feedback culture in an organisation | Devaluing positive feedback
+SPOT: In an attempt to inject some positivity into their feedback, many managers rely on sandwiching negative feedback between two positive comments.
+SPOT: You know how the feedback sandwich goes: say something nice, say what you really want to say, say something nice again.
+WHY: "Sendvich"da asosiy gap — salbiy fikr, u ikki ijobiy gap orasiga qo‘yiladi: "sandwiching negative feedback between two positive comments". Ya’ni salbiy fikrni ijobiy bilan o‘rab beriladi — B. A teskari.
+MC | How can we create a culture of positive feedback? | By offering feedback only during informal occasions such as when walking down a corridor | By making sure that only positive and not negative feedback is given | *By asking your employees to offer positive feedback to their colleagues | By not conducting appraisals for employees
+SPOT: Encourage peer feedback among team members and colleagues and actively ask them for positive comments on each other's performances on tasks.
+WHY: Uchinchi maslahatda hamkasblar bir-biriga fikr bildirishini rag‘batlantirish aytilgan: "Encourage peer feedback ... ask them for positive comments on each other's performances". Javob C. A tuzoq: "only" — matnda "faqat norasmiy vaziyatlarda" deyilmagan.
+MC | A cynical view of positive feedback ... | is irreversible. | can make the quality of working life richer. | can be healthy. | *can be changed gradually.
+SPOT: It might take time to counter the effects of an environment where there is a cynical view of positive feedback
+WHY: "It might take time to counter the effects ... of a cynical view" — bu ishonchsizlikni yengish vaqt talab qiladi, ya’ni asta-sekin o‘zgartirsa bo‘ladi. Javob D. A teskari. B tuzoq: hayot sifatini ijobiy fikrni qabul qilish yaxshilaydi, shubha emas.
+MC | What might be a good title for this article? | The power of a growth mindset | *The power of positive feedback | The power of positive thinking | The power of the feedback sandwich
+SPOT: Below are three tips to help you make positive feedback count.
+WHY: Butun matn ijobiy fikr-mulohazani qanday samarali qilish haqida: "three tips to help you make positive feedback count". A — faqat bitta maslahat, D — matn sendvichni tanqid qiladi. Javob B.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | We should never give positive feedback and negative feedback at the same time. | F
+SPOT: Tip one: Don't always follow positive feedback with negative feedback
+WHY: Maslahat "never" (hech qachon) emas, "don't always" (har doim emas) deydi. Ya’ni ba’zan birga berish mumkin, faqat doim emas. Gap matndan qattiqroq — False.
+TFNI | Carol Dweck believes that the brain is flexible and can be trained to learn new skills. | T
+SPOT: Psychologist and 'growth mindset' proponent Carol Dweck spoke of the plasticity of the brain and our ability to develop skills and talents that we might not have been good at to start with.
+WHY: "Plasticity of the brain" — miyaning moslashuvchanligi ("flexible"), "our ability to develop skills" — yangi ko‘nikmalarni rivojlantira olishimiz. True.
+TFNI | We should give positive feedback when employees make an effort and try new things. | T
+SPOT: However, research suggests that by focusing on the process of how things are done - praising effort, experimentation and problem-solving strategies - we can encourage the development of new skills and the continued honing of talents.
+WHY: "Praising effort, experimentation" — harakat va tajriba qilishni maqtash. "Try new things" = "experimentation". True.
+TFNI | By offering positive feedback in a variety of situations, we can get our employees used to getting positive feedback. | NG
+WHY: Matnda turli vaziyatlarda (yo‘lakda, suhbat chog‘ida) ijobiy fikr bildirish maslahat qilinadi, lekin xodimlar bunga o‘rganib qolishi haqida hech narsa aytilmagan — No Information.
+TFNI | You can improve the performance of your employees by embracing their mistrust of positive feedback. | F
+SPOT: but in the long run, by embracing positive feedback, you can not only enhance working performance but also enrich the quality of life in the workplace
+WHY: Matnda ishonchsizlikni emas, ijobiy fikrni qabul qilish ("embracing positive feedback") samaradorlikni oshiradi deyilgan. Ishonchsizlikni esa yengish ("counter") kerak. False.
+
+GLOSS:
+praising = maqtash
+obligatory = majburiy, odatiy
+feedback = fikr-mulohaza
+sandwich, sandwiching = sendvich; ikki narsa orasiga qo‘yish
+inject = qo‘shmoq, kiritmoq
+positivity = ijobiylik
+perceive = qabul qilmoq, idrok etmoq
+sugarcoating = shakarga o‘rash (yomonni yumshatib ko‘rsatish)
+diminishing = kamaytirish
+cushion = yumshatmoq
+reinforce = mustahkamlamoq
+devalued = qadrsizlangan
+temptation = vasvasa, istak
+constructive = konstruktiv, foydali
+cultivate = rivojlantirmoq
+mindset = fikrlash tarzi
+psychologist = psixolog
+proponent = tarafdor
+carol = Kerol (ism)
+dweck = Dvek (familiya)
+plasticity = moslashuvchanlik
+innate = tug‘ma
+organising = tashkil qilish
+experimentation = tajriba qilish
+honing = charxlash, sayqallash
+appraisals = baholash suhbatlari
+corridor = yo‘lak
+ranks = lavozimlar
+peer = hamkasb, tengdosh
+counter = qarshi kurashmoq
+cynical = shubhali, kinoyali
+embracing = qabul qilish
+enrich = boyitmoq
+you've = you have — siz …gansiz
+seemingly = go‘yoki, ko‘rinishidan
+
+## TEST 8 | PART 5 | Economy | 30
+The safest plan for the economy, and the one most sure of success for young men starting in life, is to select the vocation which is most congenial to his tastes. There are some people, though, who may give you the wrong advice, not on purpose or because they don't care about you, but mainly because they are too worried about your financial future. For example, parents and guardians are often quite negligent in regard to their child's ambitions and aptitudes. They falsely believe that some professions are better than others and that we are all equally ready to excel at the same things.
+
+We are all, no doubt, born for a wise purpose. There is as much variety in our brains as in our abilities. Some are born natural mechanics, while some have a great aversion to machinery. Put a dozen 10-year-old boys together, and you will soon observe two or three are playing with some ingenious device; working with locks or with complicated machinery. When they were but five years old, their father could find no toy to please them like a puzzle. They are natural mechanics! The other eight or nine boys, however, have different aptitudes. Unless a man enters upon the vocation intended for him by nature, and best suited to his peculiar genius, he cannot succeed. I am glad to believe that the majority of people do find their right vocation. Yet we see many who have mistaken their calling, from the blacksmith up (or down) to the clergyman.
+
+In the United States, where there's more land than there are people, it is not at all difficult for people in good health to make money. There are so many avenues of success open, so many vocations which are not crowded, that any person of either sex who is willing, at least for the time being, to engage in any respectable occupation on offer, may find lucrative employment. Those who really desire to attain independence, have only to set their minds upon it, and adopt the proper means, as they do in regard to any other object which they wish to accomplish, and the thing is easily done. Nevertheless, however easy it may be found to make money, there's no doubt many of my readers will agree it is the most difficult thing in the world to keep it. It consists simply in spending less than we earn; that seems to be a very simple problem. Many readers may say, "we understand this: this is economy, and we know economy is wealth; we know we can't have our cake and also eat it." Yet perhaps more cases of failure arise from mistakes on this point than almost any other. The fact is, many people think they understand the economy when they really do not.
+
+True economy is misapprehended, and people go through life without properly comprehending what that principle is. There are men who think that economy resides in saving cheese-parings and candle-ends, in cutting off two pence from the laundry bill and doing all sorts of little, mean, dirty things. Economy is not meanness. The misfortune is, also, that this class of people let their economy work in only one direction. They fancy they are so wonderfully economical in saving a half-penny where they ought to spend two pence that they think they can afford to squander in other directions. True economy consists in always ensuring the income exceed the expenses. Wear the old clothes a little longer if necessary; dispense with the new pair of gloves; mend the old dress; live on plainer food if need be, so that, under all circumstances, unless some unforeseen accident occurs, there will be a margin in favour of the income. A penny here, and a dollar there, placed at interest, goes on accumulating, and in this way the desired result is attained. It requires some training, perhaps, to accomplish this economy, but once used to it, you will find there is more satisfaction in rational saving than in irrational spending.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | The safest plan for young individuals starting in life is to choose a vocation that aligns with their ___. | tastes
+SPOT: The safest plan for the economy, and the one most sure of success for young men starting in life, is to select the vocation which is most congenial to his tastes.
+WHY: "To select the vocation which is most congenial to his tastes" — o‘z didiga eng mos kasbni tanlash. "Aligns with" = "congenial to". Javob: "tastes".
+GAP | However, advice from well-meaning individuals, such as parents and guardians, may be misguided due to concerns about ___ future. | financial
+SPOT: but mainly because they are too worried about your financial future
+WHY: Ota-onalar noto‘g‘ri maslahat berishi mumkin, chunki ular "too worried about your financial future". "Concerns about" = "worried about". Javob: "financial".
+GAP | Some believe certain professions are universally superior, ignoring the diverse ___ in people's abilities and aptitudes. | variety
+SPOT: There is as much variety in our brains as in our abilities.
+WHY: "There is as much variety in our brains as in our abilities" — qobiliyatlarimiz xilma-xil. "Diverse ___ in people's abilities" ga mos ot: "variety".
+GAP | For instance, the passage highlights that individuals are naturally inclined towards specific vocations, such as those with an innate ___ for mechanics. | aptitude/aptitudes
+SPOT: The other eight or nine boys, however, have different aptitudes.
+SPOT: Some are born natural mechanics, while some have a great aversion to machinery.
+WHY: Ba’zi bolalar tug‘ma mexanik, boshqalarining qobiliyati boshqa: "different aptitudes". "Innate aptitude for" — biror narsaga tug‘ma moyillik. Matndan olingan so‘z: "aptitude".
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | According to the passage, what do some people mistakenly associate with true economy? | Saving money on various expenses | Accumulating wealth through investments | Cutting back on essential expenditures | *Engaging in mean and dirty actions
+SPOT: There are men who think that economy resides in saving cheese-parings and candle-ends, in cutting off two pence from the laundry bill and doing all sorts of little, mean, dirty things.
+WHY: Ba’zilar tejamkorlikni mayda, xasis, iflos ishlar ("little, mean, dirty things") deb o‘ylaydi, muallif esa "Economy is not meanness" deydi. Javob D. A tuzoq: muallif tejashga qarshi emas, faqat xasislikka qarshi.
+MC | What is emphasized as the key aspect of true economy? | Constantly spending on new items | *Ensuring income surpasses expenses | Squandering money in various directions | Accumulating debt for unforeseen accidents
+SPOT: True economy consists in always ensuring the income exceed the expenses.
+WHY: "True economy consists in always ensuring the income exceed the expenses" — daromad doim xarajatdan ko‘p bo‘lishi. "Surpasses" = "exceed". Javob B.
+
+GLOSS:
+vocation, vocations = kasb, chaqiriq
+congenial = mos, yoqimli
+tastes = didlar, xohishlar
+guardians = vasiylar
+negligent = beparvo
+aptitudes, aptitude = qobiliyat, moyillik
+mechanics = mexaniklar
+aversion = jirkanish, yoqtirmaslik
+machinery = mashinalar, mexanizmlar
+ingenious = mohirona o‘ylab topilgan
+device = qurilma
+puzzle = boshqotirma
+peculiar = o‘ziga xos
+genius = iste’dod
+blacksmith = temirchi
+clergyman = ruhoniy
+avenues = yo‘llar
+respectable = hurmatli
+occupation = kasb, mashg‘ulot
+lucrative = daromadli
+attain = erishmoq
+misapprehended = noto‘g‘ri tushunilgan
+comprehending = tushunish
+resides = joylashadi
+cheese = pishloq (cheese-parings — pishloq qirindilari, ya’ni arzimas narsalar)
+parings = qirindilar
+candle = sham
+pence = pens (ingliz chaqasi)
+laundry = kir yuvish
+meanness = xasislik
+misfortune = baxtsizlik
+fancy = o‘ylamoq, xayol qilmoq
+economical = tejamkor
+penny = penni (mayda tanga)
+squander = sovurmoq, behuda sarflamoq
+dispense = voz kechmoq (dispense with)
+gloves = qo‘lqoplar
+mend = tuzatmoq, yamamoq
+plainer = oddiyroq
+unforeseen = kutilmagan
+margin = zaxira, farq
+accumulating = to‘planish
+rational = oqilona
+irrational = asossiz, aqlga zid
+locks = qulflar
+upon = ustiga (enter upon — boshlamoq)
+wonderfully = ajoyib tarzda
+
+## TEST 9 | PART 4 | Learning from penguin poop | 21
+The unique features of penguin poop have allowed scientists to make a remarkable discovery. The faeces of Adelie penguins, which live along the Antarctic coast and its islands, have a unique colour. They are bright pink due to the penguins' diet, which consists largely of pink creatures called krill. They eat so much of it that their plentiful poop stains the ground on which they live, as well as their own bodies. Moreover, they produce so much poop that the pink stains can be seen from space. This attribute has been useful for scientists studying these birds, as it has allowed them to locate colonies of penguins using satellite images. It isn't possible to see individual penguins in satellite photos, but the pink stains are easy to identify. Scientists can even estimate the size of the colony from the size of the pink area.
+
+Researchers using this method were, until recently, reasonably certain that they knew the whereabouts of all the Adelie penguin colonies on the continent. However, a colleague at NASA then developed an algorithm which automatically detected these stains, rather than finding them by human eye. The computer programme identified many more pink patches that the researchers had previously overlooked, particularly in the Danger Islands. Researcher Heather Lynch admitted that the researchers had probably missed these colonies because they never expected to find them there. As the name suggests, the Danger Islands are difficult to get to and are almost always covered in sea ice. They are so small that they don't even appear on many maps of Antarctica. However, once the researchers were aware of the colonies, they completed a full survey. They discovered 1.5 million penguins in this small area, more than in the rest of Antarctica.
+
+Although this seems a large number, research findings suggest that it is lower than previous years. By studying satellite images from the past, which date back to 1982, the team were able to deduce that penguin numbers peaked in the late 1990s, and have since declined by 10-20%. Krill fishing is one of the main causes for the population decline of penguins in Antarctica, but because the Danger Islands are normally surrounded by sea ice, there is less human activity here than in other parts of the continent. This leads researchers to believe that the recent decline is due to other factors, such as climate change.
+
+The scientists are now conducting research in the area to better understand the species and the long-term health of the colonies. One team, for example, is analysing the colour and content of the poop to investigate changes in the birds' diet. This can show the extent to which penguins are affected by commercial fishing. Another is digging holes to learn more about the penguins' past. By radiocarbon dating the bones and eggshells found in these holes, the team have discovered that the penguins have been inhabiting these islands since 2,800 years ago. By learning more about the penguin population of Antarctica, the team hopes to understand more about the impact of human activity on the natural world.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | The article is mainly about | studying penguin poop to learn about their diet | *the discovery of large, new penguin colonies | how climate change is affecting penguin populations | why penguin poop can be seen from satellite images
+SPOT: The unique features of penguin poop have allowed scientists to make a remarkable discovery.
+SPOT: They discovered 1.5 million penguins in this small area, more than in the rest of Antarctica.
+WHY: Matn "remarkable discovery" (ajoyib kashfiyot) bilan boshlanadi va asosiy voqea — Xavf orollarida 1,5 million pingvinli yangi koloniyalar topilgani. A, C, D — matnning faqat bir qismi. Javob B.
+MC | What is NOT true about the faeces of Adelie penguins, according to the text? | They get their colour from the krill in the penguins' diet. | They are visible from space due to their colour and quantity. | They have allowed researchers to locate penguin colonies for many years. | *They have changed in colour considerably since the late 1990s.
+SPOT: the team were able to deduce that penguin numbers peaked in the late 1990s, and have since declined by 10-20%
+WHY: "NOT true" savoli: matnda yo‘q yoki zid variantni topamiz. 1990-yillar oxiridan beri o‘zgargan narsa — najas rangi emas, pingvinlar soni ("penguin numbers peaked in the late 1990s"). A, B, C matnda bor. Javob D.
+MC | Why didn't the researchers find the colonies in the Danger Islands before? | They hadn't studied the satellite images. | It was too difficult for them to go to the Danger Islands. | The pink poop stains were not visible on previous satellite images. | *They didn't think to look for Adelie penguins in this location
+SPOT: Researcher Heather Lynch admitted that the researchers had probably missed these colonies because they never expected to find them there.
+WHY: "They never expected to find them there" — u yerda pingvin bo‘lishini kutishmagan, shuning uchun qaramagan. Javob D. B tuzoq: orollarga borish qiyin, lekin koloniyalar sun’iy yo‘ldosh suratlaridan topiladi.
+MC | According to the text, the number of Adelie penguins on the Danger Islands is... | increasing, probably due to climate change. | *decreasing, probably due to climate change. | increasing, probably due to an increase in food availability. | decreasing, probably due to a decrease in food availability.
+SPOT: This leads researchers to believe that the recent decline is due to other factors, such as climate change.
+WHY: Soni kamaymoqda ("declined by 10-20%"), orollarda inson faoliyati kam bo‘lgani uchun sabab — iqlim o‘zgarishi ("such as climate change"). Javob B.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | The research findings indicate that the current penguin population is higher than in previous years. | F
+SPOT: Although this seems a large number, research findings suggest that it is lower than previous years.
+WHY: Matnda aksi: "it is lower than previous years" — avvalgi yillardan kam. False.
+TFNI | Krill fishing is identified as the primary reason for the decline in penguin population in Antarctica. | F
+SPOT: Krill fishing is one of the main causes for the population decline of penguins in Antarctica
+WHY: Matnda "one of the main causes" — asosiy sabablardan biri, "the primary reason" (yagona bosh sabab) emas. Shuningdek Xavf orollaridagi kamayish boshqa sabab bilan izohlanadi. False.
+TFNI | The Danger Islands experience more human activity compared to other parts of the continent. | F
+SPOT: but because the Danger Islands are normally surrounded by sea ice, there is less human activity here than in other parts of the continent
+WHY: "There is less human activity here than in other parts of the continent" — inson faoliyati kamroq. Gapda "more" — False.
+TFNI | The research teams are currently studying the colonies to gain a better understanding of the penguins' long-term health. | T
+SPOT: The scientists are now conducting research in the area to better understand the species and the long-term health of the colonies.
+WHY: "Now conducting research ... to better understand ... the long-term health of the colonies". "Currently" = "now". True.
+TFNI | Commercial fishing's impact on penguins' diet is being investigated by analyzing the color and content of their poop. | T
+SPOT: One team, for example, is analysing the colour and content of the poop to investigate changes in the birds' diet.
+SPOT: This can show the extent to which penguins are affected by commercial fishing.
+WHY: Bir jamoa najasning rangi va tarkibini tahlil qilib, ratsion o‘zgarishini o‘rganmoqda va bu tijoriy baliq ovining ta’sirini ko‘rsatadi. True.
+
+GLOSS:
+penguin, penguins, penguins' = pingvin
+poop = najas (so‘zlashuvda)
+remarkable = ajoyib, e’tiborga loyiq
+faeces = najas
+adelie = Adeli (pingvin turi)
+antarctic = Antarktikaga oid
+antarctica = Antarktida
+krill = krill (mayda dengiz qisqichbaqasimonlari)
+plentiful = mo‘l-ko‘l
+stains = dog‘lar; dog‘ qoldiradi
+attribute = xususiyat
+colonies, colony = koloniya, to‘da
+satellite = sun’iy yo‘ldosh
+whereabouts = qayerdaligi
+algorithm = algoritm
+detected = aniqladi
+patches = dog‘lar, parchalar
+overlooked = e’tibordan chetda qoldirgan
+heather = Xezer (ism)
+lynch = Linch (familiya)
+survey = so‘rov, ro‘yxatga olish
+deduce = xulosa chiqarmoq
+peaked = eng yuqori nuqtaga yetdi
+declined = kamaydi
+radiocarbon = radiouglerod
+eggshells = tuxum po‘choqlari
+inhabiting = yashash
+pink = pushti
+reasonably = ancha, yetarlicha
+
+## TEST 9 | PART 5 | The history of writing | 30
+The earliest stage of writing is called pre-writing or proto-literacy, and depends on direct representation of objects, rather than representing them with letters or other symbols. Evidence for this stage, in the form of rock and cave paintings, dates back to about 15,000 years ago, although the exact dates are debatable. This kind of proto-literate cave painting has been found in Europe, with the best known examples in South-Western France, but also in Africa and on parts of the American continent. These petrographs (pictures on rock) show typical scenes of the period, and include representations of people, animals and activities. Most are astonishingly beautiful, with a vibrancy and immediacy that we still recognise today. They are painted with pigments made from natural materials including crushed stones and minerals, animal products such as blood, ashes, plant materials of all kinds, and they produce a wide range of colours and hues.
+
+Why did ancient people put such effort into making them? Various theories have been put forward, but the most compelling include the idea that the pictures were records of heroic deeds or important events, that they were part of magical ceremonies, or that they were a form of primitive calendar, recording the changes in the seasons as they happened. These, then, are all explanations as to why man started to write.
+
+A related theory suggests that the need for writing arose thereafter from the transactions and bartering that went on. In parts of what is now Iraq and Iran, small pieces of fired earth-pottery-have been found which appear to have been used as tokens to represent bartered objects, much as we use tokens in a casino, or money, today. Eventually, when the tokens themselves became too numerous to handle easily, representations of the tokens were inscribed on clay tablets.
+
+An early form of writing is the use of pictograms, which are pictures used to communicate. Pictograms have been found from almost every part of the world and every era of development, and are still in use in primitive communities nowadays. They represent objects, ideas or concepts more or less directly. They tend to be simple in the sense that they are not a complex or full picture, although they are impressively difficult to interpret to an outsider unfamiliar with their iconography, which tends to be localised and to differ widely from society to society. They were never intended to be a detailed testimony which could be interpreted by outsiders, but to serve instead as aide-memoires to the author, rather as we might keep a diary in a personal shorthand. However, some modern pictograms are more or less universally recognised, such as the signs which indicate men's and women's toilets, or road signs, which tend to be very similar throughout the world.
+
+The first pictograms that we know of are Sumerian in origin, and date to about 8000 BC. They show how images used to represent concrete objects could be expanded to include abstractions by adding symbols together, or using associated symbols. One Sumerian pictogram, for example, indicates death by combining the symbols for 'man' and 'winter'; another shows power with the symbol for a man with the hands enlarged.
+
+By about 5,000 years ago, Sumerian pictograms had spread to other areas, and the Sumerians had made a major advance towards modern writing with the development of the rebus principle, which meant that symbols could be used to indicate sounds. This was done by using a particular symbol not only for the thing it originally represented, but also for any thing which was pronounced in a similar way. So the pictogram for na (meaning 'animal') could also be used to mean 'old' (which was also pronounced na). The specific meaning of the pictogram (whether na meant 'old' or 'animal') could only be decided through its context.
+
+It is a short step from this to the development of syllabic writing using pictograms, and this next development took about another half a century. Now the Sumerians would add pictograms to each other, so that each, representing an individual sound - or syllable - formed part of a larger word. Thus pictograms representing the syllables he, na and mi ('mother', 'old', 'wy') could be put together to form henami or 'grandmother'.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | First stage of writing - pre-writing or proto-literacy - very old - 15,000 years. Evidence: cave and rock paintings. Famous example - South-Western France. Reasons for development of writing: primitive ceremonies, recording events, seasons, used on pottery to represent ___ objects. | bartered
+SPOT: In parts of what is now Iraq and Iran, small pieces of fired earth-pottery-have been found which appear to have been used as tokens to represent bartered objects
+WHY: Kuydirilgan sopol bo‘laklari ayirboshlanadigan narsalarni bildiruvchi belgi sifatida ishlatilgan: "tokens to represent bartered objects". Javob: "bartered" (ayirboshlangan).
+GAP | Next stage: simple pictograms - pictures used to represent articles and ___. | ideas/concepts
+SPOT: They represent objects, ideas or concepts more or less directly.
+WHY: Piktogrammalar "objects, ideas or concepts" ni ifodalaydi. Summary’da "articles" = "objects", qolgani bitta so‘z: "ideas" (yoki "concepts").
+GAP | Very simple drawings (but very difficult to understand). Then - 8000 BC - combined ___ to create new concepts (eg. man + winter = death). | symbols
+SPOT: One Sumerian pictogram, for example, indicates death by combining the symbols for 'man' and 'winter'
+WHY: Shumerlar yangi tushunchalar uchun belgilarni birlashtirgan: "combining the symbols for 'man' and 'winter'" — o‘limni bildiradi. Javob: "symbols".
+GAP | After this - started using same pictogram for different words with same ___. Very important step. | sound/sounds
+SPOT: which meant that symbols could be used to indicate sounds
+SPOT: This was done by using a particular symbol not only for the thing it originally represented, but also for any thing which was pronounced in a similar way.
+WHY: Rebus tamoyili: bir xil talaffuz qilinadigan so‘zlar uchun bir belgi ishlatilgan ("pronounced in a similar way"), ya’ni belgi tovushni bildirgan. Javob: "sound".
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | The earliest stages of writing | were discovered 15,000 years ago and are found all over the world. | *are pictures which show the natural life of the time. | are called petrographs and were painted with natural materials. | could not describe concepts.
+SPOT: These petrographs (pictures on rock) show typical scenes of the period, and include representations of people, animals and activities.
+WHY: Ilk yozuv bosqichi — o‘sha davrning odatiy manzaralarini ko‘rsatgan rasmlar ("typical scenes of the period ... people, animals and activities"). Javob B. A: 15 000 yil oldin topilmagan, o‘sha davrga oid. C: bosqichning nomi "proto-literacy", "petrographs" — faqat qoya rasmlari.
+MC | The earliest pictograms | represent complex objects and are difficult to understand. | represent comparatively simple objects and are easy to understand. | are a record of events for outsiders. | *are fairly simple but may not be easy to interpret.
+SPOT: They tend to be simple in the sense that they are not a complex or full picture, although they are impressively difficult to interpret to an outsider unfamiliar with their iconography
+WHY: Piktogrammalar sodda, lekin begonaga tushunish juda qiyin: "simple ... although they are impressively difficult to interpret to an outsider". Javob D. C teskari: ular begonalar uchun mo‘ljallanmagan.
+
+GLOSS:
+proto = ilk (proto-literacy — yozuvdan oldingi bosqich)
+literacy = savodxonlik
+literate = savodli (proto-literate — yozuvdan oldingi)
+representation, representations = tasvir, ifoda
+debatable = munozarali
+petrographs = qoya rasmlari
+astonishingly = hayratlanarli darajada
+vibrancy = jonlilik
+immediacy = bevositalik
+pigments = bo‘yoqlar
+crushed = maydalangan
+ashes = kul
+hues = tuslar
+compelling = ishonarli
+heroic = qahramonona
+deeds = ishlar
+magical = sehrli
+ceremonies = marosimlar
+primitive = ibtidoiy
+thereafter = shundan keyin
+transactions = bitimlar
+bartering, bartered = ayirboshlash
+iraq = Iroq
+iran = Eron
+pottery = sopol buyumlar
+tokens = belgilar, jetonlar
+casino = kazino
+numerous = ko‘p sonli
+inscribed = o‘yib yozilgan
+clay = loy
+tablets = lavhalar
+pictograms, pictogram = piktogramma (rasmli belgi)
+era = davr
+concepts = tushunchalar
+impressively = ta’sirli darajada
+outsider = begona
+iconography = tasvirlar tizimi
+localised = mahalliy
+testimony = guvohlik
+aide, memoires = aide-memoire — eslatma yozuv
+shorthand = qisqa yozuv
+universally = hamma joyda
+sumerian, sumerians = shumer, shumerlar
+bc = miloddan avvalgi
+abstractions = mavhum tushunchalar
+enlarged = kattalashtirilgan
+rebus = rebus
+pronounced = talaffuz qilingan
+syllabic = bo‘g‘inli
+syllable, syllables = bo‘g‘in
+he, na, mi = shumercha bo‘g‘inlar
+wy = (kitobdagi shumercha so‘zning tarjimasi)
+henami = "buvi" (shumercha so‘z)
+pre = oldingi (pre-writing — yozuvdan oldingi)
+cave = g‘or
+western = g‘arbiy
+stones = toshlar
+calendar = taqvim
+arose = paydo bo‘ldi
+grandmother = buvi
+
+## TEST 10 | PART 4 | Lisa and the burglar | 21
+Lisa Tyler was weary after a long, hard day at the pottery factory where she works. But as she approached her home in the English city of Stoke-on-Trent, her heart lightened; soon she would be having a nice cup of tea, putting her feet up and watching Friends, her favourite TV series. But first, she needed to change out of her work clothes and pick up her three-year-old son from his grandmother's house nearby. As Lisa walked up her garden path, she noticed a light flashing on and off in an upstairs bedroom. A shiver went down her back. What if it was a burglar? Quietly, she crept round to the back of the house to see if there was any sign of a break-in. Sure enough, a window was open and someone's coat was hanging on the gatepost!
+
+Well, 26-year-old Lisa didn't fancy coming face to face with a burglar, so she ran to a neighbour's house and rang the police. But as she sat waiting for the police to arrive, Lisa's curiosity got the better of her and she decided to go back and see what was going on. That's when she saw a leg coming out of the downstairs front window. It was a man climbing out. Lisa gasped in shock. The burglar was carrying her portable television! At this point, Lisa saw red. She didn't have many possessions and she'd saved long and hard to buy that set. Besides, nobody was going to stop her watching Friends. "Oh, no you don't," she muttered under her breath, as the fury swelled inside her. Without even stopping to think, she tore across the garden and started shouting at the burglar. "Give me my TV - drop it now!" she screamed.
+
+Ignoring her, the man fled across the garden. So Lisa threw herself at him and successfully rugby-tackled him to the ground. The burglar struggled to escape, but Lisa hung on like the best kind of guard dog despite being punched and kicked. As she looked up, she realised that she recognised the burglar's face. She was so surprised that she lost her grip and the burglar got away, leaving the TV behind in the garden. By the time the police and her father arrived, Lisa was in tears. "I can't believe you were so foolish, Lisa," scolded her father. "You could have been killed." "I know, but at least he didn't get my TV," she replied.
+
+Lisa later remembered the name of the burglar, who had been in the same year as her at school. He was later caught and jailed for 15 months after admitting burglary and assault. In May last year, Lisa was given a Certificate of Appreciation by Staffordshire Police, for her "outstanding courage and public action". But in the future she intends to leave household security to a new member of her family, Chan, who is a real guard dog.
+
+Q:
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | How was Lisa feeling as she walked home from work? | *tired | anxious | depressed | relieved
+SPOT: Lisa Tyler was weary after a long, hard day at the pottery factory where she works.
+WHY: "Weary" — juda charchagan, ya’ni "tired". Javob A. B tuzoq: Lisa xavotirga keyin, uyga yaqinlashganda tushadi.
+MC | What first led Lisa to think there was a burglar in her house? | Something had been broken. | Something had been left outside. | Something was in the wrong place. | *Something was moving inside.
+SPOT: As Lisa walked up her garden path, she noticed a light flashing on and off in an upstairs bedroom.
+WHY: Birinchi belgi — yuqoridagi yotoqxonada chiroq yonib-o‘chib turgan ("a light flashing on and off"), ya’ni uyda kimdir harakat qilyapti. Shundan keyingina "What if it was a burglar?" deydi. Javob D. B (darvoza ustunidagi palto) — keyinroq ko‘rgan narsasi.
+MC | Why didn't Lisa wait in her neighbour's until the police arrived? | She was worried about losing her television. | *She wanted to know what was happening. | She noticed something from her neighbour's window. | She realised that the burglar was leaving.
+SPOT: But as she sat waiting for the police to arrive, Lisa's curiosity got the better of her and she decided to go back and see what was going on.
+WHY: "Curiosity got the better of her" — qiziqish ustun keldi, "see what was going on" — nima bo‘layotganini bilmoqchi bo‘ldi. Javob B. A tuzoq: televizor haqida u o‘g‘rini ko‘rgandan keyin o‘ylaydi.
+MC | What happened when Lisa shouted at the burglar? | He tried to explain why he was there. | He fell over as he ran towards her. | *He pretended not to have heard her. | He dropped the TV and attacked her.
+SPOT: Ignoring her, the man fled across the garden.
+WHY: "Ignoring her" — unga e’tibor bermay, eshitmaganga olib qochib ketdi. Javob C. D tuzoq: televizorni u keyin, Lisa uni yerga yiqitgandan so‘ng tashlab ketadi.
+HEAD: Decide if the following statements agree with the information given in the text. | True — matnda shunday deyilgan; False — matnda aksi aytilgan; No Information — matnda bu haqida ma’lumot yo‘q.
+TFNI | Lisa managed to hold onto the burglar despite being punched and kicked. | T
+SPOT: The burglar struggled to escape, but Lisa hung on like the best kind of guard dog despite being punched and kicked.
+WHY: "Lisa hung on ... despite being punched and kicked" — mushtlansa va tepilsa ham, u o‘g‘rini mahkam ushlab turgan. "Hold onto" = "hang on". True.
+TFNI | Lisa recognized the burglar's face when she looked up during the struggle. | T
+SPOT: As she looked up, she realised that she recognised the burglar's face.
+WHY: "As she looked up, she realised that she recognised the burglar's face" — boshini ko‘targanda o‘g‘rining yuzini tanigan. True.
+TFNI | The police and Lisa's father arrived before the burglar got away. | F
+SPOT: By the time the police and her father arrived, Lisa was in tears.
+WHY: O‘g‘ri qochib ketgan, politsiya va otasi esa keyin kelgan ("by the time ... arrived, Lisa was in tears"). False.
+TFNI | Lisa was later given an award for her bravery by the police. | T
+SPOT: In May last year, Lisa was given a Certificate of Appreciation by Staffordshire Police, for her "outstanding courage and public action".
+WHY: Politsiya unga "outstanding courage" (alohida jasorat) uchun minnatdorchilik sertifikati bergan. "Award for her bravery" — shuning paraphrase’i. True.
+TFNI | Lisa plans to continue being responsible for household security. | F
+SPOT: But in the future she intends to leave household security to a new member of her family, Chan, who is a real guard dog.
+WHY: U bundan buyon uy xavfsizligini qo‘riqchi iti Changa qoldirmoqchi ("leave household security to ... Chan"). Ya’ni o‘zi davom ettirmaydi — False.
+
+GLOSS:
+lisa, lisa's = Liza (ism)
+tyler = Tayler (familiya)
+weary = holdan toygan
+pottery = sopol buyumlar
+stoke, trent = Stoke-on-Trent (Angliyadagi shahar)
+lightened = yengil tortdi
+friends = Friends (serial nomi); do‘stlar
+favourite = sevimli
+flashing = yonib-o‘chib turgan
+upstairs = yuqori qavatdagi
+shiver = titroq
+burglar, burglar's = o‘g‘ri (uyga kiruvchi)
+crept = sekin, sezdirmay yurdi
+gatepost = darvoza ustuni
+fancy = istamoq (didn't fancy — xohlamadi)
+curiosity = qiziquvchanlik
+downstairs = pastki qavatdagi
+gasped = nafasi tiqildi, ohladi
+portable = ko‘chma
+possessions = mol-mulk
+muttered = g‘o‘ldiradi
+fury = g‘azab
+swelled = kuchaydi
+tore = otilib yugurdi
+fled = qochdi
+rugby = regbi (rugby-tackled — regbidagidek yiqitdi)
+tackled = yiqitdi, ushladi
+punched = musht urilgan
+kicked = tepilgan
+grip = ushlash
+scolded = urishdi
+jailed = qamaldi
+burglary = o‘g‘irlik
+assault = hujum
+certificate = sertifikat
+appreciation = minnatdorchilik
+staffordshire = Staffordshir (graflik)
+chan = Chan (itning nomi)
+pick = olib ketmoq (pick up)
+son = o‘g‘il
+grandmother's = buvisining
+round = aylanib
+rang = qo‘ng‘iroq qildi
+she'd = she had — u …gan edi
+oh = oh, voy
+threw = otildi, tashlandi
+hung = osilib turdi (hung on — mahkam ushlab turdi)
+dog = it (guard dog — qo‘riqchi it)
+foolish = ahmoqona
+
+## TEST 10 | PART 5 | Introduction to a book about the history of colour | 30
+This book examines how the ever-changing role of colour in society has been reflected in manuscripts, stained glass, clothing, painting and popular culture. Colour is a natural phenomenon, of course, but it is also a complex cultural construct that resists generalization and, indeed, analysis itself. No doubt this is why serious works devoted to colour are rare, and rarer still are those that aim to study it in historical context. Many authors search for the universal or archetypal truths they imagine reside in colour, but for the historian, such truths do not exist. Colour is first and foremost a social phenomenon. There is no transcultural truth to colour perception, despite what many books based on poorly grasped neurobiology or - even worse - on pseudoesoteric pop psychology would have us believe. Such books unfortunately clutter the bibliography on the subject, and even do it harm.
+
+The silence of historians on the subject of colour, or more particularly their difficulty in conceiving colour as a subject separate from other historical phenomena, is the result of three different sets of problems. The first concerns documentation and preservation. We see the colours transmitted to us by the past as time has altered them and not as they were originally. Moreover, we see them under light conditions that often are entirely different from those known by past societies. And finally, over the decades we have developed the habit of looking at objects from the past in black-and-white photographs and, despite the current diffusion of colour photography, our ways of thinking about and reacting to these objects seem to have remained more or less black and white.
+
+The second set of problems concerns methodology. As soon as the historian seeks to study colour, he must grapple with a host of factors all at once: physics, chemistry, materials, and techniques of production, as well as iconography, ideology, and the symbolic meanings that colours convey. How to make sense of all of these elements? How can one establish an analytical model facilitating the study of images and coloured objects? No researcher, no method, has yet been able to resolve these problems, because among the numerous facts pertaining to colour, a researcher tends to select those facts that support his study and to conveniently forget those that contradict it. This is clearly a poor way to conduct research. And it is made worse by the temptation to apply to the objects and images of a given historical period information found in texts of that period. The proper method - at least in the first phase of analysis - is to proceed as do palaeontologists (who must study cave paintings without the aid of texts): by extrapolating from the images and the objects themselves a logic and a system based on various concrete factors such as the rate of occurrence of particular objects and motifs, their distribution and disposition. In short, one undertakes the internal structural analysis with which any study of an image or coloured object should begin.
+
+The third set of problems is philosophical: it is wrong to project our own conceptions and definitions of colour onto the images, objects and monuments of past centuries. Our judgements and values are not those of previous societies (and no doubt they will change again in the future). For the writer-historian looking at the definitions and taxonomy of colour, the danger of anachronism is very real. For example, the spectrum with its natural order of colours was unknown before the seventeenth century, while the notion of primary and secondary colours did not become common until the nineteenth century. These are not eternal notions but stages in the ever-changing history of knowledge.
+
+I have reflected on such issues at greater length in my previous work, so while the present book does address certain of them, for the most part it is devoted to other topics. Nor is it concerned only with the history of colour in images and artworks - in any case that area still has many gaps to be filled. Rather, the aim of this book is to examine all kinds of objects in order to consider the different facets of the history of colour and to show how far beyond the artistic sphere this history reaches. The history of painting is one thing; that of colour is another, much larger, question. Most studies devoted to the history of colour err in considering only the pictorial, artistic or scientific realms. But the lessons to be learned from colour and its real interest lie elsewhere.
+
+Q:
+HEAD: Fill in the missing information in the numbered spaces. Write no more than ONE WORD and / or A NUMBER for each question. | Har bir bo‘sh joyga matndan bitta so‘z va/yoki raqam yozing. | summary
+GAP | This book explores the evolving role of color in society and its representation in various forms such as manuscripts, stained glass, clothing, painting, and popular culture. It emphasizes that color is not only a natural phenomenon but also a complex ___, resisting easy generalization and analysis. | construct
+SPOT: Colour is a natural phenomenon, of course, but it is also a complex cultural construct that resists generalization and, indeed, analysis itself.
+WHY: "It is also a complex cultural construct that resists generalization". Summary’da "a complex ___, resisting easy generalization" — bitta so‘z: "construct" (tuzilma, yaratilgan tushuncha).
+GAP | Unlike many works that search for universal or archetypal truths in color, the book argues that color is primarily a ___ phenomenon, rejecting the idea of transcultural truths in color perception. | social
+SPOT: Colour is first and foremost a social phenomenon.
+WHY: "Colour is first and foremost a social phenomenon". "Primarily" = "first and foremost". Javob: "social".
+GAP | Historians' silence on color is attributed to problems related to ___ and preservation, | documentation
+SPOT: The first concerns documentation and preservation.
+WHY: Birinchi muammo: "documentation and preservation" (hujjatlashtirish va saqlash). Summary’da "and preservation" dan oldingi so‘z: "documentation".
+GAP | as well as challenges in developing a comprehensive ___ for studying color in historical contexts. | model/methodology/method
+SPOT: How can one establish an analytical model facilitating the study of images and coloured objects?
+SPOT: The second set of problems concerns methodology.
+WHY: Ikkinchi muammo — metodologiya: rangni o‘rganish uchun tahliliy modelni qanday yaratish mumkin? ("establish an analytical model"). "Comprehensive ___ for studying" ga mos so‘z: "model" ("methodology" ham qabul qilinadi).
+HEAD: Choose the correct answer A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | According to the passage, what method does the writer suggest for analyzing images and coloured objects during the first phase of analysis? | Consulting historical texts and documents | *Extrapolating from the images and objects themselves | Hiring palaeontologists for assistance | Ignoring the internal structure during analysis
+SPOT: The proper method - at least in the first phase of analysis - is to proceed as do palaeontologists (who must study cave paintings without the aid of texts): by extrapolating from the images and the objects themselves a logic and a system
+WHY: Birinchi bosqichda to‘g‘ri usul — "extrapolating from the images and the objects themselves", ya’ni xulosani tasvir va buyumlarning o‘zidan chiqarish. Javob B. A teskari: o‘sha davr matnlarini qo‘llash xato deyilgan. C tuzoq: paleontologlar faqat misol.
+MC | What historical notion is highlighted as an example of the ever-changing history of knowledge with regards to colour? | *The spectrum with its natural order of colours | The invention of the printing press | The development of photography | The use of colour in cinema
+SPOT: For example, the spectrum with its natural order of colours was unknown before the seventeenth century
+WHY: Misol: ranglarning tabiiy tartibli spektri XVII asrgacha noma’lum bo‘lgan, keyin muallif "These are not eternal notions but stages in the ever-changing history of knowledge" deydi. Javob A.
+
+GLOSS:
+manuscripts = qo‘lyozmalar
+stained = rangli (stained glass — rangli oyna, vitraj)
+phenomenon, phenomena = hodisa
+construct = tuzilma, (inson yaratgan) tushuncha
+resists = qarshilik ko‘rsatadi
+generalization = umumlashtirish
+archetypal = arxetipik, asl namunaviy
+reside = joylashgan bo‘lmoq
+foremost = birinchi navbatda (first and foremost)
+transcultural = madaniyatlararo
+perception = idrok
+grasped = tushunilgan
+neurobiology = neyrobiologiya
+pseudoesoteric = soxta-sirli
+pop = ommabop
+clutter = to‘ldirib tashlamoq, chalkashtirmoq
+bibliography = bibliografiya, adabiyotlar ro‘yxati
+conceiving = tasavvur qilish
+documentation = hujjatlashtirish
+preservation = saqlash
+transmitted = yetkazilgan
+diffusion = tarqalishi
+methodology = metodologiya
+grapple = kurashmoq, bosh qotirmoq
+iconography = tasvirlar tizimi
+ideology = mafkura
+symbolic = ramziy
+convey = ifodalamoq
+analytical = tahliliy
+facilitating = osonlashtiruvchi
+pertaining = tegishli
+conveniently = qulaylik bilan
+contradict = zid kelmoq
+palaeontologists = paleontologlar
+extrapolating = xulosa chiqarish
+occurrence = uchrash
+motifs = naqshlar, motivlar
+disposition = joylashuv
+philosophical = falsafiy
+conceptions = tushunchalar
+monuments = yodgorliklar
+judgements = baholar, hukmlar
+taxonomy = tasnif
+anachronism = anaxronizm (davrga mos kelmaslik)
+spectrum = spektr
+seventeenth = o‘n yettinchi
+nineteenth = o‘n to‘qqizinchi
+eternal = abadiy
+facets = qirralar
+artworks = san’at asarlari
+sphere = soha
+err = xato qilmoq
+pictorial = tasviriy
+realms = sohalar
+historian, historians = tarixchi
+photography = fotografiya
+host = ko‘plab (a host of — ko‘plab)
+temptation = vasvasa, istak
+cave = g‘or
+structural = tuzilmaviy
+artistic = badiiy, san’atga oid

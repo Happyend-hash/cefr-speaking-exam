@@ -61,11 +61,11 @@ export function cbPublic(book, item, best = null, attempts = 0) {
     book: book.key, bookTitle: book.title, id: item.id, test: item.test, part: item.part, title: item.title, from: item.from,
     text: item.text, gloss: item.gloss, length: item.length, groups: item.groups, best, attempts, next: cbNext(book, item.id),
     // Options stay in the book's order (A, B, C, D), because the explanations name them by letter.
-    questions: item.questions.map((q, i) => (q.type === 'mc' ? { i, type: 'mc', q: q.q, options: q.options.map((text, id) => ({ id, text })) } : { i, type: q.type, q: q.q }))
+    questions: item.questions.map((q, i) => (q.type === 'mc' ? { i, type: 'mc', q: q.q, options: q.options.map((text, id) => ({ id, text })) } : q.type === 'tfng' && q.ni ? { i, type: 'tfng', q: q.q, ni: true } : { i, type: q.type, q: q.q }))
   };
 }
 
-const keyText = q => (q.type === 'mc' ? `${'ABCDEFG'[q.answer]}) ${q.options[q.answer]}` : q.type === 'tfng' ? TF[q.answer] : String(q.answer).split('|')[0]);
+const keyText = q => (q.type === 'mc' ? `${'ABCDEFG'[q.answer]}) ${q.options[q.answer]}` : q.type === 'tfng' ? (q.ni && q.answer === 'NG' ? 'NO INFORMATION' : TF[q.answer]) : String(q.answer).split('|')[0]);
 
 /**
  * Marks one try. answers: per question (mc: option index; tfng: T | F | NG; gap: text). spots: per question the

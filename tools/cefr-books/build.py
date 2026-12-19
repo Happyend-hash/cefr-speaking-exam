@@ -22,7 +22,8 @@ Source format (tools/cefr-books/src/<key>.txt):
     MC | Question | option | *right option | option | option
     SPOT: an exact quote from the passage (the sentence(s) holding the answer; more SPOT lines allowed)
     WHY: the explanation in Uzbek
-    TFNG | Statement | T|F|NG                        (NG needs no SPOT)
+    TFNG | Statement | T|F|NG                        (NG needs no SPOT; TFNI: the same, shown as TRUE / FALSE / NO INFORMATION)
+    HEAD: instruction | izoh | summary               ("summary": the group's GAP lines are one paragraph with gaps in it)
     GAP | Sentence with ___ | answer[/other answer]
     GLOSS:
     word, other form = o‘zbekcha ma’no
@@ -43,7 +44,7 @@ DEFAULT_HEAD = {
              'TRUE — matnda shunday deyilgan, FALSE — matnda aksi aytilgan, NOT GIVEN — matnda bu haqida ma’lumot yo‘q.'],
     'gap': ['Complete the summary. Write ONE WORD from the text for each gap.', 'Har bir bo‘sh joyga matndan bitta so‘z yozing.'],
 }
-ABBR = {'mr', 'mrs', 'ms', 'dr', 'st', 'prof', 'e.g', 'i.e', 'etc', 'vs', 'no', 'u.s', 'u.k', 'jr', 'sr', 'approx'}
+ABBR = {'mr', 'mrs', 'ms', 'dr', 'st', 'prof', 'e.g', 'i.e', 'vs', 'no', 'jr', 'sr', 'approx'}
 norm = lambda s: re.sub(r'\s+', ' ', s.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')).strip().lower()
 
 
@@ -100,16 +101,19 @@ def parse(path):
         # questions
         if line.startswith('HEAD:'):
             parts = [x.strip() for x in line[5:].split('|')]
-            cur['groups'].append({'at': len(cur['q']), 'head': parts}); continue
+            summary = 'summary' in parts[2:]
+            cur['groups'].append({'at': len(cur['q']), 'head': [x for x in parts if x != 'summary'], 'summary': summary}); continue
         if line.startswith('SPOT:'):
             assert q, line; q['spotQuotes'].append(line[5:].strip()); continue
         if line.startswith('WHY:'):
             assert q, line; q['why'] = (q.get('why', '') + ' ' + line[4:].strip()).strip(); continue
         parts = [x.strip() for x in line.split(' | ')]
         kind = parts[0]
-        if kind == 'TFNG':
+        if kind in ('TFNG', 'TFNI'):
             assert parts[2] in ('T', 'F', 'NG'), line
             q = {'type': 'tfng', 'q': parts[1], 'answer': parts[2]}
+            if kind == 'TFNI':
+                q['ni'] = True             # the book says "No Information" for NOT GIVEN
         elif kind == 'MC':
             opts = parts[2:]
             right = [i for i, o in enumerate(opts) if o.startswith('*')]
@@ -163,7 +167,11 @@ def build_item(it, base, packs, problems):
         if not qs:
             continue
         head = g['head'] or DEFAULT_HEAD[qs[0]['type']]
-        out_groups.append({'from': g['at'], 'to': nxt['at'] - 1, 'head': head[0], 'help': head[1] if len(head) > 1 else ''})
+        og = {'from': g['at'], 'to': nxt['at'] - 1, 'head': head[0], 'help': head[1] if len(head) > 1 else ''}
+        if g.get('summary'):
+            assert all(q['type'] == 'gap' for q in qs), f'{name}: a summary holds gaps only'
+            og['summary'] = True
+        out_groups.append(og)
     words = rb.WORD.findall(' '.join(it['paras']))
     gloss, missing = {}, []
     for w in dict.fromkeys(x.lower().replace('’', "'") for x in words):

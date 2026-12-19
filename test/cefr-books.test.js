@@ -26,35 +26,55 @@ test('every book reading: sentences, Uzbek meanings for every word, and a spot a
   }
 });
 
-test('the sample book is only for the test profile', () => {
-  assert.ok(cbBooks(true).some(b => b.key === 'sample'));
-  assert.ok(!cbBooks(false).some(b => b.key === 'sample'));
-  assert.equal(cbFind('sample', '1-4', false), null);
-  assert.ok(cbFind('sample', '1-4', true));
+test('the Achiever C1 book: 10 tests, each with Part 4 (21-29) and Part 5 (30-35), open to every student', () => {
+  const b = CEFR_BOOKS.find(x => x.key === 'achiever-c1');
+  assert.equal(b.title, 'Multilevel MOCK Achiever C1 first edition');
+  assert.ok(!b.testOnly);
+  assert.equal(b.items.length, 20);
+  for (let t = 1; t <= 10; t += 1) {
+    const p4 = b.items.find(i => i.id === `${t}-4`), p5 = b.items.find(i => i.id === `${t}-5`);
+    assert.equal(p4.from, 21); assert.equal(p4.questions.length, 9);
+    assert.equal(p5.from, 30); assert.equal(p5.questions.length, 6);
+    assert.ok(p4.questions.slice(4).every(q => q.type === 'tfng' && q.ni), `Test ${t}: 25-29 True / False / No Information`);
+    assert.ok(p5.groups[0].summary && p5.questions.slice(0, 4).every(q => q.type === 'gap'), `Test ${t}: 30-33 summary`);
+  }
+});
+
+test('a test-only book shows only to the test profile', () => {
+  const books = [{ key: 'demo', title: 'Demo', testOnly: true, items: [{ id: '1-4', test: 1, part: 4, questions: [] }] }];
+  assert.equal(cbBooks(false, books).length, 0);
+  assert.equal(cbBooks(true, books).length, 1);
+  assert.equal(cbFind('demo', '1-4', false, books), null);
+  assert.ok(cbFind('demo', '1-4', true, books));
 });
 
 test('a reading goes out without answers, spots or explanations, with options in the book order', () => {
-  const { book, item } = cbFind('sample', '1-4', true);
+  const { book, item } = cbFind('achiever-c1', '1-4', false);
   const out = cbPublic(book, item);
   const json = JSON.stringify(out.questions);
   for (const k of ['"answer"', '"spot"', '"why"']) assert.ok(!json.includes(k), k);
   assert.deepEqual(out.questions[0].options.map(o => o.id), [0, 1, 2, 3]);
   assert.equal(out.next, '1-5');
-  assert.equal(cbNext(book, '1-5'), null);
+  assert.equal(cbNext(book, '1-5'), '2-4');
+  assert.equal(cbNext(book, '10-5'), null);
+  assert.equal(out.questions[4].ni, true);
   assert.equal(out.from, 21);
 });
 
 test('marking: answers and spots are scored apart; NOT GIVEN has no spot', () => {
-  const { item } = cbFind('sample', '1-4', true);
+  const { item } = cbFind('achiever-c1', '1-4', false);
   const all = cbMark(item, right(item), rightSpots(item));
   assert.equal(all.percent, 100);
   assert.equal(all.spotPercent, 100);
   const ng = item.questions.findIndex(q => q.type === 'tfng' && q.answer === 'NG');
   assert.ok(ng >= 0);
   assert.equal(all.review[ng].spotOk, null);
-  assert.equal(all.spotTotal, item.questions.length - 1);
-  // right answers, every spot wrong (sentence 0 is the right spot for none of them)
-  const off = cbMark(item, right(item), item.questions.map(() => 0));
+  assert.equal(all.spotTotal, item.questions.filter(q => q.spot.length).length);
+  assert.equal(all.review[ng].key, 'NO INFORMATION');
+  // right answers, every spot wrong (a sentence that is the right spot for none of them)
+  const n = item.text.flat().length;
+  const none = [...Array(n).keys()].find(k => !item.questions.some(q => q.spot.includes(k)));
+  const off = cbMark(item, right(item), item.questions.map(() => none));
   assert.equal(off.percent, 100);
   assert.equal(off.spotRight, 0);
   assert.ok(off.review.every(r => r.why && (r.spotOk === null || r.spotOk === false)));
@@ -70,9 +90,10 @@ test('marking: answers and spots are scored apart; NOT GIVEN has no spot', () =>
 });
 
 test('the folder lists books › tests › Part 4 and Part 5 with the best results', () => {
-  const f = cbFolder([{ book: 'sample', item: '1-4', percent: 60, spotPercent: 50 }, { book: 'sample', item: '1-4', percent: 90, spotPercent: 70 }], true);
-  const s = f.find(b => b.key === 'sample');
-  assert.equal(s.sample, true);
+  const f = cbFolder([{ book: 'achiever-c1', item: '1-4', percent: 60, spotPercent: 50 }, { book: 'achiever-c1', item: '1-4', percent: 90, spotPercent: 70 }], false);
+  const s = f.find(b => b.key === 'achiever-c1');
+  assert.equal(s.sample, false);
+  assert.equal(s.tests.length, 10);
   assert.deepEqual(s.tests[0].parts.map(p => p.part), [4, 5]);
   assert.equal(s.tests[0].parts[0].best, 90);
   assert.equal(s.tests[0].parts[0].spot, 70);

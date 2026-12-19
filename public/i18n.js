@@ -135,7 +135,7 @@
     ['Javoblarni tekshirish', 'Check answers', 'Проверить ответы'],
     ['Tekshirilmoqda…', 'Checking…', 'Проверяем…'],
     ['# ta savolga javob berilmagan.', '# questions are not answered.', 'Нет ответа на вопросов: #.'],
-    ['Javob joyi belgilanmagan savollar: *. Har bir javob uchun uni topgan gapni belgilang (NOT GIVEN javobidan tashqari).', 'Questions with no marked sentence: *. Mark the sentence where you found each answer (not needed for NOT GIVEN).', 'Вопросы без отмеченного предложения: *. Отметьте предложение для каждого ответа (кроме NOT GIVEN).'],
+    ['Javob joyi belgilanmagan savollar: *. Har bir javob uchun uni topgan gapni belgilang (NOT GIVEN / NO INFORMATION javobidan tashqari).', 'Questions with no marked sentence: *. Mark the sentence where you found each answer (not needed for NOT GIVEN / NO INFORMATION).', 'Вопросы без отмеченного предложения: *. Отметьте предложение для каждого ответа (кроме NOT GIVEN / NO INFORMATION).'],
     ['Javoblar', 'Answers', 'Ответы'],
     ['🖍 To‘g‘ri joy', '🖍 Right spot', '🖍 Правильное место'],
     ['To‘g‘ri javob', 'Right answer', 'Правильный ответ'],

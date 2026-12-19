@@ -12794,7 +12794,7 @@
     check: 'Javoblarni tekshirish',
     checking: 'Tekshirilmoqda…',
     notAnswered: n => `${n} ta savolga javob berilmagan.`,
-    notMarked: list => `Javob joyi belgilanmagan savollar: ${list}. Har bir javob uchun uni topgan gapni belgilang (NOT GIVEN javobidan tashqari).`,
+    notMarked: list => `Javob joyi belgilanmagan savollar: ${list}. Har bir javob uchun uni topgan gapni belgilang (NOT GIVEN / NO INFORMATION javobidan tashqari).`,
     score: 'Javoblar',
     spotScore: 'To‘g‘ri joy',
     key: 'To‘g‘ri javob',
@@ -12933,7 +12933,7 @@
       const i = q.i;
       if (q.type === 'tfng') {
         return `<fieldset class="rd-q cb-q ${st_(i)}" id="cbq${i}"><legend><b class="rd-qn">${n(i)}</b><span data-no-i18n>${esc(q.q)}</span>${tick(i)}</legend>
-          <div class="rd-tfng">${[['T', 'TRUE'], ['F', 'FALSE'], ['NG', 'NOT GIVEN']].map(([v, l]) => `<label><input type="radio" name="cb${i}" value="${v}" ${ans[i] === v ? 'checked' : ''} ${dis}><span>${l}</span></label>`).join('')}</div>${spotLine(q)}</fieldset>`;
+          <div class="rd-tfng">${[['T', 'TRUE'], ['F', 'FALSE'], ['NG', q.ni ? 'NO INFORMATION' : 'NOT GIVEN']].map(([v, l]) => `<label><input type="radio" name="cb${i}" value="${v}" ${ans[i] === v ? 'checked' : ''} ${dis}><span>${l}</span></label>`).join('')}</div>${spotLine(q)}</fieldset>`;
       }
       if (q.type === 'mc') {
         return `<fieldset class="rd-q cb-q ${st_(i)}" id="cbq${i}"><legend><b class="rd-qn">${n(i)}</b><span data-no-i18n>${esc(q.q)}</span>${tick(i)}</legend>
@@ -12942,10 +12942,16 @@
       const [a, b = ''] = q.q.split('___');
       return `<div class="rd-q rd-gapq cb-q ${st_(i)}" id="cbq${i}"><b class="rd-qn">${n(i)}</b><label for="cbg${i}" class="rd-gapline" data-no-i18n>${esc(a)}<input id="cbg${i}" name="cb${i}" class="rd-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[i] ?? '')}" ${dis} aria-label="${n(i)}-savol javobi">${esc(b)}</label>${tick(i)}${spotLine(q)}</div>`;
     };
+    // A summary (Part 5): one paragraph with the gaps in it, then each gap's mark / review line under it.
+    const summary = qs => `<p class="cb-summary" data-no-i18n>${qs.map(q => {
+      const [a, b = ''] = q.q.split('___');
+      return `${esc(a)}<b class="rd-qn cb-inq ${st_(q.i)}">${n(q.i)}</b><input id="cbg${q.i}" name="cb${q.i}" class="rd-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[q.i] ?? '')}" ${dis} aria-label="${n(q.i)}-savol javobi">${tick(q.i)}${esc(b)}`;
+    }).join(' ')}</p>
+      ${qs.map(q => `<div class="rd-q cb-q cb-sumq ${st_(q.i)}" id="cbq${q.i}"><b class="rd-qn">${n(q.i)}</b><div class="cb-sumbody">${spotLine(q)}</div></div>`).join('')}`;
     const qhtml = it.groups.map(g => {
       const qs = it.questions.slice(g.from, g.to + 1);
       return `<section class="rd-group"><h3>Questions ${n(g.from)}${g.to > g.from ? `–${n(g.to)}` : ''}</h3>
-        <p class="rd-instr">${esc(g.head)}${g.help ? `<small>${esc(g.help)}</small>` : ''}</p>${qs.map(body).join('')}</section>`;
+        <p class="rd-instr">${esc(g.head)}${g.help ? `<small>${esc(g.help)}</small>` : ''}</p>${g.summary ? summary(qs) : qs.map(body).join('')}</section>`;
     }).join('');
     const result = res ? `<section class="card st-result rd-result cb-result ${res.percent >= 80 ? 'is-pass' : 'is-fail'}" role="status">
         <div class="cb-scores"><div><small>${CB_UZ.score}</small><b>${res.right} / ${res.total} · ${res.percent}%</b></div>
