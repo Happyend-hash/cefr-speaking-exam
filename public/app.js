@@ -8886,7 +8886,8 @@
     else if (s === 'dm') p.id = so.withId;
     else if (s === 'person') p.id = so.personId;
     else if (s === 'plan' || s === 'kurs-hw') p.sec = state.planSec || 'vocab';
-    else if (s === 'story') p.n = state.story?.n || null;
+    else if (s === 'story') { p.n = state.story?.n || null; if (state.story?.lr) p.lr = state.story.lr; }
+    else if (s === 'lr') { p.level = lr.level || null; p.from = lr.from; }
     else if (s === 'plan-speak') p.part = spk.part || null;
     else if (s === 'video') p.n = state.video?.n || null;
     else if (s === 'grammar-unit') p.n = state.gram?.n || null;
@@ -8968,7 +8969,8 @@
         return openVoice(p.tab);
       case 'duel': return openDuel();
       case 'plan': return openPlan(p.sec || 'vocab');
-      case 'story': return p.n ? openStory(p.n) : openPlan('reading');
+      case 'story': return p.lr ? (p.n ? openLrPassage(p.lr, p.n) : openLevelled(p.lr)) : p.n ? openStory(p.n) : openPlan('reading');
+      case 'lr': return openLevelled(p.level || null, p.from || null);
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
@@ -9052,7 +9054,7 @@
 
   const TABS = [
     { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
-    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials'] },
+    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials', 'lr'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing', 'word-games'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
@@ -9072,7 +9074,7 @@
     TABS[0],
     { id: 'xs', go: 'xh-speaking', label: 'Speaking', xh: 'speaking', screens: ['mocks', 'parts', 'briefing'] },
     { id: 'xw', go: 'xh-writing', label: 'Writing', xh: 'writing', screens: ['writing', 'writing-check'] },
-    { id: 'xr', go: 'xh-reading', label: 'Reading', xh: 'reading', screens: [] },
+    { id: 'xr', go: 'xh-reading', label: 'Reading', xh: 'reading', screens: ['lr'] },
     { id: 'xv', go: 'xh-vocab', label: 'Vocabulary', xh: 'vocab', screens: [] },
     { id: 'fun', go: 'fun', label: 'Ko‘ngilochar', icon: 'game', screens: ['fun', 'speak', 'eh', 'duel', 'typing', 'word-games', 'social', 'dm', 'person', 'rank'] },
     TABS[TABS.length - 1]
@@ -9087,6 +9089,8 @@
   const currentTab = () => {
     const tabs = activeTabs();
     if (tabs === TABS_XH && ['exam-hub', 'materials'].includes(state.screen)) return tabs.find(t => t.xh && t.xh === state.xhSec)?.id || '';
+    // A Levelled reading passage belongs to Reading (Testlar on the old bar), not to the Kurs pages that share the screen.
+    if (state.screen === 'story' && state.story?.lr) return tabs === TABS_XH ? 'xr' : tabs === TABS ? 'tests' : '';
     return tabs.find(t => t.screens.includes(state.screen))?.id || '';
   };
   const tabBadge = t => (t.id === 'friends' || t.id === 'fun') && so.unread.total;
@@ -9361,6 +9365,7 @@
       'delete-account': deleteAccountScreen,
       plan: planScreen,
       story: storyScreen,
+      lr: lrScreen,
       'plan-speak': planSpeakScreen,
       video: videoScreen,
       'grammar-unit': grammarUnitScreen,
@@ -11016,6 +11021,7 @@
       api('/exam/results').then(history => { state.history = history; }),
       api('/writing/attempts').then(list => { state.writingHistory = list; }),
       api('/plan/me').then(d => { state.plan = d; }),
+      loadLr(),
       state.writingTests ? null : api('/writing/tests').then(list => { state.writingTests = list; }),
       state.stats ? null : api('/user/profile').then(p => {
         if (p?.stats) state.stats = p.stats;
@@ -11202,8 +11208,10 @@
     }
 
     if (sec === 'reading') {
+      // Levelled reading (2026-12-19): the Kurs passages by level, a folder of its own in Reading.
+      const levelled = lrOn() ? `${label(LR_UZ.title)}${lrFolderCard()}` : '';
       if (!d.stories.length) {
-        return wrap(`${stat(null, '—', XH_UZ.avg, [XH_UZ.soon, esc(XH_UZ.rdSoon)])}`);
+        return wrap(`${stat(null, '—', XH_UZ.avg, [XH_UZ.soon, esc(XH_UZ.rdSoon)])}${levelled}`);
       }
       const read = d.stories.filter(s => typeof s.best === 'number');
       const rows = read.slice(-5).reverse().map(s => row(`data-plan-story="${s.n}"`, s.title, `${s.week}-hafta`, `${s.best}%`));
@@ -11216,6 +11224,7 @@
         ${d.rdNext ? cta(`data-plan-story="${d.rdNext.n}"`, `${d.rdNext.title} · 10 savol`) : ''}
         ${label(XH_UZ.rdSecs)}
         ${chips([{ attrs: 'data-plan-sec="reading"', text: XH_UZ.rdAll }])}
+        ${levelled}
         ${hist(rows)}`);
     }
 
@@ -11306,6 +11315,7 @@
     Object.assign(mt, { folder, section, play: null, zoom: null });
     if (!folder) mt.q = '';
     go('materials');
+    loadLr();
     if (!mt.data || Date.now() - (mt.loadedAt || 0) > 30 * 60 * 1000) await loadMaterials();
   }
 
@@ -11390,6 +11400,7 @@
     const groups = mt.section ? [[mt.section, shown]] : [...f.sections, ''].map(s => [s, shown.filter(i => i.section === s)]).filter(([, l]) => l.length);
     return `<button class="crumb" data-mt-back>${icon('left')} ${MT_UZ.back}</button>
       <div class="page-head"><h1>${f.icon || ''} ${esc(f.title)}</h1></div>
+      ${mt.folder === 'reading' ? lrFolderCard() : ''}
       ${search}${chips}
       ${shown.length ? groups.map(([s, list]) => `${!mt.section && s ? `<h3 class="mt-group">${esc(s)}</h3>` : ''}<div class="mt-list">${list.map(mtItem).join('')}</div>`).join('')
         : `<div class="card empty-state"><p>${inFolder.length ? MT_UZ.noMatch : MT_UZ.emptyFolder}</p></div>`}
@@ -12383,19 +12394,22 @@
       return `<div class="st-q ${res ? (res.correct[q.i] ? 'is-ok' : 'is-no') : ''}"><label for="sq${q.i}">${q.i + 1}. ${esc(q.q)} ${mark(q.i)}</label>
         <input id="sq${q.i}" name="sq${q.i}" class="st-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[q.i] ?? '')}" ${res ? 'disabled' : ''} placeholder="so‘zni yozing">${right}</div>`;
     }).join('');
-    const next = (list => { const i = list.findIndex(x => x.n === st.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.reading?.stories || []);   // the next in the list (numbers can skip after a removal)
+    const next = st.lr ? lrNextOf(st) : (list => { const i = list.findIndex(x => x.n === st.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.reading?.stories || []);   // the next in the list (numbers can skip after a removal)
+    const nextAttr = n => (st.lr ? `data-lr-open="${esc(st.lr)}|${n}"` : `data-plan-story="${n}"`);
+    const retryAttr = st.lr ? `data-lr-open="${esc(st.lr)}|${st.n}"` : `data-story-retry="${st.n}"`;
+    const listAttr = st.lr ? `data-lr-level="${esc(st.lr)}"` : 'data-plan-sec="reading"';
     const result = res ? `<section class="card st-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
         <b>${res.right} / ${res.total} · ${res.percent}%</b>
         <span>${res.passed ? 'Barakalla! Hikoya o‘tildi.' : `O‘tish uchun ${res.pass}% kerak. Hikoyani yana bir bor o‘qing va qayta urinib ko‘ring.`}</span>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
-          ${res.passed && next ? `<button class="btn" data-plan-story="${next.n}">Keyingi hikoya</button>` : ''}
-          ${res.passed ? '' : `<button class="btn" data-story-retry="${st.n}">Qayta urinish</button>`}
-          <button class="btn btn-ghost" data-plan-sec="reading">Hikoyalar</button>
+          ${res.passed && next ? `<button class="btn" ${nextAttr(next.n)}>Keyingi hikoya</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" ${retryAttr}>Qayta urinish</button>`}
+          <button class="btn btn-ghost" ${listAttr}>Hikoyalar</button>
         </div></section>` : '';
-    return `<button class="crumb" data-plan-sec="reading">${icon('left')} Hikoyalar</button>
+    return `<button class="crumb" ${listAttr}>${icon('left')} ${st.lr ? `${LR_UZ.title} · ${esc(st.lr)}` : 'Hikoyalar'}</button>
       ${result}
       <article class="st">
-        <p class="pl-kicker" style="color:#7c3aed">Reading · Hikoya ${st.n} · ${st.week}-hafta${st.best !== null && st.best !== undefined ? ` · eng yaxshi natija ${st.best}%` : ''}</p>
+        <p class="pl-kicker" style="color:#7c3aed">Reading · ${st.lr ? `${LR_UZ.title} ${esc(st.lr)} · ` : ''}Hikoya ${st.n}${st.week ? ` · ${st.week}-hafta` : ''}${st.best !== null && st.best !== undefined ? ` · eng yaxshi natija ${st.best}%` : ''}</p>
         <h1>${esc(st.title)}</h1>
         <div class="st-text">${st.text.map(t => `<p>${esc(t)}</p>`).join('')}</div>
         <details class="st-words"><summary>So‘zlar (${st.words.length})</summary><table>${st.words.map(w => `<tr><td>${esc(w.en)}</td><td>${esc(w.uz)}</td></tr>`).join('')}</table></details>
@@ -12476,20 +12490,24 @@
     }).join('');
     const qhtml = groups.map(g => `<section class="rd-group"><h3>Questions ${g.qs[0].i + 1}${g.qs.length > 1 ? `–${g.qs[g.qs.length - 1].i + 1}` : ''}</h3>
         <p class="rd-instr">${HEAD[g.type][0]}<small>${HEAD[g.type][1]}</small></p>${body(g)}</section>`).join('');
-    const next = (list => { const i = list.findIndex(x => x.n === st.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.reading?.stories || state.course?.plan?.reading?.stories || []);
+    const next = st.lr ? lrNextOf(st) : (list => { const i = list.findIndex(x => x.n === st.n); return i >= 0 ? list[i + 1] || null : null; })(state.plan?.reading?.stories || state.course?.plan?.reading?.stories || []);
+    // Levelled reading (2026-12-19) uses the same page; its buttons lead back to its own list.
+    const nextAttr = n => (st.lr ? `data-lr-open="${esc(st.lr)}|${n}"` : `data-plan-story="${n}"`);
+    const retryAttr = st.lr ? `data-lr-open="${esc(st.lr)}|${st.n}"` : `data-story-retry="${st.n}"`;
+    const listAttr = st.lr ? `data-lr-level="${esc(st.lr)}"` : 'data-plan-sec="reading"';
     const result = res ? `<section class="card st-result rd-result ${res.passed ? 'is-pass' : 'is-fail'}" role="status">
         <b>${res.right} / ${res.total} · ${res.percent}%</b>
         <span>${res.passed ? 'Barakalla! Matn o‘tildi. Pastda — insho uchun g‘oyalar.' : `O‘tish uchun ${res.pass}% kerak. Matnni yana bir bor o‘qing va qayta urinib ko‘ring.`}</span>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
-          ${res.passed && next ? `<button class="btn" data-plan-story="${next.n}">Keyingi matn</button>` : ''}
-          ${res.passed ? '' : `<button class="btn" data-story-retry="${st.n}">Qayta urinish</button>`}
-          <button class="btn btn-ghost" data-plan-sec="reading">Barcha matnlar</button>
+          ${res.passed && next ? `<button class="btn" ${nextAttr(next.n)}>Keyingi matn</button>` : ''}
+          ${res.passed ? '' : `<button class="btn" ${retryAttr}>Qayta urinish</button>`}
+          <button class="btn btn-ghost" ${listAttr}>Barcha matnlar</button>
         </div></section>` : '';
     const ideas = (st.ideas || []).length ? `<section class="rd-card rd-ideas">
         <h2>Insho uchun g‘oyalar</h2>
         ${res ? `<dl>${st.ideas.map(x => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.text)}</dd></div>`).join('')}</dl>` : '<p class="muted">Testni topshirgandan keyin ochiladi — matndagi asosiy fikrlar, insho yozishda ishlatish uchun.</p>'}
       </section>` : '';
-    return `<button class="crumb" data-plan-sec="reading">${icon('left')} Barcha matnlar</button>
+    return `<button class="crumb" ${listAttr}>${icon('left')} ${st.lr ? `${LR_UZ.title} · ${esc(st.lr)}` : 'Barcha matnlar'}</button>
       ${result}
       <div class="rd-switch" role="tablist" aria-label="Matn yoki savollar">
         <button type="button" role="tab" aria-selected="true" class="is-on" data-rd-view="text">Matn</button>
@@ -12498,7 +12516,7 @@
       <div class="rd" id="rd">
         <article class="rd-passage" id="rd-passage">
           <header class="rd-head">
-            <p class="rd-kicker">Reading · Passage ${st.n} · ${st.week}-hafta${topic ? ` <span class="rd-topic rd-t-${esc(topic.toLowerCase())}">${esc(RD_TOPIC[topic] || topic)}</span>` : ''}</p>
+            <p class="rd-kicker">Reading · ${st.lr ? `${LR_UZ.title} ${esc(st.lr)} · ` : ''}Passage ${st.n}${st.week ? ` · ${st.week}-hafta` : ''}${topic ? ` <span class="rd-topic rd-t-${esc(topic.toLowerCase())}">${esc(RD_TOPIC[topic] || topic)}</span>` : ''}</p>
             <h1>${esc(st.title)}</h1>
             <p class="rd-meta">${st.length ? `${st.length} so‘z · ` : ''}~${minutes} daqiqa o‘qish · 10 ta savol${st.best !== null && st.best !== undefined ? ` · eng yaxshi natija ${st.best}%` : ''}</p>
             <p class="rd-hint">${icon('sparkle')}<span>Istalgan so‘zga bosing — o‘zbekcha ma’nosi chiqadi. <mark class="rd-v rd-v-demo">Belgilangan</mark> so‘zlar — mavzu lug‘ati.</span></p>
@@ -12585,10 +12603,12 @@
     if (missing) return setState({ error: `${missing} ta savolga javob berilmagan.` });
     setState({ storyBusy: true, error: '' });
     try {
-      const res = await api(`/plan/story/${st.n}`, { method: 'POST', body: { answers: answers.map((a, i) => (st.questions[i].type === 'mc' ? Number(a) : a)) } });
+      const url = st.lr ? `/reading/levelled/${encodeURIComponent(st.lr)}/${st.n}` : `/plan/story/${st.n}`;
+      const res = await api(url, { method: 'POST', body: { answers: answers.map((a, i) => (st.questions[i].type === 'mc' ? Number(a) : a)) } });
       setState({ storyBusy: false, storyResult: res, story: { ...st, best: res.best } });
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
+      if (st.lr) loadLr(true);
+      else api('/plan/me').then(d => { state.plan = d; }).catch(() => {});
     } catch (error) { setState({ storyBusy: false, error: error.message }); }
   });
 
@@ -12631,6 +12651,109 @@
     if (a.type === 'typing') return openTypingLesson(a.level, a.n);
     return undefined;
   }
+
+  // ------------------------------------------------ Levelled reading (2026-12-19)
+  //
+  // Jamshid: "transfer all the reading tests in the Kurs to the reading section of the main website…
+  // Reading › Levelled reading › A1 / A2 / B1". The Kurs passages as free practice: any level, any
+  // passage, in any order. Results are kept apart from the Kurs homework. Only the test profile (and
+  // admins) see it until it is opened to everyone on the server (LEVELLED_READING_ALL=1).
+
+  const LR_UZ = {
+    title: 'Levelled reading',
+    sub: 'Kursdagi barcha reading matnlari darajalar bo‘yicha. Istalgan matnni tanlab, 10 ta savolga javob bering.',
+    folderSub: 'A1, A2, B1 · darajalar bo‘yicha matnlar',
+    count: n => `${n} ta matn`,
+    done: n => `${n} tasi o‘tildi`,
+    empty: 'Bu darajada hali matn yo‘q.',
+    rule: 'Matnni o‘qing — notanish so‘zga bossangiz, tarjimasi chiqadi. Keyin 10 ta savolga javob bering. 80% (10 tadan 8 ta) bo‘lsa, matn o‘tildi. Bu mashq Kurs vazifasiga hisoblanmaydi.',
+    allTexts: 'Barcha matnlar',
+    next: 'Keyingi matn'
+  };
+  const LR_NAME = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-Intermediate' };
+  const lr = { data: null, loading: false, error: '', level: null, from: 'reading', at: 0 };
+  const lrOn = () => Boolean(lr.data?.enabled);
+
+  async function loadLr(force = false) {
+    if (lr.loading || (!force && lr.data && Date.now() - lr.at < 5 * 60 * 1000)) return;
+    lr.loading = true; lr.error = '';
+    try { lr.data = await api('/reading/levelled'); lr.at = Date.now(); }
+    catch (error) { lr.error = error.message; if (!lr.data) lr.data = { enabled: false }; }
+    lr.loading = false;
+    if (['lr', 'exam-hub', 'materials'].includes(state.screen)) render();
+  }
+
+  async function openLevelled(level = null, from = null) {
+    if (from) lr.from = from;
+    lr.level = level && /^[A-C][12]$/.test(level) ? level : null;
+    go('lr');
+    await loadLr(true);
+  }
+
+  /** The folder card the Reading section and Materiallar › Reading show. */
+  function lrFolderCard() {
+    if (!lrOn()) return '';
+    const total = (lr.data.levels || []).reduce((n, l) => n + l.count, 0);
+    return `<div class="mt-folders lr-entry"><button class="mt-folder is-reading" data-lr-go="">
+        <span class="mt-folder-ic">📚</span>
+        <span class="mt-folder-t"><b>${LR_UZ.title}</b><small>${esc((lr.data.levels || []).map(l => l.level).join(', '))} · ${LR_UZ.count(total)}</small></span>
+        <span class="mt-folder-go">${icon('chevron')}</span></button></div>`;
+  }
+
+  function lrScreen() {
+    const back = lr.from === 'materials'
+      ? `<button class="crumb" data-lr-back="materials">${icon('left')} Reading</button>`
+      : `<button class="crumb" data-lr-back="reading">${icon('left')} Reading</button>`;
+    if (!lr.data) return `${back}<div class="center-note"><span class="spinner"></span></div>`;
+    if (!lrOn()) return `${back}<div class="card empty-state"><p>${esc(lr.error || 'Bu bo‘lim hali siz uchun ochilmagan')}</p></div>`;
+    const levels = lr.data.levels || [];
+    const lv = lr.level ? levels.find(l => l.level === lr.level) : null;
+    if (!lv) {
+      return `${back}
+        <div class="page-head"><h1>📚 ${LR_UZ.title}</h1><p class="muted">${LR_UZ.sub}</p></div>
+        <div class="mt-folders">${levels.map(l => `<button class="mt-folder is-reading" data-lr-level="${esc(l.level)}">
+            <span class="mt-folder-ic"><b style="font-size:18px">${esc(l.level)}</b></span>
+            <span class="mt-folder-t"><b>${esc(l.level)}${LR_NAME[l.level] ? ` · ${LR_NAME[l.level]}` : ''}</b><small>${LR_UZ.count(l.count)}${l.done ? ` · <em>${LR_UZ.done(l.done)}</em>` : ''}</small></span>
+            <span class="mt-folder-go">${icon('chevron')}</span></button>`).join('')}</div>`;
+    }
+    const rows = lv.items.map(st => `<button class="pl-unit is-${st.passed ? 'passed' : st.best !== null ? 'retake' : 'open'}" data-lr-open="${esc(lv.level)}|${st.n}">
+        <span class="pl-unit-n">${st.n}</span>
+        <span class="pl-unit-t"><b>${esc(st.title)}</b><small>${st.topic ? `<span class="rd-topic rd-t-${esc(st.topic.toLowerCase())}">${esc(RD_TOPIC[st.topic] || st.topic)}</span> ` : ''}${st.length ? `${st.length} so‘z · ` : ''}10 ta savol</small></span>
+        <span class="pl-unit-r">${st.best !== null ? `${st.best}%` : ''}</span></button>`).join('');
+    return `<button class="crumb" data-lr-level="">${icon('left')} ${LR_UZ.title}</button>
+      <div class="page-head"><h1>${LR_UZ.title} · ${esc(lv.level)}</h1><p class="muted">${LR_UZ.count(lv.count)}${lv.done ? ` · ${LR_UZ.done(lv.done)}` : ''}</p></div>
+      <section class="pl-rule">${LR_UZ.rule}</section>
+      ${lv.items.length ? `<div class="card"><div class="pl-units">${rows}</div></div>` : `<div class="card empty-state"><p>${LR_UZ.empty}</p></div>`}`;
+  }
+
+  async function openLrPassage(level, n) {
+    lr.level = level;
+    go('story', { story: null, storyResult: null, storyAnswers: {} });
+    try { setState({ story: await api(`/reading/levelled/${encodeURIComponent(level)}/${n}`) }); }
+    catch (error) { lr.level = level; go('lr', { error: error.message }); loadLr(true); }
+  }
+
+  /** A Levelled reading passage's next one in its level (null at the end). */
+  function lrNextOf(st) {
+    const list = (lr.data?.levels || []).find(l => l.level === st.lr)?.items || [];
+    const i = list.findIndex(x => x.n === st.n);
+    return i >= 0 ? list[i + 1] || null : null;
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-lr-go], [data-lr-level], [data-lr-open], [data-lr-back]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    const d = el.dataset;
+    if (d.lrGo !== undefined) return openLevelled(d.lrGo || null, state.screen === 'materials' ? 'materials' : 'reading');
+    if (d.lrLevel !== undefined) {
+      if (state.screen === 'lr') { lr.level = d.lrLevel || null; window.scrollTo(0, 0); return render(); }
+      return openLevelled(d.lrLevel || null);
+    }
+    if (d.lrOpen !== undefined) { const [level, n] = d.lrOpen.split('|'); return openLrPassage(level, Number(n)); }
+    if (d.lrBack === 'materials') return openMaterials('reading');
+    return examHubOn() ? openExamHub('reading') : openTests('materials');
+  });
 
   // ------------------------------------------------ listening: short videos (2026-12-03)
   //
