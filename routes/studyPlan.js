@@ -5,7 +5,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { planOveralls, isPilot, courseSpaceOn, courseWeek, isTestProfile, progress, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
+import { planOveralls, isPilot, courseSpaceOn, courseWeek, isTestProfile, progress, withAssignLocks, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
 import { APIError } from '../middleware/errorHandler.js';
@@ -97,7 +97,7 @@ async function storyFor(req) {
   const n = Number(req.params.n);
   const story = stories.find(x => x.n === n);
   if (!story) throw new APIError('Hikoya topilmadi', 404);
-  const item = readingItems(student, stories).find(x => x.n === n);
+  const item = (await withAssignLocks(student, 'reading', readingItems(student, stories))).find(x => x.n === n);
   if (item.state === 'locked') throw new APIError(`Avval oldingi hikoyani ${READING_PASS}% bilan topshiring`, 400);
   return { student, story, item };
 }
@@ -156,7 +156,7 @@ async function videoFor(req) {
   const n = Number(req.params.n);
   const video = videos.find(x => x.n === n);
   if (!video) throw new APIError('Video topilmadi', 404);
-  const item = videoItems(student, videos).find(x => x.n === n);
+  const item = (await withAssignLocks(student, 'video', videoItems(student, videos))).find(x => x.n === n);
   if (item.state === 'locked') throw new APIError('Avval oldingi videoning testini 4 / 5 bilan topshiring', 400);
   return { student, video, item };
 }
@@ -219,7 +219,7 @@ async function grammarFor(req) {
   const units = await grammarUnitsOf(student.level);
   const unit = units.find(u => u.n === n);
   if (!unit) throw new APIError('Bu dars topilmadi', 404);
-  const item = grammarItems(student, units).find(x => x.n === n);
+  const item = (await withAssignLocks(student, 'grammar', grammarItems(student, units))).find(x => x.n === n);
   if (item.state === 'locked') throw new APIError('Avval oldingi darsning testini 4 / 5 bilan topshiring', 400);
   return { student, unit, item, units };
 }
@@ -455,7 +455,7 @@ async function lesleyFor(req) {
   const student = await linkedCourseStudent(req.user.id);
   if (!student || !(await isPilot(student))) throw new APIError('Bu bo‘lim hali siz uchun ochilmagan', 403);
   if (!usesLesley(student.level)) throw new APIError('Lesley bilan speaking vazifasi bu daraja uchun hali yo‘q', 400);
-  const mocks = mockStates(student, await lesleyMocksFor(student.level));
+  const mocks = await withAssignLocks(student, 'lesley', mockStates(student, await lesleyMocksFor(student.level)));
   return { student, mocks, today: dayOf() };
 }
 

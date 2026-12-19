@@ -14,13 +14,14 @@ import { authorize } from '../middleware/auth.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { LIVE_LEVELS, STUDY_PLAN, SECTIONS } from '../content/studyPlan.js';
 import { bankFor, BANK } from '../services/SpeakingBank.js';
-import { usesLesley, lesleyMocksFor, teacherKey } from '../services/LesleyMocks.js';
+import { usesLesley, lesleyMocksFor, teacherKey, mockName } from '../services/LesleyMocks.js';
+import { loadAssign, levelAssign, overrides, setAssignCache, ASSIGN_SECTIONS, NOTE_KEYS, MAX_LESSON } from '../services/PlanAssign.js';
 import PlanContent from '../models/PlanContent.js';
 import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { planClock, lessonsBy, forgetPlanOveralls, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -150,21 +151,194 @@ router.get('/groups', async (req, res, next) => {
 });
 
 /** What becomes due in a group over the next seven plan days ("This week's homework"). */
+/** The group's start: its go-live day, else the most common start among its plan students (null: nobody yet). */
+async function groupStart(level) {
+  if (LIVE_LEVELS[level]) return LIVE_LEVELS[level];
+  const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data');
+  const starts = [];
+  for (const s of list) if (await isPilot(s)) starts.push(levelStart(s));
+  const count = new Map();
+  for (const d of starts) count.set(d, (count.get(d) || 0) + 1);
+  return [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || null;
+}
+
 router.get('/week', async (req, res, next) => {
   try {
     const level = STUDY_PLAN[req.query.level] ? req.query.level : null;
     if (!level) throw new APIError('Unknown group', 400);
-    // The group's start: its go-live day, else the most common start among its plan students.
-    let start = LIVE_LEVELS[level] || null;
-    if (!start) {
-      const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data');
-      const starts = [];
-      for (const s of list) if (await isPilot(s)) starts.push(levelStart(s));
-      const count = new Map();
-      for (const d of starts) count.set(d, (count.get(d) || 0) + 1);
-      start = [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || null;
-    }
+    const start = await groupStart(level);
     res.json({ success: true, data: start ? await weekSchedule(level, { start }) : { level, start: null, days: [] } });
+  } catch (error) { next(error); }
+});
+
+// ------------------------------------------------------------ assign homework (2026-12-19)
+//
+// Jamshid: "Let me assign the homeworks for student for each level of study plan. there should be a window where
+// I assign all the homework make it easy and simple to assign". One window per group: pick a lesson, tick what it
+// should have (the plan's homework is ticked already), Assign. Only what differs from the plan is kept
+// (services/PlanAssign.js); the test profile follows it at once, every student once the group's switch is on.
+
+const addDays = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const ASSIGN_NAMES = { vocab: 'Vocabulary', grammar: 'Grammar', reading: 'Reading', video: 'Short video', typing: 'Eshit va yoz', lesley: 'Speaking with Lesley' };
+
+/** Every homework item of a level, section by section, each with the plan's lesson and the lesson it is set for now. */
+export async function assignItems(level, start, a) {
+  const ov = overrides(a);
+  const plan = STUDY_PLAN[level];
+  const levelDays = (plan.months || 3) * 30;
+  const item = (section, key, label, title, def) => ({ key: String(key), label, title: title || '', def, lesson: lessonOfItem(ov, section, key, def), moved: ov(section, key) !== undefined });
+  const out = [];
+  const books = planBooks(level);
+  const defs = vocabLessons(level, books, start);
+  let i = 0;
+  const groups = books.map(b => ({ title: b.title, items: b.units.map(u => item('vocab', `${b.key}:${u.n}`, `Unit ${u.n}`, u.title, defs[i++])) }));
+  if (groups.length) out.push({ key: 'vocab', name: ASSIGN_NAMES.vocab, groups });
+  const grammar = await grammarUnitsOf(level).catch(() => []);
+  if (grammar.length) out.push({ key: 'grammar', name: ASSIGN_NAMES.grammar, groups: [{ title: '', items: grammar.map((g, k) => item('grammar', g.n, `Unit ${g.n}`, g.title, k + 1)) }] });
+  const stories = storiesOf(level);
+  if (stories.length) out.push({ key: 'reading', name: ASSIGN_NAMES.reading, groups: [{ title: '', items: stories.map(st => item('reading', st.n, `Passage ${st.n}`, st.title, lessonFor(storyDay(st, stories)))) }] });
+  const videos = videosOf(level);
+  if (videos.length) out.push({ key: 'video', name: ASSIGN_NAMES.video, groups: [{ title: '', items: videos.map(v => item('video', v.n, `Video ${v.n}`, v.title, lessonFor(storyDay(v, videos)))) }] });
+  const typing = typingLevel(level)?.lessons || [];
+  if (typing.length) out.push({ key: 'typing', name: ASSIGN_NAMES.typing, groups: [{ title: '', items: typing.map(l => item('typing', l.n, `Lesson ${l.n}`, l.title, lessonFor(typingDueDay(l.n).day))) }] });
+  if (usesLesley(level)) {
+    const mocks = await lesleyMocksFor(level).catch(() => []);
+    if (mocks.length) out.push({ key: 'lesley', name: ASSIGN_NAMES.lesley, groups: [{ title: '', items: mocks.map(m => item('lesley', m.n, `Mock ${m.n}`, mockName(m), lessonFor(mockDueDay(m.n, mocks.length, levelDays)))) }] });
+  }
+  return out;
+}
+
+export async function assignView(level) {
+  const a = levelAssign(await loadAssign(), level);
+  const start = await groupStart(level);
+  const today = dayOf();
+  const clock = start ? planClock({ level, planStart: start }, today, await planPauses()) : null;
+  const held = clock ? lessonsBy(clock.day) : 0;
+  const sections = await assignItems(level, start || today, a);
+  const all = sections.flatMap(sec => sec.groups.flatMap(g => g.items));
+  const last = Math.min(MAX_LESSON, Math.max(held + 1, ...all.map(x => x.def), ...all.map(x => x.lesson)));
+  const lessons = Array.from({ length: last }, (_, k) => {
+    const n = k + 1;
+    return { n, date: clock && !clock.paused ? addDays(today, lessonDay(n) - clock.day) : null, note: a.notes[String(n)] || null };
+  });
+  const plan = STUDY_PLAN[level] || {};
+  return {
+    level, live: a.live, groupLive: LIVE_LEVELS[level] || null, start, held, next: held + 1,
+    paused: clock?.paused ? { from: clock.paused.from } : null,
+    lessons, sections,
+    noteLabels: { writing: plan.writing?.marks || 'Writing', listenwrite: plan.listening?.marks || 'Listen and Write', speaking: plan.speaking?.marks || 'Speaking' },
+    changed: all.filter(x => x.moved).length, by: a.by, at: a.at
+  };
+}
+
+/** Save one change to a level's record (in the course settings) and forget the cached copies. */
+async function saveAssign(level, change, by) {
+  const doc = await CourseSetting.findOneAndUpdate({ key: 'course' }, { $setOnInsert: { key: 'course' } }, { upsert: true, new: true });
+  const all = { ...(doc.planAssign || {}) };
+  const rec = levelAssign(all, level);
+  change(rec);
+  all[level] = { live: rec.live, items: rec.items, notes: rec.notes, by: by || '', at: new Date() };
+  doc.planAssign = all;
+  doc.markModified('planAssign');
+  await doc.save();
+  setAssignCache(doc.planAssign);
+  forgetPlanOveralls();
+}
+
+/**
+ * One lesson assigned, on a level's record (levelAssign shape): ticked items are set for `lesson` (no record where
+ * that is the plan's own lesson), items that were set for it and are not ticked any more are taken off (0).
+ * `body`: { items: { section: [keys] }, notes: { writing, listenwrite, speaking } }; a section left out stays.
+ */
+export function applyAssign(rec, sections, lesson, body = {}) {
+  for (const sec of ASSIGN_SECTIONS) {
+    const picked = body?.items?.[sec];
+    if (!Array.isArray(picked)) continue;
+    const want = new Set(picked.map(String));
+    const list = (sections.find(x => x.key === sec)?.groups || []).flatMap(g => g.items);
+    const m = rec.items[sec];
+    for (const it of list) {
+      if (want.has(it.key)) { if (it.def === lesson) delete m[it.key]; else m[it.key] = lesson; }
+      else if (it.lesson === lesson) m[it.key] = 0;
+    }
+  }
+  if (body?.notes && typeof body.notes === 'object') {
+    const entry = {};
+    for (const key of NOTE_KEYS) {
+      const text = String(body.notes[key] ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      if (text) entry[key] = text;
+    }
+    if (Object.keys(entry).length) rec.notes[String(lesson)] = entry; else delete rec.notes[String(lesson)];
+  }
+  return rec;
+}
+
+/** Back to the plan: one lesson (its own homework comes back, items moved into it go home), or every lesson (null). */
+export function resetAssign(rec, sections, lesson = null) {
+  if (lesson === null) {
+    for (const sec of ASSIGN_SECTIONS) rec.items[sec] = {};
+    rec.notes = {};
+    return rec;
+  }
+  for (const sec of sections) {
+    const m = rec.items[sec.key];
+    for (const it of sec.groups.flatMap(g => g.items)) if (it.def === lesson || m[it.key] === lesson) delete m[it.key];
+  }
+  delete rec.notes[String(lesson)];
+  return rec;
+}
+
+const assignLevel = v => {
+  const level = String(v || '');
+  if (!STUDY_PLAN[level]) throw new APIError('Unknown group', 400);
+  return level;
+};
+const assignLesson = v => {
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 1 || n > MAX_LESSON) throw new APIError(`Pick a lesson from 1 to ${MAX_LESSON}`, 400);
+  return n;
+};
+
+router.get('/assign', async (req, res, next) => {
+  try { res.json({ success: true, data: await assignView(assignLevel(req.query.level)) }); } catch (error) { next(error); }
+});
+
+/**
+ * Assign one lesson's homework: { level, lesson, items: { vocab: ['essential-2:5', …], grammar: [4], reading: [7],
+ * video: [7], typing: [7], lesley: [3] }, notes: { writing, listenwrite, speaking } }. A section left out of `items`
+ * stays as it is. Ticked items are set for this lesson; items that were set for it and are no longer ticked are
+ * taken off (they wait, not set, until they are ticked for a lesson again).
+ */
+router.post('/assign', async (req, res, next) => {
+  try {
+    const level = assignLevel(req.body?.level);
+    const lesson = assignLesson(req.body?.lesson);
+    const a = levelAssign(await loadAssign(), level);
+    const sections = await assignItems(level, (await groupStart(level)) || dayOf(), a);
+    await saveAssign(level, rec => applyAssign(rec, sections, lesson, req.body), req.user?.email);
+    res.json({ success: true, data: await assignView(level) });
+  } catch (error) { next(error); }
+});
+
+/** Back to the plan: { level, lesson } for one lesson (its own homework comes back, moved items go home), { level } for all. */
+router.post('/assign/reset', async (req, res, next) => {
+  try {
+    const level = assignLevel(req.body?.level);
+    const lesson = req.body?.lesson === undefined || req.body?.lesson === null || req.body?.lesson === 'all' ? null : assignLesson(req.body.lesson);
+    const a = levelAssign(await loadAssign(), level);
+    const sections = await assignItems(level, (await groupStart(level)) || dayOf(), a);
+    await saveAssign(level, rec => resetAssign(rec, sections, lesson), req.user?.email);
+    res.json({ success: true, data: await assignView(level) });
+  } catch (error) { next(error); }
+});
+
+/** Who follows the group's assigned homework: { level, on: true } every student, false only the test profile. */
+router.post('/assign/live', async (req, res, next) => {
+  try {
+    const level = assignLevel(req.body?.level);
+    const on = req.body?.on === true || req.body?.on === 'true';
+    await saveAssign(level, rec => { rec.live = on; }, req.user?.email);
+    res.json({ success: true, data: await assignView(level) });
   } catch (error) { next(error); }
 });
 

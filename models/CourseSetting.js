@@ -16,6 +16,12 @@ const courseSettingSchema = new mongoose.Schema({
    * day it was turned back on (null while paused). Paused days don't count on the study plan's clock.
    */
   planPauses: { type: [{ level: String, from: String, to: { type: String, default: null }, by: { type: String, default: '' }, _id: false }], default: [] },
+  /**
+   * The teacher's own homework per lesson (2026-12-19, the Admin panel's "Assign homework"): per level, the
+   * lesson each changed item is set for, the lessons' book homework notes, and whether every student follows
+   * it or only the test profile (services/PlanAssign.js).
+   */
+  planAssign: { type: mongoose.Schema.Types.Mixed, default: {} },
   /** The daily payment email: when it was last sent. */
   paymentReportAt: { type: Date, default: null },
   /** The Tashkent day ("2026-10-23") the automatic evening email last went. */

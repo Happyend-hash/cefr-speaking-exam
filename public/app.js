@@ -11697,11 +11697,13 @@
 
   function ksTasks(p) {
     const list = p?.today || [];
-    const done = list.filter(t => t.done).length;
+    // The teacher's book homework (info, 2026-12-19) is there to read: it is not counted as a task to tick off.
+    const counted = list.filter(t => !t.info);
+    const done = counted.filter(t => t.done).length;
     if (!list.length) return `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.today}</h2></div><p class="muted">${KS_UZ.todayDone}</p></section>`;
     return `<section class="card ks-card ks-today">
-      ${done < list.length ? '<img class="ks-nudge" src="/uyga-vazifa.webp" width="488" height="308" alt="Uyga vazifangni qil!" />' : ''}
-      <div class="ks-h"><h2>${KS_UZ.today}</h2><span>${done} / ${list.length}</span></div>
+      ${done < counted.length ? '<img class="ks-nudge" src="/uyga-vazifa.webp" width="488" height="308" alt="Uyga vazifangni qil!" />' : ''}
+      <div class="ks-h"><h2>${KS_UZ.today}</h2><span>${done} / ${counted.length}</span></div>
       ${list.map((t, i) => `<div class="ks-task ${t.done ? 'is-done' : ''}">
         <span class="ks-dot" aria-hidden="true">${t.done ? icon('check') : ''}</span>
         <span class="ks-task-t"><small>${esc(plSecName(t.section))}</small><b>${esc(t.title)}</b>${t.sub ? `<span>${esc(t.sub)}</span>` : ''}</span>
@@ -11753,7 +11755,7 @@
     const me = c.leaderboard?.rows?.find(r => r.self);
     const ranked = (c.leaderboard?.rows || []).filter(r => r.rank).length;
     // Room beside the greeting for the "Uyga vazifangni qil!" picture ksTasks puts on the card (2026-12-16).
-    const nudge = (p?.today || []).some(t => !t.done);
+    const nudge = (p?.today || []).some(t => !t.done && !t.info);
     const overall = p ? p.overall : c.month?.percent ?? null;
     return `<div class="ks">
       <section class="ks-hello ${nudge ? 'has-nudge' : ''} ${String(name || '').length > 9 ? 'is-long' : ''}">
@@ -11825,8 +11827,9 @@
     if (!p || !w) return `<div class="kc"><h1 class="kc-h1">${KC_UZ.week}</h1><section class="kc-card kc-pad"><p class="kc-muted">${KS_UZ.noPlan}</p></section></div>`;
     const all = w.days.filter(d => !d.today).flatMap(d => (d.past ? d.items : []));
     const todayList = p.today || [];
-    const weekDone = all.filter(i => i.done).length + todayList.filter(t => t.done).length;
-    const weekTotal = w.days.filter(d => !d.today).flatMap(d => d.items).length + todayList.length;
+    const todayCounted = todayList.filter(t => !t.info);
+    const weekDone = all.filter(i => i.done).length + todayCounted.filter(t => t.done).length;
+    const weekTotal = w.days.filter(d => !d.today).flatMap(d => d.items).length + todayCounted.length;
     const sel = Number.isInteger(state.kcDay) && w.days[state.kcDay] ? state.kcDay : w.today;
     const day = w.days[sel];
     const missedOf = d => (d.past ? d.items.filter(i => !i.done).length : 0);
@@ -11841,8 +11844,8 @@
     let total;
     let cta = '';
     if (day.today) {
-      total = todayList.length;
-      done = todayList.filter(t => t.done).length;
+      total = todayCounted.length;
+      done = todayCounted.filter(t => t.done).length;
       const first = todayList.findIndex(t => !t.done && t.action && t.cta);
       list = todayList.map((t, i) => kcRow({ sec: plSecName(t.section), title: t.title, sub: t.sub, mark: t.done ? 'done' : i === first ? 'now' : 'todo',
         btn: !t.done && t.action && t.cta ? `<button type="button" class="kc-btn ${i === first ? '' : 'is-soft'}" data-plan-task="${i}">${esc(t.cta)}</button>` : '' })).join('');
@@ -12178,14 +12181,15 @@
 
   function plTasks(p) {
     const list = p.today || [];
-    const done = list.filter(t => t.done).length;
+    const counted = list.filter(t => !t.info);
+    const done = counted.filter(t => t.done).length;
     const rows = list.map((t, i) => `<div class="pl-task ${t.done ? 'is-done' : ''}" style="--sec:${plColor(t.section)}">
         <span class="pl-dot" aria-hidden="true">${t.done ? icon('check') : ''}</span>
         <span class="pl-task-t"><small>${esc(plSecName(t.section))}</small><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></span>
         ${t.action && t.cta ? `<button class="btn btn-sm" data-plan-task="${i}">${esc(t.cta)}</button>` : ''}
       </div>`).join('');
     return `<section class="pl-block">
-      <div class="pl-h"><h2>${PL_UZ.today}</h2>${list.length ? `<span>${PL_UZ.todayDone(done, list.length)}</span>` : ''}</div>
+      <div class="pl-h"><h2>${PL_UZ.today}</h2>${counted.length ? `<span>${PL_UZ.todayDone(done, counted.length)}</span>` : ''}</div>
       ${list.length ? `<div class="pl-tasks">${rows}</div>` : `<p class="muted">${PL_UZ.todayEmpty}</p>`}
     </section>`;
   }

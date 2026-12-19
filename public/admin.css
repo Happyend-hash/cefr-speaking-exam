@@ -1076,3 +1076,50 @@ details.spl-sec > summary.spl-sec-h small { order: 2; }
 .spw-box.is-good { background: #e3f6ea; color: #16723f; border-style: solid; border-color: #bfe8cf; }
 .spw-box.is-mid { background: #fff4d6; color: #8a5a00; border-style: solid; border-color: #f4dfa1; }
 .spw-box.is-low { background: #fde8e8; color: #a12222; border-style: solid; border-color: #f5c2c2; }
+
+/* ---------------------------------------------------------- assign homework (2026-12-19) */
+.spa { display: flex; flex-direction: column; gap: 14px; }
+.spa-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.spa-lesson { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spa-step { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink); }
+.spa-step:hover:not(:disabled) { border-color: var(--indigo-500); }
+.spa-step:disabled { opacity: .35; cursor: default; }
+.spa-lesson-t { display: flex; flex-direction: column; min-width: 150px; padding: 4px 12px; border-radius: 12px; background: var(--indigo-50); }
+.spa-lesson-t b { font-size: 18px; color: var(--indigo-700); }
+.spa-lesson-t small { font-size: 12.5px; color: var(--ink-soft); }
+.spa-jump input { width: 64px; height: 34px; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; font: inherit; font-size: 14px; }
+.spw-pause.is-test { background: #f6f6ff; border-color: var(--indigo-200); }
+.spa-secs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.spa-sec { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; border-top: 4px solid #c9ccd8; }
+.spa-sec.is-vocab { border-top-color: #4f46e5; }
+.spa-sec.is-grammar { border-top-color: #0f766e; }
+.spa-sec.is-reading { border-top-color: #7c3aed; }
+.spa-sec.is-video, .spa-sec.is-typing { border-top-color: #0e7490; }
+.spa-sec.is-lesley { border-top-color: #a15c00; }
+.spa-sec-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.spa-sec-h b { font-size: 15px; }
+.spa-count { font-size: 12.5px; font-weight: 700; color: var(--indigo-700); }
+.spa-more { margin-left: auto; font-size: 12.5px; }
+.spa-group-t { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+.spa-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.spa-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.spa-chip:hover { border-color: var(--indigo-500); }
+.spa-chip:focus-visible { outline: 3px solid var(--indigo-200); outline-offset: 1px; }
+.spa-chip small { font-size: 11px; font-weight: 700; color: var(--ink-faint); }
+.spa-chip.is-on { background: var(--indigo-600); border-color: var(--indigo-600); color: #fff; }
+.spa-chip.is-other { background: #f7f8fc; color: #6b7095; }
+.spa-chip.is-free { border-style: dashed; color: #6b7095; }
+.spa-key { display: inline-block; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 11.5px; font-weight: 700; }
+.spa-key.is-on { background: var(--indigo-600); border-color: var(--indigo-600); color: #fff; }
+.spa-key.is-other { background: #f7f8fc; color: #6b7095; }
+.spa-key.is-free { border-style: dashed; color: #6b7095; }
+.spa-note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.spa-note { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.spa-note input { height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 400; }
+.spa-foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 0 4px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 30%); }
+.spa-state { font-size: 13px; }
+.spa-reset-all { margin-left: auto; font-size: 12.5px; color: #a12222; }
+@media (max-width: 700px) {
+  .spa-foot { position: static; background: none; padding-top: 4px; }
+  .spa-reset-all { margin-left: 0; }
+}

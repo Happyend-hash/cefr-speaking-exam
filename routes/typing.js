@@ -2,7 +2,7 @@ import express from 'express';
 import User from '../models/User.js';
 import TypingProgress from '../models/TypingProgress.js';
 import { APIError } from '../middleware/errorHandler.js';
-import { isTestEmail, courseSpaceOn } from '../services/StudyPlan.js';
+import { isTestEmail, courseSpaceOn, withAssignLocks } from '../services/StudyPlan.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
 import { TYPING_LEVELS, levelsFor, typingLevel, lessonList, levelSummary, sentencePoints } from '../services/Typing.js';
 import { sentenceAudio, ttsEngine } from '../services/TypingAudio.js';
@@ -46,6 +46,19 @@ function levelOf(acc, raw) {
   return level;
 }
 const rowsOf = userId => TypingProgress.find({ user: userId }).lean();
+
+/**
+ * The level's lessons for this account, with the teacher's assignments (2026-12-19): a lesson he set for the
+ * next class or earlier is open even when the one before it is not finished; one he took off holds nothing back.
+ */
+async function lessonsFor(req, acc, level) {
+  const list = lessonList(level, await rowsOf(req.user.id));
+  if (level !== acc.own) return list;
+  const student = await linkedCourseStudent(req.user.id).catch(() => null);
+  if (!student) return list;
+  const states = await withAssignLocks(student, 'typing', list.map(x => ({ ...x, state: x.done ? 'passed' : x.open ? 'open' : 'locked' })), x => x.done);
+  return list.map((x, i) => (states[i].state === 'locked' || x.open ? x : { ...x, open: true }));
+}
 const lessonOf = (level, n) => {
   const data = typingLevel(level);
   const lesson = data?.lessons.find(l => l.n === Number(n));
@@ -64,12 +77,12 @@ router.get('/me', async (req, res, next) => {
 router.get('/level/:level', guard(async (req, res, acc) => {
   const level = levelOf(acc, req.params.level);
   const rows = await rowsOf(req.user.id);
-  res.json({ success: true, data: { level, own: acc.own, lessons: lessonList(level, rows), ...levelSummary(rows, acc.levels) } });
+  res.json({ success: true, data: { level, own: acc.own, lessons: await lessonsFor(req, acc, level), ...levelSummary(rows, acc.levels) } });
 }));
 
 router.get('/level/:level/:n', guard(async (req, res, acc) => {
   const level = levelOf(acc, req.params.level);
-  const list = lessonList(level, await rowsOf(req.user.id));
+  const list = await lessonsFor(req, acc, level);
   const item = list.find(l => l.n === Number(req.params.n));
   if (!item) throw new APIError('Bu dars topilmadi', 404);
   if (!item.open) throw new APIError('Avval oldingi darsni tugating', 400);
@@ -87,7 +100,7 @@ const cleanRun = r => ({ firstTry: Boolean(r?.firstTry), hint: Boolean(r?.hint),
  */
 router.post('/level/:level/:n/step', guard(async (req, res, acc) => {
   const level = levelOf(acc, req.params.level);
-  const list = lessonList(level, await rowsOf(req.user.id));
+  const list = await lessonsFor(req, acc, level);
   const item = list.find(l => l.n === Number(req.params.n));
   if (!item) throw new APIError('Bu dars topilmadi', 404);
   if (!item.open) throw new APIError('Avval oldingi darsni tugating', 400);

@@ -1543,7 +1543,7 @@
    * the holiday pause switch; tabs Students · Mark homework · This week's homework · Content · Settings; the
    * Students tab is a heat table with filters, and a student's results open in a panel beside it.
    */
-  const SPL_TABS = [['students', 'Students'], ['mark', 'Mark homework'], ['week', 'This week’s homework'], ['content', 'Content'], ['settings', 'Settings']];
+  const SPL_TABS = [['students', 'Students'], ['assign', 'Assign homework'], ['mark', 'Mark homework'], ['week', 'This week’s homework'], ['content', 'Content'], ['settings', 'Settings']];
   const SPL_FILTERS = [['all', 'All'], ['behind', 'Behind'], ['idle', 'Nothing this week'], ['nogmail', 'No Gmail linked']];
   const splDay = d => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '');
   const splAgo = d => {
@@ -1686,6 +1686,90 @@
       <div class="spw-week">${days}</div>`;
   }
 
+  /*
+   * Assign homework (2026-12-19, Jamshid: "Let me assign the homeworks for student for each level of study plan.
+   * there should be a window where I assign all the homework make it easy and simple to assign"). One lesson at a
+   * time: the plan's homework for it is ticked already; tap to add or take off, write the book homework, Assign.
+   */
+  const SPA_NOTES = [['writing', 'Writing'], ['listenwrite', 'Listen and Write'], ['speaking', 'Speaking']];
+  async function splAssignLoad(level, lesson = null) {
+    state.spa = { level, loading: true };
+    try {
+      const data = await api(`/admin/study-plan/assign?level=${encodeURIComponent(level)}`);
+      setState({ spa: spaFor(data, lesson || data.next) });
+    } catch (error) { setState({ spa: { level, error: error.message } }); }
+  }
+  /** The window's state for `lesson`: what is set for it now, ticked. */
+  function spaFor(data, lesson) {
+    const n = Math.max(1, Math.min(data.lessons.length, lesson));
+    const sel = {};
+    for (const sec of data.sections) sel[sec.key] = new Set(sec.groups.flatMap(g => g.items).filter(x => x.lesson === n).map(x => x.key));
+    const note = data.lessons[n - 1]?.note || {};
+    return { level: data.level, data, lesson: n, sel, notes: Object.fromEntries(SPA_NOTES.map(([k]) => [k, note[k] || ''])), dirty: false, all: state.spa?.all || {} };
+  }
+  const spaDate = d => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) : '');
+  function spaChip(sec, x, a) {
+    const on = a.sel[sec].has(x.key);
+    const other = !on && x.lesson > 0 && x.lesson !== a.lesson;
+    const cls = on ? 'is-on' : x.lesson === 0 ? 'is-free' : other ? 'is-other' : '';
+    const title = `${x.label}${x.title ? ` · ${x.title}` : ''} — ${x.lesson ? `set for lesson ${x.lesson}` : 'not set for any lesson'}${x.def !== x.lesson ? ` (plan: lesson ${x.def})` : ''}`;
+    return `<button type="button" class="spa-chip ${cls}" data-spa-chip="${esc(sec)}|${esc(x.key)}" aria-pressed="${on}" title="${esc(title)}">${esc(x.label)}${other ? `<small>L${x.lesson}</small>` : x.lesson === 0 && !on ? '<small>—</small>' : ''}</button>`;
+  }
+  function splAssignTab(d) {
+    const a = state.spa;
+    if (!a || a.level !== d.level) { setTimeout(() => splAssignLoad(d.level), 0); return '<span class="spinner"></span>'; }
+    if (a.loading) return '<span class="spinner"></span>';
+    if (a.error) return `<p class="error" style="margin:0">${esc(a.error)}</p><button class="btn btn-sm" data-spa-reload>Try again</button>`;
+    const x = a.data;
+    const L = a.lesson;
+    const info = x.lessons[L - 1] || {};
+    const when = L === x.next ? 'next lesson' : L <= x.held ? 'already held' : 'coming';
+    const near = it => a.all.__every || it.lesson === 0 || (it.lesson >= L - 3 && it.lesson <= L + 6);
+    const secs = x.sections.map(sec => {
+      const items = sec.groups.flatMap(g => g.items);
+      const showAll = Boolean(a.all[sec.key]);
+      const picked = a.sel[sec.key].size;
+      const groups = sec.groups.map(g => {
+        const shown = g.items.filter(it => showAll || near(it) || a.sel[sec.key].has(it.key));
+        if (!shown.length) return '';
+        return `${g.title ? `<p class="spa-group-t">${esc(g.title)}</p>` : ''}<div class="spa-chips">${shown.map(it => spaChip(sec.key, it, a)).join('')}</div>`;
+      }).join('');
+      const hidden = items.filter(it => !(showAll || near(it) || a.sel[sec.key].has(it.key))).length;
+      return `<section class="spa-sec is-${esc(sec.key)}">
+        <div class="spa-sec-h"><b>${esc(sec.name)}</b><span class="spa-count" data-spa-count="${esc(sec.key)}">${picked ? `${picked} set` : 'none'}</span>
+          ${hidden || showAll ? `<button type="button" class="link-btn spa-more" data-spa-all="${esc(sec.key)}">${showAll ? 'Show fewer' : `Show all ${items.length}`}</button>` : ''}</div>
+        ${groups || '<p class="muted" style="margin:0;font-size:13px">Nothing near this lesson — “Show all” lists every item.</p>'}
+      </section>`;
+    }).join('');
+    const notes = SPA_NOTES.map(([k, label]) => `<label class="spa-note"><span>${esc(label)} <small class="muted">${esc(x.noteLabels[k] || '')}</small></span>
+        <input data-spa-note="${k}" value="${esc(a.notes[k] || '')}" maxlength="300" placeholder="e.g. page 12, exercises 1–3"></label>`).join('');
+    return `<div class="spa">
+      <div class="spa-top">
+        <div class="spa-lesson" role="group" aria-label="Lesson">
+          <button type="button" class="spa-step" data-spa-step="-1" ${L <= 1 ? 'disabled' : ''} aria-label="Previous lesson">‹</button>
+          <div class="spa-lesson-t"><b>Lesson ${L}</b><small>${esc([spaDate(info.date), when].filter(Boolean).join(' · '))}</small></div>
+          <button type="button" class="spa-step" data-spa-step="1" ${L >= x.lessons.length ? 'disabled' : ''} aria-label="Next lesson">›</button>
+          ${L !== x.next ? `<button type="button" class="btn btn-ghost btn-sm" data-spa-go="${x.next}">Go to the next lesson (${x.next})</button>` : ''}
+          <label class="spa-jump"><span class="sr-only">Lesson number</span><input type="number" min="1" max="${x.lessons.length}" value="${L}" data-spa-jump aria-label="Lesson number"></label>
+        </div>
+        <div class="spw-pause ${x.live ? '' : 'is-test'}">
+          <span><b>${x.live ? `Every ${esc(x.level)} student follows it` : 'Only your test profile follows it'}</b><small>${x.live ? 'Turn off to try changes on your test profile first' : `Turn on when it looks right for the ${esc(x.level)} group`}</small></span>
+          <button type="button" class="spw-switch ${x.live ? 'is-on' : ''}" role="switch" aria-checked="${x.live}" aria-label="Every ${esc(x.level)} student follows the assigned homework" data-spa-live="${x.live ? 'off' : 'on'}"><span></span></button>
+        </div>
+      </div>
+      ${x.paused ? `<p class="spw-paused-note">⏸ ${esc(x.level)} homework is paused — lesson dates show again once you turn it back on.</p>` : ''}
+      <p class="muted spw-note" style="margin:0">Homework the students bring to lesson ${L}. The plan's homework is ticked already: tap to add or take off, then Assign. <span class="spa-key is-on">ticked</span> set for this lesson · <span class="spa-key is-other">L7</span> set for another lesson (tap to move it here) · <span class="spa-key is-free">—</span> not set for any lesson.</p>
+      <div class="spa-secs">${secs}</div>
+      <section class="spa-sec spa-notes"><div class="spa-sec-h"><b>Book homework</b><span class="muted">students read it on their task list</span></div><div class="spa-note-grid">${notes}</div></section>
+      <div class="spa-foot">
+        <button type="button" class="btn" data-spa-save>Assign to lesson ${L}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-spa-reset>Back to the plan for lesson ${L}</button>
+        <span class="muted spa-state" data-spa-state>${a.dirty ? 'Not saved yet' : x.changed ? `${x.changed} item${x.changed === 1 ? '' : 's'} differ from the plan in ${esc(x.level)}` : `Same as the plan`}</span>
+        ${x.changed ? '<button type="button" class="link-btn spa-reset-all" data-spa-reset-all>Back to the plan for every lesson</button>' : ''}
+      </div>
+    </div>`;
+  }
+
   function splSettingsTab(d) {
     const pilots = d.students.filter(x => x.pilot);
     const others = d.students.filter(x => !x.pilot);
@@ -1712,7 +1796,7 @@
     const tab = SPL_TABS.some(([k]) => k === state.splTab) ? state.splTab : 'students';
     const g = (state.splGroups || []).find(x => x.level === d.level);
     const meta = [d.live ? `Live since ${splDay(d.live)}` : 'Pilot', g ? `${g.onPlan} on the plan` : '', d.books.length ? d.books.map(b => b.title).join(' → ') : ''].filter(Boolean).join(' · ');
-    const body = tab === 'students' ? splStudentsTab(d) : tab === 'mark' ? splMarkTab(d) : tab === 'week' ? splWeekTab(d) : tab === 'settings' ? splSettingsTab(d)
+    const body = tab === 'students' ? splStudentsTab(d) : tab === 'assign' ? splAssignTab(d) : tab === 'mark' ? splMarkTab(d) : tab === 'week' ? splWeekTab(d) : tab === 'settings' ? splSettingsTab(d)
       : `<p class="muted spw-note">Everything the ${esc(d.level)} plan gives, section by section, is below: check it, add stories and videos, upload grammar and Kino videos.</p>`;
     const aside = tab === 'students' && state.splDetail ? `<aside class="spw-aside" aria-label="Selected student">${splDetail(state.splDetail)}</aside>` : '';
     return `<section class="spw">
@@ -2840,6 +2924,65 @@
       } catch (error) { el.disabled = false; setState({ error: error.message }); }
     }));
     root.querySelectorAll('[data-spl-tab]').forEach(el => el.addEventListener('click', () => setState({ splTab: el.dataset.splTab })));
+    // Assign homework (2026-12-19).
+    const spaTo = n => { const a = state.spa; if (!a?.data) return; if (a.dirty && !confirm(`Lesson ${a.lesson} is not assigned yet. Leave it without saving?`)) return; setState({ spa: spaFor(a.data, n) }); };
+    root.querySelectorAll('[data-spa-step]').forEach(el => el.addEventListener('click', () => spaTo(state.spa.lesson + Number(el.dataset.spaStep))));
+    root.querySelectorAll('[data-spa-go]').forEach(el => el.addEventListener('click', () => spaTo(Number(el.dataset.spaGo))));
+    root.querySelector('[data-spa-jump]')?.addEventListener('change', e => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1) spaTo(n); });
+    root.querySelector('[data-spa-reload]')?.addEventListener('click', () => splAssignLoad(state.spl?.level));
+    root.querySelectorAll('[data-spa-all]').forEach(el => el.addEventListener('click', () => {
+      const a = state.spa;
+      a.all = { ...a.all, [el.dataset.spaAll]: !a.all[el.dataset.spaAll] };
+      setState({ spa: a });
+    }));
+    const spaMark = () => {
+      state.spa.dirty = true;
+      const st = root.querySelector('[data-spa-state]');
+      if (st) st.textContent = 'Not saved yet';
+    };
+    root.querySelectorAll('[data-spa-chip]').forEach(el => el.addEventListener('click', () => {
+      const [sec, key] = el.dataset.spaChip.split('|');
+      const set = state.spa.sel[sec];
+      const on = !set.has(key);
+      if (on) set.add(key); else set.delete(key);
+      el.setAttribute('aria-pressed', String(on));
+      el.classList.toggle('is-on', on);
+      if (on) { el.classList.remove('is-other', 'is-free'); el.querySelector('small')?.remove(); }
+      const c = root.querySelector(`[data-spa-count="${CSS.escape(sec)}"]`);
+      if (c) c.textContent = set.size ? `${set.size} set` : 'none';
+      spaMark();
+    }));
+    root.querySelectorAll('[data-spa-note]').forEach(el => el.addEventListener('input', () => { state.spa.notes[el.dataset.spaNote] = el.value; spaMark(); }));
+    root.querySelector('[data-spa-save]')?.addEventListener('click', async e => {
+      const a = state.spa;
+      e.target.disabled = true;
+      try {
+        const items = Object.fromEntries(Object.entries(a.sel).map(([k, v]) => [k, [...v]]));
+        const data = await api('/admin/study-plan/assign', { method: 'POST', body: { level: a.level, lesson: a.lesson, items, notes: a.notes } });
+        setState({ spa: spaFor(data, a.lesson), notice: `Lesson ${a.lesson} homework assigned for ${a.level}${data.live ? '' : ' (your test profile sees it; turn on the switch for every student)'}.`, splWeek: null });
+      } catch (error) { e.target.disabled = false; setState({ error: error.message }); }
+    });
+    root.querySelector('[data-spa-reset]')?.addEventListener('click', async e => {
+      const a = state.spa;
+      if (!confirm(`Put lesson ${a.lesson} back to the plan's own homework?`)) return;
+      e.target.disabled = true;
+      try { const data = await api('/admin/study-plan/assign/reset', { method: 'POST', body: { level: a.level, lesson: a.lesson } }); setState({ spa: spaFor(data, a.lesson), notice: `Lesson ${a.lesson} is back to the plan.`, splWeek: null }); }
+      catch (error) { e.target.disabled = false; setState({ error: error.message }); }
+    });
+    root.querySelector('[data-spa-reset-all]')?.addEventListener('click', async () => {
+      const a = state.spa;
+      if (!confirm(`Put every ${a.level} lesson back to the plan's own homework? Your book homework notes go too.`)) return;
+      try { const data = await api('/admin/study-plan/assign/reset', { method: 'POST', body: { level: a.level } }); setState({ spa: spaFor(data, a.lesson), notice: `Every ${a.level} lesson is back to the plan.`, splWeek: null }); }
+      catch (error) { setState({ error: error.message }); }
+    });
+    root.querySelector('[data-spa-live]')?.addEventListener('click', async e => {
+      const a = state.spa;
+      const on = e.currentTarget.dataset.spaLive === 'on';
+      if (on && !confirm(`Every ${a.level} student will follow the homework you assigned. Go ahead?`)) return;
+      e.currentTarget.disabled = true;
+      try { const data = await api('/admin/study-plan/assign/live', { method: 'POST', body: { level: a.level, on } }); setState({ spa: { ...spaFor(data, a.lesson), sel: a.sel, notes: a.notes, dirty: a.dirty }, notice: on ? `Every ${a.level} student follows the assigned homework now.` : `Only your test profile follows the ${a.level} assigned homework now.` }); }
+      catch (error) { setState({ error: error.message }); }
+    });
     root.querySelectorAll('details[data-spl-sec-key]').forEach(el => el.addEventListener('toggle', () => {
       if (!state.splOpenSecs) state.splOpenSecs = new Set([...root.querySelectorAll('details[data-spl-sec-key][open]')].map(x => x.dataset.splSecKey));
       if (el.open) state.splOpenSecs.add(el.dataset.splSecKey); else state.splOpenSecs.delete(el.dataset.splSecKey);
