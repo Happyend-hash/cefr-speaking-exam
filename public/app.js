@@ -12783,7 +12783,7 @@
     done: n => `${n} tasi ishlangan`,
     sample: 'Namuna',
     empty: 'Hali kitob yo‘q.',
-    rule: 'Matnni o‘qing — notanish so‘zga bossangiz, o‘zbekcha ma’nosi chiqadi. Har bir savolga javob bering va “Javob joyini belgilash” tugmasi bilan javobni qaysi gapdan topganingizni belgilang. Tekshirgandan keyin to‘g‘ri joy yashil rangda ko‘rinadi va har bir javobga izoh beriladi.',
+    rule: 'Matnni o‘qing — notanish so‘zga bossangiz, o‘zbekcha ma’nosi chiqadi. Har bir savolga javob bering. Xohlasangiz, “Javob joyini belgilash” tugmasi bilan javobni qaysi gapdan topganingizni ham belgilang. Tekshirgandan keyin to‘g‘ri joy yashil rangda ko‘rinadi va har bir javobga izoh beriladi.',
     hint: 'Istalgan so‘zga bosing — o‘zbekcha ma’nosi chiqadi.',
     markBtn: 'Javob joyini belgilash',
     markSet: 'Belgilangan gap',
@@ -12800,7 +12800,7 @@
     key: 'To‘g‘ri javob',
     spotOk: 'Joy to‘g‘ri topildi',
     spotNo: 'Joy boshqa — to‘g‘ri gap yashil rangda',
-    spotNone: 'Joy belgilanmagan — to‘g‘ri gap yashil rangda',
+    spotNone: 'To‘g‘ri gap matnda yashil rangda',
     spotNg: 'Matnda bu haqida ma’lumot yo‘q, shuning uchun joy yo‘q',
     why: 'Izoh',
     show: 'Matnda ko‘rsatish',
@@ -12923,7 +12923,7 @@
       const r = res.review[i];
       const spot = r.spotOk === null ? `<span class="cb-sp is-ng">${CB_UZ.spotNg}</span>`
         : r.spotOk ? `<span class="cb-sp is-ok">✓ ${CB_UZ.spotOk}</span>`
-          : `<span class="cb-sp is-no">✗ ${r.yours === null ? CB_UZ.spotNone : CB_UZ.spotNo}</span>`;
+          : r.yours === null ? `<span class="cb-sp is-ng">${CB_UZ.spotNone}</span>` : `<span class="cb-sp is-no">✗ ${CB_UZ.spotNo}</span>`;
       return `<div class="cb-review">
           ${res.correct[i] ? '' : `<small class="st-right">${CB_UZ.key}: <b>${esc(r.key)}</b></small>`}
           <div class="cb-spotres">${spot}${r.spot.length || r.yours !== null ? `<button type="button" class="cb-show" data-cb-focus="${i}">${CB_UZ.show}</button>` : ''}</div>
@@ -13094,8 +13094,7 @@
     answers.forEach((a, i) => { cb.ans[i] = a; });
     const missing = answers.filter(a => a === null || a === '').length;
     if (missing) { cb.error = CB_UZ.notAnswered(missing); return render(); }
-    const unmarked = it.questions.filter(q => !(q.type === 'tfng' && answers[q.i] === 'NG') && (cb.spots[q.i] === undefined || cb.spots[q.i] === null)).map(q => it.from + q.i);
-    if (unmarked.length) { cb.error = CB_UZ.notMarked(unmarked.join(', ')); return render(); }
+    // Marking the sentence is optional (Jamshid, 2026-12-19): answers alone can be checked.
     cb.busy = true; cb.error = ''; cb.marking = null; render();
     try {
       const res = await api(`/reading/cefr-books/${encodeURIComponent(it.book)}/${encodeURIComponent(it.id)}`, {

@@ -80,7 +80,8 @@ export function cbMark(item, answers = [], spots = []) {
     const has = q.spot.length > 0;
     return { correct: mark.correct[i], key: keyText(q), spot: q.spot, yours: s, spotOk: has ? s !== null && q.spot.includes(s) : null, why: q.why };
   });
-  const withSpot = review.filter(r => r.spotOk !== null);
+  // The spot score counts only the questions the student marked a sentence for (marking is optional).
+  const withSpot = review.filter(r => r.spotOk !== null && r.yours !== null);
   const spotRight = withSpot.filter(r => r.spotOk).length;
   return { ...mark, spotRight, spotTotal: withSpot.length, spotPercent: withSpot.length ? Math.round((spotRight / withSpot.length) * 100) : null, review };
 }

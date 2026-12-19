@@ -84,6 +84,15 @@ test('marking: answers and spots are scored apart; NOT GIVEN has no spot', () =>
     const spots = rightSpots(item); spots[two] = item.questions[two].spot[1];
     assert.equal(cbMark(item, right(item), spots).review[two].spotOk, true);
   }
+  // marking is optional: answers alone are marked, and the spot score counts only marked questions
+  const bare = cbMark(item, right(item), []);
+  assert.equal(bare.percent, 100);
+  assert.equal(bare.spotTotal, 0);
+  assert.equal(bare.spotPercent, null);
+  assert.ok(bare.review.every(r => r.why && r.yours === null));
+  const one = rightSpots(item).map((sp, i) => (i === 0 ? sp : null));
+  assert.equal(cbMark(item, right(item), one).spotTotal, 1);
+  assert.equal(cbMark(item, right(item), one).spotPercent, 100);
   // spots outside the text are ignored
   assert.equal(cbMark(item, [], [999]).review[0].yours, null);
   assert.equal(cbMark(item, [], []).percent, 0);
