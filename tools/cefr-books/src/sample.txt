@@ -1,0 +1,117 @@
+# A sample book, written 2026-12-19 so the teacher can try the page before his first real book.
+# Only the test profile and admins see it ("test-only"). Delete this file and build again once a real book is in.
+BOOK: sample | Namuna kitob | Sinov uchun: Part 4 va Part 5 | test-only
+
+## TEST 1 | PART 4 | The return of the city bicycle | 21
+Fifty years ago, the bicycle was disappearing from the streets of many European cities. Cars were becoming cheaper, roads were growing wider, and cycling was seen as something for children or for people who could not afford anything better. Today the picture is very different. In Copenhagen, more people now travel to work by bike than by car, and cities from Paris to Seoul are building hundreds of kilometres of new cycle lanes.
+
+What changed? One reason is traffic. As the number of cars grew, journeys in city centres became slower, not faster. In some capitals, the average speed of a car during the morning rush hour is now lower than twenty kilometres an hour, which is roughly the speed of a relaxed cyclist. For short trips, the bicycle is often simply the quickest way to get from one place to another.
+
+Health is a second reason. Doctors have long warned that modern life does not include enough physical activity. A daily ride to work solves this problem without the need to find extra time for the gym. A large study in the United Kingdom followed more than a quarter of a million adults for five years and found that those who cycled to work were less likely to develop heart disease than those who drove or took public transport.
+
+However, the change did not happen by itself. In the 1970s, Dutch parents protested in the streets because so many children were being killed in road accidents. Their campaign persuaded the government to separate bicycles from cars with kerbs and special traffic lights. Cities that copied these ideas later saw the same result: when people feel safe, they start to ride.
+
+Not everyone is happy, of course. Some shop owners worry that fewer parking spaces will mean fewer customers. Research suggests their fears are usually exaggerated, because cyclists tend to visit local shops more often, even if they spend a little less each time. The debate is far from over, but for many cities the bicycle is no longer a symbol of the past. It has become a symbol of the future.
+
+Q:
+HEAD: Choose the correct answer, A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | Fifty years ago, many people thought that cycling was | a healthy hobby for adults. | *for people without much money. | the fastest way to travel. | popular in Copenhagen.
+SPOT: cycling was seen as something for children or for people who could not afford anything better
+WHY: 1-xatboshida: "cycling was seen as something for children or for people who could not afford anything better". "Could not afford anything better" — yaxshiroq narsaga puli yetmaydigan odamlar, ya’ni puli kam odamlar. Shuning uchun javob B.
+MC | According to the writer, why is the bicycle often the quickest way to travel in a city? | Cycle lanes are shorter than roads. | Cyclists do not stop at traffic lights. | *Cars move very slowly in heavy traffic. | Most trips in a city are less than twenty kilometres.
+SPOT: For short trips, the bicycle is often simply the quickest way to get from one place to another.
+SPOT: the average speed of a car during the morning rush hour is now lower than twenty kilometres an hour
+WHY: 2-xatboshida tirbandlikda mashinaning o‘rtacha tezligi soatiga 20 km dan past, ya’ni velosipedchining tezligicha ekani aytilgan. Shuning uchun qisqa yo‘lda velosiped tezroq. D varianti tuzoq: matnda "twenty" so‘zi bor, lekin u masofa emas, tezlik haqida.
+MC | What did the study in the United Kingdom show? | Cyclists go to the gym less often. | *People who cycle to work have fewer heart problems. | Public transport is better for health than driving. | Most adults do not get enough exercise.
+SPOT: found that those who cycled to work were less likely to develop heart disease than those who drove or took public transport
+WHY: Tadqiqot velosipedda ishga boradiganlarda yurak kasalligi kamroq uchrashini ko‘rsatgan: "less likely to develop heart disease". B varianti shu fikrni boshqa so‘zlar bilan aytadi (paraphrase). D varianti — shifokorlarning fikri, tadqiqot natijasi emas.
+MC | What was the result of the protests by Dutch parents? | Cars were banned from city centres. | Children were taught to ride safely. | *Bicycles were given their own space on the roads. | Fewer people bought cars.
+SPOT: Their campaign persuaded the government to separate bicycles from cars with kerbs and special traffic lights.
+WHY: Ota-onalarning kampaniyasi hukumatni velosipedlarni mashinalardan ajratishga ko‘ndirgan: "separate bicycles from cars with kerbs and special traffic lights". Bu — velosipedlarga yo‘lda alohida joy berilgani (C).
+HEAD: Do the following statements agree with the information in the text? Write TRUE, FALSE or NOT GIVEN. | TRUE — matnda shunday deyilgan, FALSE — matnda aksi aytilgan, NOT GIVEN — matnda bu haqida ma’lumot yo‘q.
+TFNG | In Copenhagen, cycling to work is more common than driving to work. | T
+SPOT: In Copenhagen, more people now travel to work by bike than by car
+WHY: 1-xatboshi: Kopengagenda ishga velosipedda boradiganlar mashinada boradiganlardan ko‘p. Gap matnga mos — TRUE.
+TFNG | Seoul has built more cycle lanes than Paris. | NG
+WHY: Matnda Parij va Seul faqat yangi yo‘laklar qurayotgan shaharlar sifatida tilga olinadi. Qaysi biri ko‘proq qurgani aytilmagan — NOT GIVEN. Ikkala shahar nomi matnda bor, lekin taqqoslash yo‘q: bu NOT GIVEN savollarining odatiy tuzog‘i.
+TFNG | Cycling to work means people need to find more time for exercise. | F
+SPOT: A daily ride to work solves this problem without the need to find extra time for the gym.
+WHY: Matnda buning aksi aytilgan: ishga velosipedda borish sport zali uchun qo‘shimcha vaqt topish zaruratini yo‘qotadi ("without the need to find extra time"). Shuning uchun FALSE.
+TFNG | Shop owners are worried that they will lose customers. | T
+SPOT: Some shop owners worry that fewer parking spaces will mean fewer customers.
+WHY: 5-xatboshi: ba’zi do‘kon egalari to‘xtash joylari kamaysa, xaridorlar ham kamayadi deb xavotirda. Gap matnga mos — TRUE.
+TFNG | Cyclists spend more money in local shops on each visit than drivers do. | F
+SPOT: cyclists tend to visit local shops more often, even if they spend a little less each time
+WHY: Matnda velosipedchilar do‘konga tez-tez kelishi, lekin har safar biroz kamroq pul sarflashi aytilgan ("spend a little less each time"). Gap buning aksini aytyapti — FALSE.
+
+GLOSS:
+seoul = Seul (Janubiy Koreya poytaxti)
+copenhagen = Kopengagen (Daniya poytaxti)
+paris = Parij
+kilometres, kilometre = kilometr
+capitals = poytaxtlar
+roughly = taxminan
+relaxed = shoshilmaydigan, bo‘shashgan
+gym = sport zali
+quarter = chorak
+dutch = Niderlandiya (Gollandiya)ga oid
+protested = norozilik bildirdi
+campaign = kampaniya, harakat
+persuaded = ko‘ndirdi
+kerbs = yo‘lak chetidagi tosh to‘siqlar
+exaggerated = bo‘rttirilgan, oshirib yuborilgan
+symbol = ramz, timsol
+debate = bahs, munozara
+rush = shoshilish; (rush hour — tirbandlik soati)
+afford = puli yetmoq
+
+## TEST 1 | PART 5 | Why do we forget our dreams? | 30
+Almost everyone dreams every night, yet most of us remember very little when we wake up. You may open your eyes with a clear picture of a strange journey or a conversation with an old friend, but within a few minutes the details fade, and by breakfast the whole story has gone. Scientists have offered several explanations for this.
+
+The first is related to a chemical in the brain called noradrenaline, which helps us to store new memories. During the stage of sleep when most vivid dreams happen, the level of this chemical is very low. As a result, the brain is simply not in a condition to save what it experiences. A dream can feel completely real while it is happening, but it is rarely written into long-term memory.
+
+A second explanation concerns the way we wake up. People who are woken suddenly, for example by an alarm clock, often lose their dreams almost immediately, because their attention turns at once to the day ahead. In contrast, those who wake slowly and lie still for a moment are more likely to remember what they dreamt. Some researchers believe that the first thirty seconds after waking are the most important.
+
+Interestingly, some people remember their dreams far more often than others. A study in France used brain scans to compare frequent and rare dream recallers. It found that the frequent recallers woke up briefly during the night more often, although they usually had no memory of doing so. These short periods of waking may give the brain a chance to store fragments of a dream.
+
+If you would like to remember more of your dreams, experts recommend a simple habit: keep a notebook next to your bed and write down anything you can recall as soon as you wake up, even a single image or feeling. After a few weeks, many people find that their memories become longer and clearer.
+
+Q:
+HEAD: Complete the summary. Write ONE WORD from the text for each gap. | Har bir bo‘sh joyga matndan bitta so‘z yozing.
+GAP | Most people remember little of their dreams, and the details ___ within a few minutes. | fade
+SPOT: but within a few minutes the details fade, and by breakfast the whole story has gone
+WHY: 1-xatbosh: "within a few minutes the details fade" — bir necha daqiqada tafsilotlar so‘nadi (yo‘qoladi). Bo‘sh joydan keyin "within a few minutes" kelgani bizga to‘g‘ri gapni topishga yordam beradi.
+GAP | Noradrenaline, a ___ in the brain, helps us to keep new memories. | chemical
+SPOT: The first is related to a chemical in the brain called noradrenaline, which helps us to store new memories.
+WHY: 2-xatboshi: noradrenalin — miyadagi kimyoviy modda ("a chemical in the brain"). Summary’da "keep" so‘zi matndagi "store" so‘zining sinonimi.
+GAP | People who are woken by an ___ often forget their dreams at once. | alarm
+SPOT: People who are woken suddenly, for example by an alarm clock, often lose their dreams almost immediately
+WHY: 3-xatboshi: "woken suddenly, for example by an alarm clock". Bitta so‘z kerak, shuning uchun "alarm" deb yozamiz ("alarm clock" ikki so‘z). Summary’dagi "at once" — matndagi "almost immediately".
+GAP | Writing in a ___ by the bed can help people remember more. | notebook
+SPOT: keep a notebook next to your bed and write down anything you can recall as soon as you wake up
+WHY: Oxirgi xatboshi: mutaxassislar karavot yonida daftar tutishni maslahat beradi: "keep a notebook next to your bed". "By the bed" — "next to your bed" bilan bir xil ma’no.
+HEAD: Choose the correct answer, A, B, C or D. | To‘g‘ri javobni tanlang.
+MC | What did the study in France find about people who often remember their dreams? | They sleep for longer than other people. | They have stronger long-term memory. | *They wake up for short periods during the night. | They usually remember waking up at night.
+SPOT: It found that the frequent recallers woke up briefly during the night more often, although they usually had no memory of doing so.
+WHY: Tadqiqot tushini ko‘p eslaydiganlar tunda qisqa vaqtga ko‘proq uyg‘onishini aniqlagan ("woke up briefly during the night more often"). D varianti tuzoq: matnda ular uyg‘onganini odatda eslamasligi aytilgan ("had no memory of doing so").
+MC | What is the main purpose of the text? | *To explain why dreams are hard to remember. | To describe the most common dreams. | To show that dreams have no meaning. | To compare sleep in different countries.
+SPOT: Almost everyone dreams every night, yet most of us remember very little when we wake up.
+SPOT: Scientists have offered several explanations for this.
+WHY: Matnning asosiy maqsadi birinchi xatboshida berilgan: ko‘pchilik tushini eslay olmaydi va olimlar buning bir necha sababini aytadi. Keyingi xatboshilar shu sabablarni birma-bir tushuntiradi. Asosiy g‘oya savollarida javob ko‘pincha matn boshida bo‘ladi.
+
+GLOSS:
+noradrenaline = noradrenalin (miyadagi kimyoviy modda)
+fade = so‘nmoq, xiralashmoq
+vivid = yorqin, aniq
+recallers = eslab qoluvchilar
+recall = eslamoq
+scans = skanerlash (tekshiruv tasvirlari)
+fragments = parchalar, bo‘laklar
+dreamt = tush ko‘rdi
+dreams, dream = tush; tush ko‘rmoq
+briefly = qisqa vaqt
+alarm = budilnik, signal
+frequent = tez-tez bo‘ladigan
+rarely = kamdan-kam
+woken, woke = uyg‘otildi; uyg‘ondi (wake — uyg‘onmoq)
+notebook = daftar

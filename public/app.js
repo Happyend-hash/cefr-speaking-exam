@@ -8888,6 +8888,8 @@
     else if (s === 'plan' || s === 'kurs-hw') p.sec = state.planSec || 'vocab';
     else if (s === 'story') { p.n = state.story?.n || null; if (state.story?.lr) p.lr = state.story.lr; }
     else if (s === 'lr') { p.level = lr.level || null; p.from = lr.from; }
+    else if (s === 'cb') { p.book = cb.book || null; p.from = cb.from; }
+    else if (s === 'cb-read') { p.book = cb.item?.book || cb.book || null; p.id = cb.item?.id || null; }
     else if (s === 'plan-speak') p.part = spk.part || null;
     else if (s === 'video') p.n = state.video?.n || null;
     else if (s === 'grammar-unit') p.n = state.gram?.n || null;
@@ -8971,6 +8973,8 @@
       case 'plan': return openPlan(p.sec || 'vocab');
       case 'story': return p.lr ? (p.n ? openLrPassage(p.lr, p.n) : openLevelled(p.lr)) : p.n ? openStory(p.n) : openPlan('reading');
       case 'lr': return openLevelled(p.level || null, p.from || null);
+      case 'cb': return openCb(p.book || null, p.from || null);
+      case 'cb-read': return p.book && p.id ? openCbReading(p.book, p.id) : openCb(p.book || null);
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
@@ -9054,7 +9058,7 @@
 
   const TABS = [
     { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
-    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials', 'lr'] },
+    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials', 'lr', 'cb', 'cb-read'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing', 'word-games'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
@@ -9074,7 +9078,7 @@
     TABS[0],
     { id: 'xs', go: 'xh-speaking', label: 'Speaking', xh: 'speaking', screens: ['mocks', 'parts', 'briefing'] },
     { id: 'xw', go: 'xh-writing', label: 'Writing', xh: 'writing', screens: ['writing', 'writing-check'] },
-    { id: 'xr', go: 'xh-reading', label: 'Reading', xh: 'reading', screens: ['lr'] },
+    { id: 'xr', go: 'xh-reading', label: 'Reading', xh: 'reading', screens: ['lr', 'cb', 'cb-read'] },
     { id: 'xv', go: 'xh-vocab', label: 'Vocabulary', xh: 'vocab', screens: [] },
     { id: 'fun', go: 'fun', label: 'Ko‘ngilochar', icon: 'game', screens: ['fun', 'speak', 'eh', 'duel', 'typing', 'word-games', 'social', 'dm', 'person', 'rank'] },
     TABS[TABS.length - 1]
@@ -9366,6 +9370,8 @@
       plan: planScreen,
       story: storyScreen,
       lr: lrScreen,
+      cb: cbScreen,
+      'cb-read': cbReadScreen,
       'plan-speak': planSpeakScreen,
       video: videoScreen,
       'grammar-unit': grammarUnitScreen,
@@ -11022,6 +11028,7 @@
       api('/writing/attempts').then(list => { state.writingHistory = list; }),
       api('/plan/me').then(d => { state.plan = d; }),
       loadLr(),
+      loadCb(),
       state.writingTests ? null : api('/writing/tests').then(list => { state.writingTests = list; }),
       state.stats ? null : api('/user/profile').then(p => {
         if (p?.stats) state.stats = p.stats;
@@ -11209,7 +11216,7 @@
 
     if (sec === 'reading') {
       // Levelled reading (2026-12-19): the Kurs passages by level, a folder of its own in Reading.
-      const levelled = lrOn() ? `${label(LR_UZ.title)}${lrFolderCard()}` : '';
+      const levelled = lrOn() || cbOn() ? `${label('Papkalar')}${lrFolderCard()}` : '';
       if (!d.stories.length) {
         return wrap(`${stat(null, '—', XH_UZ.avg, [XH_UZ.soon, esc(XH_UZ.rdSoon)])}${levelled}`);
       }
@@ -11316,6 +11323,7 @@
     if (!folder) mt.q = '';
     go('materials');
     loadLr();
+    loadCb();
     if (!mt.data || Date.now() - (mt.loadedAt || 0) > 30 * 60 * 1000) await loadMaterials();
   }
 
@@ -12521,7 +12529,7 @@
             <p class="rd-meta">${st.length ? `${st.length} so‘z · ` : ''}~${minutes} daqiqa o‘qish · 10 ta savol${st.best !== null && st.best !== undefined ? ` · eng yaxshi natija ${st.best}%` : ''}</p>
             <p class="rd-hint">${icon('sparkle')}<span>Istalgan so‘zga bosing — o‘zbekcha ma’nosi chiqadi. <mark class="rd-v rd-v-demo">Belgilangan</mark> so‘zlar — mavzu lug‘ati.</span></p>
           </header>
-          <div class="rd-text">${(seen => st.text.map((t, i) => `<p><b class="rd-par" aria-hidden="true">${'ABCDEFGHIJ'[i] || ''}</b>${rdParagraph(t, st.marks || [], seen)}</p>`).join(''))(new Set())}</div>
+          <div class="rd-text" data-no-i18n>${(seen => st.text.map((t, i) => `<p><b class="rd-par" aria-hidden="true">${'ABCDEFGHIJ'[i] || ''}</b>${rdParagraph(t, st.marks || [], seen)}</p>`).join(''))(new Set())}</div>
           <div class="rd-pop" id="rd-pop" role="status" aria-live="polite" hidden></div>
           <section class="rd-card rd-vocab">
             <h2>Mavzu lug‘ati</h2>
@@ -12560,11 +12568,11 @@
     document.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
   };
   document.addEventListener('pointerdown', event => {
-    if (state.screen !== 'story') return;
+    if (state.screen !== 'story' && state.screen !== 'cb-read') return;
     if (event.target.closest?.('.rd-w')) return;
     rdClosePop();          // anywhere else, the bubble itself too
   }, true);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && state.screen === 'story') rdClosePop(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && (state.screen === 'story' || state.screen === 'cb-read')) rdClosePop(); });
 
   /** Tap a word: its Uzbek meaning (a highlighted topic phrase: the phrase's meaning) in a bubble by the word. */
   root.addEventListener('click', event => {
@@ -12692,12 +12700,15 @@
 
   /** The folder card the Reading section and Materiallar › Reading show. */
   function lrFolderCard() {
-    if (!lrOn()) return '';
-    const total = (lr.data.levels || []).reduce((n, l) => n + l.count, 0);
-    return `<div class="mt-folders lr-entry"><button class="mt-folder is-reading" data-lr-go="">
+    // CEFR books analysis (2026-12-19) sits beside it, in the same row.
+    const cbBtn = typeof cbFolderBtn === 'function' ? cbFolderBtn() : '';
+    if (!lrOn() && !cbBtn) return '';
+    const total = lrOn() ? (lr.data.levels || []).reduce((n, l) => n + l.count, 0) : 0;
+    const lrBtn = lrOn() ? `<button class="mt-folder is-reading" data-lr-go="">
         <span class="mt-folder-ic">📚</span>
         <span class="mt-folder-t"><b>${LR_UZ.title}</b><small>${esc((lr.data.levels || []).map(l => l.level).join(', '))} · ${LR_UZ.count(total)}</small></span>
-        <span class="mt-folder-go">${icon('chevron')}</span></button></div>`;
+        <span class="mt-folder-go">${icon('chevron')}</span></button>` : '';
+    return `<div class="mt-folders lr-entry">${lrBtn}${cbBtn}</div>`;
   }
 
   function lrScreen() {
@@ -12753,6 +12764,339 @@
     if (d.lrOpen !== undefined) { const [level, n] = d.lrOpen.split('|'); return openLrPassage(level, Number(n)); }
     if (d.lrBack === 'materials') return openMaterials('reading');
     return examHubOn() ? openExamHub('reading') : openTests('materials');
+  });
+
+  // ------------------------------------------------ CEFR books analysis (2026-12-19)
+  //
+  // Jamshid: the Part 4 and Part 5 readings of the CEFR (Multilevel) books, "every word can be translated into
+  // Uzbek… during the testing phase students should highlight the sentence that they find the answer and when
+  // they finish the site gives another colored highlight of the answers so that student can check whether they
+  // get the answer from the correct spot". So: each question has a highlighter button; the student marks the
+  // sentence that gave the answer; after checking, their sentence is yellow, the right one green, and every
+  // answer has its explanation. Same students as Levelled reading.
+
+  const CB_UZ = {
+    title: 'CEFR books analysis',
+    sub: 'CEFR (Multilevel) kitoblaridagi Part 4 va Part 5 reading matnlari. Har bir javob uchun uni topgan gapingizni belgilang — tekshirgach, to‘g‘ri joy va izoh ko‘rinadi.',
+    books: n => `${n} ta kitob`,
+    readings: n => `${n} ta matn`,
+    done: n => `${n} tasi ishlangan`,
+    sample: 'Namuna',
+    empty: 'Hali kitob yo‘q.',
+    rule: 'Matnni o‘qing — notanish so‘zga bossangiz, o‘zbekcha ma’nosi chiqadi. Har bir savolga javob bering va “Javob joyini belgilash” tugmasi bilan javobni qaysi gapdan topganingizni belgilang. Tekshirgandan keyin to‘g‘ri joy yashil rangda ko‘rinadi va har bir javobga izoh beriladi.',
+    hint: 'Istalgan so‘zga bosing — o‘zbekcha ma’nosi chiqadi.',
+    markBtn: 'Javob joyini belgilash',
+    markSet: 'Belgilangan gap',
+    change: 'o‘zgartirish',
+    clear: 'Belgini olib tashlash',
+    marking: q => `${q}-savol: javobni topgan gapingizga bosing`,
+    cancel: 'Bekor qilish',
+    check: 'Javoblarni tekshirish',
+    checking: 'Tekshirilmoqda…',
+    notAnswered: n => `${n} ta savolga javob berilmagan.`,
+    notMarked: list => `Javob joyi belgilanmagan savollar: ${list}. Har bir javob uchun uni topgan gapni belgilang (NOT GIVEN javobidan tashqari).`,
+    score: 'Javoblar',
+    spotScore: 'To‘g‘ri joy',
+    key: 'To‘g‘ri javob',
+    spotOk: 'Joy to‘g‘ri topildi',
+    spotNo: 'Joy boshqa — to‘g‘ri gap yashil rangda',
+    spotNone: 'Joy belgilanmagan — to‘g‘ri gap yashil rangda',
+    spotNg: 'Matnda bu haqida ma’lumot yo‘q, shuning uchun joy yo‘q',
+    why: 'Izoh',
+    show: 'Matnda ko‘rsatish',
+    showAll: 'Hammasini ko‘rsatish',
+    legendYou: 'siz belgilagan gap',
+    legendKey: 'to‘g‘ri joy',
+    focus: q => `${q}-savol`,
+    retry: 'Qayta ishlash',
+    next: 'Keyingi matn',
+    list: 'Barcha matnlar',
+    best: p => `eng yaxshi natija ${p}%`,
+    questions: n => `${n} ta savol`,
+    part: p => `Part ${p}`
+  };
+  const cb = { data: null, loading: false, at: 0, from: 'reading', book: null, item: null, ans: {}, spots: {}, marking: null, res: null, busy: false, focus: null, pane: 'text', error: '' };
+  const cbOn = () => Boolean(cb.data?.enabled);
+  const cbNarrow = () => window.matchMedia?.('(max-width: 999px)').matches;
+
+  async function loadCb(force = false) {
+    if (cb.loading || (!force && cb.data && Date.now() - cb.at < 5 * 60 * 1000)) return;
+    cb.loading = true;
+    try { cb.data = await api('/reading/cefr-books'); cb.at = Date.now(); }
+    catch { if (!cb.data) cb.data = { enabled: false }; }
+    cb.loading = false;
+    if (['cb', 'exam-hub', 'materials'].includes(state.screen)) render();
+  }
+
+  function cbFolderBtn() {
+    if (!cbOn()) return '';
+    const books = cb.data.books || [];
+    const n = books.reduce((s, b) => s + b.count, 0);
+    return `<button class="mt-folder is-reading" data-cb-go="">
+        <span class="mt-folder-ic">🔎</span>
+        <span class="mt-folder-t"><b>${CB_UZ.title}</b><small>Part 4 · Part 5 · ${CB_UZ.readings(n)}</small></span>
+        <span class="mt-folder-go">${icon('chevron')}</span></button>`;
+  }
+
+  async function openCb(book = null, from = null) {
+    if (from) cb.from = from;
+    cb.book = book || null;
+    go('cb');
+    await loadCb(true);
+  }
+
+  function cbScreen() {
+    const back = `<button class="crumb" data-cb-back>${icon('left')} Reading</button>`;
+    if (!cb.data) return `${back}<div class="center-note"><span class="spinner"></span></div>`;
+    if (!cbOn()) return `${back}<div class="card empty-state"><p>${CB_UZ.empty}</p></div>`;
+    const books = cb.data.books || [];
+    const bk = cb.book ? books.find(b => b.key === cb.book) : null;
+    if (!bk) {
+      return `${back}
+        <div class="page-head"><h1>🔎 ${CB_UZ.title}</h1><p class="muted">${CB_UZ.sub}</p></div>
+        <div class="mt-folders">${books.map(b => `<button class="mt-folder is-reading" data-cb-book="${esc(b.key)}">
+            <span class="mt-folder-ic">📘</span>
+            <span class="mt-folder-t"><b>${esc(b.title)}${b.sample ? ` <em class="cb-sample">${CB_UZ.sample}</em>` : ''}</b><small>${b.sub ? `${esc(b.sub)} · ` : ''}${CB_UZ.readings(b.count)}${b.done ? ` · ${CB_UZ.done(b.done)}` : ''}</small></span>
+            <span class="mt-folder-go">${icon('chevron')}</span></button>`).join('')}</div>`;
+    }
+    const tests = bk.tests.map(t => `<section class="card cb-test"><h2>Test ${t.test}</h2><div class="pl-units">${t.parts.map(p => `
+        <button class="pl-unit is-${p.best !== null ? 'passed' : 'open'}" data-cb-open="${esc(bk.key)}|${esc(p.id)}">
+          <span class="pl-unit-n">P${p.part}</span>
+          <span class="pl-unit-t"><b>${esc(p.title)}</b><small>${CB_UZ.part(p.part)} · ${p.from}–${p.to} · ${CB_UZ.questions(p.count)}</small></span>
+          <span class="pl-unit-r">${p.best !== null ? `${p.best}%${p.spot !== null ? `<small>🖍 ${p.spot}%</small>` : ''}` : ''}</span></button>`).join('')}</div></section>`).join('');
+    return `<button class="crumb" data-cb-book="">${icon('left')} ${CB_UZ.title}</button>
+      <div class="page-head"><h1>${esc(bk.title)}</h1><p class="muted">${bk.sub ? `${esc(bk.sub)} · ` : ''}${CB_UZ.readings(bk.count)}</p></div>
+      <section class="pl-rule">${CB_UZ.rule}</section>
+      ${tests || `<div class="card empty-state"><p>${CB_UZ.empty}</p></div>`}`;
+  }
+
+  async function openCbReading(book, id) {
+    Object.assign(cb, { book, item: null, ans: {}, spots: {}, marking: null, res: null, busy: false, focus: null, pane: 'text', error: '' });
+    go('cb-read');
+    try { cb.item = await api(`/reading/cefr-books/${encodeURIComponent(book)}/${encodeURIComponent(id)}`); render(); }
+    catch (error) { go('cb', { error: error.message }); loadCb(true); }
+  }
+
+  /** The question numbers (as in the book) whose answer was found in sentence k: theirs, and the right ones. */
+  function cbTags(k) {
+    const it = cb.item, res = cb.res, f = cb.focus;
+    const you = [], key = [];
+    it.questions.forEach(q => {
+      if (f !== null && f !== q.i) return;
+      if (cb.spots[q.i] === k) you.push(q.i);
+      if (res && res.review[q.i].spot.includes(k)) key.push(q.i);
+    });
+    return { you, key };
+  }
+
+  function cbSentence(s, k, seen) {
+    const { you, key } = cbTags(k);
+    const n = i => cb.item.from + i;
+    const res = cb.res;
+    let cls = '';
+    if (res) cls = key.length && you.some(i => key.includes(i)) ? 'is-both' : key.length ? 'is-key' : you.length ? 'is-you' : '';
+    else cls = you.length ? 'is-you' : '';
+    const tags = res
+      ? [...new Set([...you, ...key])].sort((a, b) => a - b).map(i => `<sup class="cb-tag ${key.includes(i) && you.includes(i) ? 'is-both' : key.includes(i) ? 'is-key' : 'is-you'}">${n(i)}</sup>`).join('')
+      : you.map(i => `<sup class="cb-tag is-you">${n(i)}</sup>`).join('');
+    return `<span class="cb-s ${cls}" data-s="${k}">${tags}${rdParagraph(s, [], seen)}</span>`;
+  }
+
+  function cbReadScreen() {
+    const it = cb.item;
+    const back = `<button class="crumb" data-cb-book="${esc(cb.book || '')}">${icon('left')} ${CB_UZ.title}</button>`;
+    if (!it) return `${back}<div class="center-note"><span class="spinner"></span></div>`;
+    const res = cb.res, ans = cb.ans;
+    const n = i => it.from + i;
+    const tick = i => (res ? (res.correct[i] ? '<span class="st-ok" aria-label="to‘g‘ri">✓</span>' : '<span class="st-no" aria-label="noto‘g‘ri">✗</span>') : '');
+    const st_ = i => (res ? (res.correct[i] ? 'is-ok' : 'is-no') : '');
+    const dis = res ? 'disabled' : '';
+    const snippet = k => { const s = it.text.flat()[k] || ''; const w = s.split(/\s+/); return w.length > 7 ? `${w.slice(0, 7).join(' ')}…` : s; };
+    const spotLine = q => {
+      const i = q.i;
+      if (!res) {
+        const set = cb.spots[i] !== undefined && cb.spots[i] !== null;
+        return `<div class="cb-spot${cb.marking === i ? ' is-marking' : ''}">
+          <button type="button" class="cb-mark${set ? ' is-set' : ''}" data-cb-mark="${i}">🖍 ${set ? `${CB_UZ.markSet}: <i data-no-i18n>“${esc(snippet(cb.spots[i]))}”</i> · ${CB_UZ.change}` : CB_UZ.markBtn}</button>
+          ${set ? `<button type="button" class="cb-clear" data-cb-clear="${i}" aria-label="${CB_UZ.clear}">×</button>` : ''}</div>`;
+      }
+      const r = res.review[i];
+      const spot = r.spotOk === null ? `<span class="cb-sp is-ng">${CB_UZ.spotNg}</span>`
+        : r.spotOk ? `<span class="cb-sp is-ok">✓ ${CB_UZ.spotOk}</span>`
+          : `<span class="cb-sp is-no">✗ ${r.yours === null ? CB_UZ.spotNone : CB_UZ.spotNo}</span>`;
+      return `<div class="cb-review">
+          ${res.correct[i] ? '' : `<small class="st-right">${CB_UZ.key}: <b>${esc(r.key)}</b></small>`}
+          <div class="cb-spotres">${spot}${r.spot.length || r.yours !== null ? `<button type="button" class="cb-show" data-cb-focus="${i}">${CB_UZ.show}</button>` : ''}</div>
+          <div class="cb-why"><b>${CB_UZ.why}</b><p data-no-i18n>${esc(r.why)}</p></div></div>`;
+    };
+    const body = q => {
+      const i = q.i;
+      if (q.type === 'tfng') {
+        return `<fieldset class="rd-q cb-q ${st_(i)}" id="cbq${i}"><legend><b class="rd-qn">${n(i)}</b><span data-no-i18n>${esc(q.q)}</span>${tick(i)}</legend>
+          <div class="rd-tfng">${[['T', 'TRUE'], ['F', 'FALSE'], ['NG', 'NOT GIVEN']].map(([v, l]) => `<label><input type="radio" name="cb${i}" value="${v}" ${ans[i] === v ? 'checked' : ''} ${dis}><span>${l}</span></label>`).join('')}</div>${spotLine(q)}</fieldset>`;
+      }
+      if (q.type === 'mc') {
+        return `<fieldset class="rd-q cb-q ${st_(i)}" id="cbq${i}"><legend><b class="rd-qn">${n(i)}</b><span data-no-i18n>${esc(q.q)}</span>${tick(i)}</legend>
+          <div class="rd-mc">${q.options.map((o, k) => `<label><input type="radio" name="cb${i}" value="${o.id}" ${String(ans[i]) === String(o.id) ? 'checked' : ''} ${dis}><b>${'ABCDEFG'[k]}</b><span data-no-i18n>${esc(o.text)}</span></label>`).join('')}</div>${spotLine(q)}</fieldset>`;
+      }
+      const [a, b = ''] = q.q.split('___');
+      return `<div class="rd-q rd-gapq cb-q ${st_(i)}" id="cbq${i}"><b class="rd-qn">${n(i)}</b><label for="cbg${i}" class="rd-gapline" data-no-i18n>${esc(a)}<input id="cbg${i}" name="cb${i}" class="rd-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[i] ?? '')}" ${dis} aria-label="${n(i)}-savol javobi">${esc(b)}</label>${tick(i)}${spotLine(q)}</div>`;
+    };
+    const qhtml = it.groups.map(g => {
+      const qs = it.questions.slice(g.from, g.to + 1);
+      return `<section class="rd-group"><h3>Questions ${n(g.from)}${g.to > g.from ? `–${n(g.to)}` : ''}</h3>
+        <p class="rd-instr">${esc(g.head)}${g.help ? `<small>${esc(g.help)}</small>` : ''}</p>${qs.map(body).join('')}</section>`;
+    }).join('');
+    const result = res ? `<section class="card st-result rd-result cb-result ${res.percent >= 80 ? 'is-pass' : 'is-fail'}" role="status">
+        <div class="cb-scores"><div><small>${CB_UZ.score}</small><b>${res.right} / ${res.total} · ${res.percent}%</b></div>
+          ${res.spotTotal ? `<div><small>🖍 ${CB_UZ.spotScore}</small><b>${res.spotRight} / ${res.spotTotal} · ${res.spotPercent}%</b></div>` : ''}</div>
+        <p class="cb-legend"><mark class="cb-s is-you">${CB_UZ.legendYou}</mark> <mark class="cb-s is-key">${CB_UZ.legendKey}</mark></p>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${it.next ? `<button class="btn" data-cb-open="${esc(it.book)}|${esc(it.next)}">${CB_UZ.next}</button>` : ''}
+          <button class="btn btn-ghost" data-cb-retry>${CB_UZ.retry}</button>
+          <button class="btn btn-ghost" data-cb-book="${esc(it.book)}">${CB_UZ.list}</button>
+        </div></section>` : '';
+    const bar = cb.marking !== null && !res
+      ? `<div class="cb-bar" role="status"><span>🖍 <b>${CB_UZ.marking(n(cb.marking))}</b></span><button type="button" class="btn btn-ghost btn-sm" data-cb-cancel>${CB_UZ.cancel}</button></div>`
+      : res && cb.focus !== null
+        ? `<div class="cb-bar is-focus" role="status"><span><b>${CB_UZ.focus(n(cb.focus))}</b> · <mark class="cb-s is-you">${CB_UZ.legendYou}</mark> <mark class="cb-s is-key">${CB_UZ.legendKey}</mark></span><button type="button" class="btn btn-ghost btn-sm" data-cb-focus="">${CB_UZ.showAll}</button></div>` : '';
+    let k = 0;
+    const seen = new Set();
+    const textHtml = it.text.map((p, pi) => `<p><b class="rd-par" aria-hidden="true">${'ABCDEFGHIJKLMNOP'[pi] || ''}</b>${p.map(s => cbSentence(s, k++, seen)).join(' ')}</p>`).join('');
+    const q = cb.pane === 'q';
+    return `${back}
+      ${result}
+      <div class="rd-switch" role="tablist" aria-label="Matn yoki savollar">
+        <button type="button" role="tab" aria-selected="${!q}" class="${q ? '' : 'is-on'}" data-cb-pane="text">Matn</button>
+        <button type="button" role="tab" aria-selected="${q}" class="${q ? 'is-on' : ''}" data-cb-pane="q">Savollar (${it.questions.length})</button>
+      </div>
+      <div class="rd cb${q ? ' rd-show-q' : ''}" id="rd">
+        <article class="rd-passage${cb.marking !== null && !res ? ' cb-marking' : ''}" id="rd-passage">
+          <header class="rd-head">
+            <p class="rd-kicker">Reading · ${esc(it.bookTitle)} · Test ${it.test} · Part ${it.part}</p>
+            <h1 data-no-i18n>${esc(it.title)}</h1>
+            <p class="rd-meta">${it.length ? `${it.length} so‘z · ` : ''}${CB_UZ.questions(it.questions.length)} (${n(0)}–${n(it.questions.length - 1)})${it.best !== null && it.best !== undefined ? ` · ${CB_UZ.best(it.best)}` : ''}</p>
+            <p class="rd-hint">${icon('sparkle')}<span>${CB_UZ.hint} 🖍 ${CB_UZ.markBtn}: javobni topgan gapingizni belgilang.</span></p>
+          </header>
+          ${bar}
+          <div class="rd-text cb-text" data-no-i18n>${textHtml}</div>
+          <div class="rd-pop" id="rd-pop" role="status" aria-live="polite" data-no-i18n hidden></div>
+          <button type="button" class="btn btn-block rd-toq" data-cb-pane="q">Savollarga o‘tish →</button>
+        </article>
+        <form id="cb-form" class="rd-test" data-keep-scroll>
+          <h2>Questions ${n(0)}–${n(it.questions.length - 1)}</h2>
+          ${qhtml}
+          ${cb.error ? `<div class="alert alert-error" role="alert">${esc(cb.error)}</div>` : ''}
+          ${res ? '' : `<button class="btn btn-block" type="submit" ${cb.busy ? 'disabled' : ''}>${cb.busy ? CB_UZ.checking : CB_UZ.check}</button>`}
+        </form>
+      </div>`;
+  }
+
+  /** Redraws the reading page and, on a phone, shows the pane asked for; then brings an element into view. */
+  function cbShow(pane, target) {
+    if (pane && cbNarrow()) cb.pane = pane;
+    render();
+    const el = target && root.querySelector(target);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+  }
+
+  // Answers are kept as they are chosen, so the page can redraw (marking a sentence) without losing them.
+  root.addEventListener('input', event => {
+    if (state.screen !== 'cb-read' || !event.target.closest?.('#cb-form')) return;
+    const m = /^cb(\d+)$/.exec(event.target.name || '');
+    if (m) { cb.ans[Number(m[1])] = event.target.value; cb.error = ''; }
+  });
+  root.addEventListener('change', event => {
+    if (state.screen !== 'cb-read' || !event.target.closest?.('#cb-form')) return;
+    const m = /^cb(\d+)$/.exec(event.target.name || '');
+    if (m) cb.ans[Number(m[1])] = event.target.value;
+  });
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-cb-go], [data-cb-book], [data-cb-open], [data-cb-back], [data-cb-mark], [data-cb-clear], [data-cb-cancel], [data-cb-pane], [data-cb-focus], [data-cb-retry]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    const d = el.dataset;
+    if (d.cbGo !== undefined) return openCb(null, state.screen === 'materials' ? 'materials' : 'reading');
+    if (d.cbBook !== undefined) {
+      if (state.screen === 'cb') { cb.book = d.cbBook || null; window.scrollTo(0, 0); return render(); }
+      return openCb(d.cbBook || null);
+    }
+    if (d.cbOpen !== undefined) { const [book, id] = d.cbOpen.split('|'); return openCbReading(book, id); }
+    if (d.cbBack !== undefined) return cb.from === 'materials' ? openMaterials('reading') : examHubOn() ? openExamHub('reading') : openTests('materials');
+    if (d.cbMark !== undefined) {
+      const i = Number(d.cbMark);
+      cb.marking = cb.marking === i ? null : i;
+      rdClosePop();
+      return cbShow('text', cb.marking === null ? null : cb.spots[i] !== undefined && cb.spots[i] !== null ? `.cb-s[data-s="${cb.spots[i]}"]` : '#rd-passage');
+    }
+    if (d.cbClear !== undefined) { delete cb.spots[Number(d.cbClear)]; return render(); }
+    if (d.cbCancel !== undefined) { const i = cb.marking; cb.marking = null; return cbShow('q', i === null ? null : `#cbq${i}`); }
+    if (d.cbPane !== undefined) { cb.pane = d.cbPane; render(); return root.querySelector('.rd-switch')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    if (d.cbFocus !== undefined) {
+      cb.focus = d.cbFocus === '' ? null : Number(d.cbFocus);
+      if (cb.focus === null) return cbShow(null, null);
+      const r = cb.res?.review[cb.focus];
+      const k = r?.spot.length ? r.spot[0] : r?.yours;
+      return cbShow('text', k !== undefined && k !== null ? `.cb-s[data-s="${k}"]` : '#rd-passage');
+    }
+    if (d.cbRetry !== undefined) { Object.assign(cb, { ans: {}, spots: {}, marking: null, res: null, focus: null, pane: 'text', error: '' }); window.scrollTo(0, 0); return render(); }
+    return undefined;
+  });
+
+  /** In the passage: while marking, a tap on a sentence marks it for that question; otherwise a word shows its meaning. */
+  root.addEventListener('click', event => {
+    if (state.screen !== 'cb-read' || !cb.item) return;
+    const passage = root.querySelector('#rd-passage');
+    if (!passage || !passage.contains(event.target)) return;
+    if (cb.marking !== null && !cb.res) {
+      const s = event.target.closest('.cb-s');
+      if (!s) return;
+      const i = cb.marking;
+      cb.spots[i] = Number(s.dataset.s);
+      cb.marking = null;
+      cb.error = '';
+      return cbShow('q', `#cbq${i}`);
+    }
+    const pop = root.querySelector('#rd-pop');
+    const w = event.target.closest('.rd-w');
+    if (!pop || !w) { rdClosePop(); return undefined; }
+    const uz = cb.item.gloss[w.dataset.w];
+    if (!uz) { rdClosePop(); return undefined; }
+    if (!pop.hidden && w.classList.contains('is-on')) { rdClosePop(); return undefined; }
+    root.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
+    w.classList.add('is-on');
+    pop.innerHTML = `<b>${esc(w.textContent)}</b><span>${esc(uz)}</span>`;
+    pop.hidden = false;
+    const box = passage.getBoundingClientRect(), r = w.getBoundingClientRect();
+    pop.style.left = `${Math.max(8, Math.min(r.left - box.left + r.width / 2 - pop.offsetWidth / 2, box.width - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${r.bottom - box.top + 8}px`;
+    return undefined;
+  });
+
+  root.addEventListener('submit', async event => {
+    if (event.target.id !== 'cb-form') return;
+    event.preventDefault();
+    const it = cb.item;
+    if (!it || cb.busy || cb.res) return;
+    const form = event.target;
+    const answers = it.questions.map(q => (q.type === 'gap' ? (form.querySelector(`#cbg${q.i}`)?.value || '').trim() : (form.querySelector(`input[name="cb${q.i}"]:checked`)?.value ?? null)));
+    answers.forEach((a, i) => { cb.ans[i] = a; });
+    const missing = answers.filter(a => a === null || a === '').length;
+    if (missing) { cb.error = CB_UZ.notAnswered(missing); return render(); }
+    const unmarked = it.questions.filter(q => !(q.type === 'tfng' && answers[q.i] === 'NG') && (cb.spots[q.i] === undefined || cb.spots[q.i] === null)).map(q => it.from + q.i);
+    if (unmarked.length) { cb.error = CB_UZ.notMarked(unmarked.join(', ')); return render(); }
+    cb.busy = true; cb.error = ''; cb.marking = null; render();
+    try {
+      const res = await api(`/reading/cefr-books/${encodeURIComponent(it.book)}/${encodeURIComponent(it.id)}`, {
+        method: 'POST', body: { answers: answers.map((a, i) => (it.questions[i].type === 'mc' ? Number(a) : a)), spots: it.questions.map(q => cb.spots[q.i] ?? null) }
+      });
+      Object.assign(cb, { busy: false, res, focus: null, pane: 'text' });
+      cb.item = { ...it, best: res.best };
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      loadCb(true);
+    } catch (error) { cb.busy = false; cb.error = error.message; render(); }
   });
 
   // ------------------------------------------------ listening: short videos (2026-12-03)

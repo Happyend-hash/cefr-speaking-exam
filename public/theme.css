@@ -1262,6 +1262,55 @@ body.kp-lock { overflow: hidden; }
 .rd-toq { display: none; margin-top: 16px; }
 @media (max-width: 999px) { .rd-toq { display: flex; } }
 
+/* CEFR books analysis (2026-12-19): the student marks the sentence where they found each answer (yellow);
+   after checking, the right sentence shows green, and both together when they match. */
+.cb-text .cb-s { border-radius: 4px; padding: 1px 0; transition: background .15s, box-shadow .15s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cb-s.is-you { background: color-mix(in srgb, #facc15 42%, transparent); }
+.cb-s.is-key { background: color-mix(in srgb, #22c55e 30%, transparent); }
+.cb-s.is-both { background: color-mix(in srgb, #22c55e 30%, transparent); box-shadow: inset 0 -3px 0 #ca8a04; }
+:root[data-theme="night"] .cb-s.is-you { background: rgba(250, 204, 21, .32); }
+:root[data-theme="night"] .cb-s.is-key, :root[data-theme="night"] .cb-s.is-both { background: rgba(34, 197, 94, .3); }
+.cb-marking .cb-s { cursor: pointer; }
+.cb-marking .cb-s:hover { background: color-mix(in srgb, #facc15 26%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, #ca8a04 50%, transparent); }
+.cb-marking .rd-w { cursor: pointer; }
+.cb-marking .rd-w:hover { background: transparent; }
+.cb-tag { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; margin-right: 3px; padding: 0 4px; border-radius: 6px; font: 800 11px var(--font-body); vertical-align: 4px; line-height: 1; }
+.cb-tag.is-you { background: #ca8a04; color: #fff; }
+.cb-tag.is-key { background: #15803d; color: #fff; }
+.cb-tag.is-both { background: linear-gradient(135deg, #ca8a04 50%, #15803d 50%); color: #fff; }
+.cb-bar { position: sticky; top: 64px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; padding: 10px 12px; border-radius: 14px; background: #fef9c3; color: #713f12; border: 1px solid #facc15; font-size: 14.5px; box-shadow: 0 8px 20px rgba(20, 26, 58, .12); }
+.cb-bar.is-focus { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.cb-bar mark { padding: 1px 6px; color: inherit; }
+:root[data-theme="night"] .cb-bar:not(.is-focus) { background: #3f3a12; color: #fde68a; border-color: #a16207; }
+.cb-spot { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-left: 36px; }
+@media (max-width: 420px) { .cb-spot, .cb-review { padding-left: 0; } }
+.cb-mark { flex: 1; min-width: 0; min-height: 40px; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 6px 12px; border-radius: 12px; border: 1.5px dashed #ca8a04; background: transparent; color: #854d0e; font: 650 13.5px var(--font-body); text-align: left; cursor: pointer; }
+.cb-mark.is-set { border-style: solid; background: color-mix(in srgb, #facc15 18%, var(--surface)); }
+.cb-mark i { font-style: normal; color: var(--ink); font-weight: 500; }
+.cb-spot.is-marking .cb-mark { background: #facc15; color: #422006; border-style: solid; }
+:root[data-theme="night"] .cb-mark { color: #fde68a; }
+.cb-clear { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 20px; cursor: pointer; }
+.cb-mark:focus-visible, .cb-clear:focus-visible, .cb-show:focus-visible { outline: 3px solid color-mix(in srgb, #7c3aed 45%, transparent); outline-offset: 2px; }
+.cb-review { padding-left: 36px; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.cb-review .st-right { padding-left: 0; margin-top: 0; }
+.cb-spotres { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; font-weight: 650; }
+.cb-sp.is-ok { color: #15803d; } .cb-sp.is-no { color: #b91c1c; } .cb-sp.is-ng { color: var(--ink-soft); font-weight: 500; }
+:root[data-theme="night"] .cb-sp.is-ok { color: #4ade80; } :root[data-theme="night"] .cb-sp.is-no { color: #fca5a5; }
+.cb-show { min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 650 13px var(--font-body); cursor: pointer; }
+.cb-why { padding: 10px 12px; border-radius: 12px; background: var(--ground-2); border-left: 3px solid #7c3aed; }
+.cb-why b { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: #7c3aed; }
+.cb-why p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.55; }
+:root[data-theme="night"] .cb-why b { color: #c4b5fd; }
+.cb-scores { display: flex; gap: 18px; flex-wrap: wrap; }
+.cb-scores > div { display: flex; flex-direction: column; }
+.cb-scores small { font-size: 12.5px; color: var(--ink-soft); }
+.cb-legend { margin: 8px 0 0; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.cb-legend mark { padding: 2px 8px; color: inherit; }
+.cb-sample { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; vertical-align: 2px; }
+.cb-test h2 { margin: 0 0 8px; font-size: 16px; font-family: var(--font-display); }
+.cb-test { margin-bottom: 12px; }
+.pl-unit-r small { display: block; font-size: 11.5px; color: #a16207; }
+
 /* Speaking homework: with Lesley or alone like in the real exam (2026-12-14) */
 .lhw-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 12px; }
 .lhw-mode { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
