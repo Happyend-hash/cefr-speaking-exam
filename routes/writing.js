@@ -7,6 +7,7 @@ import {
   WRITING_TESTS,
   WRITING_TIME_LIMIT_SECONDS,
   writingTest,
+  pickWritingTest,
   publicWritingTest
 } from '../content/writingTests.js';
 import { WRITING_PART_KEYS } from '../content/writingCriteria.js';
@@ -193,6 +194,9 @@ router.get('/tests', async (req, res, next) => {
       return {
         id: test.id,
         title: test.title,
+        topics: test.topics || [],
+        // Times written (handed in or still open) — drives the random pick's rounds.
+        used: mine.filter(a => a.status !== 'cancelled').length,
         timeLimit: WRITING_TIME_LIMIT_SECONDS,
         attempts: done.length,
         best: best ? { id: String(best._id), score: best.score, level: best.level } : null,
@@ -215,11 +219,31 @@ router.get('/tests', async (req, res, next) => {
  */
 router.post('/mock', async (req, res, next) => {
   try {
-    const test = writingTest(String(req.body?.testId || ''));
-    if (!test) throw new APIError('Writing test not found', 404);
-
     const first = await User.findById(req.user.id);
     if (!first) throw new APIError('User not found', 404);
+
+    const asked = String(req.body?.testId || '');
+    let test;
+    if (asked === 'random') {
+      // A random mock (2026-12-20): an open mock is resumed first — a reload must
+      // never deal a second paper — otherwise the next one in this student's round.
+      const mine = await WritingAttempt.find({ student: first._id, mode: 'mock' })
+        .select('testId status deadline createdAt')
+        .sort({ createdAt: -1 })
+        .lean();
+      const open = mine.find(
+        a => a.status === 'in_progress' && (!a.deadline || new Date(a.deadline).getTime() + SAVE_GRACE_MS > Date.now())
+      );
+      test = open ? writingTest(open.testId) : null;
+      if (!test) {
+        const used = {};
+        for (const a of mine) if (a.status !== 'cancelled') used[a.testId] = (used[a.testId] || 0) + 1;
+        test = pickWritingTest(used);
+      }
+    } else {
+      test = writingTest(asked);
+    }
+    if (!test) throw new APIError('Writing test not found', 404);
 
     // A block stops even a resume: it is a decision about the person.
     const blocked = first.examAccess(UNITS_PER_MOCK, 'writing');

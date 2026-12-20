@@ -1256,6 +1256,9 @@
     mockCost: 'Narxi: 1 mock. Bo\'sh qoldirilgan har bir qism uchun ⅓ qaytariladi.',
     start: 'Boshlash',
     resume: 'Davom ettirish',
+    randomTitle: 'Tasodifiy mock',
+    randomBody: n => `Har safar ${n} ta mock ichidan tasodifiy biri beriladi. Hammasini yozib chiqmaguningizcha bitta mock ikki marta tushmaydi.`,
+    round: (done, n) => `Shu aylanada yozilgan: ${done} / ${n}`,
     best: (s, l) => `Eng yaxshi natija: ${s}/75 · ${l}`,
     checkTitle: 'Tayyor ishimni tekshirish',
     checkBody: "Oldin yozgan xat yoki inshoingizni joylang. Har bir qism alohida baholanadi, xatolar ustiga chizilib, to'g'risi yonida ko'rsatiladi.",
@@ -1531,7 +1534,7 @@
         ${p.key !== 'part2' ? stimulus : ''}
         <div class="wr-task">
           <div class="section-title">${esc(p.name)} · ${esc(WR_UZ.task)}</div>
-          <p style="margin-top:6px">${esc(part.task)}</p>
+          <p style="margin-top:6px">${esc(part.task).replace(/\n/g, '<br>')}</p>
           <p class="muted" style="margin-top:4px;font-size:14px">${esc(part.wordGuide)}</p>
         </div>
         <textarea class="essay wr-text" id="wr-${p.key}" data-wr-text="${p.key}"
@@ -1950,23 +1953,31 @@
       return `<div class="center-note"><span class="spinner"></span><p style="margin-top:12px">Loading…</p></div>`;
     }
 
-    const tests = (state.writingTests || []).map(t => `
+    // One random mock card (2026-12-20): the student is dealt a paper from the bank
+    // and meets every mock once before any comes round again.
+    const list = state.writingTests || [];
+    const open = list.find(t => t.inProgress) || null;
+    const fewest = list.length ? Math.min(...list.map(t => t.used || 0)) : 0;
+    const round = list.filter(t => (t.used || 0) > fewest).length;
+    const top = list.map(t => t.best).filter(Boolean).sort((a, b) => b.score - a.score)[0] || null;
+    const tests = list.length ? `
       <div class="card tests-featured">
         <span class="tests-kicker">${esc(WR_UZ.mockTitle)}</span>
-        <div class="mock-top"><h2>${esc(t.title)}</h2>
-          ${t.inProgress ? '<span class="chip chip-progress">In progress</span>' : t.best ? `<span class="chip chip-done">${icon('check')} ${t.best.score}/75</span>` : ''}
+        <div class="mock-top"><h2>${esc(open ? open.title : WR_UZ.randomTitle)}</h2>
+          ${open ? '<span class="chip chip-progress">In progress</span>' : top ? `<span class="chip chip-done">${icon('check')} ${top.score}/75</span>` : ''}
         </div>
-        <p class="mock-sub">${esc(WR_UZ.mockBody)}</p>
+        <p class="mock-sub">${esc(WR_UZ.randomBody(list.length))}</p>
         <p class="mock-meta">${icon('clock')} 60 min · Part 1.1 · 1.2 · 2</p>
-        ${t.best ? `<p class="muted" style="margin-top:6px;font-size:14px">${esc(WR_UZ.best(t.best.score, t.best.level))}</p>` : ''}
+        <p class="muted" style="margin-top:6px;font-size:14px">${esc(WR_UZ.round(round, list.length))}</p>
+        ${top ? `<p class="muted" style="margin-top:6px;font-size:14px">${esc(WR_UZ.best(top.score, top.level))}</p>` : ''}
         <p class="muted" style="margin-top:6px;font-size:13px">${esc(WR_UZ.mockCost)}</p>
         <div class="spacer"></div>
         <div class="tests-actions">
-          <button class="btn btn-lg" data-wr-start="${esc(t.id)}" ${state.loading ? 'disabled' : ''}>
-            ${esc(t.inProgress ? WR_UZ.resume : WR_UZ.start)}</button>
-          ${t.best ? `<button class="btn btn-ghost btn-lg" data-wr-open="${esc(t.best.id)}">Natija</button>` : ''}
+          <button class="btn btn-lg" data-wr-start="${esc(open ? open.id : 'random')}" ${state.loading ? 'disabled' : ''}>
+            ${esc(open ? WR_UZ.resume : WR_UZ.start)}</button>
+          ${top ? `<button class="btn btn-ghost btn-lg" data-wr-open="${esc(top.id)}">Natija</button>` : ''}
         </div>
-      </div>`).join('');
+      </div>` : '';
 
     const check = `<section class="card list-card">
       ${listRow({ attrs: 'data-wr-check="1"', badge: icon('pen'), badgeTone: 'is-green', title: esc(WR_UZ.checkTitle), sub: esc(WR_UZ.checkCost) })}
@@ -10961,7 +10972,7 @@
     wrStart: 'Writing mockni boshlash',
     wrResume: 'Writing mockni davom ettirish',
     wrCheck: 'Tayyor ishni tekshirish',
-    wrAll: 'Barcha writing testlar',
+    wrAll: 'Writing bo‘limi',
     rdNext: n => `${n}-matnni o‘qish`,
     rdAll: 'Matnlar',
     rdDone: 'Barcha matnlar o‘tildi',
@@ -11062,7 +11073,12 @@
     const rank = e => ({ not_started: 0, in_progress: 1, completed: 2 }[mockStatus(e, attempts)]);
     const nextMock = [...mocks].sort((a, b) => rank(a) - rank(b) || byNumber(a, b))[0] || null;
     const nextMockDone = nextMock ? mockStatus(nextMock, attempts) === 'completed' : false;
-    const wrTest = (state.writingTests || [])[0] || null;
+    // Writing is dealt at random from the bank (2026-12-20); an open mock is resumed.
+    const wrList = state.writingTests || [];
+    const wrOpen = wrList.find(t => t.inProgress) || null;
+    const wrTest = wrList.length
+      ? { id: wrOpen ? wrOpen.id : 'random', title: wrOpen ? wrOpen.title : 'Writing Mock', inProgress: wrOpen ? wrOpen.inProgress : null }
+      : null;
 
     const p = state.plan?.pilot ? state.plan : null;
     const stories = p?.reading?.stories || [];

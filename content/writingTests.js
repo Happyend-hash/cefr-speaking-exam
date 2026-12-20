@@ -1,3 +1,5 @@
+import { WRITING_BANK } from './writingBank.js';
+
 /**
  * Writing tests.
  *
@@ -83,8 +85,27 @@ export const WRITING_TESTS = [
         maxWords: 200
       }
     }
-  }
+  },
+  // Writing Mocks 2–12: the teacher's eleven full mocks (content/writingBank.js).
+  ...WRITING_BANK
 ];
+
+/**
+ * The next mock for a student who asks for a random one (2026-12-20).
+ *
+ * `used` maps a test id to how many times this student has already written it
+ * (attempts that were handed in or are still open — a cancelled, empty attempt
+ * does not count). The pick is random among the tests written the fewest
+ * times, so nobody gets the same mock twice until they have written every
+ * mock in the bank; then a new round starts.
+ */
+export function pickWritingTest(used = {}, random = Math.random) {
+  if (!WRITING_TESTS.length) return null;
+  const count = t => used[t.id] || 0;
+  const fewest = Math.min(...WRITING_TESTS.map(count));
+  const pool = WRITING_TESTS.filter(t => count(t) === fewest);
+  return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+}
 
 export const writingTest = id => WRITING_TESTS.find(t => t.id === id) || null;
 
@@ -104,5 +125,6 @@ export default {
   DEFAULT_MIN_WORDS,
   WRITING_TIME_LIMIT_SECONDS,
   writingTest,
+  pickWritingTest,
   publicWritingTest
 };
