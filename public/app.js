@@ -13283,7 +13283,7 @@
     if (open && root.contains(open)) { event.preventDefault(); openDictation(Number(open.dataset.planDict)); }
   });
 
-  // Eshit va yoz in Listening (2026-12-13): the level's lessons, 3 a week, with the best run's % (sentences right at the first check).
+  // Eshit va yoz in Listening (2026-12-13): the level's lessons, 3 a week, with the best run's % (2026-12-21: sentences done without revealing the answer).
   function planTyping(p) {
     const t = p.listening.typing;
     const rows = t.lessons.map(l => {
@@ -13298,7 +13298,7 @@
     const firstLocked = t.lessons.findIndex(l => l.state === 'locked');
     const shown = firstLocked < 0 ? rows : rows.slice(0, firstLocked + 3);
     return `<div class="pl-h" style="margin:6px 0 8px"><h2>Eshit va yoz</h2><span class="muted">${t.done} / ${t.total} dars</span></div>
-      <section class="pl-rule">Gapni eshiting va har bir so‘zni yozing. Haftasiga 3 ta dars. Har bir gap darhol saqlanadi: darsni yarmida qoldirib, keyin davom ettirishingiz mumkin. Foiz — birinchi urinishda, yordamsiz to‘g‘ri yozilgan gaplar. Darsni qayta o‘ynab natijani oshirish mumkin.</section>
+      <section class="pl-rule">Gapni eshiting va har bir so‘zni yozing. Haftasiga 3 ta dars. Har bir gap darhol saqlanadi: darsni yarmida qoldirib, keyin davom ettirishingiz mumkin. Foiz — javobini ochmasdan yozilgan gaplar: 20 tadan 15 tasi — 75%. Har bir darsda 10 ta so‘zni ko‘rish mumkin, bu foizga ta’sir qilmaydi. Butun gapni ochsangiz, o‘sha gap hisoblanmaydi. Darsni qayta o‘ynab natijani oshirish mumkin.</section>
       <div class="pl-units" style="padding:0;margin-bottom:12px">${shown.join('')}${rows.length > shown.length ? `<p class="muted" style="padding:4px 12px;font-size:13px">+ ${rows.length - shown.length} ta dars qulflangan</p>` : ''}</div>`;
   }
 
@@ -13608,7 +13608,7 @@
     stage.appendChild(menu);
   }
 
-  const ty = { sound: null, el: null, me: null, meLoading: false, view: 'levels', level: null, list: null, lesson: null, idx: 0, typed: [], cur: 0, marks: null, phase: 'type', runs: [], score: 0, combo: 0, mistakes: 0, start: 0, seconds: 0, tick: null, rate: 0, audio: new Map(), player: null, result: null, busy: false, msg: '' };
+  const ty = { sound: null, el: null, me: null, meLoading: false, view: 'levels', level: null, list: null, lesson: null, idx: 0, typed: [], cur: 0, marks: null, phase: 'type', runs: [], reveals: 10, mistakes: 0, start: 0, seconds: 0, tick: null, rate: 0, audio: new Map(), player: null, result: null, busy: false, msg: '' };
 
   function tyLoadMe(force = false) {
     if (!state.user || state.user.role === 'teacher' || ty.meLoading || (ty.me && !force)) return;
@@ -13696,7 +13696,7 @@
     const tiles = (ty.list || []).map(l => `<button class="ty-lesson ${l.done ? 'is-done' : l.open ? 'is-open' : 'is-locked'}" ${l.open ? `data-ty-lesson="${l.n}"` : 'disabled'}>
         <span class="ty-lesson-n">${l.n}</span>
         <span class="ty-lesson-t">${esc(l.title)}<small>${l.saved ? `davom ettirish · ${l.saved} / ${l.sentences} gap` : esc(l.en)}</small></span>
-        <span class="ty-lesson-r">${l.saved && l.open ? `${l.saved}/${l.sentences}` : l.done ? `✓ ${l.best}` : l.open ? '▶' : icon('lock')}</span>
+        <span class="ty-lesson-r">${l.saved && l.open ? `${l.saved}/${l.sentences}` : l.done ? `✓ ${l.pct ?? 0}%` : l.open ? '▶' : icon('lock')}</span>
       </button>`).join('');
     return `${tyOnlyLevel() ? `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>` : `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>`}
       <header class="ty-head"><h1>${esc(ty.level)} · Eshit va yoz</h1>
@@ -13710,11 +13710,9 @@
     ty.msg = '';
     try {
       const d = await api(`/typing/level/${ty.level}/${n}`);
-      // A lesson left half-way (2026-12-17): carry on from the next sentence, with the score and combo so far.
+      // A lesson left half-way (2026-12-17): carry on from the next sentence, with the sentences and word reveals so far.
       const runs = (d.draft || []).slice(0, d.sentences.length);
-      let score = 0, combo = 0;
-      for (const r of runs) { const clean = r.firstTry && !r.hint && !r.shown; combo = clean ? combo + 1 : 0; score += clean ? 100 + Math.max(0, combo - 1) * 20 : 0; }
-      Object.assign(ty, { view: 'play', lesson: d, idx: Math.min(runs.length, d.sentences.length - 1), runs, score, combo, mistakes: 0, start: Date.now() - (d.draftSeconds || 0) * 1000, seconds: 0, result: null, resumed: runs.length });
+      Object.assign(ty, { view: 'play', lesson: d, idx: Math.min(runs.length, d.sentences.length - 1), runs, reveals: d.wordReveals || 10, mistakes: 0, start: Date.now() - (d.draftSeconds || 0) * 1000, seconds: 0, result: null, resumed: runs.length });
       clearInterval(ty.tick);
       if (runs.length >= d.sentences.length) return tyFinish();   // all saved, only the finish was lost
       ty.tick = setInterval(tyTick, 1000);
@@ -13723,10 +13721,13 @@
   }
 
   const tySentence = () => ty.lesson?.sentences[ty.idx];
+  // The result (2026-12-21): sentences done without revealing the answer / all. 10 word reveals a lesson, free.
+  const tyRight = () => ty.runs.filter(r => r && !r.shown).length;
+  const tyRevealsLeft = () => Math.max(0, (ty.reveals || 10) - ty.runs.reduce((n, r, k) => n + (k === ty.idx ? 0 : (r?.words || 0)), 0) - (ty.run?.words || 0));
 
   function tyStartSentence() {
     const s = tySentence();
-    Object.assign(ty, { typed: s.words.map(() => ''), cur: 0, marks: null, phase: 'type', run: { firstTry: true, hint: false, shown: false, checks: 0 } });
+    Object.assign(ty, { typed: s.words.map(() => ''), cur: 0, marks: null, phase: 'type', run: { firstTry: true, hint: false, shown: false, words: 0, checks: 0 } });
     tyDraw();
     tySay();
     tyPrefetch(ty.idx + 1);
@@ -13744,7 +13745,7 @@
     const top = `<div class="ty-top">
         <button class="ty-back" data-ty="lessons">${icon('left')} Darslar</button>
         <span class="ty-title">${esc(L.title)} <small>${ty.idx + 1} / ${total}${ty.resumed ? ' · davom' : ''}</small>${ty.resumed ? ' <button class="ty-restart" data-ty="restart" title="Darsni birinchi gapdan boshlash">↺ Boshidan</button>' : ''}</span>
-        <span class="ty-stats"><span title="Mashq vaqti">⏱ <b class="ty-time">00:00</b></span><span title="Ball">★ <b>${ty.score}</b></span>${ty.combo > 1 ? `<span class="ty-combo">⚡ ${ty.combo}</span>` : ''}</span>
+        <span class="ty-stats"><span title="Mashq vaqti">⏱ <b class="ty-time">00:00</b></span><span title="Javobi ochilmagan gaplar — natija shundan">✓ <b>${tyRight()}</b> / ${total}</span><span title="Qolgan so‘z yordami (darsga 10 ta)">💡 <b>${tyRevealsLeft()}</b></span></span>
       </div>
       <div class="ty-progress"><i style="width:${Math.round(((ty.idx + (ty.phase === 'result' ? 1 : 0)) / total) * 100)}%"></i></div>`;
     const speed = `<button class="ty-chip" data-ty="rate" title="Tezlik">${TY_RATES[ty.rate]}×</button>`;
@@ -13769,14 +13770,14 @@
         <div class="ty-initials" aria-label="Bosh harflar">${initials}</div>
         <p class="ty-help">Bosh harflar yordamida eshitganingizni yozing.</p>
         <div class="ty-blanks">${blanks}</div>
-        <p class="ty-note ${ty.marks ? 'is-warn' : ''}">${ty.marks ? 'Qizil so‘zlarni tuzating — qolganlari saqlanadi.' : 'Probel — keyingi so‘z. Oxirgi so‘zdan keyin Probel yoki Enter — tekshirish. Tinish belgilari shart emas.'}</p>
+        <p class="ty-note ${ty.marks ? 'is-warn' : ''}">${ty.marks ? 'Qizil so‘zlarni tuzating — qolganlari saqlanadi.' : 'Probel — keyingi so‘z. Oxirgi so‘zdan keyin Probel yoki Enter — tekshirish. Tekshirish va so‘zni ko‘rish foizni kamaytirmaydi; javobni ochsangiz, gap hisoblanmaydi.'}</p>
         <input class="ty-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Eshitgan so‘zingizni yozing">
       </div>
       <div class="ty-keys">
         <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}${tySoundChip()}
-        <button data-ty="hint">💡 So‘z yordami</button>
+        <button data-ty="hint" title="So‘zni ko‘rsatadi. Darsga 10 ta, foizga ta’sir qilmaydi." ${tyRevealsLeft() ? '' : 'disabled'}>💡 So‘zni ko‘rish · ${tyRevealsLeft()}</button>
         <button class="is-main" data-ty="check"><kbd>Enter</kbd> Tekshirish</button>
-        <button data-ty="show"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Javobni ko‘rish</button>
+        <button data-ty="show" title="Butun gapni ochadi — bu gap natijada hisoblanmaydi."><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Javobni ko‘rish</button>
       </div></div>`;
     tyTick();
     const ghost = ty.el.querySelector('.ty-ghost');
@@ -13841,9 +13842,9 @@
     ty.run.checks += 1;
     const marks = s.words.map((w, i) => tyNorm(ty.typed[i]) === tyNorm(w.w));
     if (marks.every(Boolean)) return tyDone();
+    // A wrong check costs nothing (2026-12-21): the student fixes the red words and checks again.
     ty.run.firstTry = false;
     ty.mistakes += 1;
-    ty.combo = 0;
     ty.marks = marks;
     ty.cur = marks.findIndex(m => !m);
     tyPlayDraw();
@@ -13853,13 +13854,12 @@
   }
 
   function tyDone() {
-    const clean = ty.run.firstTry && !ty.run.hint && !ty.run.shown;
-    ty.combo = clean ? ty.combo + 1 : 0;
-    const points = clean ? 100 + Math.max(0, ty.combo - 1) * 20 : 0;
-    ty.score += points;
-    ty.runs[ty.idx] = { firstTry: ty.run.firstTry, hint: ty.run.hint, shown: ty.run.shown };
+    const counts = !ty.run.shown;
+    ty.runs[ty.idx] = { firstTry: ty.run.firstTry, hint: ty.run.words > 0, shown: ty.run.shown, words: ty.run.words };
     tySaveStep(ty.idx);
-    ty.result = { points, combo: ty.combo, clean };
+    let streak = 0;
+    for (let k = ty.idx; k >= 0 && ty.runs[k] && !ty.runs[k].shown; k -= 1) streak += 1;
+    ty.result = { counts, streak, words: ty.run.words };
     ty.phase = 'result';
     tyPlayDraw();
   }
@@ -13872,28 +13872,29 @@
     tyDone();
   }
 
+  // Word reveal (2026-12-21): shows the whole word being typed. 10 a lesson; it does not lower the result.
   function tyHint() {
     const s = tySentence();
-    if (ty.phase !== 'type') return;
-    ty.run.hint = true;
-    // One more letter of the word being typed (after the part already right).
+    if (ty.phase !== 'type' || !tyRevealsLeft()) return;
     const want = s.words[ty.cur].w.replace(/[^\w'’-]/g, '');
-    const have = (ty.typed[ty.cur] || '').toLowerCase();
-    let k = 0;
-    while (k < have.length && k < want.length && have[k] === want[k].toLowerCase()) k += 1;
-    ty.typed[ty.cur] = want.slice(0, Math.min(want.length, k + 1));
-    if (ty.marks) ty.marks[ty.cur] = null;
+    if (tyNorm(ty.typed[ty.cur]) === tyNorm(want)) { tyFocus(); return; }   // already right: nothing to spend
+    ty.run.words += 1; ty.run.hint = true;
+    ty.typed[ty.cur] = want;
+    if (ty.marks) ty.marks[ty.cur] = true;
+    // On to the next word still empty or wrong.
+    const next = ty.typed.findIndex((t, i) => i > ty.cur && (!tyNorm(t) || (ty.marks && ty.marks[i] === false)));
+    if (next >= 0) ty.cur = next;
+    tyPlayDraw();
     const g = ty.el.querySelector('.ty-ghost');
     g.value = ty.typed[ty.cur];
-    tyDrawBlanks();
-    tyFocus();
   }
 
   function tyResultView(s) {
     const r = ty.result;
-    const head = r.clean
-      ? `<div class="ty-praise">${TY_PRAISE[Math.min(TY_PRAISE.length - 1, r.combo - 1)]} · ${r.combo}</div><div class="ty-points">+${r.points} ball${r.combo > 1 ? ` · Kombo bonusi +${(r.combo - 1) * 20}` : ''}</div>`
-      : `<div class="ty-praise is-soft">${ty.run.shown ? 'Javob' : 'To‘g‘ri'}</div><div class="ty-points">${ty.run.shown ? 'Javobni ko‘rdingiz — bu gap uchun ball yo‘q' : ty.run.hint ? 'Yordam bilan — bu gap uchun ball yo‘q' : 'Ikkinchi urinishda — bu gap uchun ball yo‘q'}</div>`;
+    const total = ty.lesson.sentences.length;
+    const head = r.counts
+      ? `<div class="ty-praise">${TY_PRAISE[Math.min(TY_PRAISE.length - 1, Math.max(0, r.streak - 1))]}${r.streak > 1 ? ` · ${r.streak}` : ''}</div><div class="ty-points">✓ Gap hisoblandi · ${tyRight()} / ${total}${r.words ? ` · ${r.words} ta so‘z yordami bilan` : ''}</div>`
+      : `<div class="ty-praise is-soft">Javob</div><div class="ty-points">Javobni ko‘rdingiz — bu gap natijada hisoblanmaydi · ${tyRight()} / ${total}</div>`;
     const chunks = s.chunks.map(c => {
       const [uz, en, cls] = TY_ROLE[c.role] || TY_ROLE.X;
       const words = s.words.slice(c.from, c.to + 1).map(w => `<span class="ty-w">
@@ -13938,17 +13939,17 @@
     const d = ty.summary, L = ty.lesson;
     if (!d) return ty.msg ? `<section class="card"><p>${esc(ty.msg)}</p><button class="btn" data-ty="retry-finish">Qayta yuborish</button></section>` : '<div class="center-note"><span class="spinner"></span></div>';
     const mm = `${Math.floor(ty.seconds / 60)}:${String(ty.seconds % 60).padStart(2, '0')}`;
-    const hints = ty.runs.filter(r => r.hint || r.shown).length;
+    const shown = ty.runs.filter(r => r.shown).length;
     return `<div class="ty-stage ty-sum">
       ${d.levelFinished ? `<div class="ty-levelup">🏅 Tabriklaymiz! Siz <b>${esc(ty.level)}</b> darajasini tugatdingiz.</div>` : ''}
       <h1>${L.n}-dars tugadi</h1><p class="muted">${esc(L.title)} · ${esc(L.en)}</p>
       <div class="ty-sum-grid">
-        <div><b>${d.score}</b><small>Ball${d.newBest ? ' · yangi rekord!' : ''}</small></div>
-        <div><b>${d.firstTry} / ${d.total}</b><small>Birinchi urinishda</small></div>
-        <div><b>⚡ ${d.bestStreak}</b><small>Eng uzun seriya</small></div>
+        <div><b>${d.pct}%</b><small>Natija${d.newBest ? ' · yangi rekord!' : d.best > d.pct ? ` · eng yaxshisi ${d.best}%` : ''}</small></div>
+        <div><b>${d.right} / ${d.total}</b><small>Hisoblangan gaplar</small></div>
+        <div><b>${shown}</b><small>Javobi ochilgan</small></div>
+        <div><b>${d.words} / ${d.wordReveals || 10}</b><small>So‘z yordami</small></div>
         <div><b>${mm}</b><small>Vaqt</small></div>
-        <div><b>${ty.mistakes}</b><small>Xato tekshiruvlar</small></div>
-        <div><b>${hints}</b><small>Yordam / javob</small></div>
+        <div><b>${ty.mistakes}</b><small>Tekshiruvlar (xato)</small></div>
       </div>
       <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px">
         ${L.last ? '' : `<button class="btn" data-ty-lesson="${L.n + 1}">Keyingi dars →</button>`}
@@ -14048,7 +14049,13 @@
     if (a === 'check') return tyCheck();
     if (a === 'show') return tyShow();
     if (a === 'next') return tyNext();
-    if (a === 'again') { tyStartSentence(); ty.run.firstTry = false; return undefined; }
+    if (a === 'again') {
+      // Typing it again is practice: a sentence whose answer was revealed stays not counted, and its reveals stay spent.
+      const prev = ty.runs[ty.idx];
+      tyStartSentence(); ty.run.firstTry = false;
+      if (prev) { ty.run.shown = prev.shown; ty.run.words = prev.words || 0; ty.run.hint = ty.run.words > 0; tyPlayDraw(); }
+      return undefined;
+    }
     if (a === 'retry-finish') return tyFinish();
     return undefined;
   }

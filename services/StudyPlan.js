@@ -22,7 +22,7 @@ import { bankFor, bankStates, SPEAKING_PASS_PCT, speakingPass } from './Speaking
 import { usesLesley, lesleyMocksFor, mockStates, mockPct, mocksDue, passes as mockPasses, passMark, mockName, MOCK_PASS, MOCK_MAX } from './LesleyMocks.js';
 import { mergeContent } from './PlanContent.js';
 import TypingProgress from '../models/TypingProgress.js';
-import { typingLevel } from './Typing.js';
+import { typingLevel, sentenceCounts, runPct } from './Typing.js';
 import { dictationLessonsOf, dictationList } from './Dictation.js';
 import { loadAssign, levelAssign, hasAssign, overrides } from './PlanAssign.js';
 
@@ -580,10 +580,11 @@ export function typingItems(level, rows = []) {
     const r = by.get(l.n);
     const done = Boolean(r?.doneAt);
     const total = r?.total || l.sentences.length;
-    // A lesson left half-way counts what is done so far (2026-12-17): sentences right at the first check / all.
+    // A lesson's % (2026-12-21): sentences done without revealing the answer / all — 15 of 20 is 75%.
+    // A lesson left half-way counts what is done so far (2026-12-17).
     const draft = r?.draft || [];
-    const draftPct = draft.length ? Math.round((draft.filter(x => x.firstTry && !x.hint && !x.shown).length / Math.max(1, l.sentences.length)) * 100) : null;
-    const pct = done ? Math.max(Math.round(((r.firstTry || 0) / Math.max(1, total)) * 100), draftPct ?? 0) : draftPct;
+    const draftPct = draft.length ? Math.round((draft.filter(sentenceCounts).length / Math.max(1, l.sentences.length)) * 100) : null;
+    const pct = done ? Math.max(runPct({ ...r, total }), draftPct ?? 0) : draftPct;
     const item = { n: l.n, title: l.title, en: l.en || '', week: typingDueDay(l.n).week, done, pct, plays: r?.plays || 0, saved: draft.length, total: l.sentences.length, state: done ? 'passed' : prevDone ? 'open' : 'locked' };
     prevDone = done;
     return item;
@@ -595,7 +596,7 @@ async function typingRowsFor(userId, student) {
   try {
     let id = userId;
     if (!id && student?.accountEmail) id = (await User.findOne({ email: String(student.accountEmail).toLowerCase() }).select('_id').lean())?._id;
-    return id ? await TypingProgress.find({ user: id }).select('level lesson firstTry total doneAt plays draft').lean() : [];
+    return id ? await TypingProgress.find({ user: id }).select('level lesson firstTry pct total doneAt plays draft').lean() : [];
   } catch (error) { console.warn('Eshit va yoz progress unavailable:', error.message); return []; }
 }
 

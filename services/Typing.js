@@ -41,6 +41,21 @@ export function sentencePoints({ firstTry, combo }) {
   return 100 + Math.max(0, combo - 1) * 20;
 }
 
+/**
+ * The lesson result (2026-12-21, Jamshid): "if a student finds 15 sentences right out of 20 that means 75%".
+ * A sentence counts unless the student revealed the whole sentence ("Javobni ko'rish"). Checking a sentence
+ * any number of times, and up to WORD_REVEALS word reveals in the whole lesson, do not lower the result.
+ */
+export const WORD_REVEALS = 10;
+export const sentenceCounts = r => Boolean(r) && !r.shown;
+export function lessonResult(runs = [], total = runs.length) {
+  const right = runs.filter(sentenceCounts).length;
+  const words = runs.reduce((n, r) => n + Math.max(0, Math.round(Number(r?.words) || 0)), 0);
+  return { right, total, pct: total ? Math.round((right / total) * 100) : 0, words, shown: runs.filter(r => r?.shown).length };
+}
+/** A saved run's percent: the new `pct`, or for a run saved before 2026-12-21 its sentences right at the first check. */
+export const runPct = r => (Number.isFinite(r?.pct) ? r.pct : r?.total ? Math.round(((r.firstTry || 0) / r.total) * 100) : 0);
+
 /** Lessons of a level with the student's progress; a lesson opens when the one before it is done. */
 export function lessonList(level, rows = []) {
   const data = typingLevel(level);
@@ -50,7 +65,7 @@ export function lessonList(level, rows = []) {
   return data.lessons.map(l => {
     const r = by.get(l.n);
     const done = Boolean(r?.doneAt);
-    const item = { n: l.n, title: l.title, en: l.en, sentences: l.sentences.length, done, best: r?.best || 0, open: done || prevDone, saved: (r?.draft || []).length };
+    const item = { n: l.n, title: l.title, en: l.en, sentences: l.sentences.length, done, best: r?.best || 0, pct: done ? runPct(r) : null, open: done || prevDone, saved: (r?.draft || []).length };
     prevDone = done;
     return item;
   });
@@ -78,4 +93,4 @@ export function levelSummary(rows = [], shown = TYPING_LEVELS) {
   return { levels, reached };
 }
 
-export default { TYPING_LEVELS, levelsFor, typingLevel, typingWord, markTyped, sentencePoints, lessonList, levelSummary };
+export default { TYPING_LEVELS, WORD_REVEALS, levelsFor, typingLevel, typingWord, markTyped, sentencePoints, sentenceCounts, lessonResult, runPct, lessonList, levelSummary };

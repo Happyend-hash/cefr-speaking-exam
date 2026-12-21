@@ -4,7 +4,7 @@ import TypingProgress from '../models/TypingProgress.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { isTestEmail, courseSpaceOn, withAssignLocks } from '../services/StudyPlan.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
-import { TYPING_LEVELS, levelsFor, typingLevel, lessonList, levelSummary, sentencePoints } from '../services/Typing.js';
+import { TYPING_LEVELS, WORD_REVEALS, levelsFor, typingLevel, lessonList, levelSummary, lessonResult, runPct } from '../services/Typing.js';
 import { sentenceAudio, ttsEngine } from '../services/TypingAudio.js';
 
 /**
@@ -89,10 +89,15 @@ router.get('/level/:level/:n', guard(async (req, res, acc) => {
   const lesson = lessonOf(level, item.n);
   const row = await TypingProgress.findOne({ user: req.user.id, level, lesson: item.n }).select('draft draftSeconds').lean();
   const draft = (row?.draft || []).slice(0, lesson.sentences.length);
-  res.json({ success: true, data: { level, n: item.n, title: item.title, en: item.en, best: item.best, done: item.done, last: item.n === list.length, sentences: lesson.sentences, draft, draftSeconds: draft.length ? row.draftSeconds || 0 : 0 } });
+  res.json({ success: true, data: { level, n: item.n, title: item.title, en: item.en, best: item.best, pct: item.pct, wordReveals: WORD_REVEALS, done: item.done, last: item.n === list.length, sentences: lesson.sentences, draft, draftSeconds: draft.length ? row.draftSeconds || 0 : 0 } });
 }));
 
-const cleanRun = r => ({ firstTry: Boolean(r?.firstTry), hint: Boolean(r?.hint), shown: Boolean(r?.shown) });
+/** One sentence's run. `words` = word reveals used on it; the whole lesson may use WORD_REVEALS (`spent` = used on the others). */
+const cleanRun = (r, spent = 0) => {
+  const words = Math.max(0, Math.min(WORD_REVEALS - spent, Math.round(Number(r?.words) || 0)));
+  return { firstTry: Boolean(r?.firstTry), hint: Boolean(r?.hint) || words > 0, shown: Boolean(r?.shown), words };
+};
+const wordsUsed = (runs, skip = -1) => runs.reduce((n, r, k) => n + (k === skip ? 0 : Math.max(0, Number(r?.words) || 0)), 0);
 
 /**
  * One sentence done (2026-12-17): saved at once, so a lesson can be left half-way and carried on later.
@@ -109,7 +114,7 @@ router.post('/level/:level/:n/step', guard(async (req, res, acc) => {
   const row = await TypingProgress.findOne({ user: req.user.id, level, lesson: item.n }).select('draft').lean();
   const draft = [...(row?.draft || [])];
   if (!Number.isInteger(i) || i < 0 || i > draft.length || i >= lesson.sentences.length) throw new APIError('Gap tartibi noto‘g‘ri', 400);
-  draft[i] = cleanRun(req.body);
+  draft[i] = cleanRun(req.body, wordsUsed(draft, i));
   const seconds = Math.max(0, Math.min(6 * 3600, Math.round(Number(req.body?.seconds) || 0)));
   await TypingProgress.updateOne(
     { user: req.user.id, level, lesson: item.n },
@@ -128,29 +133,30 @@ router.delete('/level/:level/:n/draft', guard(async (req, res, acc) => {
 }));
 
 /**
- * A finished run: for each sentence whether it was right at the first check, and whether a hint or
- * the answer was used. The score is worked out here (100 a sentence right at once, +20 for each in a row).
+ * A finished run (2026-12-21): the result is the share of sentences done without revealing the answer —
+ * 15 of 20 is 75%. Checks and word reveals (10 a lesson) do not lower it. The best run is kept.
  */
 router.post('/level/:level/:n/finish', guard(async (req, res, acc) => {
   const level = levelOf(acc, req.params.level);
   const lesson = lessonOf(level, req.params.n);
-  const runs = Array.isArray(req.body?.sentences) ? req.body.sentences.slice(0, lesson.sentences.length) : [];
-  if (runs.length !== lesson.sentences.length) throw new APIError('Darsning hamma gaplarini tugating', 400);
-  let score = 0, combo = 0, bestStreak = 0, firstTry = 0;
-  for (const r of runs) {
-    const clean = Boolean(r?.firstTry) && !r?.hint && !r?.shown;
-    combo = clean ? combo + 1 : 0;
-    bestStreak = Math.max(bestStreak, combo);
-    if (clean) firstTry += 1;
-    score += sentencePoints({ firstTry: clean, combo });
-  }
+  const raw = Array.isArray(req.body?.sentences) ? req.body.sentences.slice(0, lesson.sentences.length) : [];
+  if (raw.length !== lesson.sentences.length) throw new APIError('Darsning hamma gaplarini tugating', 400);
+  const runs = [];
+  for (const r of raw) runs.push(cleanRun(r, wordsUsed(runs)));
+  const result = lessonResult(runs, lesson.sentences.length);
+  const firstTry = runs.filter(r => r.firstTry && !r.hint && !r.shown).length;
   const seconds = Math.max(0, Math.min(6 * 3600, Math.round(Number(req.body?.seconds) || 0)));
-  const old = await TypingProgress.findOne({ user: req.user.id, level, lesson: lesson.n });
-  const better = !old || score >= (old.best || 0);
+  const old = await TypingProgress.findOne({ user: req.user.id, level, lesson: lesson.n }).lean();
+  const oldPct = old?.doneAt ? runPct(old) : null;
+  const better = oldPct === null || result.pct >= oldPct;
   const row = await TypingProgress.findOneAndUpdate(
     { user: req.user.id, level, lesson: lesson.n },
     {
-      $set: { last: score, ...(better ? { best: score, bestStreak, firstTry, seconds } : {}), total: lesson.sentences.length, ...(old?.doneAt ? {} : { doneAt: new Date() }), draftSeconds: 0, draftAt: null },
+      $set: {
+        last: result.pct,
+        ...(better ? { best: result.pct, pct: result.pct, right: result.right, words: result.words, firstTry, seconds } : {}),
+        total: lesson.sentences.length, ...(old?.doneAt ? {} : { doneAt: new Date() }), draftSeconds: 0, draftAt: null
+      },
       $unset: { draft: 1 },
       $inc: { plays: 1 }
     },
@@ -159,7 +165,7 @@ router.post('/level/:level/:n/finish', guard(async (req, res, acc) => {
   const rows = await rowsOf(req.user.id);
   const summary = levelSummary(rows, acc.levels);
   const levelDone = summary.levels.find(l => l.level === level);
-  res.json({ success: true, data: { score, best: row.best, bestStreak, firstTry, total: lesson.sentences.length, newBest: better && Boolean(old), levelFinished: levelDone.finished, reached: summary.reached, levels: summary.levels } });
+  res.json({ success: true, data: { ...result, score: result.pct, best: runPct(row), newBest: better && oldPct !== null && result.pct > oldPct, wordReveals: WORD_REVEALS, levelFinished: levelDone.finished, reached: summary.reached, levels: summary.levels } });
 }));
 
 /** One sentence read aloud (mp3). 204 when no voice service is set: the page then uses the browser's voice. */

@@ -40,7 +40,8 @@ test('only the group\u2019s own pauses count, and pauses before the start do not
 });
 
 test('an Eshit va yoz lesson left half-way counts what is done and says how far it got', () => {
-  const draft = Array.from({ length: 10 }, (_, i) => ({ firstTry: i < 8, hint: false, shown: false }));
+  // 2026-12-21: a sentence counts unless its answer was revealed (a wrong first check or a word reveal is free).
+  const draft = Array.from({ length: 10 }, (_, i) => ({ firstTry: i < 5, hint: i === 6, shown: i >= 8, words: i === 6 ? 2 : 0 }));
   const [first] = typingItems('A1', [{ level: 'A1', lesson: 1, draft, doneAt: null, plays: 0 }]);
   assert.equal(first.done, false);
   assert.equal(first.saved, 10);

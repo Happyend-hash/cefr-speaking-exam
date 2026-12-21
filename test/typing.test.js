@@ -116,3 +116,17 @@ test('every level route of the game checks the student\'s own level', () => {
   assert.equal(routes.length, 6);
   assert.equal((src.match(/levelOf\(acc, req\.params\.level\)/g) || []).length, 6);
 });
+
+test('lesson result (2026-12-21): 15 of 20 sentences without the answer revealed is 75%; checks and word reveals are free', async () => {
+  const { lessonResult, runPct, sentenceCounts, WORD_REVEALS } = await import('../services/Typing.js');
+  assert.equal(WORD_REVEALS, 10);
+  const runs = Array.from({ length: 20 }, (_, i) => ({ firstTry: i % 2 === 0, hint: i < 4, words: i < 4 ? 2 : 0, shown: i >= 15 }));
+  const r = lessonResult(runs, 20);
+  assert.deepEqual([r.right, r.pct, r.words, r.shown], [15, 75, 8, 5]);
+  assert.equal(sentenceCounts({ firstTry: false, hint: true, shown: false }), true);
+  assert.equal(sentenceCounts({ firstTry: true, shown: true }), false);
+  assert.equal(runPct({ pct: 75, firstTry: 3, total: 20 }), 75);
+  assert.equal(runPct({ firstTry: 17, total: 20 }), 85, 'a run saved before the new rule keeps its old %');
+  const [one] = lessonList('A1', [{ level: 'A1', lesson: 1, doneAt: new Date(), best: 75, pct: 75 }]);
+  assert.equal(one.pct, 75);
+});

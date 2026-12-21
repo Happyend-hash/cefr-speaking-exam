@@ -12,14 +12,17 @@ const typingProgressSchema = new mongoose.Schema({
   best: { type: Number, default: 0 },          // best score of a run
   last: { type: Number, default: 0 },
   bestStreak: { type: Number, default: 0 },
-  firstTry: { type: Number, default: 0 },      // sentences right at the first check (best run)
+  firstTry: { type: Number, default: 0 },      // sentences right at the first check (best run; the rule before 2026-12-21)
+  right: { type: Number, default: null },      // sentences done without revealing the answer (best run, 2026-12-21)
+  pct: { type: Number, default: null },        // right / total × 100 — the lesson's result (2026-12-21)
+  words: { type: Number, default: 0 },         // word reveals used in the best run (10 a lesson, free)
   total: { type: Number, default: 0 },
   seconds: { type: Number, default: 0 },       // practice time of the best run
   plays: { type: Number, default: 0 },
   doneAt: { type: Date, default: null },
   // A run left half-way (2026-12-17, Jamshid: "if a student wants to do 10 of 20 in one go … come back later
   // and continue"): each sentence is saved as soon as it is done; the next visit carries on from there.
-  draft: { type: [{ firstTry: Boolean, hint: Boolean, shown: Boolean, _id: false }], default: undefined },
+  draft: { type: [{ firstTry: Boolean, hint: Boolean, shown: Boolean, words: Number, _id: false }], default: undefined },
   draftSeconds: { type: Number, default: 0 },
   draftAt: { type: Date, default: null }
 }, { timestamps: true });

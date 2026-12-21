@@ -2049,7 +2049,7 @@
           : `<button class="hw-btn is-danger" data-dict-remove="${esc(l.id)}" data-title="${esc(l.title)}">Remove from homework</button>`}`;
     } else if (t.kind === 'typing') {
       kind = 'Eshit va yoz'; name = `${c.level} · ${t.item.lessons} lessons`;
-      rows = row('Lessons', t.item.lessons) + row('Sentences', t.item.sentences) + row('Pace', '3 a week (days 1, 3, 5 of the week)') + row('Score', 'Sentences right at the first check, no hint · best run') + row('Level', esc(c.level));
+      rows = row('Lessons', t.item.lessons) + row('Sentences', t.item.sentences) + row('Pace', '3 a week (days 1, 3, 5 of the week)') + row('Score', 'Sentences done without revealing the answer ÷ all (15 of 20 = 75%) · 10 free word reveals a lesson · best run') + row('Level', esc(c.level));
     } else if (t.kind === 'speak') {
       kind = t.item.track; name = t.item.text;
       rows = row('Day', t.item.lesson) + row('From mock', esc(t.item.mock || '—')) + row('Level', esc(c.level));
