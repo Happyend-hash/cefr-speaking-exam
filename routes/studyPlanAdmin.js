@@ -136,7 +136,8 @@ router.get('/groups', async (req, res, next) => {
     const groups = levels.map(level => {
       const list = all.filter(s => s.level === level);
       const onPlan = list.filter(s => sums.has(String(s._id)));
-      const pcts = onPlan.map(s => sums.get(String(s._id)).overall).filter(v => v !== null && v !== undefined);
+      // The group's average of each student's latest homework % (2026-12-22), not of the all-homework overall.
+      const pcts = onPlan.map(s => sums.get(String(s._id)).latest).filter(v => v !== null && v !== undefined);
       const paused = openPause(pauses, level);
       return {
         level, live: LIVE_LEVELS[level] || null, paused: paused ? { from: paused.from } : null,

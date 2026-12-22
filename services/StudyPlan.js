@@ -980,7 +980,9 @@ export async function planSummaries(students) {
     if (hit && hit.ver === ver && Date.now() - hit.at < 120_000) { out.set(id, hit.sum); continue; }
     try {
       const p = await progress(s, {});
-      const sum = { overall: p.overall, onPlan: p.onPlan, behind: p.sections.filter(x => x.state === 'behind').map(x => `${x.name}: ${x.behind}`).join(' · ') };
+      // latest (2026-12-22, Jamshid): the admin panel's general % is the latest lesson's homework only, not the
+      // average of all homework; students, parents and the monthly ranking keep `overall`.
+      const sum = { overall: p.overall, latest: p.homework?.pct ?? null, lesson: p.homework?.lesson ?? null, onPlan: p.onPlan, behind: p.sections.filter(x => x.state === 'behind').map(x => `${x.name}: ${x.behind}`).join(' · ') };
       overallCache.set(id, { ver, at: Date.now(), sum });
       out.set(id, sum);
     } catch (error) { console.warn('Plan % unavailable for', s.name, error.message); }

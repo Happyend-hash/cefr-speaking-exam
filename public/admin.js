@@ -1576,7 +1576,7 @@
       const sub = g.paused ? `Paused since ${splDay(g.paused.from)}` : g.onPlan ? (g.behind ? `${g.behind} behind` : 'Nobody behind') : 'Nobody on the plan yet';
       return `<button class="spw-group ${g.level === d.level ? 'is-on' : ''}" data-spl-level="${esc(g.level)}" aria-pressed="${g.level === d.level}">
           <span class="spw-group-top"><b>${esc(g.level)}</b><span class="spw-chip ${status[1]}">${status[0]}</span></span>
-          <span class="muted">${g.onPlan} on the plan${g.students > g.onPlan ? ` of ${g.students}` : ''}${g.average === null ? '' : ` · avg ${g.average}%`}</span>
+          <span class="muted">${g.onPlan} on the plan${g.students > g.onPlan ? ` of ${g.students}` : ''}${g.average === null ? '' : ` · <span title="The average of each student's latest homework %">avg ${g.average}%</span>`}</span>
           <span class="spw-group-sub ${!g.paused && g.behind ? 'is-bad' : ''}">${esc(sub)}</span>
         </button>`;
     }).join('')}</nav>`;
@@ -2781,14 +2781,16 @@
 
     return `<div class="card spl-detail" style="margin-top:16px">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h3 style="font-size:16px">${esc(p.name)} · ${esc(p.level)} · month ${p.month} of ${p.months}</h3>
-        <div class="row" style="gap:8px;align-items:center"><span class="spl-pct ${SPL_TONE(p.overall)}" title="Overall">${p.overall === null || p.overall === undefined ? '—' : `${p.overall}%`}</span>
+        <div class="row" style="gap:8px;align-items:center">${(() => { // the general % = the latest homework only (Jamshid, 2026-12-22)
+          const v = p.homework?.pct ?? null;
+          return `<span class="muted" style="font-size:12.5px">${p.homework?.lesson ? `Lesson ${p.homework.lesson} homework` : 'Latest homework'}</span><span class="spl-pct ${SPL_TONE(v)}" title="The latest homework's result (the averages over all homework are below)">${splPctText(v)}</span>`; })()}
         ${p.onPlan === null || p.onPlan === undefined ? '' : `<span class="spl-state ${p.onPlan ? 'is-on' : 'is-behind'}">${p.onPlan ? 'On plan' : 'Behind'}</span>`}
         <button class="btn btn-ghost btn-sm" data-spl-close>Close</button></div></div>
       <div class="row" style="gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">
         <label for="spl-start" class="muted" style="font-size:13px">Level plan started</label>
         <input id="spl-start" type="date" value="${esc(p.start)}">
         <button class="btn btn-ghost btn-sm" data-spl-start>Save date</button>
-        <span class="muted" style="font-size:12.5px">(empty = the start of their current level) · not done = 0% · a section with nothing to count is left out of the overall</span>
+        <span class="muted" style="font-size:12.5px">(empty = the start of their current level) · not done = 0% · the % at the top is the latest homework only</span>
       </div>
       ${splDetailHomework(p)}
       ${sections}
@@ -4330,7 +4332,8 @@
       const list = data.students.filter(s => s.level === level);
       if (!list.length) return '';
       const isOpen = state.csGroups.has(level);
-      const scored = list.map(s => s.month.percent).filter(v => typeof v === 'number');
+      // On the study plan the row shows the latest homework % (2026-12-22), so the group average uses that too.
+      const scored = list.map(s => (s.plan ? s.plan.latest : s.month.percent)).filter(v => typeof v === 'number');
       const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b, 0) / scored.length) : null;
       const toPay = list.filter(s => s.active && (s.payment?.status === 'due' || s.payment?.status === 'overdue' || s.payment?.status === 'partial')).length;
       const linked = list.filter(s => s.accountEmail);
@@ -4354,7 +4357,7 @@
             return `<tr class="cs-tr ${open ? 'is-open' : ''} ${s.active ? '' : 'is-paused'}" data-cs-sel="${esc(s.id)}" tabindex="0">
                 <td>${csFace(s, 36)}</td>
                 <td><strong>${esc(s.name)}</strong> ${giftToggle(`cs-${s.id}`)}${s.active ? '' : ' <span class="tag">paused</span>'}${familySize(s.family) > 1 ? ' <span class="cs-fam" title="Shares the parent code with brothers/sisters">family</span>' : ''}${csNoteLine(s.teacherNote)}</td>
-                ${s.plan ? `<td class="cs-num ${csBand(s.plan.overall)}" title="Study plan overall">${csPct(s.plan.overall)}<span class="cs-plantag">plan</span></td>
+                ${s.plan ? `<td class="cs-num ${csBand(s.plan.latest)}" title="${s.plan.lesson ? `Lesson ${s.plan.lesson} homework` : 'Latest homework'} (study plan)">${csPct(s.plan.latest)}<span class="cs-plantag">plan</span></td>
                 <td class="cs-num"><span class="muted">plan</span></td>` : `<td class="cs-num ${csBand(s.month.percent)}">${csPct(s.month.percent)}</td>
                 <td class="cs-num">${s.month.homeworks}</td>`}
                 <td>${csSpeakingCell(s)}</td>
@@ -4998,7 +5001,7 @@
       }) : ''}
 
       ${s.plan ? `<div class="cs-planbox">
-        <span>📘 <b>On the study plan</b> · overall <b class="${csBand(s.plan.overall)}">${csPct(s.plan.overall)}</b><br><span class="muted" style="font-size:13px">Homework results — website homework and the % you type in — are in the Study plan. The monthly ranking and the parents' page use the plan %.</span></span>
+        <span>📘 <b>On the study plan</b> · ${s.plan.lesson ? `lesson ${s.plan.lesson} homework` : 'latest homework'} <b class="${csBand(s.plan.latest)}">${csPct(s.plan.latest)}</b><br><span class="muted" style="font-size:13px">Homework results — website homework and the % you type in — are in the Study plan. The monthly ranking and the parents' page use the average over all homework.</span></span>
         <button type="button" class="btn btn-sm" data-cs-plan="${esc(s.id)}" data-level="${esc(s.level)}">Open in Study plan</button>
       </div>` : `<form class="cs-hw" id="cs-hw">
         <div class="cs-hw-top">

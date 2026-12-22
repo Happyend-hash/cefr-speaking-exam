@@ -16,7 +16,7 @@ import { syncCourseSpeaking, speakingSummary } from '../services/CourseSpeaking.
 import User from '../models/User.js';
 import { avatarStorage } from '../services/Premium.js';
 import { studentRow, buildWorkbook, exportFileName } from '../services/CourseExport.js';
-import { planOveralls } from '../services/StudyPlan.js';
+import { planSummaries } from '../services/StudyPlan.js';
 
 /**
  * The teacher's side of the parents' page: the course list by level, each
@@ -128,7 +128,9 @@ async function overview() {
   await syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id])));
   const byUser = await mistakesForUsers(users.map(u => String(u._id)));
   const mistakes = new Map(users.filter(u => byUser.has(String(u._id))).map(u => [u.email, byUser.get(String(u._id))]));
-  const plans = await planOveralls(list.filter(s => s.active !== false));
+  const sums = await planSummaries(list.filter(s => s.active !== false));
+  // The monthly ranking keeps the plan's overall %; the teacher's list shows the latest homework % (2026-12-22).
+  const plans = new Map([...sums].map(([id, sum]) => [id, sum.overall]));
   return {
     levels: LEVELS,
     customGroups: customGroups(),
@@ -139,8 +141,12 @@ async function overview() {
     // several books per level now: { B1: [{ key, title, units }], A1: [] }
     books: Object.fromEntries(Object.entries(books).map(([l, list]) => [l, list.map(b => ({ key: b.key, title: b.title, units: b.units.length }))])),
     bookChoices: bookChoices(),
-    // On the study plan (2026-12-14): homework results are in the Study plan; `plan.overall` stands for the month average.
-    students: list.map(s => ({ ...row(s, units, books, accounts, mistakes, pictures), plan: plans.has(String(s._id)) ? { overall: plans.get(String(s._id)) ?? null } : null })),
+    // On the study plan (2026-12-14): homework results are in the Study plan. The list shows `plan.latest`, the latest
+    // lesson's homework % (Jamshid, 2026-12-22: not the average of all homework); `plan.overall` stays for the ranking.
+    students: list.map(s => {
+      const sum = sums.get(String(s._id));
+      return { ...row(s, units, books, accounts, mistakes, pictures), plan: sum ? { overall: sum.overall ?? null, latest: sum.latest ?? null, lesson: sum.lesson ?? null } : null };
+    }),
     archived: await CourseStudent.countDocuments({ removedAt: { $ne: null } }),
     leaderboards: LEVELS.map(level => leaderboard(list, level, month, plans)).filter(b => b.rows.length)
   };
