@@ -5026,18 +5026,20 @@
     title: 'Premium',
     active: days => `Premium faol · ${days} kun qoldi`,
     until: d => `${d} gacha`,
-    upload: "Rasm yoki GIF qo'yish",
+    upload: "Rasm qo'yish",
     change: "Rasmni o'zgartirish",
     remove: 'Olib tashlash',
     uploading: 'Yuklanmoqda…',
-    hint: "GIF, PNG, JPG yoki WEBP · 2 MB gacha. Hurmatli rasm tanlang — ustoz noo'rin rasmni o'chiradi.",
+    hint: "JPG, PNG yoki WEBP · 2 MB gacha. GIF qo'yib bo'lmaydi. Hurmatli rasm tanlang — ustoz noo'rin rasmni o'chiradi.",
     blocked: "Ustoz sizga rasm qo'yishni to'xtatgan.",
     kept: "Rasmingiz saqlangan — Premium yangilanganda yana ko'rinadi.",
+    noGif: "GIF qo'yib bo'lmaydi. Oddiy rasm yuklang: JPG, PNG yoki WEBP.",
+    oldGif: "GIF rasmlar endi ko'rsatilmaydi. Oddiy rasm qo'ying: JPG, PNG yoki WEBP.",
     upsellTitle: "Premium bo'ling 👑",
     upsell: days => `Premium — 15 000 so'm, ${days} kun:`,
     perks: [
       "Ismingiz yonida toj belgisi va oltin ism",
-      "O'z rasmingiz yoki animatsiyali GIF avatar",
+      "O'z rasmingiz avatar sifatida",
       "Reklamasiz sayt",
       "AI Ustoz bilan kuniga 15 ta suhbat (bepul: 5 ta)",
       "Do'stlar: cheksiz post va hikoya, 3 daqiqalik ovozli xabar",
@@ -5082,12 +5084,13 @@
       ? `<p class="muted pr-note">${PR_UZ.blocked}</p>`
       : `<div class="pr-actions">
           <label class="btn btn-sm btn-gold pr-upload ${pr.busy ? 'is-busy' : ''}">
-            <input type="file" id="pr-file" accept="image/gif,image/png,image/jpeg,image/webp" ${pr.busy ? 'disabled' : ''}>
+            <input type="file" id="pr-file" accept="image/png,image/jpeg,image/webp" ${pr.busy ? 'disabled' : ''}>
             ${pr.busy ? PR_UZ.uploading : p.avatar ? PR_UZ.change : PR_UZ.upload}
           </label>
           ${p.avatar ? `<button class="btn btn-ghost btn-sm" data-pr="remove" ${pr.busy ? 'disabled' : ''}>${PR_UZ.remove}</button>` : ''}
         </div>
-        <p class="muted pr-note">${PR_UZ.hint}</p>`;
+        <p class="muted pr-note">${PR_UZ.hint}</p>
+        ${p.oldGif ? `<p class="muted pr-note">${PR_UZ.oldGif}</p>` : ''}`;
 
     return `<section class="card pr-strip is-premium">
       ${avatar}
@@ -5104,6 +5107,11 @@
     if (!file) return;
     if (pr.state && file.size > pr.state.maxBytes) {
       pr.error = PR_UZ.tooBig;
+      return render();
+    }
+    // The server checks the file itself too; this only saves a wasted upload.
+    if (file.type === 'image/gif' || /\.gif$/i.test(file.name || '')) {
+      pr.error = PR_UZ.noGif;
       return render();
     }
     pr.busy = true; pr.error = ''; render();
@@ -9826,7 +9834,7 @@
       "Har bir mock yozuvni matnga o'girish va tekshirish uchun haqiqiy pul talab qiladi, " +
       "shuning uchun birinchi bepul mockdan keyin ustoz ruxsat beradi.",
 
-    premiumLine: "Premium alohida: 15 000 so'm, 30 kun — toj, GIF avatar, reklamasiz sayt, AI Ustoz kuniga 15 marta va boshqalar.",
+    premiumLine: "Premium alohida: 15 000 so'm, 30 kun — toj, o'z rasmingiz, reklamasiz sayt, AI Ustoz kuniga 15 marta va boshqalar.",
     premiumTitle: "Premium olish",
     premiumBody: "Premium — 15 000 so'm, 30 kun. Kartaga to'lang va chekni Yordam markaziga yuboring — tekshirilgach Premium yoqiladi.",
 

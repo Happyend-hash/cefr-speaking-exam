@@ -14,7 +14,7 @@ import { sendPaymentReport } from '../services/PaymentReport.js';
 import { recordUnitResult, recordGeneralTest } from '../services/CourseVocab.js';
 import { syncCourseSpeaking, speakingSummary } from '../services/CourseSpeaking.js';
 import User from '../models/User.js';
-import { avatarStorage } from '../services/Premium.js';
+import { avatarStorage, isStillPhoto } from '../services/Premium.js';
 import { studentRow, buildWorkbook, exportFileName } from '../services/CourseExport.js';
 import { planSummaries } from '../services/StudyPlan.js';
 
@@ -418,7 +418,7 @@ router.get('/:id/photo', async (req, res, next) => {
     }
     // No photo of the teacher's own: the linked account's picture, if it has one.
     const user = s.accountEmail ? await User.findOne({ email: s.accountEmail }).select('picture pictureBlocked').lean() : null;
-    if (!user?.picture?.key || user.pictureBlocked) return res.status(404).end();
+    if (!user?.picture?.key || user.pictureBlocked || !isStillPhoto(user.picture)) return res.status(404).end();
     res.set({
       'Content-Type': user.picture.contentType || 'image/jpeg',
       'X-Content-Type-Options': 'nosniff',

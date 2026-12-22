@@ -11,8 +11,8 @@ const { ObjectId } = mongoose.Types;
  * Premium: what a paying student gets in the speaking club.
  *
  *   - a crown next to their name (voice rooms, chat, leaderboard)
- *   - their own picture or animated GIF as avatar — free students keep
- *     coloured initials
+ *   - their own photo as avatar (a still picture: no GIF or other moving
+ *     picture, Jamshid 2026-12-22) — free students keep coloured initials
  *   - a gold name and a glowing ring round their avatar
  *   - a sixth seat in a full club, and first pick when a partner comes free
  *
@@ -50,9 +50,17 @@ export function premiumDaysLeft(user, now = Date.now()) {
   return Math.ceil((new Date(user.premiumUntil).getTime() - now) / DAY_MS);
 }
 
-/** The picture's address, if it should be shown: Premium and not removed. */
+/**
+ * Whether a stored picture is a still photo. GIFs were allowed until
+ * 2026-12-22; those already put up are kept in storage but no longer shown,
+ * and the student is asked to put up a photo instead.
+ */
+export const isStillPhoto = picture =>
+  Boolean(picture?.token) && picture.contentType !== 'image/gif' && !picture.animated;
+
+/** The picture's address, if it should be shown: Premium, not removed, a still photo. */
 export function avatarUrl(user, now = Date.now()) {
-  return isPremium(user, now) && user?.picture?.token ? `/api/avatars/${user.picture.token}` : null;
+  return isPremium(user, now) && isStillPhoto(user?.picture) ? `/api/avatars/${user.picture.token}` : null;
 }
 
 /** What other students see next to a name. */
@@ -79,6 +87,55 @@ export function sniffImage(buffer) {
   if (buffer[0] === 0x89 && ascii(1, 4) === 'PNG') return 'image/png';
   if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'image/jpeg';
   if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'image/webp';
+  return null;
+}
+
+/** What a student may put up as their own photo: still pictures only. */
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/**
+ * Whether a PNG or WEBP moves: an animated PNG has an acTL chunk before its
+ * first IDAT; an animated WEBP sets the animation flag in VP8X or carries an
+ * ANIM chunk. GIFs are refused whatever they hold, so they are not read here.
+ */
+export function isAnimatedImage(buffer, contentType) {
+  if (!buffer) return false;
+  if (contentType === 'image/png') {
+    let at = 8;
+    while (at + 8 <= buffer.length) {
+      const length = buffer.readUInt32BE(at);
+      const type = buffer.subarray(at + 4, at + 8).toString('latin1');
+      if (type === 'acTL') return true;
+      if (type === 'IDAT' || type === 'IEND') return false;
+      at += 12 + length;
+    }
+    return false;
+  }
+  if (contentType === 'image/webp') {
+    let at = 12;
+    while (at + 8 <= buffer.length) {
+      const type = buffer.subarray(at, at + 4).toString('latin1');
+      const length = buffer.readUInt32LE(at + 4);
+      if (type === 'VP8X' && at + 8 < buffer.length && (buffer[at + 8] & 0x02)) return true;
+      if (type === 'ANIM' || type === 'ANMF') return true;
+      at += 8 + length + (length & 1);
+    }
+    return false;
+  }
+  return false;
+}
+
+/**
+ * Why this upload cannot be a student's photo, or null if it can: not an
+ * image, a GIF, or a picture that moves. Checked on the server from the
+ * file's own bytes, so renaming a GIF does not get it through.
+ */
+export function photoProblem(buffer) {
+  const contentType = sniffImage(buffer);
+  if (!contentType) return { code: 'bad_type', contentType: null };
+  if (contentType === 'image/gif') return { code: 'gif_not_allowed', contentType };
+  if (!PHOTO_TYPES.includes(contentType)) return { code: 'bad_type', contentType };
+  if (isAnimatedImage(buffer, contentType)) return { code: 'animated_not_allowed', contentType };
   return null;
 }
 
@@ -133,5 +190,6 @@ export function announceBadge(user, hubs) {
 
 export default {
   PREMIUM_DAYS, isPremium, extendPremium, endPremium, premiumDaysLeft,
-  avatarUrl, badgeOf, sniffImage, avatarStorage, MAX_AVATAR_BYTES
+  avatarUrl, badgeOf, sniffImage, avatarStorage, MAX_AVATAR_BYTES,
+  isStillPhoto, isAnimatedImage, photoProblem, PHOTO_TYPES
 };

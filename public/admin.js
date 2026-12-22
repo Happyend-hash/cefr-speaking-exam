@@ -6040,7 +6040,7 @@
       return `<div class="card" style="margin-top:28px">
         <h2 style="font-size:18px">Student pictures</h2>
         <p class="muted" style="margin-top:6px">
-          Premium students can put up a picture or animated GIF. They appear at once;
+          Premium students can put up a still photo (JPG, PNG or WEBP, no GIFs). They appear at once;
           look them over here and remove anything unsuitable.
         </p>
         <button class="btn btn-ghost btn-sm" style="margin-top:12px" data-action="pictures-open">Open pictures</button>

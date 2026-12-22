@@ -21,7 +21,7 @@ import { voiceHub } from '../services/VoiceRooms.js';
 import { chatHub } from '../services/ChatRooms.js';
 import { duelHub } from '../services/GameRooms.js';
 import {
-  extendPremium, endPremium, isPremium, avatarUrl, avatarStorage, PREMIUM_DAYS, announceBadge
+  extendPremium, endPremium, isPremium, isStillPhoto, avatarUrl, avatarStorage, PREMIUM_DAYS, announceBadge
 } from '../services/Premium.js';
 import { invalidate as invalidateLeaderboard } from '../services/Leaderboard.js';
 import { SPEAKING_PART_MAX } from '../services/ScoreConversion.js';
@@ -1316,7 +1316,9 @@ router.get('/avatars', async (req, res, next) => {
     res.json({
       success: true,
       data: {
-        pictures: users.map(u => ({
+        // GIFs put up before 2026-12-22 are no longer shown anywhere, so
+        // they are left out here too.
+        pictures: users.filter(u => isStillPhoto(u.picture)).map(u => ({
           id: String(u._id),
           name: name(u),
           email: u.email,

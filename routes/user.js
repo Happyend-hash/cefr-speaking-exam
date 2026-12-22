@@ -2,7 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import User from '../models/User.js';
 import {
-  isPremium, premiumDaysLeft, avatarUrl, sniffImage, newAvatarToken,
+  isPremium, premiumDaysLeft, avatarUrl, sniffImage, newAvatarToken, isStillPhoto, photoProblem,
   avatarStorage, MAX_AVATAR_BYTES, PREMIUM_DAYS,
   announceBadge
 } from '../services/Premium.js';
@@ -248,7 +248,9 @@ function premiumState(user) {
     // The picture even while Premium has lapsed, so the student sees that it
     // is kept and comes back when they renew.
     avatar: avatarUrl(user),
-    hasPicture: Boolean(user.picture?.token),
+    hasPicture: isStillPhoto(user.picture),
+    // A GIF put up before GIFs were refused (2026-12-22): kept, not shown.
+    oldGif: Boolean(user.picture?.token) && !isStillPhoto(user.picture),
     pictureBlocked: Boolean(user.pictureBlocked),
     maxBytes: MAX_AVATAR_BYTES
   };
@@ -266,7 +268,7 @@ router.get('/premium', async (req, res, next) => {
 
 /**
  * @route   POST /api/user/avatar
- * @desc    Upload a picture or animated GIF (Premium only, 2 MB)
+ * @desc    Upload a still photo: JPG, PNG or WEBP, no GIF or moving picture (Premium only, 2 MB)
  */
 router.post('/avatar', (req, res, next) => {
   pictureUpload.single('picture')(req, res, async error => {
@@ -285,10 +287,17 @@ router.post('/avatar', (req, res, next) => {
         throw new APIError("Ustoz sizga rasm qo'yishni to'xtatgan.", 403, 'picture_blocked');
       }
       const buffer = req.file?.buffer;
-      const contentType = sniffImage(buffer);
-      if (!contentType) {
-        throw new APIError('Faqat GIF, PNG, JPG yoki WEBP rasm yuklang.', 415, 'bad_type');
+      const problem = photoProblem(buffer);
+      if (problem?.code === 'gif_not_allowed') {
+        throw new APIError("GIF qo'yib bo'lmaydi. Oddiy rasm yuklang: JPG, PNG yoki WEBP.", 415, problem.code);
       }
+      if (problem?.code === 'animated_not_allowed') {
+        throw new APIError("Harakatlanuvchi rasm qo'yib bo'lmaydi. Oddiy rasm yuklang: JPG, PNG yoki WEBP.", 415, problem.code);
+      }
+      if (problem) {
+        throw new APIError('Faqat JPG, PNG yoki WEBP rasm yuklang.', 415, problem.code);
+      }
+      const contentType = sniffImage(buffer);
 
       const key = await avatarStorage.store(buffer, { contentType, userId: user._id });
       const old = user.picture?.key;
