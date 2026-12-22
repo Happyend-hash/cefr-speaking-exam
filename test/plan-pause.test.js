@@ -62,3 +62,17 @@ test('a group\u2019s week: what becomes due each day, nothing while it is paused
   assert.equal(p.days[0].date, null);
   assert.equal(p.days[0].day, 3);                   // 15–17 December counted, then paused
 });
+
+test('mapLimit runs at most N at a time and keeps the order (2026-12-22: the admin lists work students out in parallel)', async () => {
+  const { mapLimit } = await import('../services/StudyPlan.js');
+  let live = 0, peak = 0;
+  const out = await mapLimit([5, 1, 4, 2, 3, 0, 6, 7, 8, 9], 3, async x => {
+    live += 1; peak = Math.max(peak, live);
+    await new Promise(r => setTimeout(r, x));
+    live -= 1;
+    return x * 10;
+  });
+  assert.deepEqual(out, [50, 10, 40, 20, 30, 0, 60, 70, 80, 90]);
+  assert.equal(peak, 3);
+  assert.deepEqual(await mapLimit([], 8, async x => x), []);
+});

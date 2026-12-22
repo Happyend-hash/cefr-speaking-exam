@@ -116,21 +116,33 @@ async function withPeriods(list) {
 }
 
 async function overview() {
+  // 2026-12-22: every save answers with this overview; independent reads now run together, and the study-plan %
+  // comes from memory for students unchanged since last time (see StudyPlan.planSummaries). Slow ones are logged.
+  const t0 = Date.now();
   await ensureLoginCodes().catch(error => console.error('Sign-in codes:', error.message));
-  const list = await withPeriods(await CourseStudent.find({ removedAt: null }).select('-photo.data').sort({ name: 1 }));
+  const [list, units, books, archived] = await Promise.all([
+    CourseStudent.find({ removedAt: null }).select('-photo.data').sort({ name: 1 }).then(withPeriods),
+    unitsPerLevel(),
+    booksPerLevel(),
+    CourseStudent.countDocuments({ removedAt: { $ne: null } })
+  ]);
   const month = monthOf();
-  const units = await unitsPerLevel();
-  const books = await booksPerLevel();
   const emails = list.map(s => s.accountEmail).filter(Boolean);
   const users = emails.length ? await User.find({ email: { $in: emails } }).select('email picture pictureBlocked').lean() : [];
   const accounts = new Set(users.map(u => u.email));
   const pictures = accountPictures(users);
-  await syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id])));
-  const byUser = await mistakesForUsers(users.map(u => String(u._id)));
+  const t1 = Date.now();
+  const [byUser] = await Promise.all([
+    mistakesForUsers(users.map(u => String(u._id))),
+    syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id])))
+  ]);
   const mistakes = new Map(users.filter(u => byUser.has(String(u._id))).map(u => [u.email, byUser.get(String(u._id))]));
+  const t2 = Date.now();
   const sums = await planSummaries(list.filter(s => s.active !== false));
   // The monthly ranking keeps the plan's overall %; the teacher's list shows the latest homework % (2026-12-22).
   const plans = new Map([...sums].map(([id, sum]) => [id, sum.overall]));
+  const t3 = Date.now();
+  if (t3 - t0 > 3000) console.warn(`[course overview] ${t3 - t0} ms — students ${t1 - t0}, speaking+mistakes ${t2 - t1}, study plan ${t3 - t2} (${list.length} students)`);
   return {
     levels: LEVELS,
     customGroups: customGroups(),
@@ -147,7 +159,7 @@ async function overview() {
       const sum = sums.get(String(s._id));
       return { ...row(s, units, books, accounts, mistakes, pictures), plan: sum ? { overall: sum.overall ?? null, latest: sum.latest ?? null, lesson: sum.lesson ?? null } : null };
     }),
-    archived: await CourseStudent.countDocuments({ removedAt: { $ne: null } }),
+    archived,
     leaderboards: LEVELS.map(level => leaderboard(list, level, month, plans)).filter(b => b.rows.length)
   };
 }

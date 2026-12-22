@@ -970,23 +970,63 @@ export async function planOveralls(students) {
   return out;
 }
 
-/** Overall %, on plan, and what is behind, per pilot student (cached 2 minutes per student version). */
+/**
+ * Run `fn` over `items`, at most `limit` at a time (2026-12-22: the admin lists computed every student's plan
+ * one after another — each with several trips to the database — and took 30 s to 2.5 min).
+ */
+export async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); } };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
+export const PLAN_FRESH_MS = 120_000;
+const PLAN_PARALLEL = 8;
+const refreshing = new Set();
+
+async function computeSummary(s) {
+  const id = String(s._id);
+  const ver = `${new Date(s.updatedAt || 0).getTime()}:${s.level}`;
+  try {
+    const p = await progress(s, {});
+    // latest (2026-12-22, Jamshid): the admin panel's general % is the latest lesson's homework only, not the
+    // average of all homework; students, parents and the monthly ranking keep `overall`.
+    const sum = { overall: p.overall, latest: p.homework?.pct ?? null, lesson: p.homework?.lesson ?? null, onPlan: p.onPlan, behind: p.sections.filter(x => x.state === 'behind').map(x => `${x.name}: ${x.behind}`).join(' · ') };
+    overallCache.set(id, { ver, at: Date.now(), sum });
+    return sum;
+  } catch (error) { console.warn('Plan % unavailable for', s.name, error.message); return null; }
+}
+
+/**
+ * Overall %, on plan, and what is behind, per pilot student.
+ *
+ * A student the teacher just changed (a new version) or never seen is worked out now — several at once. A
+ * student unchanged since the last time is answered from memory at once; when that answer is older than two
+ * minutes (the student's own homework may have moved it) it is worked out again in the background for next
+ * time, so the teacher never waits for the whole group (2026-12-22).
+ */
 export async function planSummaries(students) {
   const out = new Map();
+  const todo = [], stale = [];
   for (const s of students || []) {
     if (!(await isPilot(s))) continue;
     const id = String(s._id);
     const ver = `${new Date(s.updatedAt || 0).getTime()}:${s.level}`;
     const hit = overallCache.get(id);
-    if (hit && hit.ver === ver && Date.now() - hit.at < 120_000) { out.set(id, hit.sum); continue; }
-    try {
-      const p = await progress(s, {});
-      // latest (2026-12-22, Jamshid): the admin panel's general % is the latest lesson's homework only, not the
-      // average of all homework; students, parents and the monthly ranking keep `overall`.
-      const sum = { overall: p.overall, latest: p.homework?.pct ?? null, lesson: p.homework?.lesson ?? null, onPlan: p.onPlan, behind: p.sections.filter(x => x.state === 'behind').map(x => `${x.name}: ${x.behind}`).join(' · ') };
-      overallCache.set(id, { ver, at: Date.now(), sum });
-      out.set(id, sum);
-    } catch (error) { console.warn('Plan % unavailable for', s.name, error.message); }
+    if (hit && hit.ver === ver) {
+      out.set(id, hit.sum);
+      if (Date.now() - hit.at >= PLAN_FRESH_MS) stale.push(s);
+    } else todo.push(s);
+  }
+  await mapLimit(todo, PLAN_PARALLEL, async s => { const sum = await computeSummary(s); if (sum) out.set(String(s._id), sum); });
+  const later = stale.filter(s => !refreshing.has(String(s._id)));
+  if (later.length) {
+    later.forEach(s => refreshing.add(String(s._id)));
+    mapLimit(later, 4, computeSummary)
+      .catch(() => null)
+      .finally(() => later.forEach(s => refreshing.delete(String(s._id))));
   }
   return out;
 }

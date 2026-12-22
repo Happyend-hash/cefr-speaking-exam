@@ -79,7 +79,14 @@ export function mergeSpeaking(current = [], snaps = [], userId = null) {
     if (!seen.has(String(s.result))) { list.push(s); changed = true; }
   }
   list.sort((a, b) => new Date(b.at) - new Date(a.at));
-  if (list.length > KEEP) { list.length = KEEP; changed = true; }
+  if (list.length > KEEP) {
+    list.length = KEEP;
+    // Only a real change counts (2026-12-22): an account with more than KEEP attempts used to have its oldest
+    // ones dropped and added back on every read, so the card was saved — and the study plan worked out again —
+    // each time the teacher opened the list.
+    const before = new Map(current.map(plain).map(e => [String(e.result), e]));
+    changed = list.length !== before.size || list.some(e => { const b = before.get(String(e.result)); return !b || !same(b, e) || Boolean(b.deletedAt); });
+  }
   return { list, changed };
 }
 

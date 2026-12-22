@@ -93,3 +93,13 @@ test('a student with nothing handed in has an empty summary', () => {
   assert.equal(sum.best, null);
   assert.deepEqual(sum.mocks, []);
 });
+
+test('an account with more attempts than the card keeps is not saved again on every read (2026-12-22)', () => {
+  const user = '64b000000000000000000001';
+  const snaps = Array.from({ length: 305 }, (_, i) => snapshotOf({ _id: `64c0000000000000000${String(i).padStart(5, '0')}`, student: user, exam: { _id: '64d000000000000000000001', title: 'Mock' }, mode: 'mock', status: 'completed', overallScore: 50, overallLevel: 'B1', partBands: {}, completedAt: new Date(Date.UTC(2026, 0, 1) + i * 60000) }));
+  const first = mergeSpeaking([], snaps, user);
+  assert.equal(first.list.length, 300);
+  assert.equal(first.changed, true);
+  const again = mergeSpeaking(first.list, snaps, user);
+  assert.equal(again.changed, false);
+});

@@ -21,7 +21,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, mapLimit, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -95,13 +95,13 @@ export function lastActive(s) {
 async function table(level) {
   const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data').sort({ name: 1 });
   const ids = await accountIds(list);
-  const rows = [];
-  for (const s of list) {
+  // Several students at once (2026-12-22): one by one, a group took 10–40 s.
+  const rows = await mapLimit(list, 8, async s => {
     const pilot = await isPilot(s);
     const p = pilot ? await progress(s, { userId: ids.get(s.accountEmail) || null }) : null;
     const live = liveLevel(s);
-    rows.push({ id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, start: pilot ? levelStart(s) : null, lastActive: lastActive(s), ...(p ? summaryRow(p) : {}) });
-  }
+    return { id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, start: pilot ? levelStart(s) : null, lastActive: lastActive(s), ...(p ? summaryRow(p) : {}) };
+  });
   const plan = STUDY_PLAN[level] || {};
   const pauses = await planPauses();
   const now = openPause(pauses, level);
