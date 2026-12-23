@@ -225,6 +225,8 @@
     ['Boshqa o‘quvchilar bilan jonli ingliz tilida gaplashing.', 'Speak English live with other students.', 'Говорите по-английски вживую с другими учениками.'],
     ['Do‘stlar', 'Friends', 'Друзья'],
     ['Suhbatlar, lenta va Klub chat xonalari bir joyda.', 'Chats, the feed and the Club chat rooms in one place.', 'Чаты, лента и чат-комнаты клуба в одном месте.'],
+    ['Eshit va yoz', 'Listen and write', 'Слушай и пиши'],
+    ['Gapni tinglang va so‘zma-so‘z yozing.', 'Listen to the sentence and write it word by word.', 'Прослушайте предложение и запишите его слово за словом.'],
     ['O‘yinlar', 'Games', 'Игры'],
     ['Error Hunter, Word Duel va boshqa o‘yinlar.', 'Error Hunter, Word Duel and other games.', 'Error Hunter, Word Duel и другие игры.'],
     ['Mock va o‘yinlardagi o‘rningiz.', 'Your place in mocks and games.', 'Ваше место в mock и играх.'],

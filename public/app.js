@@ -4768,6 +4768,7 @@
         ${tabBtn('chat', CH_UZ.tabChat, 'message')}
         ${tabBtn('games', GM_UZ.tab, 'target')}
       </div>
+      ${tab === 'games' ? '' : typingBox('fun-box-row')}
       ${tab === 'chat' ? chatScreen() : tab === 'games' ? gamesHubScreen() : tab === 'ai' ? aiScreen() : !vc.status.consented ? consentScreen() : lobbyScreen()}`;
   }
 
@@ -7358,12 +7359,9 @@
     const vrButton = staff
       ? `<button class="btn" data-gm="vr">${GM_UZ.vrHostBtn}</button>`
       : `<button class="btn" data-gm="vr">${GM_UZ.vrJoinTile}</button>`;
-    tyLoadMe();
-    const typingCard = ty.me?.allowed ? card('is-green', 'pen', 'Eshit va yoz', `Gapni tinglang va so‘zma-so‘z yozing: ${ty.me.own ? `${ty.me.own} darajangizdagi` : 'darajangizdagi'} 36 dars, 720 gap. Barcha darslarni tugatsangiz, shu darajaga erishasiz.`, null, `<button class="btn" data-ty-open="1">Boshlash</button>`) : '';
     const wordCard = wgOk() ? card('is-gold', 'star', 'So‘z o‘yinlari', 'Lug‘at kitoblaridagi so‘zlarni 12 xil o‘yinda yodlang: 60 soniya, So‘z yomg‘iri, Krossvord, Boss jangi va boshqalar. Har bir so‘z amerikacha talaffuzda, unutayotgan so‘zlaringiz o‘z vaqtida qaytadi.', null, '<button class="btn" data-wg-open>O‘ynash</button>') : '';
     return `
       ${wordCard}
-      ${typingCard}
       ${card('is-indigo', 'flag', GM_UZ.vrTitle, GM_UZ.vrBody, 'vocab-race', vrButton)}
       ${card('is-indigo', 'search', GM_UZ.ehTitle, GM_UZ.ehBody, 'error-hunter', `<button class="btn" data-gm="eh">${GM_UZ.play}</button>`)}
       ${card('is-gold', 'target', GM_UZ.duelTitle, GM_UZ.duelBody, 'duel', `<button class="btn" data-gm="duel">${GM_UZ.findOpponent}</button>`)}
@@ -8713,7 +8711,6 @@
       vrJoinRoom(form.querySelector('input'));
     }));
     root.querySelectorAll('[data-gm-open]').forEach(el => el.addEventListener('click', () => openVoice('games')));
-    root.querySelectorAll('[data-ty-open]').forEach(el => el.addEventListener('click', () => openTyping()));
     root.querySelectorAll('[data-home-wr]').forEach(el => el.addEventListener('click', () => openWritingResult(el.dataset.homeWr)));
     root.querySelectorAll('[data-tb]').forEach(el => el.addEventListener('click', () => tabooAction(el.dataset.tb)));
     root.querySelectorAll('[data-rank-games]').forEach(el => el.addEventListener('click', () => { rk.tab = 'games'; openRank(); }));
@@ -11495,6 +11492,7 @@
     title: 'Ko‘ngilochar',
     sub: 'Gaplashing, yozishing, o‘ynang va reytingda o‘rningizni ko‘ring.',
     back: 'Ko‘ngilochar',
+    typingSub: 'Gapni tinglang va so‘zma-so‘z yozing.',
     clubChat: 'Klub chat xonalari',
     clubChatSub: 'Hamma uchun ochiq xonalarda ingliz tilida yozishing.',
     items: [
@@ -11508,6 +11506,20 @@
 
   function openFun() { go('fun'); }
 
+  /**
+   * Eshit va yoz has its own place in Ko'ngilochar, out of O'yinlar (Jamshid, 2026-12-23). Students without
+   * Ko'ngilochar have it at the top of Klub. Only for those the game is open to.
+   */
+  function typingBox(extra = '') {
+    tyLoadMe();
+    if (!ty.me?.allowed) return '';
+    return `<button class="fun-box is-teal ${extra}" data-fun="typing">
+          <span class="fun-ic">${icon('pen')}</span>
+          <span class="fun-text"><strong>Eshit va yoz</strong><span>${FUN_UZ.typingSub}</span></span>
+          <span class="fun-go">${icon('chevron')}</span>
+        </button>`;
+  }
+
   function funScreen() {
     const n = so.unread.total;
     return `<div class="page-head"><h1>${FUN_UZ.title}</h1><p class="muted">${FUN_UZ.sub}</p></div>
@@ -11517,7 +11529,7 @@
           <span class="fun-text"><strong>${it.title}</strong><span>${it.sub}</span></span>
           ${it.id === 'friends' && n ? `<span class="fun-badge">${n > 99 ? '99+' : n}</span>` : ''}
           <span class="fun-go">${icon('chevron')}</span>
-        </button>`).join('')}
+        </button>${it.id === 'voice' ? typingBox() : ''}`).join('')}
       </div>`;
   }
 
@@ -11532,6 +11544,7 @@
     const id = el.dataset.fun;
     if (id === 'friends') return openSocial('chats');
     if (id === 'rank') return openRank();
+    if (id === 'typing') return openTyping();
     if (id === 'club-chat') return openVoice('chat');
     if (['ai', 'voice', 'games'].includes(id)) return openVoice(id);
     return undefined;
@@ -13610,6 +13623,9 @@
 
   const ty = { sound: null, el: null, me: null, meLoading: false, view: 'levels', level: null, list: null, lesson: null, idx: 0, typed: [], cur: 0, marks: null, phase: 'type', runs: [], reveals: 10, mistakes: 0, start: 0, seconds: 0, tick: null, rate: 0, audio: new Map(), player: null, result: null, busy: false, msg: '' };
 
+  /** Where ‹ leads from the game: the homework in Kurs, else the page it stands on. */
+  const tyHubName = () => (inKurs() ? 'Listening' : examHubOn() ? FUN_UZ.back : 'Klub');
+
   function tyLoadMe(force = false) {
     if (!state.user || state.user.role === 'teacher' || ty.meLoading || (ty.me && !force)) return;
     ty.meLoading = true;
@@ -13618,7 +13634,7 @@
       // The game is open on a level that is no longer the student's (the test profile switched level): back to theirs.
       if (state.screen === 'typing' && ty.view === 'lessons' && !(d.levels || []).some(l => l.level === ty.level)) Object.assign(ty, { view: 'levels', level: null, list: null, msg: '' });
       if (state.screen === 'typing' && ty.view === 'levels') tyDraw();
-      if (state.screen === 'speak' || state.screen === 'typing') render();
+      if (['speak', 'fun', 'typing'].includes(state.screen)) render();
     })
       .catch(() => { ty.me = { allowed: false }; }).finally(() => { ty.meLoading = false; });
   }
@@ -13666,7 +13682,7 @@
     if (!me) return '<div class="center-note"><span class="spinner"></span></div>';
     if (!me.allowed) return `<section class="card"><p>${esc('Bu o‘yin hali siz uchun ochilmagan.')}</p></section>`;
     if (!me.levels?.length) {
-      return `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>
+      return `<button class="crumb" data-ty="hub">${icon('left')} ${tyHubName()}</button>
       <header class="ty-head"><h1>Eshit va yoz</h1></header>
       <section class="card"><p>${esc(me.own ? `${me.own} darajasi uchun bu o‘yin hali yo‘q.` : 'Darajangiz hali belgilanmagan. Ustozingizdan darajangizni belgilashni so‘rang.')}</p></section>`;
     }
@@ -13676,7 +13692,7 @@
         <span class="ty-level-meta">${l.ready ? `${l.total} dars · ${l.total * 20} gap` : 'Tez orada'}</span>
         ${l.ready ? `<span class="ty-bar"><i style="width:${l.total ? Math.round((l.done / l.total) * 100) : 0}%"></i></span><span class="ty-level-meta">${l.done} / ${l.total} dars${l.finished ? ' · ✓ tugatildi' : ''}</span>` : ''}
       </button>`).join('');
-    return `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>
+    return `<button class="crumb" data-ty="hub">${icon('left')} ${tyHubName()}</button>
       <header class="ty-head"><h1>Eshit va yoz</h1>
         <p class="muted">Gapni tinglang va har bir so‘zni yozing. Bosh harflar yordam beradi. ${single ? `Sizning darajangiz: ${esc(me.levels[0].level)}. Bu daraja uchun darslar tez orada qo‘shiladi.` : 'Darajani tanlang — barcha darslarni tugatsangiz, shu darajaga erishasiz.'}</p>
         ${me.reached ? `<p class="ty-reached">🏅 Sizning darajangiz: <b>${me.reached}</b></p>` : ''}</header>
@@ -13698,7 +13714,7 @@
         <span class="ty-lesson-t">${esc(l.title)}<small>${l.saved ? `davom ettirish · ${l.saved} / ${l.sentences} gap` : esc(l.en)}</small></span>
         <span class="ty-lesson-r">${l.saved && l.open ? `${l.saved}/${l.sentences}` : l.done ? `✓ ${l.pct ?? 0}%` : l.open ? '▶' : icon('lock')}</span>
       </button>`).join('');
-    return `${tyOnlyLevel() ? `<button class="crumb" data-ty="hub">${icon('left')} O‘yinlar</button>` : `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>`}
+    return `${tyOnlyLevel() ? `<button class="crumb" data-ty="hub">${icon('left')} ${tyHubName()}</button>` : `<button class="crumb" data-ty="levels">${icon('left')} Darajalar</button>`}
       <header class="ty-head"><h1>${esc(ty.level)} · Eshit va yoz</h1>
         <p class="muted">${lv ? `${lv.done} / ${lv.total} dars tugatildi` : ''}${ty.msg ? ` · ${esc(ty.msg)}` : ''}</p></header>
       ${ty.list ? `<div class="ty-lessons">${tiles}</div>` : '<div class="center-note"><span class="spinner"></span></div>'}`;
@@ -14028,7 +14044,7 @@
     const b = e.target.closest('[data-ty]');
     if (!b) { if (ty.view === 'play' && ty.phase === 'type') tyFocus(); return undefined; }
     const a = b.dataset.ty;
-    if (a === 'hub') { tyStopAudio(); return openVoice('games'); }
+    if (a === 'hub') { tyStopAudio(); return inKurs() ? openPlan('listening') : examHubOn() ? openFun() : openVoice(); }
     if (a === 'levels') { Object.assign(ty, { view: 'levels', level: null }); tyLoadMe(true); return tyDraw(); }
     if (a === 'lessons') {
       // Every finished sentence is saved, so leaving needs no warning; the next visit carries on.
