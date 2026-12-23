@@ -7,8 +7,8 @@ import { LR_LEVELS, lrBookOf, lrPassages, lrFolder, lrPublic, lrAnswers, lrMark,
 
 /**
  * Levelled reading (2026-12-19): Reading › Levelled reading › A1 / A2 / B1, the Kurs reading passages as
- * free practice. Only for the teacher's test profile (and admins) until Jamshid opens it:
- * LEVELLED_READING_ALL=1 opens it to every signed-in student.
+ * free practice, for every signed-in student since 2026-12-23 (the new menu has a Reading tab for all).
+ * LEVELLED_READING_ALL=0 closes it again to all but the teacher's test profile and admins.
  *
  * GET  /api/reading/levelled            → { enabled, pass, levels: [{ level, count, done, items }] }
  * GET  /api/reading/levelled/:level/:n  → one passage and its questions (no answers)
@@ -17,7 +17,7 @@ import { LR_LEVELS, lrBookOf, lrPassages, lrFolder, lrPublic, lrAnswers, lrMark,
 const router = express.Router();
 
 async function allowed(req) {
-  if (process.env.LEVELLED_READING_ALL === '1') return true;
+  if (process.env.LEVELLED_READING_ALL !== '0') return true;
   const u = await User.findById(req.user.id).select('email role').lean();
   return Boolean(u) && (u.role === 'admin' || await isTestEmail(u.email));
 }

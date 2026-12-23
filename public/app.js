@@ -10935,10 +10935,11 @@
   // Jamshid chose design C: one clear next step on top (Tavsiya), four round
   // doors under it (Speaking, Writing, Reading, Lug'at) and this week's goal.
   // Each door opens a short page: the score ring, one main button, chips for
-  // the other practice, and the latest results. Only the teacher's test profile
-  // sees it until EXAM_HUB_ALL is turned on; everyone else keeps the old Testlar.
+  // the other practice, and the latest results. Open to everyone since 2026-12-23
+  // (Jamshid: "new changed interface should be for everyone for all the users"), with everything
+  // else examHubOn() turns on: the seven-tab menu, Ko'ngilochar, the Kurs week pages, the language menu.
 
-  const EXAM_HUB_ALL = false;
+  const EXAM_HUB_ALL = true;
   const examHubOn = () => EXAM_HUB_ALL || Boolean(tl.data?.levels?.length);
   const XH_GOAL = 5;
   const XH_SECS = ['speaking', 'writing', 'reading', 'vocab'];
@@ -10975,6 +10976,9 @@
     rdDone: 'Barcha matnlar o‘tildi',
     rdCount: (a, b) => `${b} ta matndan ${a} tasi o‘tildi`,
     rdAvg: p => `O‘rtacha natija: ${p}%`,
+    lrOf: n => `/ ${n} matn`,
+    lrHow: 'O‘z darajangizdagi matnni tanlang va 10 ta savolga javob bering.',
+    lrPick: 'Matn tanlash',
     rdSoon: 'Reading mashqlari hozircha o‘quv rejasi ichida. Rejangiz ochilganda matnlar shu yerda chiqadi.',
     vcNext: n => `Unit ${n} ni topshirish`,
     vcLearn: 'Xatolarimni o‘rganish',
@@ -11192,7 +11196,9 @@
         ${rows.length ? rows.join('') : `<p class="xh-empty">${XH_UZ.noHistory}</p>`}</section>`;
     const row = (attrs, title, sub, right) => `<button type="button" class="xh-row" ${attrs}><span><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="xh-row-r">${esc(right)}</span></button>`;
     const byDate = key => (a, b) => new Date(b[key] || 0) - new Date(a[key] || 0);
-    const wrap = body => `<div class="xh" style="--xh:${xhColor(sec)};--xh-ink:${xhInk(sec)}">${head}${body}</div>`;
+    // The seven-tab menu has no Testlar page, where Materiallar used to be: each section leads there (2026-12-23).
+    const mat = activeTabs() === TABS_XH ? `<button type="button" class="xh-mat" data-xh-mat="1">${XH_UZ.materials}</button>` : '';
+    const wrap = body => `<div class="xh" style="--xh:${xhColor(sec)};--xh-ink:${xhInk(sec)}">${head}${body}${mat}</div>`;
 
     if (sec === 'speaking') {
       const pos = d.best === null ? null : cefrPosition(d.best);
@@ -11239,6 +11245,13 @@
       // Levelled reading (2026-12-19): the Kurs passages by level, a folder of its own in Reading.
       const levelled = lrOn() || cbOn() ? `${label('Papkalar')}${lrFolderCard()}` : '';
       if (!d.stories.length) {
+        // No reading in their plan: Levelled reading is their reading practice (2026-12-23).
+        if (lrOn()) {
+          const sum = k => (lr.data.levels || []).reduce((n, l) => n + (l[k] || 0), 0);
+          const all = sum('count'), read = sum('done');
+          return wrap(`${stat(all ? (read / all) * 100 : null, read, XH_UZ.lrOf(all), [LR_UZ.title, esc(XH_UZ.lrHow)])}
+            ${cta('data-lr-go=""', XH_UZ.lrPick)}${cbOn() ? levelled : ''}`);
+        }
         return wrap(`${stat(null, '—', XH_UZ.avg, [XH_UZ.soon, esc(XH_UZ.rdSoon)])}${levelled}`);
       }
       const read = d.stories.filter(s => typeof s.best === 'number');
@@ -12701,8 +12714,8 @@
   //
   // Jamshid: "transfer all the reading tests in the Kurs to the reading section of the main website…
   // Reading › Levelled reading › A1 / A2 / B1". The Kurs passages as free practice: any level, any
-  // passage, in any order. Results are kept apart from the Kurs homework. Only the test profile (and
-  // admins) see it until it is opened to everyone on the server (LEVELLED_READING_ALL=1).
+  // passage, in any order. Results are kept apart from the Kurs homework. Open to
+  // every signed-in student since 2026-12-23.
 
   const LR_UZ = {
     title: 'Levelled reading',

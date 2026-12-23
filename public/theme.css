@@ -1804,3 +1804,13 @@ button.kc-sec { cursor: pointer; }
 .kc-pay-ic { width: 52px; height: 52px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .06); }
 .kc-pay-ic svg { width: 26px; height: 26px; }
 .kc-crumb { color: #a3a9d1; font-size: 15px; font-weight: 600; }
+
+/* Everyone has the language button since 2026-12-23: on a phone, beside a page title or the Kurs | Imtihon
+   switch, the day/night switch shows only its current half, so the header stays on one line. */
+@media (max-width: 899px) {
+  .nav-student .nav-right { flex-wrap: nowrap; }
+  .nav-student:is(.has-title, .has-switch) .theme-switch .is-night { display: none; }
+  :root[data-theme="night"] .nav-student:is(.has-title, .has-switch) .theme-switch .is-night { display: grid; }
+  :root[data-theme="night"] .nav-student:is(.has-title, .has-switch) .theme-switch .is-day { display: none; }
+}
+@media (max-width: 430px) { .nav-student.has-switch .nav-right { gap: 6px; } }

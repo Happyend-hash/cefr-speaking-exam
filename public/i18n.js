@@ -217,6 +217,10 @@
     ['O‘qituvchingiz ochgan xonaga kod bilan qo‘shiling', 'Join your teacher’s room with a code', 'Войдите по коду в комнату учителя'],
     ['Testlarda xato qilgan so‘zlaringiz shu yerga yig‘iladi', 'Words you got wrong in tests are collected here', 'Слова, в которых вы ошиблись в тестах, собираются здесь'],
 
+    ['Matn tanlash', 'Choose a text', 'Выбрать текст'],
+    ['/ # matn', '/ # texts', '/ # текстов'],
+    ['O‘z darajangizdagi matnni tanlang va 10 ta savolga javob bering.', 'Choose a text at your level and answer 10 questions.', 'Выберите текст своего уровня и ответьте на 10 вопросов.'],
+
     // ---- Ko'ngilochar
     ['Gaplashing, yozishing, o‘ynang va reytingda o‘rningizni ko‘ring.', 'Talk, chat, play and see your place in the ranking.', 'Общайтесь, переписывайтесь, играйте и смотрите своё место в рейтинге.'],
     ['AI Ustoz', 'AI Teacher', 'AI-учитель'],

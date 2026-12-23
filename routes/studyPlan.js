@@ -1,3 +1,4 @@
+import { courseSnapshot } from '../services/CourseCache.js';
 import express from 'express';
 import multer from 'multer';
 import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
@@ -69,7 +70,8 @@ router.get('/course', async (req, res, next) => {
   try {
     const student = await linkedCourseStudent(req.user.id);
     if (!student || !(await courseSpaceOn(student))) return res.json({ success: true, data: { enabled: false } });
-    const sameLevel = await CourseStudent.find({ active: true, removedAt: null, level: student.level }).select('-photo.data');
+    // The group from the list kept in memory (2026-12-23): reading everyone for each student's page was slow.
+    const sameLevel = (await courseSnapshot()).list.filter(s => s.active === true && s.level === student.level);
     const board = leaderboard(sameLevel, student.level, monthOf(), await planOveralls(sameLevel));
     const me = String(student._id);
     const { id, ...view } = dashboard(student);
