@@ -1528,12 +1528,21 @@
     } catch (error) { setState({ error: error.message }); }
   }
 
+  /** The rows shown were kept from a while ago (2026-12-23): fetch today's behind the scenes and put them in. */
+  async function splFresh(shown) {
+    try {
+      const d = await api(`/admin/study-plan?level=${encodeURIComponent(shown.level)}&fresh=1`);
+      if (state.spl === shown && !typingNow()) setState({ spl: d });
+    } catch { /* the kept rows stay */ }
+  }
+
   async function splLoad(level, patch = {}) {
     if (state.splLoading) return;
     state.splLoading = true;
     try {
       const d = await api(`/admin/study-plan?level=${encodeURIComponent(level || state.spl?.level || 'A2')}`);
       setState({ spl: d, splLoading: false, ...patch });
+      if (d.stale) splFresh(d);
     } catch (error) { setState({ splLoading: false, error: error.message }); }
   }
 
@@ -5090,6 +5099,14 @@
    * restart, 2026-12-22): the list shows at once and asks again a little later. It never redraws while the
    * teacher is typing in a box, so nothing typed is lost — it waits and tries again.
    */
+  /** Is something typed or chosen on the page that a redraw would lose? */
+  function typingNow() {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return true;
+    return [...root.querySelectorAll('input, textarea, select')].some(el => {
+      if (el.tagName === 'SELECT') { const own = [...el.options].findIndex(o => o.defaultSelected); return el.selectedIndex !== Math.max(0, own) && el.options.length > 0; }
+      return el.type === 'checkbox' || el.type === 'radio' ? el.checked !== el.defaultChecked : el.type === 'file' ? el.files?.length > 0 : el.value !== el.defaultValue;
+    });
+  }
   let csPlansTimer = null, csPlansTries = 0;
   function csPlansLater() {
     clearTimeout(csPlansTimer);
@@ -5097,30 +5114,32 @@
     if (csPlansTries >= 12) return;
     csPlansTimer = setTimeout(async () => {
       csPlansTries += 1;
-      const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
       if (!state.csOpen) return;
-      if (typing || state.loading) { csPlansLater(); return; }
-      try {
-        const data = await api('/admin/course-students');
-        const busy = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-        if (busy) { state.cs = { ...state.cs, plansPending: data.plansPending }; csPlansLater(); return; }
-        setState({ cs: data });
-        loadCoursePhotos();
-      } catch { /* the next save or refresh brings it */ }
+      const before = state.cs;
+      if (!state.loading && !typingNow()) {
+        try {
+          const data = await api('/admin/course-students');
+          // A save meanwhile brought a newer list; typing meanwhile must not be lost.
+          if (state.cs === before && !typingNow()) { setState({ cs: data }); loadCoursePhotos(); }
+        } catch { /* the next save or refresh brings it */ }
+      }
       csPlansLater();
-    }, 5000);
+    }, 2500);
   }
 
   /** Photos need the admin's sign-in, so they are fetched and shown from memory. */
   async function loadCoursePhotos() {
     const missing = (state.cs?.students || []).filter(s => s.hasPhoto && !csPhotos.has(`${s.id}:${s.photoVersion}`));
-    for (const s of missing) {
+    // Six at a time (2026-12-23); with its version in the address the browser keeps each photo.
+    const queue = [...missing];
+    const next = async () => { for (let s = queue.shift(); s; s = queue.shift()) {
       try {
-        const res = await fetch(`${API}/admin/course-students/${s.id}/photo`, { headers: { Authorization: `Bearer ${state.token}` } });
+        const res = await fetch(`${API}/admin/course-students/${s.id}/photo?v=${encodeURIComponent(s.photoVersion)}`, { headers: { Authorization: `Bearer ${state.token}` } });
         if (res.ok) csPhotos.set(`${s.id}:${s.photoVersion}`, URL.createObjectURL(await res.blob()));
       } catch { /* initials stay */ }
-    }
-    if (missing.length) render();
+    } };
+    await Promise.all(Array.from({ length: 6 }, next));
+    if (missing.length && !typingNow()) render();
   }
 
   /** Make the photo small and square before upload: 480 px, JPEG, centred a little above the middle (faces). */

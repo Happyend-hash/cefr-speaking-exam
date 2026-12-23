@@ -145,7 +145,7 @@ export async function planPauses() {
   pauseCache = { at: Date.now(), list: (doc?.planPauses || []).map(p => ({ level: p.level, from: p.from, to: p.to || null })) };
   return pauseCache.list;
 }
-export const setPauseCache = list => { pauseCache = { at: Date.now(), list }; overallCache.clear(); };
+export const setPauseCache = list => { pauseCache = { at: Date.now(), list }; forgetPlanOveralls(); };
 /** The group's pause going on now, or null. */
 export const openPause = (pauses, level) => pauses.find(p => p.level === level && !p.to) || null;
 /** Days in (start, today] that were paused for this group. */
@@ -964,6 +964,7 @@ export function recentActivity(student, { now = Date.now(), days = 7 } = {}) {
  * id → overall (null when nothing is due yet). Cached for two minutes per student version.
  */
 const overallCache = new Map();
+const rowCache = new Map();
 export async function planOveralls(students) {
   const out = new Map();
   for (const [id, sum] of await planSummaries(students)) out.set(id, sum.overall);
@@ -983,6 +984,7 @@ export async function mapLimit(items, limit, fn) {
 }
 
 export const PLAN_FRESH_MS = 120_000;
+export const PLAN_OLD_MS = 15 * 60_000;   // older than this, the list asks again once the new % is ready
 const PLAN_PARALLEL = 8;
 const refreshing = new Set();
 
@@ -1010,6 +1012,7 @@ async function computeSummary(s) {
 export async function planSummaries(students, { waitFor = Infinity } = {}) {
   const out = new Map();
   const todo = [], stale = [];
+  let old = 0;
   for (const s of students || []) {
     if (!(await isPilot(s))) continue;
     const id = String(s._id);
@@ -1017,17 +1020,23 @@ export async function planSummaries(students, { waitFor = Infinity } = {}) {
     const hit = overallCache.get(id);
     if (hit && hit.ver === ver) {
       out.set(id, hit.sum);
-      if (Date.now() - hit.at >= PLAN_FRESH_MS) stale.push(s);
-    } else todo.push(s);
+      const age = Date.now() - hit.at;
+      if (age >= PLAN_FRESH_MS) stale.push(s);
+      if (age >= PLAN_OLD_MS) old += 1;
+    } else {
+      todo.push(s);
+      if (hit && todo.length > waitFor) out.set(id, hit.sum);   // the % from before the change, until the new one is ready
+    }
   }
   // More students to work out than `waitFor` (the first open after a restart): answer at once without them and
   // work them out in the background; `out.pending` tells the caller to ask again in a moment.
   if (todo.length > waitFor) {
-    out.pending = todo.length;
     stale.push(...todo);
+    old += todo.length;
   } else {
     await mapLimit(todo, PLAN_PARALLEL, async s => { const sum = await computeSummary(s); if (sum) out.set(String(s._id), sum); });
   }
+  if (old && waitFor !== Infinity) out.pending = old;
   const later = stale.filter(s => !refreshing.has(String(s._id)));
   if (later.length) {
     later.forEach(s => refreshing.add(String(s._id)));
@@ -1037,12 +1046,38 @@ export async function planSummaries(students, { waitFor = Infinity } = {}) {
   }
   return out;
 }
-export const forgetPlanOveralls = () => overallCache.clear();
+export function forgetPlanOveralls() { overallCache.clear(); rowCache.clear(); }
+
+/**
+ * The Study plan table's row of each student (2026-12-23), kept in memory like the summaries above: worked out
+ * again when the student changed; otherwise the kept row answers at once. Rows older than a minute are marked
+ * (`rows.stale`) — the panel then asks once more with `fresh`, which works them out before answering.
+ * `ids`: linked email → account id. Returns id → row (null for a student not on the plan).
+ */
+export const ROW_FRESH_MS = 60_000;
+export async function planRows(students, ids, { fresh = false } = {}) {
+  const out = new Map(), todo = [];
+  for (const s of students) {
+    const id = String(s._id);
+    if (!(await isPilot(s))) { out.set(id, null); continue; }
+    const userId = ids.get(s.accountEmail) || null;
+    const ver = `${new Date(s.updatedAt || 0).getTime()}:${s.level}:${userId}:${dayOf()}`;
+    const hit = rowCache.get(id);
+    const isFresh = hit && Date.now() - hit.at < ROW_FRESH_MS;
+    if (hit && hit.ver === ver && (isFresh || !fresh)) { out.set(id, hit.row); if (!isFresh) out.stale = true; }
+    else todo.push({ s, id, userId, ver });
+  }
+  await mapLimit(todo, PLAN_PARALLEL, async ({ s, id, userId, ver }) => {
+    const row = summaryRow(await progress(s, { userId }));
+    rowCache.set(id, { ver, at: Date.now(), row });
+    out.set(id, row);
+  });
+  return out;
+}
 
 /** Work out every active student's plan % in the background, so the first admin list after a restart is quick. */
-export async function warmPlanSummaries() {
-  const { default: CourseStudent } = await import('../models/CourseStudent.js');
-  const list = await CourseStudent.find({ removedAt: null, active: { $ne: false } }).select('-photo.data');
+export async function warmPlanSummaries(students) {
+  const list = students.filter(s => s.active !== false);
   const t = Date.now();
   await planSummaries(list);
   console.log(`✓ Study plan % ready for ${list.length} students in ${Date.now() - t} ms`);

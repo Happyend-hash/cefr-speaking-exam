@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import compression from 'compression';
 import { warmPlanSummaries } from './services/StudyPlan.js';
+import { warmCourseCache } from './services/CourseCache.js';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
@@ -285,14 +286,15 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
 // useNewUrlParser / useUnifiedTopology were removed in Mongoose 6+ and are no
 // longer accepted options.
-mongoose.connect(MONGODB_URI)
+// Compressed between the database and this server (2026-12-23): reading the course's records took most of a minute.
+mongoose.connect(MONGODB_URI, { compressors: ['zlib'] })
   .then(() => {
     console.log('✓ MongoDB connected successfully');
     // The teacher's own groups (SAT, IELTS…) join A1–C1 in the live list.
     loadGroups().catch(error => console.error('Course groups:', error.message));
-    // The admin course list's study-plan % (2026-12-22): worked out once in the background after a restart,
+    // The admin course list and its study-plan % (2026-12-22, -23): read once in the background after a restart,
     // so the first open of the list doesn't wait for every student.
-    if (process.env.NODE_ENV !== 'test') setTimeout(() => warmPlanSummaries().catch(error => console.error('Study plan warm-up:', error.message)), 15_000).unref?.();
+    if (process.env.NODE_ENV !== 'test') setTimeout(() => warmCourseCache().then(warmPlanSummaries).catch(error => console.error('Course list warm-up:', error.message)), 1_000).unref?.();
 
     // Parent codes used to be unique per child; brothers and sisters now
     // share one. syncIndexes drops the old unique index and builds the new one.

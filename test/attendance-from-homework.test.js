@@ -22,7 +22,7 @@ test('homework marks its child as came and the rest of the group as missed; a ro
   const manual = kid('Manual', { attendance: [{ date: '2026-10-24', status: 'present' }] });
   const group = [ali, vali, late, wasAbsent, newcomer, manual];
   const orig = CourseStudent.find;
-  CourseStudent.find = async () => group;
+  CourseStudent.find = () => ({ select: async () => group });
   try {
     await attendanceFromHomework('2026-10-24', 'B1');
     assert.deepEqual([mark(ali, '2026-10-24').status, mark(ali, '2026-10-24').auto], ['present', true]);

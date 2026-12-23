@@ -8,6 +8,7 @@ import DictationLesson from '../models/DictationLesson.js';
 import { cleanLines, cleanQuestions as cleanKinoQuestions, cleanScript, forgetKino } from '../services/Kino.js';
 import { storeVideo, deleteVideo, isVideoFile, videoUrl, cleanGrammar, nextGrammarNumber, forgetGrammarUnits, MAX_GRAMMAR_VIDEO_BYTES } from '../services/GrammarUnits.js';
 import CourseStudent, { LEVELS } from '../models/CourseStudent.js';
+import { courseSnapshot } from '../services/CourseCache.js';
 import User from '../models/User.js';
 import CourseSetting from '../models/CourseSetting.js';
 import { authorize } from '../middleware/auth.js';
@@ -21,7 +22,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, mapLimit, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, planRows, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -37,7 +38,7 @@ router.use(authorize('admin'));
 const isId = id => mongoose.Types.ObjectId.isValid(id);
 async function load(id) {
   if (!isId(id)) throw new APIError('Invalid id', 400);
-  const s = await CourseStudent.findById(id);
+  const s = await CourseStudent.findById(id).select('-photo.data');
   if (!s || s.removedAt) throw new APIError('Student not found', 404);
   return s;
 }
@@ -92,15 +93,16 @@ export function lastActive(s) {
   return days.length ? days[days.length - 1] : null;
 }
 
-async function table(level) {
-  const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data').sort({ name: 1 });
-  const ids = await accountIds(list);
-  // Several students at once (2026-12-22): one by one, a group took 10–40 s.
-  const rows = await mapLimit(list, 8, async s => {
-    const pilot = await isPilot(s);
-    const p = pilot ? await progress(s, { userId: ids.get(s.accountEmail) || null }) : null;
-    const live = liveLevel(s);
-    return { id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, start: pilot ? levelStart(s) : null, lastActive: lastActive(s), ...(p ? summaryRow(p) : {}) };
+/** The students of some groups who are studying now, from the list kept in memory (2026-12-23) — read only. */
+const activeIn = async levels => (await courseSnapshot()).list.filter(s => s.active === true && levels.includes(s.level));
+
+async function table(level, { fresh = false } = {}) {
+  const [{ users }, list] = await Promise.all([courseSnapshot(), activeIn([level])]);
+  const ids = new Map(users.map(u => [u.email, String(u._id)]));
+  const byId = await planRows(list, ids, { fresh });
+  const rows = list.map(s => {
+    const row = byId.get(String(s._id)), pilot = Boolean(row), live = liveLevel(s);
+    return { id: String(s._id), name: s.name, pilot, live, auto: pilot && !s.studyPlan && !live, account: s.accountEmail || '', planStart: s.planStart || null, start: pilot ? levelStart(s) : null, lastActive: lastActive(s), ...(row || {}) };
   });
   const plan = STUDY_PLAN[level] || {};
   const pauses = await planPauses();
@@ -112,14 +114,16 @@ async function table(level) {
     pauses: pauses.filter(p => p.level === level).slice(-6),
     books: planBooks(level).map(b => ({ key: b.key, title: b.title, units: b.units.length })),
     marks: markLabels(level),
-    students: rows
+    students: rows,
+    // some rows are from more than a minute ago: the panel asks again with ?fresh=1
+    stale: Boolean(byId.stale)
   };
 }
 
 router.get('/', async (req, res, next) => {
   try {
     const level = STUDY_PLAN[req.query.level] ? req.query.level : 'A2';
-    res.json({ success: true, data: await table(level) });
+    res.json({ success: true, data: await table(level, { fresh: req.query.fresh === '1' }) });
   } catch (error) { next(error); }
 });
 
@@ -131,7 +135,7 @@ router.get('/groups', async (req, res, next) => {
   try {
     const pauses = await planPauses();
     const levels = LEVELS.filter(l => STUDY_PLAN[l]);
-    const all = await CourseStudent.find({ level: { $in: levels }, active: true, removedAt: null }).select('-photo.data').sort({ name: 1 });
+    const all = await activeIn(levels);
     const sums = await planSummaries(all);
     const groups = levels.map(level => {
       const list = all.filter(s => s.level === level);
@@ -155,7 +159,7 @@ router.get('/groups', async (req, res, next) => {
 /** The group's start: its go-live day, else the most common start among its plan students (null: nobody yet). */
 async function groupStart(level) {
   if (LIVE_LEVELS[level]) return LIVE_LEVELS[level];
-  const list = await CourseStudent.find({ level, active: true, removedAt: null }).select('-photo.data');
+  const list = await activeIn([level]);
   const starts = [];
   for (const s of list) if (await isPilot(s)) starts.push(levelStart(s));
   const count = new Map();

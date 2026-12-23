@@ -1,3 +1,4 @@
+import { courseChanged } from './CourseChanges.js';
 import mongoose from 'mongoose';
 import CourseGroup from '../models/CourseGroup.js';
 import CourseStudent, { LEVELS, CEFR_LEVELS } from '../models/CourseStudent.js';
@@ -86,6 +87,7 @@ export async function renameGroup(fromValue, toValue) {
   for (const doc of students) {
     if (!renameIn(doc, from, to)) continue;
     await CourseStudent.collection.replaceOne({ _id: doc._id }, doc);
+    courseChanged([doc._id]);   // written past the model
     moved += 1;
   }
   const rename = {};

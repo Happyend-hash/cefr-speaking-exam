@@ -163,13 +163,14 @@ export function speakingSummary(entries = [], month = monthOf()) {
 /**
  * Bring every given course student's record up to date with their linked
  * account's attempts. `users` maps an email to the account's id. Saves only
- * the students whose record changed.
+ * the students whose record changed. With `since`, only attempts written after it
+ * are read; what the record has from before stays.
  */
-export async function syncCourseSpeaking(students, users) {
+export async function syncCourseSpeaking(students, users, { since = null } = {}) {
   const linked = students.filter(s => s.accountEmail && users.has(s.accountEmail));
   if (!linked.length) return;
   const ids = [...new Set(linked.map(s => String(users.get(s.accountEmail))))];
-  const results = await ExamResult.find({ student: { $in: ids }, status: { $in: HANDED_IN }, module: { $ne: 'writing' } })
+  const results = await ExamResult.find({ student: { $in: ids }, status: { $in: HANDED_IN }, module: { $ne: 'writing' }, ...(since ? { updatedAt: { $gte: since } } : {}) })
     .select('student exam mode part status overallScore overallLevel partBands expertReview submittedAt completedAt createdAt')
     .populate('exam', 'title')
     .lean();

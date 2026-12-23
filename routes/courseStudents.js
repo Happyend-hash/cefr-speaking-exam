@@ -6,13 +6,13 @@ import {
   newParentCode, readPhoto, dashboard, mergeDays, vocabSummary, unitsPerLevel, saveUnitsPerLevel, booksPerLevel, bookChoices, schoolYearOf, paidAhead, leaderboard, monthOf, dayOf, familyOf, attendanceSummary, paymentStatus, paymentHistory, joinedMonth
 } from '../services/ParentPortal.js';
 import { ensurePeriods, changeTerms, leave, restore, monthRegister, monthsOf, moveStudent, plannedMove, cancelPlannedMove, syncLevel } from '../services/CourseMonths.js';
-import { mistakesForUsers } from '../services/VocabMistakes.js';
+import { courseSnapshot } from '../services/CourseCache.js';
 import { authorize } from '../middleware/auth.js';
 import { ensureLoginCodes, newLoginCode, siblingAlias, siblingsFor, baseEmail } from '../services/StudentLogin.js';
 import { APIError } from '../middleware/errorHandler.js';
 import { sendPaymentReport } from '../services/PaymentReport.js';
 import { recordUnitResult, recordGeneralTest } from '../services/CourseVocab.js';
-import { syncCourseSpeaking, speakingSummary } from '../services/CourseSpeaking.js';
+import { speakingSummary } from '../services/CourseSpeaking.js';
 import User from '../models/User.js';
 import { avatarStorage, isStillPhoto } from '../services/Premium.js';
 import { studentRow, buildWorkbook, exportFileName } from '../services/CourseExport.js';
@@ -27,9 +27,10 @@ const router = express.Router();
 router.use(authorize('admin'));
 
 const isId = id => mongoose.Types.ObjectId.isValid(id);
-async function load(id) {
+/** One student to change; the photo's bytes only for the photo routes. */
+async function load(id, { photo = false } = {}) {
   if (!isId(id)) throw new APIError('Invalid id', 400);
-  const s = await CourseStudent.findById(id);
+  const s = await (photo ? CourseStudent.findById(id) : CourseStudent.findById(id).select('-photo.data'));
   if (!s) throw new APIError('Student not found', 404);
   return s;
 }
@@ -115,39 +116,28 @@ async function withPeriods(list) {
   return list;
 }
 
-let lastSpeakingSync = 0;
+/**
+ * The whole panel. 2026-12-23: put together from the list kept in memory (services/CourseCache.js) — only the
+ * students just written to are read from the database — so opening it and every save answer at once.
+ */
 async function overview() {
-  // 2026-12-22: every save answers with this overview; independent reads now run together, and the study-plan %
-  // comes from memory for students unchanged since last time (see StudyPlan.planSummaries). Slow ones are logged.
   const t0 = Date.now();
-  await ensureLoginCodes().catch(error => console.error('Sign-in codes:', error.message));
-  const [list, units, books, archived] = await Promise.all([
-    CourseStudent.find({ removedAt: null }).select('-photo.data').sort({ name: 1 }).then(withPeriods),
-    unitsPerLevel(),
-    booksPerLevel(),
-    CourseStudent.countDocuments({ removedAt: { $ne: null } })
-  ]);
+  const [snap, units, books] = await Promise.all([courseSnapshot(), unitsPerLevel(), booksPerLevel()]);
+  let list = await withPeriods(snap.list);
+  if (list.some(s => !s.loginCode)) {
+    await ensureLoginCodes().catch(error => console.error('Sign-in codes:', error.message));
+    list = (await courseSnapshot()).list;
+  }
   const month = monthOf();
-  const emails = list.map(s => s.accountEmail).filter(Boolean);
-  const users = emails.length ? await User.find({ email: { $in: emails } }).select('email picture pictureBlocked').lean() : [];
-  const accounts = new Set(users.map(u => u.email));
-  const pictures = accountPictures(users);
+  const accounts = new Set(snap.users.map(u => u.email));
+  const pictures = accountPictures(snap.users);
+  const mistakes = new Map(snap.users.filter(u => snap.mistakes.has(String(u._id))).map(u => [u.email, snap.mistakes.get(String(u._id))]));
   const t1 = Date.now();
-  // The website's speaking attempts are copied onto the cards at most once a minute (2026-12-22): they don't change
-  // with the teacher's saves, and reading every attempt of every student on each save was slow.
-  const syncNow = Date.now() - lastSpeakingSync > 60_000;
-  if (syncNow) lastSpeakingSync = Date.now();
-  const [byUser] = await Promise.all([
-    mistakesForUsers(users.map(u => String(u._id))),
-    syncNow ? syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id]))).catch(error => { lastSpeakingSync = 0; console.error('Speaking sync:', error.message); }) : null
-  ]);
-  const mistakes = new Map(users.filter(u => byUser.has(String(u._id))).map(u => [u.email, byUser.get(String(u._id))]));
-  const t2 = Date.now();
-  const sums = await planSummaries(list.filter(s => s.active !== false), { waitFor: 8 });
+  const sums = await planSummaries(list.filter(s => s.active !== false), { waitFor: 0 });
   // The monthly ranking keeps the plan's overall %; the teacher's list shows the latest homework % (2026-12-22).
   const plans = new Map([...sums].map(([id, sum]) => [id, sum.overall]));
-  const t3 = Date.now();
-  if (t3 - t0 > 3000) console.warn(`[course overview] ${t3 - t0} ms — students ${t1 - t0}, speaking+mistakes ${t2 - t1}, study plan ${t3 - t2} (${list.length} students)`);
+  const t2 = Date.now();
+  if (t2 - t0 > 2000) console.warn(`[course overview] ${t2 - t0} ms — students ${t1 - t0}, study plan ${t2 - t1} (${list.length} students)`);
   return {
     levels: LEVELS,
     customGroups: customGroups(),
@@ -164,9 +154,9 @@ async function overview() {
       const sum = sums.get(String(s._id));
       return { ...row(s, units, books, accounts, mistakes, pictures), plan: sum ? { overall: sum.overall ?? null, latest: sum.latest ?? null, lesson: sum.lesson ?? null } : null };
     }),
-    archived,
-    // students whose plan % is still being worked out (the first open after a restart): the panel asks again soon
-    plansPending: sums.pending || 0,
+    archived: snap.archived,
+    // a plan % or something from the website accounts is still being worked out: the panel asks again soon
+    plansPending: (sums.pending || 0) + (snap.pending ? 1 : 0),
     leaderboards: LEVELS.map(level => leaderboard(list, level, month, plans)).filter(b => b.rows.length)
   };
 }
@@ -409,7 +399,7 @@ router.post('/:id/login-code', async (req, res, next) => {
 
 router.post('/:id/photo', async (req, res, next) => {
   try {
-    const s = await load(req.params.id);
+    const s = await load(req.params.id, { photo: true });
     let photo;
     try { photo = readPhoto(req.body?.photo); } catch (e) { throw new APIError(e.message, 400); }
     s.photo = { ...photo, updatedAt: new Date() };
@@ -420,7 +410,7 @@ router.post('/:id/photo', async (req, res, next) => {
 
 router.delete('/:id/photo', async (req, res, next) => {
   try {
-    const s = await load(req.params.id);
+    const s = await load(req.params.id, { photo: true });
     s.photo = undefined;
     await s.save();
     res.json({ success: true, data: await overview() });
@@ -429,11 +419,15 @@ router.delete('/:id/photo', async (req, res, next) => {
 
 router.get('/:id/photo', async (req, res, next) => {
   try {
-    const s = await load(req.params.id);
-    if (s.photo?.data?.length) {
+    if (!isId(req.params.id)) throw new APIError('Invalid id', 400);
+    const s = await CourseStudent.findById(req.params.id).select('photo accountEmail').lean();
+    if (!s) throw new APIError('Student not found', 404);
+    // Asked with its version (?v=…), a photo never changes: the browser keeps it (2026-12-23).
+    const keep = req.query.v ? 'private, max-age=2592000, immutable' : 'private, max-age=86400';
+    if (s.photo?.data) {
       res.set('Content-Type', s.photo.contentType || 'image/jpeg');
-      res.set('Cache-Control', 'private, max-age=86400');
-      return res.send(s.photo.data);
+      res.set('Cache-Control', keep);
+      return res.send(Buffer.from(s.photo.data.buffer || s.photo.data));
     }
     // No photo of the teacher's own: the linked account's picture, if it has one.
     const user = s.accountEmail ? await User.findOne({ email: s.accountEmail }).select('picture pictureBlocked').lean() : null;
@@ -441,7 +435,7 @@ router.get('/:id/photo', async (req, res, next) => {
     res.set({
       'Content-Type': user.picture.contentType || 'image/jpeg',
       'X-Content-Type-Options': 'nosniff',
-      'Cache-Control': 'private, max-age=86400'
+      'Cache-Control': keep
     });
     avatarStorage.open(user.picture.key)
       .on('error', () => { if (!res.headersSent) res.status(404).end(); else res.end(); })
@@ -458,9 +452,10 @@ router.get('/:id/photo', async (req, res, next) => {
  * late). With no homework left that day (all deleted), the automatic marks go.
  */
 export async function attendanceFromHomework(date, level, alsoId = null) {
-  const group = await CourseStudent.find({ level, removedAt: null, $or: [{ active: true }, ...(alsoId ? [{ _id: alsoId }] : [])] });
+  const group = await CourseStudent.find({ level, removedAt: null, $or: [{ active: true }, ...(alsoId ? [{ _id: alsoId }] : [])] }).select('results attendance createdAt');
   const hasResult = st => (st.results || []).some(r => dayOf(r.date) === date);
   const lesson = group.some(hasResult);
+  const saves = [];
   for (const st of group) {
     const marks = st.attendance || [];
     const mark = marks.find(a => a.date === date);
@@ -472,8 +467,9 @@ export async function attendanceFromHomework(date, level, alsoId = null) {
     if (next === undefined) continue;
     st.attendance = marks.filter(a => a.date !== date);
     if (next) st.attendance.push(next);
-    await st.save();
+    saves.push(st.save());
   }
+  await Promise.all(saves);
 }
 
 /**
@@ -548,12 +544,13 @@ router.post('/attendance', async (req, res, next) => {
     const ids = Object.keys(marks).filter(isId);
     if (!ids.length) throw new APIError('No students to mark', 400);
     for (const id of ids) if (!ATTENDANCE.includes(marks[id])) throw new APIError('Unknown attendance mark', 400);
-    const students = await CourseStudent.find({ _id: { $in: ids } });
-    for (const s of students) {
+    // Only the attendance is read and written, the whole group at once (2026-12-23).
+    const students = await CourseStudent.find({ _id: { $in: ids } }).select('attendance');
+    await Promise.all(students.map(s => {
       s.attendance = (s.attendance || []).filter(a => a.date !== date);
       s.attendance.push({ date, status: marks[String(s._id)] });
-      await s.save();
-    }
+      return s.save();
+    }));
     res.json({ success: true, data: await overview() });
   } catch (error) { next(error); }
 });

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { announceWrites } from '../services/CourseChanges.js';
 
 /**
  * A child in the teacher's course, as their parents see them.
@@ -320,5 +321,8 @@ const courseStudentSchema = new mongoose.Schema({
 courseStudentSchema.virtual('family').get(function family() {
   return String(this.familyId || this._id);
 });
+
+// The list kept in memory reads a student again after any write (2026-12-23).
+announceWrites(courseStudentSchema);
 
 export default mongoose.model('CourseStudent', courseStudentSchema);
