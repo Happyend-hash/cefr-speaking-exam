@@ -115,6 +115,7 @@ async function withPeriods(list) {
   return list;
 }
 
+let lastSpeakingSync = 0;
 async function overview() {
   // 2026-12-22: every save answers with this overview; independent reads now run together, and the study-plan %
   // comes from memory for students unchanged since last time (see StudyPlan.planSummaries). Slow ones are logged.
@@ -132,13 +133,17 @@ async function overview() {
   const accounts = new Set(users.map(u => u.email));
   const pictures = accountPictures(users);
   const t1 = Date.now();
+  // The website's speaking attempts are copied onto the cards at most once a minute (2026-12-22): they don't change
+  // with the teacher's saves, and reading every attempt of every student on each save was slow.
+  const syncNow = Date.now() - lastSpeakingSync > 60_000;
+  if (syncNow) lastSpeakingSync = Date.now();
   const [byUser] = await Promise.all([
     mistakesForUsers(users.map(u => String(u._id))),
-    syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id])))
+    syncNow ? syncCourseSpeaking(list, new Map(users.map(u => [u.email, u._id]))).catch(error => { lastSpeakingSync = 0; console.error('Speaking sync:', error.message); }) : null
   ]);
   const mistakes = new Map(users.filter(u => byUser.has(String(u._id))).map(u => [u.email, byUser.get(String(u._id))]));
   const t2 = Date.now();
-  const sums = await planSummaries(list.filter(s => s.active !== false));
+  const sums = await planSummaries(list.filter(s => s.active !== false), { waitFor: 8 });
   // The monthly ranking keeps the plan's overall %; the teacher's list shows the latest homework % (2026-12-22).
   const plans = new Map([...sums].map(([id, sum]) => [id, sum.overall]));
   const t3 = Date.now();
@@ -160,6 +165,8 @@ async function overview() {
       return { ...row(s, units, books, accounts, mistakes, pictures), plan: sum ? { overall: sum.overall ?? null, latest: sum.latest ?? null, lesson: sum.lesson ?? null } : null };
     }),
     archived,
+    // students whose plan % is still being worked out (the first open after a restart): the panel asks again soon
+    plansPending: sums.pending || 0,
     leaderboards: LEVELS.map(level => leaderboard(list, level, month, plans)).filter(b => b.rows.length)
   };
 }

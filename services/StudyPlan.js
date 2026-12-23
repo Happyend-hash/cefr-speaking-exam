@@ -1007,7 +1007,7 @@ async function computeSummary(s) {
  * minutes (the student's own homework may have moved it) it is worked out again in the background for next
  * time, so the teacher never waits for the whole group (2026-12-22).
  */
-export async function planSummaries(students) {
+export async function planSummaries(students, { waitFor = Infinity } = {}) {
   const out = new Map();
   const todo = [], stale = [];
   for (const s of students || []) {
@@ -1020,17 +1020,33 @@ export async function planSummaries(students) {
       if (Date.now() - hit.at >= PLAN_FRESH_MS) stale.push(s);
     } else todo.push(s);
   }
-  await mapLimit(todo, PLAN_PARALLEL, async s => { const sum = await computeSummary(s); if (sum) out.set(String(s._id), sum); });
+  // More students to work out than `waitFor` (the first open after a restart): answer at once without them and
+  // work them out in the background; `out.pending` tells the caller to ask again in a moment.
+  if (todo.length > waitFor) {
+    out.pending = todo.length;
+    stale.push(...todo);
+  } else {
+    await mapLimit(todo, PLAN_PARALLEL, async s => { const sum = await computeSummary(s); if (sum) out.set(String(s._id), sum); });
+  }
   const later = stale.filter(s => !refreshing.has(String(s._id)));
   if (later.length) {
     later.forEach(s => refreshing.add(String(s._id)));
-    mapLimit(later, 4, computeSummary)
+    mapLimit(later, PLAN_PARALLEL, computeSummary)
       .catch(() => null)
       .finally(() => later.forEach(s => refreshing.delete(String(s._id))));
   }
   return out;
 }
 export const forgetPlanOveralls = () => overallCache.clear();
+
+/** Work out every active student's plan % in the background, so the first admin list after a restart is quick. */
+export async function warmPlanSummaries() {
+  const { default: CourseStudent } = await import('../models/CourseStudent.js');
+  const list = await CourseStudent.find({ removedAt: null, active: { $ne: false } }).select('-photo.data');
+  const t = Date.now();
+  await planSummaries(list);
+  console.log(`✓ Study plan % ready for ${list.length} students in ${Date.now() - t} ms`);
+}
 
 /**
  * A group's homework for the next seven plan days (2026-12-17, the admin's "This week's homework"): what

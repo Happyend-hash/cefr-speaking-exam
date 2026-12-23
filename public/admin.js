@@ -4377,7 +4377,7 @@
 
     return `<div class="card" style="margin-top:28px">
       <div class="row" style="justify-content:space-between">
-        <h2 style="font-size:18px">Course students &amp; homework (${data.students.length})</h2>
+        <h2 style="font-size:18px">Course students &amp; homework (${state.cs ? data.students.length : '…'})</h2>
         <div class="row" style="gap:8px">
           <button class="btn btn-ghost btn-sm" data-cs-excel title="Download every student as an Excel file: summary, groups, payments, speaking mocks">${state.csExcelBusy ? 'Preparing…' : '⬇ Excel'}</button>
           <button class="btn btn-ghost btn-sm" data-cs-report title="Emails who has paid and who hasn't, by group">✉ Payment report</button>
@@ -4417,7 +4417,7 @@
         return `<span class="cs-book-chip"><span class="tag">${esc(g)}</span> <small>${n ? `${n} student${n === 1 ? '' : 's'}` : 'empty'}</small><button type="button" data-cs-mvgroup="${esc(g)}" aria-label="Rename the group ${esc(g)}" title="Rename">✎</button>${n ? '' : `<button type="button" data-cs-rmgroup="${esc(g)}" aria-label="Remove the group ${esc(g)}">×</button>`}</span>`;
       }).join('')}</div>` : ''}
       ${addForm}
-      ${tables || '<p class="muted" style="margin-top:12px">No students yet. Add the first one above.</p>'}`}
+      ${tables || (state.cs ? '<p class="muted" style="margin-top:12px">No students yet. Add the first one above.</p>' : '<p class="muted" style="margin-top:12px"><span class="spinner"></span> Loading the students…</p>')}`}
     </div>`;
   }
 
@@ -5079,9 +5079,36 @@
       const data = await api('/admin/course-students');
       setState({ cs: data, loading: false });
       loadCoursePhotos();
+      csPlansLater();
     } catch (error) {
       setState({ loading: false, error: error.message });
     }
+  }
+
+  /**
+   * The study-plan % of some students is still being worked out on the server (the first open after a
+   * restart, 2026-12-22): the list shows at once and asks again a little later. It never redraws while the
+   * teacher is typing in a box, so nothing typed is lost — it waits and tries again.
+   */
+  let csPlansTimer = null, csPlansTries = 0;
+  function csPlansLater() {
+    clearTimeout(csPlansTimer);
+    if (!state.cs?.plansPending) { csPlansTries = 0; return; }
+    if (csPlansTries >= 12) return;
+    csPlansTimer = setTimeout(async () => {
+      csPlansTries += 1;
+      const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if (!state.csOpen) return;
+      if (typing || state.loading) { csPlansLater(); return; }
+      try {
+        const data = await api('/admin/course-students');
+        const busy = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+        if (busy) { state.cs = { ...state.cs, plansPending: data.plansPending }; csPlansLater(); return; }
+        setState({ cs: data });
+        loadCoursePhotos();
+      } catch { /* the next save or refresh brings it */ }
+      csPlansLater();
+    }, 5000);
   }
 
   /** Photos need the admin's sign-in, so they are fetched and shown from memory. */
@@ -5124,6 +5151,7 @@
       const data = await api(path, opts);
       setState({ cs: data, notice: notice || '', error: '', ...extra });
       loadCoursePhotos();
+      csPlansLater();
       if (state.csView === 'archive') loadArchive();
       if (state.csView === 'month') loadRegister(state.csMonth);
       return true;

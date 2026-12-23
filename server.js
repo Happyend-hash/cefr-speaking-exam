@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 import PaymentTransaction from './models/PaymentTransaction.js';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import compression from 'compression';
+import { warmPlanSummaries } from './services/StudyPlan.js';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
@@ -265,6 +267,14 @@ app.use('/api/voice/signal', rateLimit({
   message: { success: false, message: 'Too many connection messages — rejoin the room in a moment.' }
 }));
 
+// Admin answers are big (the course list was 3.2 MB of JSON) and went out uncompressed: gzip them
+// (2026-12-22). Only under /api/admin, and never a live event stream.
+app.use('/api/admin', compression({
+  filter: (req, res) => !String(req.headers.accept || '').includes('text/event-stream')
+    && !String(res.getHeader('Content-Type') || '').includes('event-stream')
+    && compression.filter(req, res)
+}));
+
 // Body parsing
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
@@ -280,6 +290,9 @@ mongoose.connect(MONGODB_URI)
     console.log('✓ MongoDB connected successfully');
     // The teacher's own groups (SAT, IELTS…) join A1–C1 in the live list.
     loadGroups().catch(error => console.error('Course groups:', error.message));
+    // The admin course list's study-plan % (2026-12-22): worked out once in the background after a restart,
+    // so the first open of the list doesn't wait for every student.
+    if (process.env.NODE_ENV !== 'test') setTimeout(() => warmPlanSummaries().catch(error => console.error('Study plan warm-up:', error.message)), 15_000).unref?.();
 
     // Parent codes used to be unique per child; brothers and sisters now
     // share one. syncIndexes drops the old unique index and builds the new one.
