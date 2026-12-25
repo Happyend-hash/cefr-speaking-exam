@@ -2013,6 +2013,7 @@
       </div>
       ${tests}
       ${check}
+      <div><div class="section-head"><h2>${GOYA_UZ.title}</h2></div>${goyaFolderCard()}</div>
       ${history}
       ${adSlot('tests')}`;
   }
@@ -8991,6 +8992,7 @@
       case 'lr': return openLevelled(p.level || null, p.from || null);
       case 'cb': return openCb(p.book || null, p.from || null);
       case 'cb-read': return p.book && p.id ? openCbReading(p.book, p.id) : openCb(p.book || null);
+      case 'goyalar': return openGoya();
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
@@ -9074,7 +9076,7 @@
 
   const TABS = [
     { id: 'home', go: 'dashboard', label: 'Asosiy', icon: 'home', screens: ['dashboard', 'news', 'topup', 'plan', 'story', 'plan-speak', 'video', 'grammar-unit', 'kino-part', 'dictation'] },
-    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'briefing', 'materials', 'lr', 'cb', 'cb-read'] },
+    { id: 'tests', go: 'tests', label: 'Testlar', icon: 'tests', screens: ['exam-hub', 'mocks', 'parts', 'writing', 'writing-check', 'goyalar', 'briefing', 'materials', 'lr', 'cb', 'cb-read'] },
     { id: 'club', go: 'speak', label: 'Klub', icon: 'mic', screens: ['speak', 'eh', 'duel', 'typing', 'word-games'] },
     { id: 'friends', go: 'social', label: "Do'stlar", icon: 'message', screens: ['social', 'dm', 'person'] },
     { id: 'rank', go: 'rank', label: 'Reyting', icon: 'trophy', screens: ['rank'] },
@@ -9093,7 +9095,7 @@
   const TABS_XH = [
     TABS[0],
     { id: 'xs', go: 'xh-speaking', label: 'Speaking', xh: 'speaking', screens: ['mocks', 'parts', 'briefing'] },
-    { id: 'xw', go: 'xh-writing', label: 'Writing', xh: 'writing', screens: ['writing', 'writing-check'] },
+    { id: 'xw', go: 'xh-writing', label: 'Writing', xh: 'writing', screens: ['writing', 'writing-check', 'goyalar'] },
     { id: 'xr', go: 'xh-reading', label: 'Reading', xh: 'reading', screens: ['lr', 'cb', 'cb-read'] },
     { id: 'xv', go: 'xh-vocab', label: 'Vocabulary', xh: 'vocab', screens: [] },
     { id: 'fun', go: 'fun', label: 'Ko‘ngilochar', icon: 'game', screens: ['fun', 'speak', 'eh', 'duel', 'typing', 'word-games', 'social', 'dm', 'person', 'rank'] },
@@ -9388,6 +9390,7 @@
       lr: lrScreen,
       cb: cbScreen,
       'cb-read': cbReadScreen,
+      goyalar: goyaScreen,
       'plan-speak': planSpeakScreen,
       video: videoScreen,
       'grammar-unit': grammarUnitScreen,
@@ -11238,6 +11241,8 @@
           { attrs: 'data-xh-wr-check="1"', text: XH_UZ.wrCheck },
           ...((state.writingTests || []).length > 1 ? [{ attrs: 'data-go="writing"', text: XH_UZ.wrAll }] : [])
         ])}
+        ${label(GOYA_UZ.title)}
+        ${goyaFolderCard()}
         ${hist(rows)}`);
     }
 
@@ -12814,6 +12819,61 @@
     if (d.lrOpen !== undefined) { const [level, n] = d.lrOpen.split('|'); return openLrPassage(level, Number(n)); }
     if (d.lrBack === 'materials') return openMaterials('reading');
     return examHubOn() ? openExamHub('reading') : openTests('materials');
+  });
+
+  // ------------------------------------------------ G‘oyalar: IELTS idea maps (2026-12-25)
+  //
+  // Jamshid: "Men hozirgina obsidia korinishida goyalar yaratdim uni websitening writing bo`limi ichiga
+  // g`oyalar bo`limiga yuklab ber". Six IELTS Writing Task 2 topics as clickable linked idea maps, one page
+  // of their own (/goya-xaritasi.html), shown inside Writing › G‘oyalar for every student. The page sits in
+  // an iframe kept across redraws (data-persist), so a student's open topic and card survive a re-render.
+
+  const GOYA_UZ = {
+    title: 'G‘oyalar',
+    folder: 'IELTS g‘oya xaritalari',
+    folderSub: 'Task 2 · 6 mavzu',
+    sub: 'IELTS Writing Task 2 uchun 6 mavzuning bog‘langan g‘oyalari. G‘oyani bosing va izohini o‘qing.',
+    back: 'Writing'
+  };
+  const GOYA_TOPICS = [['education', 'Education'], ['technology', 'Technology'], ['environment', 'Environment'], ['health', 'Health'], ['work', 'Work'], ['crime', 'Crime']];
+  const goya = { topic: 'education' };
+
+  function goyaFolderCard() {
+    return `<div class="mt-folders"><button class="mt-folder is-writing" data-goya-go="">
+        <span class="mt-folder-ic">💡</span>
+        <span class="mt-folder-t"><b>${GOYA_UZ.folder}</b><small>${GOYA_UZ.folderSub}</small></span>
+        <span class="mt-folder-go">${icon('chevron')}</span></button></div>`;
+  }
+
+  function openGoya(topic = null) {
+    if (topic && GOYA_TOPICS.some(([k]) => k === topic)) goya.topic = topic;
+    go('goyalar');
+    window.scrollTo(0, 0);
+  }
+
+  function goyaScreen() {
+    const night = document.documentElement.getAttribute('data-theme') === 'night';
+    const src = `/goya-xaritasi.html${night ? '?fon=toq' : ''}#${goya.topic}`;
+    return `<button class="crumb" data-goya-back>${icon('left')} ${GOYA_UZ.back}</button>
+      <div class="page-head"><h1>💡 ${GOYA_UZ.title}</h1><p class="muted">${GOYA_UZ.sub}</p></div>
+      <div class="goya-wrap"><iframe id="goya-frame" data-persist="goya-${night ? 'n' : 'd'}" class="goya-frame" src="${src}"
+        title="${GOYA_UZ.folder}" loading="lazy"></iframe></div>`;
+  }
+
+  // The map page reports its height, so the frame grows with it and the page scrolls as one.
+  window.addEventListener('message', event => {
+    const f = document.getElementById('goya-frame');
+    if (!f || event.source !== f.contentWindow || event.origin !== location.origin) return;
+    const h = Number(event.data?.goyaHeight);
+    if (h > 200 && h < 20000) f.style.height = `${h}px`;
+  });
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-goya-go], [data-goya-back]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.dataset.goyaGo !== undefined) return openGoya(el.dataset.goyaGo || null);
+    return examHubOn() ? openExamHub('writing') : loadWritingHome();
   });
 
   // ------------------------------------------------ CEFR books analysis (2026-12-19)
