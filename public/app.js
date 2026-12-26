@@ -11942,6 +11942,7 @@
     missedBanner: (d, n) => `${d}: ${n} ta vazifa qolib ketgan`,
     missedTag: 'qolib ketgan', soon: 'shu kuni ochiladi', doIt: 'Bajarish', noTasks: 'Bu kunga vazifa yo‘q.',
     paused: 'Guruh hozir dam olishda: yangi vazifa berilmaydi.',
+    pausedHoliday: 'Ta’til: oddiy uyga vazifa to‘xtatilgan. Hozir faqat ta’til vazifasini bajaring.',
     sections: 'Bo‘limlar', avg: 'O‘rtacha', att: 'Davomat', rank: 'Reyting', pay: 'To‘lov',
     lessons: (a, b) => `${a} / ${b} dars`, ofN: n => `${n} nafardan`, place: r => `${r}-o‘rin`,
     attDays: list => `dars kunlari: ${list}`, came: 'Keldi', late: 'Kechikdi', absent: 'Kelmadi', lessonWord: 'dars',
@@ -11967,6 +11968,12 @@
     const p = ksPlan();
     const w = c.week;
     if (!p || !w) return `<div class="kc"><h1 class="kc-h1">${KC_UZ.week}</h1>${hdBanner(c.holiday)}<section class="kc-card kc-pad"><p class="kc-muted">${KS_UZ.noPlan}</p></section></div>`;
+    // Paused for the holiday (2026-12-26): no regular homework, only the holiday set.
+    if (w.paused) {
+      return `<div class="kc"><div class="kc-head"><h1 class="kc-h1">${KC_UZ.week}</h1><div class="kc-sub"><span>${esc(c.level)}</span></div></div>
+        <p class="kc-note is-mid">${(c.holiday || []).length ? KC_UZ.pausedHoliday : KC_UZ.paused}</p>
+        ${hdBanner(c.holiday)}</div>`;
+    }
     const all = w.days.filter(d => !d.today).flatMap(d => (d.past ? d.items : []));
     const todayList = p.today || [];
     const todayCounted = todayList.filter(t => !t.info);

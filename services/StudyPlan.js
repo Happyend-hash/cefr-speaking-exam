@@ -871,7 +871,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
     ...(typing.length ? [{ key: 'typing', name: 'Eshit va yoz', pct: (d => (d.length ? avg(d.map(t => t.pct ?? 0)) : null))(typing.filter(t => typingDueOn(t.n, day))) }] : [])
   ];
 
-  return { ...base, overall, onPlan, sections, homework, listeningParts, today: tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE, previous: previousVocab(student) }, reading: { stories: reading, pass: READING_PASS },
+  return { ...base, overall, onPlan, sections, homework, listeningParts, today: paused ? [] : tasks, vocab: { books: vocab, due, current: curIdx, pass: VOCAB_PASS, gate: VOCAB_GATE, previous: previousVocab(student) }, reading: { stories: reading, pass: READING_PASS },
     listening: { videos: listening, pass: LISTENING_PASS, dictation,
       typing: typing.length ? { level, total: typing.length, done: typing.filter(t => t.done).length, due: typing.filter(t => typingDueOn(t.n, day)).length, lessons: typing } : null },
     grammar: { units: grammar, pass: GRAMMAR_PASS },
@@ -1176,8 +1176,9 @@ export async function courseWeek(student, p, { now = Date.now(), pauses = null }
     const date = addDay(today, off);
     const d = day + off;
     const items = [];
-    // Nothing becomes due while the group is paused, nor before the plan starts.
-    if (d >= 0 && !(paused && off > 0)) {
+    // Nothing is shown while the group is paused (2026-12-26, Jamshid: "Can I stop the homework part and student get only
+    // tatil homework?" — the holiday homework is their only list then), nor before the plan starts.
+    if (d >= 0 && !paused) {
       books.forEach((b, i) => {
         const units = vb.find(x => x.key === b.key)?.units || [];
         b.units.forEach((bu, ui) => {

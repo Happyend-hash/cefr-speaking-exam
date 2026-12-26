@@ -128,3 +128,29 @@ test('the student sees only what is still to do: homework submitted before the s
   assert.deepEqual(w.items.map(x => x.key), ['9']);
   assert.equal(w.left, 1);
 });
+
+test('with the group paused for the holiday, the regular homework list is empty and the holiday set still works', async () => {
+  const st = student();
+  const s = set();
+  const pauses = [{ level: 'A2', from: '2026-12-26', to: null }];
+  const p = await progress(st, { now: at('2026-12-27'), bank: [], lesleyMocks: [], typingRows: [], pauses, assign: null, holiday: [s] });
+  assert.ok(p.paused);
+  assert.deepEqual(p.today, [], 'no regular tasks while paused');
+  assert.ok(p.sections.every(x => x.state !== 'behind'), 'nobody is behind');
+  const q = await progress(st, { now: at('2026-12-27'), bank: [], lesleyMocks: [], typingRows: [], pauses: [], assign: null, holiday: [s] });
+  assert.ok(q.today.length > 0, 'without the pause the regular tasks are there');
+  const [v] = await holidayView(st, { plan: p, now: at('2026-12-27'), sets: [s] });
+  assert.equal(v.left, 3);
+  assert.equal(p.reading.stories.find(r => r.n === 9).state, 'open');
+});
+
+test('the week view has nothing due while the group is paused', async () => {
+  const { courseWeek } = await import('../services/StudyPlan.js');
+  const st = student();
+  const pauses = [{ level: 'A2', from: '2026-12-20', to: null }];
+  const now = at('2026-12-27');
+  const p = await progress(st, { now, bank: [], lesleyMocks: [], typingRows: [], pauses, assign: null, holiday: [] });
+  const w = await courseWeek(st, p, { now, pauses });
+  assert.equal(w.paused, true);
+  assert.equal(w.days.flatMap(d => d.items).length, 0);
+});

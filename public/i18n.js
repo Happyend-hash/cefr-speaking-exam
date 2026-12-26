@@ -78,6 +78,7 @@
     ['Eslatmalar o‘chirildi', 'Reminders are off', 'Напоминания выключены'],
     ['Saqlab bo‘lmadi, qayta urinib ko‘ring', 'Could not save, try again', 'Не удалось сохранить, попробуйте ещё раз'],
     ['Ta’til vazifasi', 'Holiday homework', 'Задание на каникулы'],
+    ['Ta’til: oddiy uyga vazifa to‘xtatilgan. Hozir faqat ta’til vazifasini bajaring.', 'Holiday: regular homework is stopped. For now, do only the holiday homework.', 'Каникулы: обычное домашнее задание остановлено. Сейчас выполняйте только задание на каникулы.'],
     ['Saytdagi vazifalar', 'Tasks on the site', 'Задания на сайте'],
     ['Kitobdan', 'From the book', 'Из книги'],
     ['Daftaringizda bajaring — darsda ustoz tekshiradi', 'Do it in your notebook — the teacher checks it in class', 'Сделайте в тетради — учитель проверит на уроке'],
