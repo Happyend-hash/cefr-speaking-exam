@@ -78,6 +78,7 @@ import parentRoutes from './routes/parent.js';
 import CourseStudent from './models/CourseStudent.js';
 import { startPaymentReports } from './services/PaymentReport.js';
 import { startHolidayReminders } from './services/HolidayReminders.js';
+import { startRaceDays } from './services/HolidayRace.js';
 import { startMoveSync } from './services/CourseMoveSync.js';
 import courseStudentRoutes from './routes/courseStudents.js';
 import studyPlanAdminRoutes from './routes/studyPlanAdmin.js';
@@ -326,6 +327,7 @@ mongoose.connect(MONGODB_URI, { compressors: ['zlib'] })
     startPaymentReports();
     // Holiday homework reminders on the students' phones (2026-12-26).
     startHolidayReminders();
+    startRaceDays();
     // Course students moved to another group "from next month" switch on the 1st.
     startMoveSync();
     startStorySweep();

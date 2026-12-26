@@ -1849,6 +1849,42 @@
         <td style="font-size:13px">${!r.account ? '<span class="muted">no account</span>' : !r.phone ? '<span class="muted">no phone signed up</span>' : r.reminders ? 'On' : '<span class="muted">turned off</span>'}</td></tr>`).join('')}
     </tbody></table></div>`;
   }
+  /*
+   * The homework race of a set (2026-12-26, Jamshid: "create a race like animated short video everyday … animal
+   * character for each student … each homework part should be counted differently. but there should be overal
+   * progress as well"). The picture and the 11 s video are drawn here in the browser (public/race.js) from today's
+   * counts; he downloads them to post. Students see it on their Ta'til vazifasi screen only once its switch is on.
+   */
+  function sphRace(set) {
+    const rc = state.sph.race?.[set.id];
+    const sw = `<div class="spw-pause ${set.raceLive ? '' : 'is-test'}"><span><b>${set.raceLive ? 'Students see the race' : 'Race: only you and your test profile'}</b><small>${set.raceLive ? 'On their Ta’til vazifasi screen, with first names or nicknames' : 'Turn on to show it on the students’ Ta’til vazifasi screen'}</small></span>
+      <button type="button" class="spw-switch ${set.raceLive ? 'is-on' : ''}" role="switch" aria-checked="${Boolean(set.raceLive)}" aria-label="Students see the homework race" data-sph-race="${esc(set.id)}|${set.raceLive ? 'off' : 'on'}"><span></span></button></div>`;
+    if (!rc) return { sw, body: '' };
+    if (rc.loading) return { sw, body: '<span class="spinner"></span>' };
+    if (rc.error) return { sw, body: `<p class="error" style="margin:0">${esc(rc.error)}</p>` };
+    const r = rc.race;
+    const still = rc.played ? '1' : '';
+    rc.played = true;
+    const canShare = Boolean(navigator.canShare && window.File && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }));
+    const animals = r.racers.map(x => `<label class="sph-animal"><select data-sph-animal="${esc(set.id)}|${esc(x.id)}" aria-label="${esc(x.name)}’s animal">${rc.animals.map(a => `<option ${a === x.animal ? 'selected' : ''}>${a}</option>`).join('')}</select><span>${esc(x.name)}</span></label>`).join('');
+    const body = `<div class="sph-race">
+      <canvas class="sph-race-canvas" data-hub-race="${esc(set.id)}" ${still ? 'data-still="1"' : ''} aria-label="Homework race picture"></canvas>
+      <div class="sph-race-side">
+        <p class="muted" style="margin:0;font-size:13px">${esc(r.date)} · day ${r.dayNo} · ${r.racers.length} students · ${r.finished} finished. “+N bugun” counts what each student did since yesterday’s count (taken every night at 23:00).</p>
+        <div class="sph-acts">
+          <button type="button" class="btn btn-sm" data-sph-race-png="${esc(set.id)}">Download picture</button>
+          <button type="button" class="btn btn-sm" data-sph-race-video="${esc(set.id)}">Download video (11 s)</button>
+          ${canShare ? `<button type="button" class="btn btn-ghost btn-sm" data-sph-race-share="${esc(set.id)}">Share picture</button>` : ''}
+          <button type="button" class="btn btn-ghost btn-sm" data-sph-race-replay="${esc(set.id)}">Replay</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-sph-race-open="${esc(set.id)}|fresh">Refresh</button>
+        </div>
+        ${r.racers.length ? `<details class="sph-animals"><summary>Change a student’s animal</summary><div class="sph-animal-list">${animals}</div></details>` : ''}
+      </div>
+    </div>`;
+    return { sw, body };
+  }
+  if (window.HubRace) window.HubRace.auto(root, id => state.sph?.race?.[id]?.race);
+
   function splHolidayTab(d) {
     const h = state.sph;
     if (!h || h.level !== d.level) { setTimeout(() => sphLoad(d.level), 0); return '<span class="spinner"></span>'; }
@@ -1861,6 +1897,7 @@
     const cards = x.sets.map(set => {
       const [cls, label] = sphState(set, x.today);
       const web = set.items.length, book = set.tasks.length;
+      const race = sphRace(set);
       return `<section class="sph-card ${cls}">
         <div class="sph-card-h">
           <div><b>${esc(set.title)}</b><small>${esc(sphDay(set.from))} → ${esc(sphDay(set.deadline))} · <span class="sph-tag ${cls}">${esc(label)}</span></small></div>
@@ -1875,14 +1912,17 @@
             <button type="button" class="spw-switch ${set.live ? 'is-on' : ''}" role="switch" aria-checked="${set.live}" aria-label="Every ${esc(set.level)} student gets this holiday homework" data-sph-live="${esc(set.id)}|${set.live ? 'off' : 'on'}"><span></span></button></div>
           <div class="spw-pause"><span><b>Phone reminders ${set.remind ? 'on' : 'off'}</b><small>${set.remind ? (set.next ? `Next: ${esc(set.next)} (Tashkent)` : 'No more rounds') : 'No reminders for this set'}</small></span>
             <button type="button" class="spw-switch ${set.remind ? 'is-on' : ''}" role="switch" aria-checked="${set.remind}" aria-label="Phone reminders for this holiday homework" data-sph-remind="${esc(set.id)}|${set.remind ? 'off' : 'on'}"><span></span></button></div>
+          ${race.sw}
         </div>
         <div class="sph-acts">
           <button type="button" class="btn btn-sm" data-sph-students="${esc(set.id)}">${h.students[set.id] ? 'Refresh students’ progress' : 'Students’ progress'}</button>
           <button type="button" class="btn btn-ghost btn-sm" data-sph-test="${esc(set.id)}">Send a reminder to my test profile now</button>
+          ${web ? `<button type="button" class="btn btn-ghost btn-sm" data-sph-race-open="${esc(set.id)}">🏁 Today’s race</button>` : ''}
           ${set.sent.length ? `<span class="muted" style="font-size:12.5px">Last round: ${esc(set.sent[set.sent.length - 1].replace('@', ' ') + ':00')}</span>` : ''}
         </div>
         ${h.testResult?.id === set.id ? `<p class="sph-test">${esc(h.testResult.text)}</p>` : ''}
         ${sphStudents(set.id)}
+        ${race.body}
       </section>`;
     }).join('');
     return `<div class="sph">${intro}
@@ -3149,6 +3189,57 @@
     }));
     sphSwitch('data-sph-live', 'live', 'Every student of this group will see this holiday homework and get its reminders. Go ahead?');
     sphSwitch('data-sph-remind', 'remind', '');
+    sphSwitch('data-sph-race', 'race/live', 'The students of this group will see the race on their Ta’til vazifasi screen: every classmate’s animal, first name or nickname and how much they have done. Go ahead?');
+    // The homework race (2026-12-26).
+    const sphRaceOf = id => state.sph.race?.[id]?.race;
+    const sphSave = (blob, name) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+    };
+    const sphRaceName = (r, ext) => `tatil-poygasi-${r.level}-${r.today}.${ext}`;
+    root.querySelectorAll('[data-sph-race-open]').forEach(el => el.addEventListener('click', async () => {
+      const [id, fresh] = el.dataset.sphRaceOpen.split('|');
+      const h = sph();
+      h.race = { ...(h.race || {}), [id]: { loading: true } };
+      setState({ sph: h });
+      try { const d = await api(`/admin/study-plan/holiday/${id}/race${fresh ? '?fresh=1' : ''}`); sph().race[id] = { race: d.race, animals: d.animals }; }
+      catch (error) { sph().race[id] = { error: error.message }; }
+      setState({ sph: sph() });
+    }));
+    root.querySelectorAll('[data-sph-race-replay]').forEach(el => el.addEventListener('click', () => {
+      const cv = el.closest('.sph-race')?.querySelector('canvas');
+      const r = sphRaceOf(el.dataset.sphRaceReplay);
+      if (cv && r) window.HubRace.play(cv, r);
+    }));
+    root.querySelectorAll('[data-sph-race-png]').forEach(el => el.addEventListener('click', async () => {
+      const r = sphRaceOf(el.dataset.sphRacePng);
+      if (r) sphSave(await window.HubRace.png(r), sphRaceName(r, 'png'));
+    }));
+    root.querySelectorAll('[data-sph-race-share]').forEach(el => el.addEventListener('click', async () => {
+      const r = sphRaceOf(el.dataset.sphRaceShare);
+      if (!r) return;
+      const file = new File([await window.HubRace.png(r)], sphRaceName(r, 'png'), { type: 'image/png' });
+      try { await navigator.share({ files: [file], title: 'Tatil poygasi' }); } catch { /* closed */ }
+    }));
+    root.querySelectorAll('[data-sph-race-video]').forEach(el => el.addEventListener('click', async () => {
+      const r = sphRaceOf(el.dataset.sphRaceVideo);
+      if (!r || el.disabled) return;
+      el.disabled = true;
+      const label = el.textContent;
+      try {
+        const v = await window.HubRace.video(r, { onProgress: p => { el.textContent = `Recording… ${Math.round(p * 100)}%`; } });
+        sphSave(v.blob, sphRaceName(r, v.ext));
+        el.textContent = label;
+      } catch (error) { el.textContent = label; setState({ error: error.message }); }
+      el.disabled = false;
+    }));
+    root.querySelectorAll('[data-sph-animal]').forEach(el => el.addEventListener('change', async () => {
+      const [id, student] = el.dataset.sphAnimal.split('|');
+      el.disabled = true;
+      try { const d = await api(`/admin/study-plan/holiday/${id}/race/animal`, { method: 'POST', body: { student, animal: el.value } }); sph().race[id] = { race: d.race, animals: d.animals, played: true }; setState({ sph: sph() }); }
+      catch (error) { el.disabled = false; setState({ error: error.message }); }
+    }));
     root.querySelectorAll('[data-sph-del]').forEach(el => el.addEventListener('click', async () => {
       if (!confirm('Delete this holiday homework? Students stop seeing it and no more reminders go.')) return;
       el.disabled = true;

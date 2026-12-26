@@ -31,6 +31,12 @@ const holidayHomeworkSchema = new mongoose.Schema({
   live: { type: Boolean, default: false },
   remind: { type: Boolean, default: true },
   sentSlots: { type: [String], default: [] },
+  // The homework race (2026-12-26, services/HolidayRace.js): each student's animal (kept, so it never changes), one
+  // row of done counts per day (yesterday's row gives "+N bugun"), and whether the students see the race
+  // (raceLive false = only the teacher and his test profile see it).
+  racers: { type: [{ student: String, animal: String, _id: false }], default: [] },
+  raceDays: { type: [{ day: String, counts: mongoose.Schema.Types.Mixed, final: Boolean, _id: false }], default: [] },
+  raceLive: { type: Boolean, default: false },
   createdBy: { type: String, default: '' },
   removedAt: { type: Date, default: null }
 }, { timestamps: true });

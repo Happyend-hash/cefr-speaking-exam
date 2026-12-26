@@ -1839,3 +1839,8 @@ button.kc-sec { cursor: pointer; }
 .nt-switch:disabled { opacity: .6; cursor: default; }
 .nt-switch:focus-visible { outline: 3px solid #f5c451; outline-offset: 2px; }
 :root[data-theme="night"] .nt-switch:not(.is-on) { background: rgba(255, 255, 255, .18); }
+
+/* Holiday homework race (2026-12-26): the canvas fills the card's width. */
+.hr-card { overflow: hidden; }
+.hr-canvas { display: block; width: calc(100% - 20px); height: auto; margin: 0 10px; border-radius: 14px; background: #0b1f5c; }
+.hr-sub { padding: 8px 14px 14px; margin: 0; font-size: 13px; }

@@ -12807,7 +12807,26 @@
     motivation: ['CEFR sertifikatingiz sizni kutmoqda! 🎓', 'Har kuni ozgina — muddatgacha hammasi tayyor bo‘ladi 💪', 'Kichik qadamlar katta natija beradi 📈', 'Siz buni uddalaysiz! ✨'],
     remind: 'Bajarilmagan vazifalar haqida telefoningizga eslatma keladi. O‘chirish: Profil → Bildirishnomalar.'
   };
-  const hd = { data: null, at: 0, loading: false };
+  const hd = { data: null, races: [], at: 0, loading: false };
+  // The homework race (2026-12-26): each racer an animal, running as far as their holiday homework is done.
+  const HR_UZ = { title: '🏁 Tatil poygasi', sub: 'Har bir bajarilgan vazifa hayvoningizni marraga yaqinlashtiradi.', replay: 'Qayta koʻrish' };
+  const hrStamp = r => `${r.today}-${r.racers.map(x => `${x.done}.${x.today ?? ''}`).join('-')}`;
+  function hrCard(race) {
+    if (!race || !window.HubRace) return '';
+    return `<section class="kc-card hr-card">
+      <div class="kc-card-h"><b>${HR_UZ.title}</b><button type="button" class="kc-btn is-soft" data-hr-replay="${esc(race.id)}">${HR_UZ.replay}</button></div>
+      <canvas class="hr-canvas" id="hr-${esc(race.id)}" data-persist="hr-${esc(hrStamp(race))}" data-hub-race="${esc(race.id)}" aria-label="${esc(HR_UZ.title)}"></canvas>
+      <p class="kc-muted hr-sub">${HR_UZ.sub}</p>
+    </section>`;
+  }
+  if (window.HubRace) window.HubRace.auto(root, id => hd.races.find(r => r.id === id));
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-hr-replay]');
+    if (!el || !root.contains(el)) return;
+    const race = hd.races.find(r => r.id === el.dataset.hrReplay);
+    const cv = document.getElementById(`hr-${el.dataset.hrReplay}`);
+    if (race && cv) window.HubRace.play(cv, race);
+  });
   const hdSec = sec => plSecName({ video: 'listening', typing: 'listening', lesley: 'speaking' }[sec] || sec);
   const hdDate = iso => { const d = new Date(`${iso}T12:00:00`); return `${d.getDate()}-${UZ_MONTHS_LOWER[d.getMonth()]}`; };
   const hdLeft = set => (set.over ? HD_UZ.over : set.daysLeft === 0 ? HD_UZ.lastDay : HD_UZ.left(set.daysLeft));
@@ -12815,7 +12834,9 @@
   async function hdLoad() {
     if (hd.loading) return;
     hd.loading = true;
+    const races = api('/plan/holiday/race').then(d => d.races || []).catch(() => hd.races || []);
     try { hd.data = (await api('/plan/holiday')).sets || []; hd.at = Date.now(); } catch { hd.data = hd.data || []; }
+    hd.races = await races;
     hd.loading = false;
     if (state.screen === 'holiday') render();
   }
@@ -12859,6 +12880,7 @@
         </div>
         ${all ? `<div class="kc-gold"><span class="kc-gold-ic">${icon('check')}</span><span><b>${HD_UZ.allDone}</b><small>${HD_UZ.allDoneSub}</small></span></div>`
           : set.over ? '' : `<p class="kc-note is-mid">${esc(HD_UZ.motivation[(day + si) % HD_UZ.motivation.length])}</p>`}
+        ${hrCard(hd.races.find(r => r.id === set.id))}
         ${rows ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.web}</b><span>${esc(HD_UZ.count(set.left))}</span></div>${rows}
           ${first >= 0 && !set.over ? `<div class="kc-pad"><button type="button" class="kc-cta" data-hd-item="${si}|${first}">${KC_UZ.nextGo}</button></div>` : ''}</section>` : ''}
         ${tasks ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.book}</b></div>${tasks}</section>` : ''}`;

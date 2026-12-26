@@ -90,3 +90,18 @@ test('a set is checked, saved with its items’ names, turned on for everyone an
   assert.deepEqual(gone.body.data.sets, []);
   assert.equal((await call(`/holiday/${set.id}/live`, 'POST', { on: true })).status, 404);
 });
+
+test('the race: students see it only once its switch is on; an animal must be one of the list', async () => {
+  const { body: list } = await call('/holiday?level=A2');
+  const keys = list.data.catalog.find(s => s.key === 'vocab').groups[0].items.slice(0, 2).map(i => i.key);
+  const made = await call('/holiday', 'POST', { level: 'A2', title: 'Poyga', from: day(0), deadline: day(5), items: { vocab: keys } });
+  const set = made.body.data.sets.find(x => x.title === 'Poyga');
+  assert.equal(set.raceLive, false, 'only the teacher and his test profile first');
+  const on = await call(`/holiday/${set.id}/race/live`, 'POST', { on: true });
+  assert.equal(on.body.data.sets.find(x => x.id === set.id).raceLive, true);
+  const off = await call(`/holiday/${set.id}/race/live`, 'POST', { on: false });
+  assert.equal(off.body.data.sets.find(x => x.id === set.id).raceLive, false);
+  assert.equal((await call(`/holiday/${set.id}/race/animal`, 'POST', { student: String(new mongoose.Types.ObjectId()), animal: '🍕' })).status, 400);
+  assert.equal((await call(`/holiday/${set.id}/race/animal`, 'POST', { student: 'x', animal: '🦊' })).status, 400);
+});
+

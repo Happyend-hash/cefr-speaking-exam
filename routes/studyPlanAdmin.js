@@ -31,6 +31,7 @@ import { forgetSets, tashkentDay } from '../services/HolidaySets.js';
 import { setView } from '../services/HolidayHomework.js';
 import { remindSet, studentsOf, remindersOn, slotFor, REMIND_HOURS, QUIET_FROM } from '../services/HolidayReminders.js';
 import { PushSubscription } from '../models/PushSubscription.js';
+import { raceForAdmin, setAnimal, forgetRaces, ANIMALS } from '../services/HolidayRace.js';
 
 /**
  * The teacher's side of the study plan (2026-12-01), mounted at
@@ -391,7 +392,7 @@ function holidayRow(set) {
   return {
     id: String(set._id), level: set.level, title: set.title, from: set.from, deadline: set.deadline, live: Boolean(set.live), remind: set.remind !== false,
     items: (set.items || []).map(it => ({ section: it.section, key: it.key, label: it.label, title: it.title || '' })), tasks: set.tasks || [],
-    sent: (set.sentSlots || []).slice(-6), next: nextRound(set), by: set.createdBy || '', updatedAt: set.updatedAt
+    sent: (set.sentSlots || []).slice(-6), next: nextRound(set), by: set.createdBy || '', updatedAt: set.updatedAt, raceLive: Boolean(set.raceLive)
   };
 }
 
@@ -424,7 +425,7 @@ async function holidaySet(id) {
   return set;
 }
 
-const holidayChanged = () => { forgetSets(); forgetPlanOveralls(); };
+const holidayChanged = () => { forgetSets(); forgetPlanOveralls(); forgetRaces(); };
 
 router.get('/holiday', async (req, res, next) => {
   try { res.json({ success: true, data: await holidayList(assignLevel(req.query.level)) }); } catch (error) { next(error); }
@@ -515,6 +516,42 @@ router.get('/holiday/:id/students', async (req, res, next) => {
     });
     rows.sort((a, b) => (a.done / Math.max(1, a.total)) - (b.done / Math.max(1, b.total)) || a.name.localeCompare(b.name));
     res.json({ success: true, data: { id: String(set._id), live: Boolean(set.live), students: rows } });
+  } catch (error) { next(error); }
+});
+
+/**
+ * The homework race of a set (2026-12-26): GET → the race (each student's animal, per-part and overall counts,
+ * "+N bugun"), drawn in the browser as a picture and a short video (public/race.js). `?fresh=1` reads it again now.
+ */
+router.get('/holiday/:id/race', async (req, res, next) => {
+  try {
+    await holidaySet(req.params.id);
+    const race = await raceForAdmin(req.params.id, { fresh: req.query.fresh === '1' });
+    res.json({ success: true, data: { race, animals: ANIMALS } });
+  } catch (error) { next(error); }
+});
+
+/** { on }: the students of the group see the race on their Ta'til vazifasi screen (off = only the test profile). */
+router.post('/holiday/:id/race/live', async (req, res, next) => {
+  try {
+    const set = await holidaySet(req.params.id);
+    set.raceLive = req.body?.on === true || req.body?.on === 'true';
+    await set.save();
+    holidayChanged();
+    forgetRaces(set._id);
+    res.json({ success: true, data: await holidayList(set.level) });
+  } catch (error) { next(error); }
+});
+
+/** { student, animal }: another animal for a student (the one who had it gets theirs). */
+router.post('/holiday/:id/race/animal', async (req, res, next) => {
+  try {
+    await holidaySet(req.params.id);
+    const animal = String(req.body?.animal || '');
+    if (!ANIMALS.includes(animal)) throw new APIError('Pick one of the animals', 400);
+    if (!isId(req.body?.student)) throw new APIError('Invalid student', 400);
+    await setAnimal(req.params.id, String(req.body.student), animal);
+    res.json({ success: true, data: { race: await raceForAdmin(req.params.id, { fresh: true }), animals: ANIMALS } });
   } catch (error) { next(error); }
 });
 

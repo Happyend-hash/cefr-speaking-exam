@@ -21,7 +21,7 @@ export async function loadSets() {
   if (mongoose.connection.readyState !== 1) return cache.list;
   if (Date.now() - cache.at < TTL) return cache.list;
   const since = addDays(tashkentDay(), -30);
-  const list = await HolidayHomework.find({ removedAt: null, deadline: { $gte: since } }).select('-sentSlots').sort({ from: 1 }).lean().catch(() => null);
+  const list = await HolidayHomework.find({ removedAt: null, deadline: { $gte: since } }).select('-sentSlots -raceDays -racers').sort({ from: 1 }).lean().catch(() => null);
   if (list) cache = { at: Date.now(), list };
   return cache.list;
 }

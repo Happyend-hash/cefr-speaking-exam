@@ -7,6 +7,8 @@ import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
 import { holidayView } from '../services/HolidayHomework.js';
+import { racesForStudent } from '../services/HolidayRace.js';
+import { setsFor } from '../services/HolidaySets.js';
 import { planOveralls, isPilot, courseSpaceOn, courseWeek, isTestProfile, progress, withAssignLocks, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
@@ -61,6 +63,19 @@ router.get('/holiday', async (req, res, next) => {
     const student = await linkedCourseStudent(req.user.id);
     if (!student) return res.json({ success: true, data: { sets: [] } });
     res.json({ success: true, data: { sets: await holidayView(student, { userId: req.user.id }) } });
+  } catch (error) { next(error); }
+});
+
+/**
+ * The holiday homework race (2026-12-26): GET /api/plan/holiday/race → { races: [...] }, one per set whose race the
+ * teacher turned on (always for his test profile). Short names and animals only; the student's own row has `me`.
+ */
+router.get('/holiday/race', async (req, res, next) => {
+  try {
+    const student = await linkedCourseStudent(req.user.id);
+    if (!student) return res.json({ success: true, data: { races: [] } });
+    const sets = await setsFor(student, { isTest: isTestProfile });
+    res.json({ success: true, data: { races: await racesForStudent(student, sets) } });
   } catch (error) { next(error); }
 });
 
