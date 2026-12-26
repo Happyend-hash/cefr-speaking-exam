@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { recordUnitResult } from '../services/CourseVocab.js';
 import { planBooks, progress, storiesOf, storyBookOf } from '../services/StudyPlan.js';
 import { setsFor, openKeys, holidayUnlock, showing, running } from '../services/HolidaySets.js';
-import { setView } from '../services/HolidayHomework.js';
+import { setView, holidayView } from '../services/HolidayHomework.js';
 import { slotFor, reminderText, dateUz, remindersOn, MOTIVATION, LAST_DAY } from '../services/HolidayReminders.js';
 
 const A2 = planBooks('A2');
@@ -112,4 +112,19 @@ test('reminders are on unless the student turned them off', () => {
   assert.equal(remindersOn({ preferences: {} }), true);
   assert.equal(remindersOn({ preferences: { homeworkReminders: true } }), true);
   assert.equal(remindersOn({ preferences: { homeworkReminders: false } }), false);
+});
+
+test('the student sees only what is still to do: homework submitted before the set (or since) is not listed', async () => {
+  const st = student();
+  recordUnitResult(st, { unit: 1, percent: 72, date: '2026-12-10', via: 'online', book, firstBook: book });   // before the set
+  const s = set();
+  const p = await run(st, '2026-12-27', [s]);
+  const [v] = await holidayView(st, { plan: p, now: at('2026-12-27'), sets: [s] });
+  assert.deepEqual(v.items.map(x => x.key), [`${book}:2`, '9']);
+  assert.equal(v.left, 2);
+  assert.equal(v.total, 3);
+  recordUnitResult(st, { unit: 2, percent: 90, date: '2026-12-27', via: 'online', book, firstBook: book });
+  const [w] = await holidayView(st, { plan: await run(st, '2026-12-27', [s]), now: at('2026-12-27'), sets: [s] });
+  assert.deepEqual(w.items.map(x => x.key), ['9']);
+  assert.equal(w.left, 1);
 });

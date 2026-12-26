@@ -12792,11 +12792,11 @@
 
   const HD_UZ = {
     title: 'Ta’til vazifasi', back: 'Orqaga', web: 'Saytdagi vazifalar', book: 'Kitobdan', bookSub: 'Daftaringizda bajaring — darsda ustoz tekshiradi',
-    count: (a, b) => `${a} / ${b} bajarildi`, left: n => `${n} kun qoldi`, lastDay: 'Bugun oxirgi kun!', over: 'Muddat tugadi',
+    count: n => `${n} ta vazifa qoldi`, left: n => `${n} kun qoldi`, lastDay: 'Bugun oxirgi kun!', over: 'Muddat tugadi',
     when: (a, b) => `${a} – ${b}`, doIt: 'Bajarish', again: 'Qayta', tried: p => `Eng yaxshi natija ${p}% — o‘tish uchun qayta urinib ko‘ring`,
     doneSub: p => (p === null || p === undefined ? 'Bajarildi' : `Bajarildi · ${p}%`), todo: 'Hali bajarilmagan',
     allDone: 'Barakalla! Hammasi bajarildi 🎉', allDoneSub: 'Ta’til vazifasini to‘liq bajardingiz. Ustozingiz natijangizni ko‘radi.',
-    none: 'Hozircha ta’til vazifasi yo‘q.', banner: 'Ta’til vazifasi', bannerSub: (d, t, left) => `${d} / ${t} bajarildi · ${left}`,
+    none: 'Hozircha ta’til vazifasi yo‘q.', banner: 'Ta’til vazifasi', bannerSub: (n, left) => (n ? `${n} ta vazifa qoldi · ${left}` : 'Hammasi bajarildi 🎉'),
     motivation: ['CEFR sertifikatingiz sizni kutmoqda! 🎓', 'Har kuni ozgina — muddatgacha hammasi tayyor bo‘ladi 💪', 'Kichik qadamlar katta natija beradi 📈', 'Siz buni uddalaysiz! ✨'],
     remind: 'Bajarilmagan vazifalar haqida telefoningizga eslatma keladi. O‘chirish: Profil → Bildirishnomalar.'
   };
@@ -12822,10 +12822,10 @@
     const list = (sets || []).filter(x => x.total || x.tasks.length);
     if (!list.length) return '';
     return list.map(set => {
-      const all = set.total && set.done === set.total;
+      const all = set.total > 0 && !set.left && !set.tasks.length;
       return `<button type="button" class="hd-banner ${all ? 'is-ok' : set.over ? 'is-over' : ''}" data-hd-open>
         <span class="hd-banner-ic" aria-hidden="true">${all ? '🎉' : '🎄'}</span>
-        <span class="hd-banner-t"><b>${esc(set.title || HD_UZ.banner)}</b><small>${esc(HD_UZ.bannerSub(set.done, set.total, hdLeft(set)))}</small></span>${icon('chevron')}</button>`;
+        <span class="hd-banner-t"><b>${esc(set.title || HD_UZ.banner)}</b><small>${esc(HD_UZ.bannerSub(set.left + set.tasks.length, hdLeft(set)))}</small></span>${icon('chevron')}</button>`;
     }).join('');
   }
 
@@ -12836,8 +12836,8 @@
     if (!hd.data.length) return `<div class="kc">${back}<h1 class="kc-h1">${HD_UZ.title}</h1><section class="kc-card kc-pad"><p class="kc-muted">${HD_UZ.none}</p></section></div>`;
     const day = Math.floor(Date.now() / 864e5);
     return `<div class="kc">${back}${hd.data.map((set, si) => {
-      const pct = set.total ? Math.round((set.done / set.total) * 100) : 0;
-      const all = set.total > 0 && set.done === set.total;
+      // Only what is still to do (2026-12-26): done homework, from before the set or since, is not listed.
+      const all = set.total > 0 && !set.left;
       const first = set.items.findIndex(it => !it.done && it.action);
       const rows = set.items.map((it, i) => kcRow({
         sec: hdSec(it.section), title: it.title ? `${it.label}: ${it.title}` : it.label,
@@ -12848,16 +12848,15 @@
       const tasks = (set.tasks || []).map(t => kcRow({ sec: HD_UZ.book, title: t, sub: HD_UZ.bookSub, mark: 'soon' })).join('');
       return `<div class="kc-head">
           <h1 class="kc-h1">🎄 ${esc(set.title || HD_UZ.title)}</h1>
-          <div class="kc-sub"><span>${esc(HD_UZ.when(hdDate(set.from), hdDate(set.deadline)))} · ${esc(hdLeft(set))}</span><b>${set.total ? esc(HD_UZ.count(set.done, set.total)) : ''}</b></div>
-          ${set.total ? `<span class="kc-bar ${all ? 'is-ok' : ''}" role="img" aria-label="${pct}%"><span style="width:${pct}%"></span></span>` : ''}
+          <div class="kc-sub"><span>${esc(HD_UZ.when(hdDate(set.from), hdDate(set.deadline)))} · ${esc(hdLeft(set))}</span><b>${set.left ? esc(HD_UZ.count(set.left)) : ''}</b></div>
         </div>
         ${all ? `<div class="kc-gold"><span class="kc-gold-ic">${icon('check')}</span><span><b>${HD_UZ.allDone}</b><small>${HD_UZ.allDoneSub}</small></span></div>`
           : set.over ? '' : `<p class="kc-note is-mid">${esc(HD_UZ.motivation[(day + si) % HD_UZ.motivation.length])}</p>`}
-        ${rows ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.web}</b><span>${set.done} / ${set.total}</span></div>${rows}
+        ${rows ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.web}</b><span>${esc(HD_UZ.count(set.left))}</span></div>${rows}
           ${first >= 0 && !set.over ? `<div class="kc-pad"><button type="button" class="kc-cta" data-hd-item="${si}|${first}">${KC_UZ.nextGo}</button></div>` : ''}</section>` : ''}
         ${tasks ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.book}</b></div>${tasks}</section>` : ''}`;
     }).join('')}
-      ${hd.data.some(x => x.running && x.done < x.total) ? `<p class="kc-muted" style="font-size:12.5px">${HD_UZ.remind}</p>` : ''}
+      ${hd.data.some(x => x.running && x.left) ? `<p class="kc-muted" style="font-size:12.5px">${HD_UZ.remind}</p>` : ''}
     </div>`;
   }
 

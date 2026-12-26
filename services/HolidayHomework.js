@@ -71,12 +71,23 @@ export function setView(set, p, { now = Date.now() } = {}) {
   };
 }
 
-/** Every set the student follows now, worked out from their plan (`plan`, else read here). */
+/**
+ * What the student sees of a set: only what is still to do (Jamshid, 2026-12-26: "students who already submitted the
+ * homework should not see the done part they should only see the homework which they haven't done yet"). An item
+ * done before the set was made, or since, leaves the list; `left` counts what remains, `total` and `done` stay for
+ * the "everything is done" line.
+ */
+export function studentView(v) {
+  const items = v.items.filter(it => !it.done);
+  return { ...v, items, left: items.length };
+}
+
+/** Every set the student follows now, worked out from their plan (`plan`, else read here): only what is left to do. */
 export async function holidayView(student, { userId = null, plan = null, now = Date.now(), sets = null } = {}) {
   const mine = await setsFor(student, { now, isTest: isTestProfile, sets });
   if (!mine.length) return [];
   const p = plan || await progress(student, { userId, now });
-  return mine.map(s => setView(s, p, { now }));
+  return mine.map(s => studentView(setView(s, p, { now })));
 }
 
-export default { itemStatus, setView, holidayView };
+export default { itemStatus, setView, studentView, holidayView };

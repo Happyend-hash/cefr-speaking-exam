@@ -129,7 +129,7 @@ export async function remindSet(set, { now = Date.now(), onlyTest = false, force
       out.allDone += 1;
       if (!force) return;
     }
-    const note = undone.length ? reminderText(set, undone, { now, seed: String(u._id) }) : { title: DONE, body: `${view.title}: ${view.total} / ${view.total}`, url: '/?open=holiday', kind: 'holiday' };
+    const note = undone.length ? reminderText(set, undone, { now, seed: String(u._id) }) : { title: DONE, body: view.title, url: '/?open=holiday', kind: 'holiday' };
     const r = await notify(u._id, note);
     if (r.some(x => x.ok)) out.sent += 1;
     out.results.push({ name: s.name, title: note.title, body: note.body, phones: r.length, ok: r.filter(x => x.ok).length, errors: r.filter(x => !x.ok).map(x => x.error).filter(Boolean).slice(0, 2) });
