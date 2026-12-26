@@ -21,7 +21,8 @@ export function itemStatus(p, item) {
   switch (item.section) {
     case 'vocab': {
       const [book, unit] = String(item.key).split(':');
-      const u = p?.vocab?.books?.find(b => b.key === book)?.units?.find(x => x.n === Number(unit));
+      // The group's own books, then the books of the levels below (they can be set for the holiday too).
+      const u = [...(p?.vocab?.books || []), ...(p?.vocab?.previous || [])].find(b => b.key === book)?.units?.find(x => x.n === Number(unit));
       if (!u) return { known: false };
       const done = Boolean(u.teacher) || u.current !== null;
       return { known: true, done, pct: u.teacher ? Math.max(u.current ?? 0, VOCAB_PASS) : u.current, action: done ? null : { type: 'vocab-unit', book, unit: Number(unit) } };

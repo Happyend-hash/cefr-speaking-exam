@@ -22,7 +22,7 @@ import { grammarDrafts } from '../content/grammarDrafts.js';
 import { typingLevel } from '../services/Typing.js';
 import { findSentences, scriptSentenceList, cutAll, recut, findAgain, cleanSegments, storeFile, deleteFile, audioUrl, forgetDictation, AUDIO_EXTS, MAX_DICTATION_AUDIO_BYTES } from '../services/Dictation.js';
 import { loadPlanContent, contentRecords, nextNumber } from '../services/PlanContent.js';
-import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, planRows, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
+import { previousPlanBooks, lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay, lessonOfItem, planClock, lessonsBy, forgetPlanOveralls, planRows, liveLevel, isPilot, progress, summaryRow, planBooks, planPauses, openPause, setPauseCache, planSummaries, weekSchedule, levelStart, forgetTestProfiles, storiesOf, videosOf, storyBookOf, videoBookOf, baseStories, baseVideos, videoSource } from '../services/StudyPlan.js';
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
@@ -374,7 +374,17 @@ const HOLIDAY_LABEL = {
 async function holidayCatalog(level) {
   const a = levelAssign(await loadAssign(), level);
   const sections = await assignItems(level, (await groupStart(level)) || dayOf(), a);
-  return sections.map(sec => ({ key: sec.key, name: sec.name, groups: sec.groups.map(g => ({ title: g.title, items: g.items.map(it => ({ key: it.key, label: it.label, title: it.title, name: HOLIDAY_LABEL[sec.key](it, g) })) })) }));
+  // The vocabulary books of the levels below (2026-12-26, Jamshid: "For groups above A1 level, vocabulary books below
+  // level should be seen so that I can give them as homework in tatil homework section"): every unit, after the group's own.
+  const lower = previousPlanBooks(level).flatMap(({ level: l, books }) => books.map(b => ({
+    title: `${b.title} (${l})`, book: b.title, items: b.units.map(u => ({ key: `${b.key}:${u.n}`, label: `Unit ${u.n}`, title: u.title || '' }))
+  })));
+  if (lower.length) {
+    let vocab = sections.find(sec => sec.key === 'vocab');
+    if (!vocab) { vocab = { key: 'vocab', name: ASSIGN_NAMES.vocab, groups: [] }; sections.unshift(vocab); }
+    vocab.groups = [...vocab.groups, ...lower];
+  }
+  return sections.map(sec => ({ key: sec.key, name: sec.name, groups: sec.groups.map(g => ({ title: g.title, items: g.items.map(it => ({ key: it.key, label: it.label, title: it.title, name: HOLIDAY_LABEL[sec.key](it, g.book ? { title: g.book } : g) })) })) }));
 }
 
 function holidayRow(set) {

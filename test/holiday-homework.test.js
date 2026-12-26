@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { recordUnitResult } from '../services/CourseVocab.js';
-import { planBooks, progress, storiesOf, storyBookOf } from '../services/StudyPlan.js';
+import { planBooks, progress, storiesOf, storyBookOf, previousPlanBooks } from '../services/StudyPlan.js';
 import { setsFor, openKeys, holidayUnlock, showing, running } from '../services/HolidaySets.js';
 import { setView, holidayView } from '../services/HolidayHomework.js';
 import { slotFor, reminderText, dateUz, remindersOn, MOTIVATION, LAST_DAY } from '../services/HolidayReminders.js';
@@ -153,4 +153,16 @@ test('the week view has nothing due while the group is paused', async () => {
   const w = await courseWeek(st, p, { now, pauses });
   assert.equal(w.paused, true);
   assert.equal(w.days.flatMap(d => d.items).length, 0);
+});
+
+test('a unit of a lower level’s book can be holiday homework: done once submitted', async () => {
+  const lower = previousPlanBooks('A2')[0].books[0];
+  const st = student();
+  const s = set({ items: [{ section: 'vocab', key: `${lower.key}:1`, label: 'A1 · Unit 1' }, { section: 'vocab', key: `${lower.key}:2`, label: 'A1 · Unit 2' }] });
+  recordUnitResult(st, { unit: 1, percent: 60, date: '2026-12-27', via: 'online', book: lower.key, firstBook: lower.key, level: 'A1' });
+  const p = await run(st, '2026-12-27', [s]);
+  const v = setView(s, p, { now: at('2026-12-27') });
+  assert.equal(v.total, 2);
+  assert.deepEqual(v.items.map(x => x.done), [true, false]);
+  assert.deepEqual(v.items[1].action, { type: 'vocab-unit', book: lower.key, unit: 2 });
 });

@@ -50,6 +50,10 @@ test('the list has the group’s items to pick from', async () => {
   assert.match(vocab.groups[0].items[0].name, / · Unit 1$/);
   assert.deepEqual(r.body.data.sets, []);
   assert.deepEqual(r.body.data.rules.daily, [18]);
+  // The levels below: A1's books show for A2 (2026-12-26), none below A1.
+  assert.ok(vocab.groups.some(g => / \(A1\)$/.test(g.title)), 'A1 books for an A2 group');
+  const a1 = (await call('/holiday?level=A1')).body.data.catalog.find(s => s.key === 'vocab');
+  assert.ok(!a1.groups.some(g => / \(A\d\)$/.test(g.title)));
 });
 
 test('a set is checked, saved with its items’ names, turned on for everyone and deleted', async () => {
