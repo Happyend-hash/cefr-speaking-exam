@@ -12808,25 +12808,54 @@
     remind: 'Bajarilmagan vazifalar haqida telefoningizga eslatma keladi. O‘chirish: Profil → Bildirishnomalar.'
   };
   const hd = { data: null, races: [], at: 0, loading: false };
-  // The homework race (2026-12-26): each racer an animal, running as far as their holiday homework is done.
-  const HR_UZ = { title: '🏁 Tatil poygasi', sub: 'Har bir bajarilgan vazifa hayvoningizni marraga yaqinlashtiradi.', replay: 'Qayta koʻrish' };
-  const hrStamp = r => `${r.today}-${r.racers.map(x => `${x.done}.${x.today ?? ''}`).join('-')}`;
+  // The homework race (2026-12-26): each racer an animal, running as far as their holiday homework is done. On the
+  // site it is a live list (Jamshid, 2026-12-26: "in the website it shouldnt be image … like a big list"); the
+  // picture and the video for the class group are made in the admin panel (public/race.js).
+  const HR_UZ = {
+    title: '🏁 Tatil poygasi', left: 'kun qoldi', lastDay: 'oxirgi kun', over: 'tugadi', day: (d, n) => `${d} · ${n}-kun`,
+    tasks: n => `${n} ta vazifa`, me: 'Siz', mine: (p, d, t) => `Siz ${p}-oʻrindasiz · ${d}/${t} bajarildi`,
+    today: n => `+${n} bugun`, champs: 'Boʻlim chempionlari', nobody: 'Hali hech kim', more: n => ` +${n}`,
+    note: 'Har bir bajarilgan vazifa hayvoningizni marraga yaqinlashtiradi. Kim birinchi yetib keladi?',
+    allDone: 'Barakalla! Hamma marraga yetib keldi 🎉'
+  };
+  const hrSeen = new Set();   // a race runs in once; a redraw with the same counts shows it standing
   function hrCard(race) {
-    if (!race || !window.HubRace) return '';
-    return `<section class="kc-card hr-card">
-      <div class="kc-card-h"><b>${HR_UZ.title}</b><button type="button" class="kc-btn is-soft" data-hr-replay="${esc(race.id)}">${HR_UZ.replay}</button></div>
-      <canvas class="hr-canvas" id="hr-${esc(race.id)}" data-persist="hr-${esc(hrStamp(race))}" data-hub-race="${esc(race.id)}" aria-label="${esc(HR_UZ.title)}"></canvas>
-      <p class="kc-muted hr-sub">${HR_UZ.sub}</p>
+    if (!race || !race.racers?.length) return '';
+    const stamp = `${race.id}-${race.today}-${race.racers.map(x => x.done).join('.')}`;
+    const run = !hrSeen.has(stamp);
+    hrSeen.add(stamp);
+    const left = race.over ? ['✓', HR_UZ.over] : race.daysLeft === 0 ? ['!', HR_UZ.lastDay] : [race.daysLeft, HR_UZ.left];
+    const me = race.racers.find(x => x.me);
+    const legend = race.parts.map(p => `<span style="--c:${esc(p.color)}"><i></i>${esc(p.icon)} ${esc(p.name)}</span>`).join('');
+    const rows = race.racers.map((r, i) => {
+      const x = 3 + (r.pct / 100) * 87;
+      const parts = race.parts.map((p, j) => `<span class="hr-part" style="--c:${esc(p.color)}" title="${esc(p.name)}"><i aria-hidden="true">${esc(p.icon)}</i><span class="hr-bar"><span style="width:${p.total ? Math.round((r.parts[j] / p.total) * 100) : 0}%"></span></span><b>${r.parts[j]}/${p.total}</b></span>`).join('');
+      return `<li class="hr-row ${r.me ? 'is-me' : ''} ${r.place <= 3 ? `is-p${r.place}` : ''}" style="--x:${x.toFixed(1)}%;--d:${(Math.min(i, 15) * 0.08).toFixed(2)}s">
+        <div class="hr-top">
+          <span class="hr-place">${r.place}</span>
+          <span class="hr-name">${esc(r.name)}${r.me ? ` <em>${HR_UZ.me}</em>` : ''}</span>
+          ${r.today ? `<span class="hr-plus">${HR_UZ.today(r.today)}</span>` : ''}
+          <span class="hr-done">${r.done}/${r.total}</span><b class="hr-pct">${r.pct}%</b>
+        </div>
+        <div class="hr-road" role="img" aria-label="${esc(r.name)}: ${r.done}/${r.total}"><span class="hr-fill"></span><span class="hr-animal" aria-hidden="true">${esc(r.animal)}</span><span class="hr-flag" aria-hidden="true"></span></div>
+        <div class="hr-parts">${parts}</div>
+      </li>`;
+    }).join('');
+    const champs = race.champs.map(c => `<div class="hr-champ"><span class="hr-champ-a" aria-hidden="true">${esc(c.best ? c.animals.join('') : c.icon)}</span><span><b>${esc(c.name)}</b><small>${c.best ? `${esc(c.names.join(', '))}${c.more ? HR_UZ.more(c.more) : ''} · ${c.best}/${c.total}` : HR_UZ.nobody}</small></span></div>`).join('');
+    return `<section class="hr ${run ? 'is-run' : ''}">
+      <div class="hr-head">
+        <div><h2 class="hr-title">${HR_UZ.title}</h2><p class="hr-sub">${esc(HR_UZ.day(race.date, race.dayNo))} · ${esc(HR_UZ.tasks(race.total))}</p></div>
+        <div class="hr-left"><b>${esc(String(left[0]))}</b><small>${esc(left[1])}</small></div>
+      </div>
+      ${me ? `<p class="hr-mine">${esc(HR_UZ.mine(me.place, me.done, me.total))}${me.today ? ` · <b>${HR_UZ.today(me.today)}</b>` : ''}</p>` : ''}
+      <div class="hr-legend">${legend}</div>
+      <ol class="hr-list">${rows}</ol>
+      <h3 class="hr-h3">${HR_UZ.champs}</h3>
+      <div class="hr-champs">${champs}</div>
+      <p class="hr-note">${race.finished && race.finished === race.racers.length ? HR_UZ.allDone : HR_UZ.note}</p>
     </section>`;
   }
-  if (window.HubRace) window.HubRace.auto(root, id => hd.races.find(r => r.id === id));
-  root.addEventListener('click', event => {
-    const el = event.target.closest('[data-hr-replay]');
-    if (!el || !root.contains(el)) return;
-    const race = hd.races.find(r => r.id === el.dataset.hrReplay);
-    const cv = document.getElementById(`hr-${el.dataset.hrReplay}`);
-    if (race && cv) window.HubRace.play(cv, race);
-  });
+
   const hdSec = sec => plSecName({ video: 'listening', typing: 'listening', lesley: 'speaking' }[sec] || sec);
   const hdDate = iso => { const d = new Date(`${iso}T12:00:00`); return `${d.getDate()}-${UZ_MONTHS_LOWER[d.getMonth()]}`; };
   const hdLeft = set => (set.over ? HD_UZ.over : set.daysLeft === 0 ? HD_UZ.lastDay : HD_UZ.left(set.daysLeft));
