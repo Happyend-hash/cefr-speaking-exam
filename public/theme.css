@@ -1814,3 +1814,28 @@ button.kc-sec { cursor: pointer; }
   :root[data-theme="night"] .nav-student:is(.has-title, .has-switch) .theme-switch .is-day { display: none; }
 }
 @media (max-width: 430px) { .nav-student.has-switch .nav-right { gap: 6px; } }
+
+/* ---------------------------------------------------------- Ta'til vazifasi + Bildirishnomalar (2026-12-26) */
+.hd-banner { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid rgba(245, 196, 81, .35); border-radius: 18px; background: rgba(245, 196, 81, .1); color: #e7e9f5; font: inherit; text-align: left; cursor: pointer; }
+.hd-banner.is-ok { border-color: rgba(95, 208, 138, .4); background: rgba(95, 208, 138, .1); }
+.hd-banner.is-over { border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); }
+.hd-banner:focus-visible { outline: 2px solid #f5c451; outline-offset: 2px; }
+.hd-banner-ic { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .08); font-size: 20px; }
+.hd-banner-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hd-banner-t b { font-size: 15px; }
+.hd-banner-t small { color: #a3a9d1; font-size: 12.5px; }
+.hd-banner > svg { width: 18px; height: 18px; color: #a3a9d1; flex: none; }
+.ks .hd-banner { color: var(--ink); }
+.ks .hd-banner-t small { color: var(--ink-soft); }
+
+.nt-title { display: flex; align-items: center; gap: 8px; margin: 0; padding: 14px 16px 6px; font-size: 16px; }
+.nt-title svg { width: 18px; height: 18px; color: var(--gold-text, #b7791f); }
+.nt-card .nt-row { cursor: default; border-top: 0; }
+.nt-card .nt-row:hover { background: none; }
+.nt-switch { position: relative; width: 52px; height: 30px; flex: none; border: 0; border-radius: 999px; background: #c9ccd8; cursor: pointer; transition: background .15s; }
+.nt-switch span { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: left .15s; }
+.nt-switch.is-on { background: #22a861; }
+.nt-switch.is-on span { left: 25px; }
+.nt-switch:disabled { opacity: .6; cursor: default; }
+.nt-switch:focus-visible { outline: 3px solid #f5c451; outline-offset: 2px; }
+:root[data-theme="night"] .nt-switch:not(.is-on) { background: rgba(255, 255, 255, .18); }

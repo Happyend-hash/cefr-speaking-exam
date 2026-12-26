@@ -6,6 +6,7 @@ import AudioStorageService, { MAX_AUDIO_BYTES } from '../services/AudioStorageSe
 import TranscriptionService from '../services/TranscriptionService.js';
 import { bankFor, bankStates, scoreAnswer, SPEAKING_PASS_PCT, speakingPass, DAILY_ANSWER_LIMIT } from '../services/SpeakingBank.js';
 import { linkedCourseStudent } from '../services/CourseHomework.js';
+import { holidayView } from '../services/HolidayHomework.js';
 import { planOveralls, isPilot, courseSpaceOn, courseWeek, isTestProfile, progress, withAssignLocks, planClock, planPauses, storiesOf, readingItems, markStory, storyBookOf, levelStart, videosOf, videoItems, markVideo, videoSource } from '../services/StudyPlan.js';
 import { dayOf, dashboard, leaderboard, monthOf, vocabSummary, unitsPerLevel, booksPerLevel } from '../services/ParentPortal.js';
 import { READING_PASS, LISTENING_PASS } from '../content/studyPlan.js';
@@ -51,6 +52,18 @@ router.post('/test-level', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+/**
+ * Holiday homework (2026-12-26): the sets the student follows now, each item with whether it is done.
+ * GET /api/plan/holiday → { sets: [...] } ([] when there is none, or the account is not a course student).
+ */
+router.get('/holiday', async (req, res, next) => {
+  try {
+    const student = await linkedCourseStudent(req.user.id);
+    if (!student) return res.json({ success: true, data: { sets: [] } });
+    res.json({ success: true, data: { sets: await holidayView(student, { userId: req.user.id }) } });
+  } catch (error) { next(error); }
+});
+
 router.get('/me', async (req, res, next) => {
   try {
     const student = await linkedCourseStudent(req.user.id);
@@ -85,7 +98,9 @@ router.get('/course', async (req, res, next) => {
         leaderboard: { ...board, rows: board.rows.map(({ id: rowId, ...r }) => ({ ...r, self: rowId === me })) },
         plan,
         // This calendar week, day by day (2026-12-18, Kurs design C); a fault here never costs the page.
-        week: plan ? await courseWeek(student, plan).catch(error => { console.warn('Kurs week unavailable:', error.message); return null; }) : null
+        week: plan ? await courseWeek(student, plan).catch(error => { console.warn('Kurs week unavailable:', error.message); return null; }) : null,
+        // The teacher's holiday homework (2026-12-26); a fault here never costs the page.
+        holiday: await holidayView(student, { userId: req.user.id, plan }).catch(error => { console.warn('Holiday homework unavailable:', error.message); return []; })
       }
     });
   } catch (error) { next(error); }

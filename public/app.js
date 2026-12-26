@@ -8993,6 +8993,7 @@
       case 'cb': return openCb(p.book || null, p.from || null);
       case 'cb-read': return p.book && p.id ? openCbReading(p.book, p.id) : openCb(p.book || null);
       case 'goyalar': return openGoya();
+      case 'holiday': return openHoliday();
       case 'plan-speak': return openSpeak(p.part);
       case 'video': return p.n ? openVideo(p.n) : openPlan('listening');
       case 'grammar-unit': return p.n ? openGrammar(p.n) : openPlan('grammar');
@@ -9399,6 +9400,7 @@
       typing: typingScreen,
       'word-games': wordGamesScreen,
       kurs: kursScreen,
+      holiday: hdScreen,
       'kurs-hw': kursHwScreen,
       'kurs-res': kursResScreen,
       'kurs-marks': kursResScreen,
@@ -10676,6 +10678,70 @@
     return row('data-push="on"', 'bell', label, sub, perm === 'granted' ? 'is-green' : 'is-gold');
   }
 
+  // ------------------------------------------------ Profil → Bildirishnomalar (2026-12-26)
+  //
+  // Jamshid: "place bildirishnomalar to the profile section it should be on and off switcher with one click they
+  // should be able to switch it on and off." One switch for the holiday homework reminders (kept on the account,
+  // so it holds on every phone), and the phone's own permission under it.
+
+  const NT_UZ = {
+    title: 'Bildirishnomalar',
+    hw: 'Uyga vazifa eslatmalari',
+    hwOn: 'Bajarilmagan vazifalar haqida telefoningizga eslatma keladi',
+    hwOff: 'O‘chirilgan — eslatma kelmaydi',
+    hwPhone: 'Eslatma kelishi uchun pastda telefon bildirishnomalarini ham yoqing',
+    saved: on => (on ? 'Eslatmalar yoqildi ✓' : 'Eslatmalar o‘chirildi'),
+    failed: 'Saqlab bo‘lmadi, qayta urinib ko‘ring'
+  };
+  const nt = { user: null, homework: null, loading: false, busy: false, note: '' };
+
+  function notifyLoad() {
+    if (state.user?.role !== 'student' || nt.loading) return;
+    if (nt.user === state.user.id && nt.homework !== null) return;
+    nt.loading = true; nt.user = state.user.id;
+    api('/user/notifications').then(d => { nt.homework = d.homework !== false; }).catch(() => { nt.homework = true; })
+      .finally(() => { nt.loading = false; if (state.screen === 'profile') render(); });
+  }
+
+  async function notifyToggle() {
+    if (nt.busy || nt.homework === null) return;
+    const on = !nt.homework;
+    nt.busy = true; nt.homework = on; nt.note = ''; render();
+    try {
+      const d = await api('/user/notifications', { method: 'PUT', body: { homework: on } });
+      nt.homework = d.homework !== false;
+      nt.note = NT_UZ.saved(nt.homework);
+    } catch { nt.homework = !on; nt.note = NT_UZ.failed; }
+    nt.busy = false;
+    render();
+    // Turned on, but this phone has not said yes to notifications yet: ask now, in the same tap.
+    if (nt.homework && pushSupported() && Notification.permission === 'default') pushEnable();
+    setTimeout(() => { if (nt.note) { nt.note = ''; if (state.screen === 'profile') render(); } }, 3000);
+  }
+
+  function notifyCard(row) {
+    if (state.user?.role !== 'student') return pushRow(row) ? `<section class="card menu-card">${pushRow(row)}</section>` : '';
+    notifyLoad();
+    const on = nt.homework !== false;
+    const phoneOff = pushSupported() && Notification.permission !== 'granted';
+    const sub = nt.note || (!on ? NT_UZ.hwOff : phoneOff ? NT_UZ.hwPhone : NT_UZ.hwOn);
+    return `<section class="card menu-card nt-card">
+      <h2 class="nt-title">${icon('bell')} ${NT_UZ.title}</h2>
+      <div class="menu-row nt-row">
+        <span class="menu-text"><strong>${NT_UZ.hw}</strong><span class="muted" aria-live="polite">${esc(sub)}</span></span>
+        <button type="button" class="nt-switch ${on ? 'is-on' : ''}" role="switch" aria-checked="${on}" aria-label="${NT_UZ.hw}" data-nt-hw ${nt.homework === null || nt.busy ? 'disabled' : ''}><span></span></button>
+      </div>
+      ${pushRow(row)}
+    </section>`;
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-nt-hw]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    notifyToggle();
+  });
+
   function pushBanner() {
     if (!pushSupported() || !isStudentShell()) return '';
     if (pu.note) return `<div class="card pn-banner is-note" role="status">${esc(pu.note)}${pu.retry ? ` <button class="btn btn-sm" style="margin-top:8px" data-push="on">${PUSH_UZ.retry}</button>` : ''}</div>`;
@@ -10736,6 +10802,7 @@
     else if (where === 'support') openSupport();
     else if (where === 'inbox') openInbox(params.get('id') || null);
     else if (where === 'materials') openMaterials();
+    else if (where === 'holiday') openHoliday();
     else return false;
     return true;
   }
@@ -11673,8 +11740,8 @@
         ${row('data-go="my-results"', 'trophy', WL_UZ.upload, WL_UZ.inviteSub, 'is-gold')}
         ${row('data-go="wall"', 'star', WL_UZ.title, WL_UZ.reviews)}
         ${isStandalone() ? '' : row('data-install="open"', 'download', IN_UZ.menu, IN_UZ.menuSub)}
-        ${pushRow(row)}
       </section>
+      ${notifyCard(row)}
       ${skills}
       ${state.user?.role === 'student' ? `<section class="card prof-nick">${nicknameRow()}</section>` : ''}
       ${switchShown() ? `<section class="card menu-card">${row('data-switch-open', 'users', 'Hisobni almashtirish', 'Aka-uka, opa-singil bir Gmail bilan — kod bir marta', 'is-green')}</section>` : ''}
@@ -11838,6 +11905,7 @@
         <div class="ks-chips"><span class="ks-chip is-ind">${esc(c.level)}${p ? ` · ${esc(String(p.month))}-oy / ${esc(String(p.months))}` : ''}</span>
           ${p?.paused ? `<span class="ks-chip is-ind">${PL_UZ.paused}</span>` : p && p.onPlan !== null && p.onPlan !== undefined ? `<span class="ks-chip ${p.onPlan ? 'is-ok' : 'is-bad'}">${p.onPlan ? PL_UZ.onPlan : PL_UZ.behind}</span>` : ''}</div>
       </section>
+      ${hdBanner(c.holiday)}
       <div class="ks-grid">
         ${p ? ksTasks(p) : `<section class="card ks-card"><p class="muted">${KS_UZ.noPlan}</p></section>`}
         <button class="card ks-card ks-overall" data-go="kurs-res">
@@ -11898,7 +11966,7 @@
     if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
     const p = ksPlan();
     const w = c.week;
-    if (!p || !w) return `<div class="kc"><h1 class="kc-h1">${KC_UZ.week}</h1><section class="kc-card kc-pad"><p class="kc-muted">${KS_UZ.noPlan}</p></section></div>`;
+    if (!p || !w) return `<div class="kc"><h1 class="kc-h1">${KC_UZ.week}</h1>${hdBanner(c.holiday)}<section class="kc-card kc-pad"><p class="kc-muted">${KS_UZ.noPlan}</p></section></div>`;
     const all = w.days.filter(d => !d.today).flatMap(d => (d.past ? d.items : []));
     const todayList = p.today || [];
     const todayCounted = todayList.filter(t => !t.info);
@@ -11941,6 +12009,7 @@
         <span class="kc-bar" role="img" aria-label="${pct}%"><span style="width:${pct}%"></span></span>
       </div>
       ${w.paused ? `<p class="kc-note is-mid">${KC_UZ.paused}</p>` : ''}
+      ${hdBanner(c.holiday)}
       <section class="kc-card kc-strip">${strip}</section>
       <div class="kc-legend"><span><i class="is-ok"></i>${KC_UZ.legendDone}</span><span><i class="is-bad"></i>${KC_UZ.legendMissed}</span><span><i class="is-today"></i>${KC_UZ.legendToday}</span></div>
       ${missedHere ? `<p class="kc-note is-bad">${KC_UZ.missedNote}</p>` : ''}
@@ -12714,6 +12783,94 @@
     if (a.type === 'typing') return openTypingLesson(a.level, a.n);
     return undefined;
   }
+
+  // ------------------------------------------------ Ta'til vazifasi (2026-12-26)
+  //
+  // Jamshid: "allow me set homework for my students during the holiday. Let me put deadline and the set of homework
+  // for this deadline … So I set homework for certain period and they do." The teacher's holiday set: what is done,
+  // what is not, the days left, a button for each task. A tapped reminder on the phone opens it (?open=holiday).
+
+  const HD_UZ = {
+    title: 'Ta’til vazifasi', back: 'Orqaga', web: 'Saytdagi vazifalar', book: 'Kitobdan', bookSub: 'Daftaringizda bajaring — darsda ustoz tekshiradi',
+    count: (a, b) => `${a} / ${b} bajarildi`, left: n => `${n} kun qoldi`, lastDay: 'Bugun oxirgi kun!', over: 'Muddat tugadi',
+    when: (a, b) => `${a} – ${b}`, doIt: 'Bajarish', again: 'Qayta', tried: p => `Eng yaxshi natija ${p}% — o‘tish uchun qayta urinib ko‘ring`,
+    doneSub: p => (p === null || p === undefined ? 'Bajarildi' : `Bajarildi · ${p}%`), todo: 'Hali bajarilmagan',
+    allDone: 'Barakalla! Hammasi bajarildi 🎉', allDoneSub: 'Ta’til vazifasini to‘liq bajardingiz. Ustozingiz natijangizni ko‘radi.',
+    none: 'Hozircha ta’til vazifasi yo‘q.', banner: 'Ta’til vazifasi', bannerSub: (d, t, left) => `${d} / ${t} bajarildi · ${left}`,
+    motivation: ['CEFR sertifikatingiz sizni kutmoqda! 🎓', 'Har kuni ozgina — muddatgacha hammasi tayyor bo‘ladi 💪', 'Kichik qadamlar katta natija beradi 📈', 'Siz buni uddalaysiz! ✨'],
+    remind: 'Bajarilmagan vazifalar haqida telefoningizga eslatma keladi. O‘chirish: Profil → Bildirishnomalar.'
+  };
+  const hd = { data: null, at: 0, loading: false };
+  const hdSec = sec => plSecName({ video: 'listening', typing: 'listening', lesley: 'speaking' }[sec] || sec);
+  const hdDate = iso => { const d = new Date(`${iso}T12:00:00`); return `${d.getDate()}-${UZ_MONTHS_LOWER[d.getMonth()]}`; };
+  const hdLeft = set => (set.over ? HD_UZ.over : set.daysLeft === 0 ? HD_UZ.lastDay : HD_UZ.left(set.daysLeft));
+
+  async function hdLoad() {
+    if (hd.loading) return;
+    hd.loading = true;
+    try { hd.data = (await api('/plan/holiday')).sets || []; hd.at = Date.now(); } catch { hd.data = hd.data || []; }
+    hd.loading = false;
+    if (state.screen === 'holiday') render();
+  }
+  function openHoliday() {
+    go('holiday');
+    hdLoad();
+  }
+
+  /** The card on the Kurs page that leads to the holiday homework (one line per set). */
+  function hdBanner(sets) {
+    const list = (sets || []).filter(x => x.total || x.tasks.length);
+    if (!list.length) return '';
+    return list.map(set => {
+      const all = set.total && set.done === set.total;
+      return `<button type="button" class="hd-banner ${all ? 'is-ok' : set.over ? 'is-over' : ''}" data-hd-open>
+        <span class="hd-banner-ic" aria-hidden="true">${all ? '🎉' : '🎄'}</span>
+        <span class="hd-banner-t"><b>${esc(set.title || HD_UZ.banner)}</b><small>${esc(HD_UZ.bannerSub(set.done, set.total, hdLeft(set)))}</small></span>${icon('chevron')}</button>`;
+    }).join('');
+  }
+
+  function hdScreen() {
+    if (!hd.data) { if (!hd.loading) hdLoad(); return `<div class="center-note"><span class="spinner"></span></div>`; }
+    if (Date.now() - hd.at > 20000 && !hd.loading) setTimeout(hdLoad, 0);   // came back from a task: fresh ticks
+    const back = `<button type="button" class="crumb kc-crumb" data-go="dashboard">${icon('left')} ${HD_UZ.back}</button>`;
+    if (!hd.data.length) return `<div class="kc">${back}<h1 class="kc-h1">${HD_UZ.title}</h1><section class="kc-card kc-pad"><p class="kc-muted">${HD_UZ.none}</p></section></div>`;
+    const day = Math.floor(Date.now() / 864e5);
+    return `<div class="kc">${back}${hd.data.map((set, si) => {
+      const pct = set.total ? Math.round((set.done / set.total) * 100) : 0;
+      const all = set.total > 0 && set.done === set.total;
+      const first = set.items.findIndex(it => !it.done && it.action);
+      const rows = set.items.map((it, i) => kcRow({
+        sec: hdSec(it.section), title: it.title ? `${it.label}: ${it.title}` : it.label,
+        sub: it.done ? HD_UZ.doneSub(it.pct) : it.pct !== null && it.pct !== undefined ? HD_UZ.tried(it.pct) : HD_UZ.todo,
+        mark: it.done ? 'done' : set.over ? 'miss' : i === first ? 'now' : 'todo',
+        btn: !it.done && it.action ? `<button type="button" class="kc-btn ${i === first ? '' : 'is-soft'}" data-hd-item="${si}|${i}">${it.pct !== null && it.pct !== undefined ? HD_UZ.again : HD_UZ.doIt}</button>` : ''
+      })).join('');
+      const tasks = (set.tasks || []).map(t => kcRow({ sec: HD_UZ.book, title: t, sub: HD_UZ.bookSub, mark: 'soon' })).join('');
+      return `<div class="kc-head">
+          <h1 class="kc-h1">🎄 ${esc(set.title || HD_UZ.title)}</h1>
+          <div class="kc-sub"><span>${esc(HD_UZ.when(hdDate(set.from), hdDate(set.deadline)))} · ${esc(hdLeft(set))}</span><b>${set.total ? esc(HD_UZ.count(set.done, set.total)) : ''}</b></div>
+          ${set.total ? `<span class="kc-bar ${all ? 'is-ok' : ''}" role="img" aria-label="${pct}%"><span style="width:${pct}%"></span></span>` : ''}
+        </div>
+        ${all ? `<div class="kc-gold"><span class="kc-gold-ic">${icon('check')}</span><span><b>${HD_UZ.allDone}</b><small>${HD_UZ.allDoneSub}</small></span></div>`
+          : set.over ? '' : `<p class="kc-note is-mid">${esc(HD_UZ.motivation[(day + si) % HD_UZ.motivation.length])}</p>`}
+        ${rows ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.web}</b><span>${set.done} / ${set.total}</span></div>${rows}
+          ${first >= 0 && !set.over ? `<div class="kc-pad"><button type="button" class="kc-cta" data-hd-item="${si}|${first}">${KC_UZ.nextGo}</button></div>` : ''}</section>` : ''}
+        ${tasks ? `<section class="kc-card"><div class="kc-card-h"><b>${HD_UZ.book}</b></div>${tasks}</section>` : ''}`;
+    }).join('')}
+      ${hd.data.some(x => x.running && x.done < x.total) ? `<p class="kc-muted" style="font-size:12.5px">${HD_UZ.remind}</p>` : ''}
+    </div>`;
+  }
+
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-hd-open], [data-hd-item]');
+    if (!el || !root.contains(el)) return;
+    event.preventDefault();
+    if (el.hasAttribute('data-hd-open')) return openHoliday();
+    const [si, i] = el.dataset.hdItem.split('|').map(Number);
+    const it = hd.data?.[si]?.items?.[i];
+    hd.at = 0;   // the ticks are read again on the way back
+    return runPlanAction(it?.action);
+  });
 
   // ------------------------------------------------ Levelled reading (2026-12-19)
   //

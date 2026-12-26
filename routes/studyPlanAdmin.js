@@ -26,6 +26,11 @@ import { lessonDay, lessonFor, vocabLessons, storyDay, typingDueDay, mockDueDay,
 import { dayOf, bookView } from '../services/ParentPortal.js';
 import { grammarUnitsOf } from '../services/GrammarUnits.js';
 import { kinoPartsOf } from '../services/Kino.js';
+import HolidayHomework from '../models/HolidayHomework.js';
+import { forgetSets, tashkentDay } from '../services/HolidaySets.js';
+import { setView } from '../services/HolidayHomework.js';
+import { remindSet, studentsOf, remindersOn, slotFor, REMIND_HOURS, QUIET_FROM } from '../services/HolidayReminders.js';
+import { PushSubscription } from '../models/PushSubscription.js';
 
 /**
  * The teacher's side of the study plan (2026-12-01), mounted at
@@ -346,6 +351,180 @@ router.post('/assign/live', async (req, res, next) => {
     res.json({ success: true, data: await assignView(level) });
   } catch (error) { next(error); }
 });
+
+// ------------------------------------------------------------ holiday homework (2026-12-26)
+//
+// Jamshid: "allow me set homework for my students during the holiday. Let me put deadline and the set of homework
+// for this deadline. And undone homework should go to those students as reminder to their phone … So I set homework
+// for certain period and they do." A set = a group, first day, deadline, the website items (the same list as Assign
+// homework) and book homework as text. Its items open for the students; reminders go to phones
+// (services/HolidayReminders.js). Only the test profile sees a set until its "every student" switch is on.
+
+const isDay = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
+const HOLIDAY_LABEL = {
+  vocab: (it, g) => `${g.title} · ${it.label}`,
+  grammar: it => `Grammar ${it.label}`,
+  reading: it => it.label,
+  video: it => it.label,
+  typing: it => `Eshit va yoz ${it.label}`,
+  lesley: it => `Lesley ${it.label}`
+};
+
+/** The level's items to pick from (every item, by section), as the window lists them. */
+async function holidayCatalog(level) {
+  const a = levelAssign(await loadAssign(), level);
+  const sections = await assignItems(level, (await groupStart(level)) || dayOf(), a);
+  return sections.map(sec => ({ key: sec.key, name: sec.name, groups: sec.groups.map(g => ({ title: g.title, items: g.items.map(it => ({ key: it.key, label: it.label, title: it.title, name: HOLIDAY_LABEL[sec.key](it, g) })) })) }));
+}
+
+function holidayRow(set) {
+  return {
+    id: String(set._id), level: set.level, title: set.title, from: set.from, deadline: set.deadline, live: Boolean(set.live), remind: set.remind !== false,
+    items: (set.items || []).map(it => ({ section: it.section, key: it.key, label: it.label, title: it.title || '' })), tasks: set.tasks || [],
+    sent: (set.sentSlots || []).slice(-6), next: nextRound(set), by: set.createdBy || '', updatedAt: set.updatedAt
+  };
+}
+
+/** When the next reminder round goes, as "2026-12-27 18:00" (Tashkent), or '' once the set is over. */
+function nextRound(set) {
+  if (set.remind === false) return '';
+  const now = Date.now();
+  for (let k = 0; k < 24 * 40; k += 1) {
+    const t = now + k * 3600_000;
+    const day = tashkentDay(t);
+    if (day > set.deadline) return '';
+    const slot = slotFor(set, t);
+    if (slot) return slot.replace('@', ' ') + ':00';
+  }
+  return '';
+}
+
+async function holidayList(level) {
+  const sets = await HolidayHomework.find({ level, removedAt: null }).sort({ from: -1, createdAt: -1 }).limit(30).lean();
+  return {
+    level, today: tashkentDay(), sets: sets.map(holidayRow), catalog: await holidayCatalog(level),
+    rules: { daily: REMIND_HOURS.daily, lastDays: REMIND_HOURS.lastDays, quietFrom: QUIET_FROM }
+  };
+}
+
+async function holidaySet(id) {
+  if (!isId(id)) throw new APIError('Invalid id', 400);
+  const set = await HolidayHomework.findOne({ _id: id, removedAt: null });
+  if (!set) throw new APIError('Holiday homework not found', 404);
+  return set;
+}
+
+const holidayChanged = () => { forgetSets(); forgetPlanOveralls(); };
+
+router.get('/holiday', async (req, res, next) => {
+  try { res.json({ success: true, data: await holidayList(assignLevel(req.query.level)) }); } catch (error) { next(error); }
+});
+
+/**
+ * Make or change a set: { id?, level, title, from, deadline, items: { vocab: ['essential-2:5'], grammar: ['4'], … },
+ * tasks: ['Translate & Write, 1–20'] }. Items not in the level's list are left out.
+ */
+router.post('/holiday', async (req, res, next) => {
+  try {
+    const b = req.body || {};
+    const level = assignLevel(b.level);
+    const from = String(b.from || '');
+    const deadline = String(b.deadline || '');
+    if (!isDay(from) || !isDay(deadline)) throw new APIError('Pick the first day and the deadline', 400);
+    if (deadline < from) throw new APIError('The deadline is before the first day', 400);
+    if (deadline < tashkentDay()) throw new APIError('The deadline has already passed', 400);
+    const catalog = await holidayCatalog(level);
+    const items = [];
+    for (const sec of catalog) {
+      const want = new Set((Array.isArray(b.items?.[sec.key]) ? b.items[sec.key] : []).map(String));
+      for (const g of sec.groups) for (const it of g.items) if (want.has(it.key)) items.push({ section: sec.key, key: it.key, label: it.name, title: it.title || '' });
+    }
+    const tasks = (Array.isArray(b.tasks) ? b.tasks : String(b.tasks || '').split('\n'))
+      .map(t => String(t).replace(/\s+/g, ' ').trim().slice(0, 200)).filter(Boolean).slice(0, 20);
+    if (!items.length && !tasks.length) throw new APIError('Tick some homework or write a book task', 400);
+    const title = String(b.title || '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Ta’til vazifasi';
+    let set;
+    if (b.id) {
+      set = await holidaySet(b.id);
+      if (set.level !== level) throw new APIError('This set belongs to another group', 400);
+      Object.assign(set, { title, from, deadline, items, tasks });
+      await set.save();
+    } else {
+      set = await HolidayHomework.create({ level, title, from, deadline, items, tasks, live: false, remind: true, createdBy: req.user?.email || '' });
+    }
+    holidayChanged();
+    res.json({ success: true, data: { ...(await holidayList(level)), saved: String(set._id) } });
+  } catch (error) { next(error); }
+});
+
+/** { on }: every student of the group (true) or only the test profile (false). */
+router.post('/holiday/:id/live', async (req, res, next) => {
+  try {
+    const set = await holidaySet(req.params.id);
+    set.live = req.body?.on === true || req.body?.on === 'true';
+    await set.save();
+    holidayChanged();
+    res.json({ success: true, data: await holidayList(set.level) });
+  } catch (error) { next(error); }
+});
+
+/** { on }: phone reminders for the set on or off. */
+router.post('/holiday/:id/remind', async (req, res, next) => {
+  try {
+    const set = await holidaySet(req.params.id);
+    set.remind = req.body?.on === true || req.body?.on === 'true';
+    await set.save();
+    holidayChanged();
+    res.json({ success: true, data: await holidayList(set.level) });
+  } catch (error) { next(error); }
+});
+
+router.delete('/holiday/:id', async (req, res, next) => {
+  try {
+    const set = await holidaySet(req.params.id);
+    set.removedAt = new Date();
+    await set.save();
+    holidayChanged();
+    res.json({ success: true, data: await holidayList(set.level) });
+  } catch (error) { next(error); }
+});
+
+/** Each student of the set: done / total, what is not done, phone and reminder switch. */
+router.get('/holiday/:id/students', async (req, res, next) => {
+  try {
+    const set = (await holidaySet(req.params.id)).toObject();
+    const students = await studentsOf(set);
+    const users = await User.find({ email: { $in: students.map(s => s.accountEmail) } }).select('email preferences').lean();
+    const byEmail = new Map(users.map(u => [String(u.email).toLowerCase(), u]));
+    const phones = new Set((await PushSubscription.distinct('user', { user: { $in: users.map(u => u._id) } })).map(String));
+    const rows = await mapRows(students, async s => {
+      const u = byEmail.get(String(s.accountEmail).toLowerCase());
+      const p = await progress(s, { userId: u?._id || null });
+      const v = setView(set, p);
+      return { id: String(s._id), name: s.name, done: v.done, total: v.total, undone: v.items.filter(x => !x.done).map(x => x.label), phone: u ? phones.has(String(u._id)) : false, reminders: u ? remindersOn(u) : null, account: Boolean(u) };
+    });
+    rows.sort((a, b) => (a.done / Math.max(1, a.total)) - (b.done / Math.max(1, b.total)) || a.name.localeCompare(b.name));
+    res.json({ success: true, data: { id: String(set._id), live: Boolean(set.live), students: rows } });
+  } catch (error) { next(error); }
+});
+
+/** The teacher's check: the reminder goes to his test profile's phone now, whatever the hour. */
+router.post('/holiday/:id/test', async (req, res, next) => {
+  try {
+    const set = (await holidaySet(req.params.id)).toObject();
+    const r = await remindSet(set, { onlyTest: true, force: true });
+    res.json({ success: true, data: r });
+  } catch (error) { next(error); }
+});
+
+/** A few students at a time (each one's plan is worked out). */
+async function mapRows(list, fn, limit = 4) {
+  const out = new Array(list.length);
+  let next = 0;
+  const worker = async () => { while (next < list.length) { const i = next++; out[i] = await fn(list[i]).catch(error => ({ name: list[i].name, error: error.message, done: 0, total: 0, undone: [] })); } };
+  await Promise.all(Array.from({ length: Math.min(limit, list.length) }, worker));
+  return out;
+}
 
 /**
  * Pause or resume a group's homework (2026-12-17, holidays): { level, on: false } pauses from today,

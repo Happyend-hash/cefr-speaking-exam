@@ -1123,3 +1123,30 @@ details.spl-sec > summary.spl-sec-h small { order: 2; }
   .spa-foot { position: static; background: none; padding-top: 4px; }
   .spa-reset-all { margin-left: 0; }
 }
+
+/* ---------------------------------------------------------- Holiday homework (2026-12-26) */
+.sph { display: flex; flex-direction: column; gap: 12px; }
+.sph-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; border-left: 4px solid #c9ccd8; }
+.sph-card.is-run { border-left-color: #22a861; }
+.sph-card.is-soon { border-left-color: #4f46e5; }
+.sph-card.is-over { border-left-color: #c9ccd8; opacity: .85; }
+.sph-card-h { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.sph-card-h > div:first-child { display: flex; flex-direction: column; gap: 3px; }
+.sph-card-h b { font-size: 16px; }
+.sph-card-h small { font-size: 13px; color: var(--ink-soft); }
+.sph-tag { font-weight: 700; }
+.sph-tag.is-run { color: #15803d; } .sph-tag.is-soon { color: var(--indigo-700); } .sph-tag.is-over { color: #6b7095; }
+.sph-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sph-items { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.sph-switches { display: flex; gap: 10px; flex-wrap: wrap; }
+.sph-test { margin: 0; padding: 10px 12px; border-radius: 10px; background: #f6f6ff; font-size: 13.5px; }
+.sph-ok { color: #15803d; }
+.sph-form { display: flex; flex-direction: column; gap: 12px; }
+.sph-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.sph-form textarea { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 14px; font-weight: 400; resize: vertical; }
+.sph-secs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.sph-sec > summary { cursor: pointer; list-style: none; }
+.sph-sec > summary::-webkit-details-marker { display: none; }
+.sph-sec > summary::before { content: '▸'; color: var(--ink-faint); }
+.sph-sec[open] > summary::before { content: '▾'; }
+.sph-sec .spa-chips { max-height: 260px; overflow-y: auto; }

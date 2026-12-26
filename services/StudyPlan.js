@@ -25,6 +25,7 @@ import TypingProgress from '../models/TypingProgress.js';
 import { typingLevel, sentenceCounts, runPct } from './Typing.js';
 import { dictationLessonsOf, dictationList } from './Dictation.js';
 import { loadAssign, levelAssign, hasAssign, overrides } from './PlanAssign.js';
+import { setsFor as holidaySetsFor, openKeys as holidayOpenKeys, holidayUnlock } from './HolidaySets.js';
 
 /**
  * The A1→B2 study plan dashboard (Jamshid, 2026-12-01; STUDY-PLAN.md).
@@ -291,9 +292,18 @@ export function assignLocks(items, ov, section, L, passedOf = x => x.passed) {
 /** For the student's pages (2026-12-19): `items` with the locks the teacher's assignments give (see assignLocks). */
 export async function withAssignLocks(student, section, items, passedOf = x => x.passed, { now = Date.now() } = {}) {
   const a = await assignFor(student);
-  if (!a) return items;
-  const { day } = planClock(student, dayOf(now), await planPauses());
-  return assignLocks(items, overrides(a), section, lessonsBy(day), passedOf);
+  let out = items;
+  if (a) {
+    const { day } = planClock(student, dayOf(now), await planPauses());
+    out = assignLocks(items, overrides(a), section, lessonsBy(day), passedOf);
+  }
+  // Holiday homework (2026-12-26): what the teacher set for the holiday is open, whatever comes before it.
+  return holidayUnlock(out, section, await holidayOpenFor(student, now));
+}
+
+/** "section:key" of the items in the holiday homework this student follows now (services/HolidaySets.js). */
+export async function holidayOpenFor(student, now = Date.now()) {
+  try { return holidayOpenKeys(await holidaySetsFor(student, { now, isTest: isTestProfile })); } catch { return new Set(); }
 }
 
 /** The book homework the teacher wrote for lessons `list` (numbers), as tasks the student reads (no button). */
@@ -600,7 +610,7 @@ async function typingRowsFor(userId, student) {
   } catch (error) { console.warn('Eshit va yoz progress unavailable:', error.message); return []; }
 }
 
-export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null, typingRows = null, pauses = null, assign = undefined } = {}) {
+export async function progress(student, { userId = null, now = Date.now(), bank = null, lesleyMocks = null, typingRows = null, pauses = null, assign = undefined, holiday = undefined } = {}) {
   const level = student.level;
   const plan = planOf(level);
   const today = dayOf(now);
@@ -613,6 +623,8 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   // The teacher's own lessons (2026-12-19): `ov` gives the lesson he set for an item, if any; a caller (the tests) may hand them in.
   const asg = assign !== undefined ? assign : await assignFor(student);
   const ov = overrides(asg);
+  // The teacher's holiday homework (2026-12-26): its items are open; a caller (the tests) may hand in the sets.
+  const hOpen = holiday !== undefined ? holidayOpenKeys(holiday || []) : await holidayOpenFor(student, now);
   const held = lessonsBy(day);
   const mistakes = await openMistakesByUnit(userId);
   const vocab = vocabUnits(student, books, mistakes);
@@ -647,7 +659,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
 
   // Reading stories (A1 for now): every story due so far, its best attempt, not done = 0.
   const stories = storiesOf(level);
-  const reading = assignLocks(readingItems(student, stories), ov, 'reading', held);
+  const reading = holidayUnlock(assignLocks(readingItems(student, stories), ov, 'reading', held), 'reading', hOpen);
   const storyDueOn = (n, d) => dueBy(ov, 'reading', n, x => storyDue(stories.find(st => st.n === n), stories, x))(d);
   let readingSection = markSection('reading');
   if (stories.length) {
@@ -667,7 +679,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
 
   // Listening (2026-12-03): short videos due so far (best attempt, not done = 0), averaged with the teacher's Listen & Write marks.
   const videos = videosOf(level);
-  const listening = assignLocks(videoItems(student, videos), ov, 'video', held);
+  const listening = holidayUnlock(assignLocks(videoItems(student, videos), ov, 'video', held), 'video', hOpen);
   const videoDueOn = (n, d) => dueBy(ov, 'video', n, x => storyDue(videos.find(v => v.n === n), videos, x))(d);
   let listeningSection = markSection('listening');
   if (videos.length) {
@@ -688,7 +700,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   const dictation = (await courseSpaceOn(student)) ? dictationList(await dictationLessonsOf(level)) : [];
 
   // Eshit va yoz (2026-12-13): the third part of Listening, with the short videos and Listen & Write.
-  const typing = (await courseSpaceOn(student)) ? assignLocks(typingItems(level, typingRows ?? await typingRowsFor(userId, student)), ov, 'typing', held, t => t.done) : [];
+  const typing = (await courseSpaceOn(student)) ? holidayUnlock(assignLocks(typingItems(level, typingRows ?? await typingRowsFor(userId, student)), ov, 'typing', held, t => t.done), 'typing', hOpen) : [];
   const typingDueOn = (n, d) => dueBy(ov, 'typing', n, x => typingDueDay(n).day <= x)(d);
   if (typing.length) {
     const dueLessons = typing.filter(t => typingDueOn(t.n, day));
@@ -725,7 +737,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   // A2 speaking with Lesley (2026-12-11): 20 mocks spread over the level, best score of each due mock
   // as % (not done = 0), averaged with the teacher's marks; the next mock opens at 3 out of 5.
   // A caller that hands in its own bank (the tests) hands in Lesley's mocks too, or gets none.
-  const lesley = assignLocks(mockStates(student, await lesleyList(level, lesleyMocks ?? (bank ? [] : null)), now), ov, 'lesley', held);
+  const lesley = holidayUnlock(assignLocks(mockStates(student, await lesleyList(level, lesleyMocks ?? (bank ? [] : null)), now), ov, 'lesley', held), 'lesley', hOpen);
   const mockDueOn = (m, d) => dueBy(ov, 'lesley', m.n, x => lesley.indexOf(m) < mocksDue(lesley.length, x, months * PLAN_MONTH_DAYS))(d);
   const lesleyDueList = lesley.filter(m => mockDueOn(m, day));
   const lesleyDue = lesleyDueList.length;
@@ -746,7 +758,7 @@ export async function progress(student, { userId = null, now = Date.now(), bank 
   // One unit a lesson (2026-12-18, Jamshid: "har bir darsda bitta unitni bajarib kelishi kerak"): unit k is set for lesson k;
   // the units set so far count (best attempt, not done = 0), averaged with the teacher's marks.
   const grammarUnits = await grammarUnitsOf(level);
-  const grammar = assignLocks((grammarUnits.length && (await courseSpaceOn(student)) ? grammarItems(student, grammarUnits) : []).map((g, i) => ({ ...g, lesson: lessonOfItem(ov, 'grammar', g.n, i + 1) })), ov, 'grammar', held);
+  const grammar = holidayUnlock(assignLocks((grammarUnits.length && (await courseSpaceOn(student)) ? grammarItems(student, grammarUnits) : []).map((g, i) => ({ ...g, lesson: lessonOfItem(ov, 'grammar', g.n, i + 1) })), ov, 'grammar', held), 'grammar', hOpen);
   const grammarPct = g => (g.teacher ? Math.max(g.best ?? 0, GRAMMAR_PASS) : g.best ?? 0);
   let grammarSection = markSection('grammar');
   if (grammar.length) {

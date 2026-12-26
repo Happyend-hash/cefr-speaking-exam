@@ -64,6 +64,28 @@ function averageSkills(results) {
   return Object.keys(skills).length ? skills : null;
 }
 
+/**
+ * Profil → Bildirishnomalar (2026-12-26): the student's own switch for holiday homework reminders on the phone.
+ * GET → { homework }, PUT { homework: true | false } → the same.
+ */
+router.get('/notifications', async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user.id).select('preferences').lean();
+    if (!user) throw new APIError('User not found', 404);
+    res.json({ success: true, data: { homework: user.preferences?.homeworkReminders !== false } });
+  } catch (error) { next(error); }
+});
+
+router.put('/notifications', async (req, res, next) => {
+  try {
+    const v = req.body?.homework;
+    if (typeof v !== 'boolean') throw new APIError('homework must be true or false', 400);
+    const user = await User.findByIdAndUpdate(req.user.id, { $set: { 'preferences.homeworkReminders': v } }, { new: true }).select('preferences').lean();
+    if (!user) throw new APIError('User not found', 404);
+    res.json({ success: true, data: { homework: user.preferences?.homeworkReminders !== false } });
+  } catch (error) { next(error); }
+});
+
 router.get('/profile', async (req, res, next) => {
   try {
     const user = await User.findById(req.user.id);

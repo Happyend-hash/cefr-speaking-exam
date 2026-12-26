@@ -1552,7 +1552,7 @@
    * the holiday pause switch; tabs Students · Mark homework · This week's homework · Content · Settings; the
    * Students tab is a heat table with filters, and a student's results open in a panel beside it.
    */
-  const SPL_TABS = [['students', 'Students'], ['assign', 'Assign homework'], ['mark', 'Mark homework'], ['week', 'This week’s homework'], ['content', 'Content'], ['settings', 'Settings']];
+  const SPL_TABS = [['students', 'Students'], ['assign', 'Assign homework'], ['holiday', 'Holiday homework'], ['mark', 'Mark homework'], ['week', 'This week’s homework'], ['content', 'Content'], ['settings', 'Settings']];
   const SPL_FILTERS = [['all', 'All'], ['behind', 'Behind'], ['idle', 'Nothing this week'], ['nogmail', 'No Gmail linked']];
   const splDay = d => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '');
   const splAgo = d => {
@@ -1779,6 +1779,118 @@
     </div>`;
   }
 
+  /*
+   * Holiday homework (2026-12-26, Jamshid: "Let me put deadline and the set of homework for this deadline. And
+   * undone homework should go to those students as reminder to their phone"). A set: first day, deadline, the
+   * website homework (ticked like Assign homework) and book homework as text. Its items open for the students; those
+   * who haven't finished get a phone reminder. Only the test profile sees a set until its switch is on.
+   */
+  async function sphLoad(level, patch = {}) {
+    state.sph = { level, loading: true, students: {} };
+    try { setState({ sph: { level, data: await api(`/admin/study-plan/holiday?level=${encodeURIComponent(level)}`), students: {}, ...patch } }); }
+    catch (error) { setState({ sph: { level, error: error.message, students: {} } }); }
+  }
+  const sphAdd = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+  const sphDay = d => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) : '');
+  function sphEditFor(data, set = null) {
+    const sel = {};
+    for (const sec of data.catalog) sel[sec.key] = new Set((set?.items || []).filter(x => x.section === sec.key).map(x => x.key));
+    return {
+      id: set?.id || null, title: set?.title || 'Ta’til vazifasi', from: set?.from || data.today,
+      deadline: set?.deadline || sphAdd(data.today, 7), sel, tasks: (set?.tasks || []).join('\n'), dirty: false
+    };
+  }
+  function sphState(set, today) {
+    if (today < set.from) return ['is-soon', `Starts ${sphDay(set.from)}`];
+    if (today > set.deadline) return ['is-over', 'Deadline passed'];
+    const left = Math.round((Date.parse(`${set.deadline}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5);
+    return ['is-run', left === 0 ? 'Running · last day today' : `Running · ${left} day${left === 1 ? '' : 's'} left`];
+  }
+  function sphForm(x, e) {
+    const secs = x.catalog.map(sec => {
+      const items = sec.groups.flatMap(g => g.items);
+      const picked = e.sel[sec.key].size;
+      const groups = sec.groups.map(g => `${g.title ? `<p class="spa-group-t">${esc(g.title)}</p>` : ''}<div class="spa-chips">${g.items.map(it => {
+        const on = e.sel[sec.key].has(it.key);
+        return `<button type="button" class="spa-chip ${on ? 'is-on' : ''}" data-sph-chip="${esc(sec.key)}|${esc(it.key)}" aria-pressed="${on}" title="${esc(it.title ? `${it.label} · ${it.title}` : it.label)}">${esc(it.label)}</button>`;
+      }).join('')}</div>`).join('');
+      return `<details class="spa-sec sph-sec is-${esc(sec.key)}" ${picked ? 'open' : ''}>
+        <summary class="spa-sec-h"><b>${esc(sec.name)}</b><span class="spa-count" data-sph-count="${esc(sec.key)}">${picked ? `${picked} ticked` : 'none'}</span><span class="muted" style="font-size:12.5px">${items.length} in all</span></summary>
+        ${groups}
+      </details>`;
+    }).join('');
+    return `<section class="sph-form card">
+      <h3 style="margin:0">${e.id ? 'Change holiday homework' : `New holiday homework for ${esc(x.level)}`}</h3>
+      <div class="sph-fields">
+        <label class="spa-note"><span>Title <small class="muted">students see it</small></span><input data-sph-f="title" value="${esc(e.title)}" maxlength="80"></label>
+        <label class="spa-note"><span>First day</span><input type="date" data-sph-f="from" value="${esc(e.from)}"></label>
+        <label class="spa-note"><span>Deadline <small class="muted">last day to finish</small></span><input type="date" data-sph-f="deadline" value="${esc(e.deadline)}" min="${esc(x.today)}"></label>
+      </div>
+      <p class="muted spw-note" style="margin:0">Tick the website homework for the holiday (tap a section to open it). Ticked items open for the students even if the ones before them are not done.</p>
+      <div class="sph-secs">${secs || '<p class="muted">This group has no website homework to pick yet.</p>'}</div>
+      <label class="spa-note"><span>Book homework <small class="muted">one task a line — students read it; the site can't tick it</small></span>
+        <textarea data-sph-f="tasks" rows="3" maxlength="4000" placeholder="e.g. Translate &amp; Write, sentences 1–40">${esc(e.tasks)}</textarea></label>
+      <div class="spa-foot">
+        <button type="button" class="btn" data-sph-save>${e.id ? 'Save changes' : 'Create'}</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-sph-cancel>Cancel</button>
+        <span class="muted spa-state" data-sph-state>${e.dirty ? 'Not saved yet' : ''}</span>
+      </div>
+    </section>`;
+  }
+  function sphStudents(id) {
+    const st = state.sph.students[id];
+    if (!st) return '';
+    if (st.loading) return '<span class="spinner"></span>';
+    if (st.error) return `<p class="error" style="margin:0">${esc(st.error)}</p>`;
+    if (!st.rows.length) return `<p class="muted" style="margin:0">${st.live ? 'No students with a linked Gmail in this group.' : 'Only your test profile follows it now — it isn’t in this group, or has no linked Gmail.'}</p>`;
+    return `<div class="spw-table-wrap"><table class="spw-table sph-table"><thead><tr><th>Student</th><th>Done</th><th>Not done yet</th><th>Reminders</th></tr></thead><tbody>
+      ${st.rows.map(r => `<tr><td>${esc(r.name)}</td><td><b class="${r.total && r.done === r.total ? 'sph-ok' : ''}">${r.done} / ${r.total}</b></td>
+        <td class="muted" style="font-size:13px">${r.error ? esc(r.error) : r.undone.length ? esc(r.undone.slice(0, 4).join(', ')) + (r.undone.length > 4 ? ` +${r.undone.length - 4}` : '') : '✓ all done'}</td>
+        <td style="font-size:13px">${!r.account ? '<span class="muted">no account</span>' : !r.phone ? '<span class="muted">no phone signed up</span>' : r.reminders ? 'On' : '<span class="muted">turned off</span>'}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+  function splHolidayTab(d) {
+    const h = state.sph;
+    if (!h || h.level !== d.level) { setTimeout(() => sphLoad(d.level), 0); return '<span class="spinner"></span>'; }
+    if (h.loading) return '<span class="spinner"></span>';
+    if (h.error) return `<p class="error" style="margin:0">${esc(h.error)}</p><button class="btn btn-sm" data-sph-reload>Try again</button>`;
+    const x = h.data;
+    const r = x.rules;
+    const intro = `<p class="muted spw-note" style="margin:0">Set homework for the holiday with a deadline. Students see it on their Kurs page with what is done and what isn’t. Those who haven’t finished get a phone reminder with a motivating line at ${r.daily.map(n => `${n}:00`).join(' and ')} every day, and also at ${r.lastDays.filter(n => !r.daily.includes(n)).map(n => `${n}:00`).join(', ')} on the deadline day and the day before — never after ${r.quietFrom}:00. Students can turn reminders off in Profil → Bildirishnomalar.</p>`;
+    if (h.edit) return `<div class="sph">${intro}${sphForm(x, h.edit)}</div>`;
+    const cards = x.sets.map(set => {
+      const [cls, label] = sphState(set, x.today);
+      const web = set.items.length, book = set.tasks.length;
+      return `<section class="sph-card ${cls}">
+        <div class="sph-card-h">
+          <div><b>${esc(set.title)}</b><small>${esc(sphDay(set.from))} → ${esc(sphDay(set.deadline))} · <span class="sph-tag ${cls}">${esc(label)}</span></small></div>
+          <div class="sph-acts">
+            <button type="button" class="btn btn-ghost btn-sm" data-sph-edit="${esc(set.id)}">Edit</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-sph-del="${esc(set.id)}">Delete</button>
+          </div>
+        </div>
+        <p class="sph-items">${web ? esc(set.items.map(i => i.label).join(' · ')) : '<span class="muted">No website homework</span>'}${book ? `<br><span class="muted">Book: ${esc(set.tasks.join(' · '))}</span>` : ''}</p>
+        <div class="sph-switches">
+          <div class="spw-pause ${set.live ? '' : 'is-test'}"><span><b>${set.live ? `Every ${esc(set.level)} student` : 'Only your test profile'}</b><small>${set.live ? 'Turn off to keep it on your test profile' : 'Turn on when it looks right'}</small></span>
+            <button type="button" class="spw-switch ${set.live ? 'is-on' : ''}" role="switch" aria-checked="${set.live}" aria-label="Every ${esc(set.level)} student gets this holiday homework" data-sph-live="${esc(set.id)}|${set.live ? 'off' : 'on'}"><span></span></button></div>
+          <div class="spw-pause"><span><b>Phone reminders ${set.remind ? 'on' : 'off'}</b><small>${set.remind ? (set.next ? `Next: ${esc(set.next)} (Tashkent)` : 'No more rounds') : 'No reminders for this set'}</small></span>
+            <button type="button" class="spw-switch ${set.remind ? 'is-on' : ''}" role="switch" aria-checked="${set.remind}" aria-label="Phone reminders for this holiday homework" data-sph-remind="${esc(set.id)}|${set.remind ? 'off' : 'on'}"><span></span></button></div>
+        </div>
+        <div class="sph-acts">
+          <button type="button" class="btn btn-sm" data-sph-students="${esc(set.id)}">${h.students[set.id] ? 'Refresh students’ progress' : 'Students’ progress'}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-sph-test="${esc(set.id)}">Send a reminder to my test profile now</button>
+          ${set.sent.length ? `<span class="muted" style="font-size:12.5px">Last round: ${esc(set.sent[set.sent.length - 1].replace('@', ' ') + ':00')}</span>` : ''}
+        </div>
+        ${h.testResult?.id === set.id ? `<p class="sph-test">${esc(h.testResult.text)}</p>` : ''}
+        ${sphStudents(set.id)}
+      </section>`;
+    }).join('');
+    return `<div class="sph">${intro}
+      <div><button type="button" class="btn" data-sph-new>New holiday homework</button></div>
+      ${cards || `<p class="muted" style="margin:0">No holiday homework for ${esc(x.level)} yet.</p>`}
+    </div>`;
+  }
+
   function splSettingsTab(d) {
     const pilots = d.students.filter(x => x.pilot);
     const others = d.students.filter(x => !x.pilot);
@@ -1805,7 +1917,7 @@
     const tab = SPL_TABS.some(([k]) => k === state.splTab) ? state.splTab : 'students';
     const g = (state.splGroups || []).find(x => x.level === d.level);
     const meta = [d.live ? `Live since ${splDay(d.live)}` : 'Pilot', g ? `${g.onPlan} on the plan` : '', d.books.length ? d.books.map(b => b.title).join(' → ') : ''].filter(Boolean).join(' · ');
-    const body = tab === 'students' ? splStudentsTab(d) : tab === 'assign' ? splAssignTab(d) : tab === 'mark' ? splMarkTab(d) : tab === 'week' ? splWeekTab(d) : tab === 'settings' ? splSettingsTab(d)
+    const body = tab === 'students' ? splStudentsTab(d) : tab === 'assign' ? splAssignTab(d) : tab === 'holiday' ? splHolidayTab(d) : tab === 'mark' ? splMarkTab(d) : tab === 'week' ? splWeekTab(d) : tab === 'settings' ? splSettingsTab(d)
       : `<p class="muted spw-note">Everything the ${esc(d.level)} plan gives, section by section, is below: check it, add stories and videos, upload grammar and Kino videos.</p>`;
     const aside = tab === 'students' && state.splDetail ? `<aside class="spw-aside" aria-label="Selected student">${splDetail(state.splDetail)}</aside>` : '';
     return `<section class="spw">
@@ -2994,6 +3106,77 @@
       try { const data = await api('/admin/study-plan/assign/live', { method: 'POST', body: { level: a.level, on } }); setState({ spa: { ...spaFor(data, a.lesson), sel: a.sel, notes: a.notes, dirty: a.dirty }, notice: on ? `Every ${a.level} student follows the assigned homework now.` : `Only your test profile follows the ${a.level} assigned homework now.` }); }
       catch (error) { setState({ error: error.message }); }
     });
+    // Holiday homework (2026-12-26).
+    const sph = () => state.sph;
+    root.querySelector('[data-sph-reload]')?.addEventListener('click', () => sphLoad(state.spl?.level));
+    root.querySelector('[data-sph-new]')?.addEventListener('click', () => { const h = sph(); h.edit = sphEditFor(h.data); setState({ sph: h }); });
+    root.querySelectorAll('[data-sph-edit]').forEach(el => el.addEventListener('click', () => {
+      const h = sph(); h.edit = sphEditFor(h.data, h.data.sets.find(x => x.id === el.dataset.sphEdit)); setState({ sph: h });
+    }));
+    root.querySelector('[data-sph-cancel]')?.addEventListener('click', () => {
+      const h = sph(); if (h.edit?.dirty && !confirm('Leave without saving?')) return; h.edit = null; setState({ sph: h });
+    });
+    const sphMark = () => { sph().edit.dirty = true; const st = root.querySelector('[data-sph-state]'); if (st) st.textContent = 'Not saved yet'; };
+    root.querySelectorAll('[data-sph-f]').forEach(el => el.addEventListener('input', () => { sph().edit[el.dataset.sphF] = el.value; sphMark(); }));
+    root.querySelectorAll('[data-sph-chip]').forEach(el => el.addEventListener('click', () => {
+      const [sec, key] = el.dataset.sphChip.split('|');
+      const set = sph().edit.sel[sec];
+      const on = !set.has(key);
+      if (on) set.add(key); else set.delete(key);
+      el.setAttribute('aria-pressed', String(on));
+      el.classList.toggle('is-on', on);
+      const c = root.querySelector(`[data-sph-count="${CSS.escape(sec)}"]`);
+      if (c) c.textContent = set.size ? `${set.size} ticked` : 'none';
+      sphMark();
+    }));
+    root.querySelector('[data-sph-save]')?.addEventListener('click', async e => {
+      const h = sph(), ed = h.edit;
+      e.target.disabled = true;
+      try {
+        const items = Object.fromEntries(Object.entries(ed.sel).map(([k, v]) => [k, [...v]]));
+        const data = await api('/admin/study-plan/holiday', { method: 'POST', body: { id: ed.id, level: h.level, title: ed.title, from: ed.from, deadline: ed.deadline, items, tasks: ed.tasks.split('\n') } });
+        const saved = data.sets.find(x => x.id === data.saved);
+        setState({ sph: { level: h.level, data, students: {} }, notice: ed.id ? 'Holiday homework saved.' : `Holiday homework made for ${h.level}${saved?.live ? '' : ' — only your test profile sees it until you turn on “Every student”'}.` });
+      } catch (error) { e.target.disabled = false; setState({ error: error.message }); }
+    });
+    const sphSwitch = (attr, path, ask) => root.querySelectorAll(`[${attr}]`).forEach(el => el.addEventListener('click', async () => {
+      const [id, v] = el.getAttribute(attr).split('|');
+      const on = v === 'on';
+      if (ask && on && !confirm(ask)) return;
+      el.disabled = true;
+      try { setState({ sph: { ...sph(), data: await api(`/admin/study-plan/holiday/${id}/${path}`, { method: 'POST', body: { on } }) } }); }
+      catch (error) { el.disabled = false; setState({ error: error.message }); }
+    }));
+    sphSwitch('data-sph-live', 'live', 'Every student of this group will see this holiday homework and get its reminders. Go ahead?');
+    sphSwitch('data-sph-remind', 'remind', '');
+    root.querySelectorAll('[data-sph-del]').forEach(el => el.addEventListener('click', async () => {
+      if (!confirm('Delete this holiday homework? Students stop seeing it and no more reminders go.')) return;
+      el.disabled = true;
+      try { setState({ sph: { level: sph().level, data: await api(`/admin/study-plan/holiday/${el.dataset.sphDel}`, { method: 'DELETE' }), students: {} }, notice: 'Holiday homework deleted.' }); }
+      catch (error) { el.disabled = false; setState({ error: error.message }); }
+    }));
+    root.querySelectorAll('[data-sph-students]').forEach(el => el.addEventListener('click', async () => {
+      const id = el.dataset.sphStudents;
+      const h = sph();
+      h.students = { ...h.students, [id]: { loading: true } };
+      setState({ sph: h });
+      try { const d = await api(`/admin/study-plan/holiday/${id}/students`); sph().students[id] = { rows: d.students, live: d.live }; }
+      catch (error) { sph().students[id] = { error: error.message }; }
+      setState({ sph: sph() });
+    }));
+    root.querySelectorAll('[data-sph-test]').forEach(el => el.addEventListener('click', async () => {
+      const id = el.dataset.sphTest;
+      el.disabled = true;
+      try {
+        const r = await api(`/admin/study-plan/holiday/${id}/test`, { method: 'POST' });
+        const one = r.results[0];
+        const text = !r.students ? 'Your test profile doesn’t follow this set: link a Gmail to it, or switch it to this level.'
+          : r.noPhone ? 'Your test profile has no phone signed up: open the site on your phone as the test profile and turn on notifications in Profil.'
+            : one ? `${one.ok ? `Sent to ${one.ok} phone${one.ok === 1 ? '' : 's'}` : 'Not delivered'}: “${one.title}” — ${one.body}${one.errors?.length ? ` (${one.errors.join('; ')})` : ''}`
+              : 'Nothing was sent.';
+        setState({ sph: { ...sph(), testResult: { id, text } } });
+      } catch (error) { el.disabled = false; setState({ error: error.message }); }
+    }));
     root.querySelectorAll('details[data-spl-sec-key]').forEach(el => el.addEventListener('toggle', () => {
       if (!state.splOpenSecs) state.splOpenSecs = new Set([...root.querySelectorAll('details[data-spl-sec-key][open]')].map(x => x.dataset.splSecKey));
       if (el.open) state.splOpenSecs.add(el.dataset.splSecKey); else state.splOpenSecs.delete(el.dataset.splSecKey);

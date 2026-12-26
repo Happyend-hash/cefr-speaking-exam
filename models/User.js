@@ -305,6 +305,11 @@ const userSchema = new mongoose.Schema(
         type: Boolean,
         default: true
       },
+      // Holiday homework reminders on the phone (2026-12-26): the switch in Profil → Bildirishnomalar.
+      homeworkReminders: {
+        type: Boolean,
+        default: true
+      },
       emailUpdates: {
         type: Boolean,
         default: true
