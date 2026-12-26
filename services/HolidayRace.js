@@ -136,20 +136,23 @@ export function doneByPart(set, p) {
 
 // ------------------------------------------------------------ worked out from the database
 
-const cache = new Map();   // set id → { at, rows, baselineDay, race inputs }
-const TTL = 90_000;
-export const forgetRaces = id => (id ? cache.delete(String(id)) : cache.clear());
+// Working out a race reads every student's plan (half a minute for a big group), so nobody waits for it: the last
+// race worked out is kept (in memory and on the set) and served at once; a fresh one is worked out in the background
+// when it is older than STALE_MS, every RACE_TICK_MS for running sets, and at 23:00 for "+N bugun".
+const cache = new Map();   // set id → { at, set, rows, baseline, today }
+const computing = new Map();   // set id → promise
+const STALE_MS = 10 * 60_000;
+const RACE_TICK_MS = 15 * 60_000;
+/** Mark races to be worked out again (they still show until the new one is ready). */
+export const forgetRaces = id => { for (const [k, v] of cache) if (!id || k === String(id)) v.at = 0; };
 
 /**
- * Every racer of a set with their counts: the group's students (the teacher's test profile only when nobody else
- * is there). Writes today's counts (and any new animals) into the set. Cached for a minute and a half.
+ * Work the race of a set out now: the group's students (the teacher's test profile only when nobody else is there),
+ * their counts, new animals and today's row of counts, all written into the set.
  */
-async function raceRows(setId, { now = Date.now(), fresh = false } = {}) {
-  const key = String(setId);
-  const hit = cache.get(key);
-  if (!fresh && hit && Date.now() - hit.at < TTL) return hit;
+async function computeRace(setId, { now = Date.now() } = {}) {
   const set = await HolidayHomework.findOne({ _id: setId, removedAt: null }).lean();
-  if (!set) return null;
+  if (!set) { cache.delete(String(setId)); return null; }
   const today = tashkentDay(now);
   const all = await studentsOf({ ...set, live: true });
   const tests = await Promise.all(all.map(s => isTestProfile(s)));
@@ -169,68 +172,120 @@ async function raceRows(setId, { now = Date.now(), fresh = false } = {}) {
   // Today's row of counts (the day's last look stays; the 23:00 look marks it final).
   const counts = Object.fromEntries(rows.map(r => [r.id, Object.values(r.done).reduce((a, b) => a + b, 0)]));
   const final = Number(new Date(now + 5 * 3600_000).toISOString().slice(11, 13)) >= 23;
+  const baseline = baselineOf(set.raceDays, today);
+  const snap = { at: new Date(), today, rows, baseline };
+  const write = { $set: { raceSnap: snap } };
   if (running(set, today) || today === set.deadline) {
     await HolidayHomework.updateOne({ _id: set._id }, { $pull: { raceDays: { day: today } } });
-    await HolidayHomework.updateOne({ _id: set._id }, { $push: { raceDays: { $each: [{ day: today, counts, final }], $slice: -KEEP_DAYS } } });
+    write.$push = { raceDays: { $each: [{ day: today, counts, final }], $slice: -KEEP_DAYS } };
   }
-  const out = { at: Date.now(), set, rows, baseline: baselineOf(set.raceDays, today), today };
-  cache.set(key, out);
+  await HolidayHomework.updateOne({ _id: set._id }, write);
+  const out = { at: Date.now(), set, rows, baseline, today };
+  cache.set(String(setId), out);
   return out;
+}
+
+function refresh(setId, opts) {
+  const key = String(setId);
+  if (!computing.has(key)) {
+    const p = computeRace(setId, opts).catch(error => { console.warn('Holiday race failed:', error.message); return cache.get(key) || null; })
+      .finally(() => computing.delete(key));
+    computing.set(key, p);
+  }
+  return computing.get(key);
+}
+
+/**
+ * The race of a set: the one in memory, else the one kept on the set, served at once; worked out again in the
+ * background when old. `wait`: with nothing kept yet, wait for it. `fresh`: work it out now and wait.
+ */
+async function raceRows(setId, { now = Date.now(), fresh = false, wait = false } = {}) {
+  const key = String(setId);
+  if (fresh) return refresh(setId, { now });
+  let hit = cache.get(key);
+  if (!hit) {
+    const kept = await HolidayHomework.findOne({ _id: setId, removedAt: null }).select('-raceDays').lean();
+    if (!kept) return null;
+    if (kept.raceSnap?.rows) {
+      hit = { at: new Date(kept.raceSnap.at).getTime() || 0, set: kept, rows: kept.raceSnap.rows, baseline: kept.raceSnap.baseline || null, today: kept.raceSnap.today };
+      cache.set(key, hit);
+    }
+  }
+  if (!hit) { const p = refresh(setId, { now }); return wait ? p : null; }
+  if (Date.now() - hit.at > STALE_MS || hit.today !== tashkentDay(now)) refresh(setId, { now });
+  return hit;
 }
 
 /** The race for the teacher (with student ids, to change an animal). */
 export async function raceForAdmin(setId, { now = Date.now(), fresh = false } = {}) {
-  const r = await raceRows(setId, { now, fresh });
+  const r = await raceRows(setId, { now, fresh, wait: true });
   if (!r) return null;
   return buildRace(r.set, r.rows, { today: r.today, baseline: r.baseline, withIds: true });
 }
 
-/** The races a student sees: sets of their group whose race is on (always, for the teacher's test profile). */
+/**
+ * The races a student sees: sets of their group whose race is on (always, for the teacher's test profile). Never
+ * waits for a race to be worked out: a set with none kept yet is left out (`pending` lists them).
+ */
 export async function racesForStudent(student, sets, { now = Date.now() } = {}) {
-  if (!sets?.length) return [];
+  if (!sets?.length) return { races: [], pending: 0 };
   const test = await isTestProfile(student);
-  const out = [];
+  const races = [];
+  let pending = 0;
   for (const s of sets) {
     if (!s.raceLive && !test) continue;
     if (!(s.items || []).length) continue;
     const r = await raceRows(s._id, { now });
-    if (!r) continue;
-    out.push(buildRace(r.set, r.rows, { today: r.today, baseline: r.baseline, me: String(student._id) }));
+    if (!r) { pending += 1; continue; }
+    races.push(buildRace({ ...r.set, ...s }, r.rows, { today: r.today, baseline: r.baseline, me: String(student._id) }));
   }
-  return out;
+  return { races, pending };
 }
 
 /** The teacher picks another animal for a student: if another racer has it, they swap. */
 export async function setAnimal(setId, studentId, animal) {
   if (!ANIMALS.includes(animal)) throw new Error('Unknown animal');
-  const set = await HolidayHomework.findById(setId).lean();
+  const set = await HolidayHomework.findById(setId).select('racers').lean();
   if (!set) throw new Error('Not found');
   const list = (set.racers || []).map(r => ({ student: r.student, animal: r.animal }));
   const mine = list.find(r => r.student === String(studentId));
   const other = list.find(r => r.animal === animal && r.student !== String(studentId));
   if (other) other.animal = mine?.animal || ANIMALS.find(a => !list.some(r => r.animal === a)) || other.animal;
   if (mine) mine.animal = animal; else list.push({ student: String(studentId), animal });
-  await HolidayHomework.updateOne({ _id: set._id }, { $set: { racers: list } });
-  forgetRaces(setId);
+  const byId = new Map(list.map(r => [r.student, r.animal]));
+  // The race kept so far shows the new animals at once.
+  const hit = cache.get(String(setId));
+  const rows = hit?.rows.map(r => ({ ...r, animal: byId.get(r.id) || r.animal }));
+  if (hit) hit.rows = rows;
+  await HolidayHomework.updateOne({ _id: set._id }, { $set: { racers: list, ...(rows ? { 'raceSnap.rows': rows } : {}) } });
 }
 
-/** At 23:00 Tashkent each running set's counts are written for the day, so tomorrow's "+N bugun" starts from them. */
+/**
+ * Every RACE_TICK_MS: each running set's race is worked out again in the background (so students always get one
+ * at once), and at 23:00 Tashkent the day's counts are marked final, so tomorrow's "+N bugun" starts from them.
+ */
 export async function raceDayEnd(now = Date.now()) {
   if (mongoose.connection.readyState !== 1) return 0;
-  if (Number(new Date(now + 5 * 3600_000).toISOString().slice(11, 13)) < 23) return 0;
+  const late = Number(new Date(now + 5 * 3600_000).toISOString().slice(11, 13)) >= 23;
   const today = tashkentDay(now);
-  const sets = await HolidayHomework.find({ removedAt: null, from: { $lte: today }, deadline: { $gte: today } }).select('raceDays').lean();
+  const sets = await HolidayHomework.find({ removedAt: null, from: { $lte: today }, deadline: { $gte: today } }).select('raceDays raceSnap.at items').lean();
   let n = 0;
   for (const s of sets) {
-    if ((s.raceDays || []).some(d => d.day === today && d.final)) continue;
-    await raceRows(s._id, { now, fresh: true }).catch(error => console.warn('Holiday race day end failed:', error.message));
+    if (!(s.items || []).length) continue;
+    const finalDone = (s.raceDays || []).some(d => d.day === today && d.final);
+    if (late && finalDone) continue;
+    const age = Date.now() - (cache.get(String(s._id))?.at || new Date(s.raceSnap?.at || 0).getTime());
+    if (!late && age < RACE_TICK_MS - 60_000) continue;
+    await refresh(s._id, { now });
     n += 1;
   }
   return n;
 }
 
 export function startRaceDays() {
-  const t = setInterval(() => raceDayEnd().catch(error => console.error('Holiday race day end failed:', error.message)), 15 * 60 * 1000);
+  const tick = () => raceDayEnd().catch(error => console.error('Holiday race refresh failed:', error.message));
+  setTimeout(tick, 3 * 60 * 1000).unref?.();
+  const t = setInterval(tick, 5 * 60 * 1000);
   t.unref?.();
   return t;
 }

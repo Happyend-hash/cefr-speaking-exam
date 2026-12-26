@@ -5,7 +5,7 @@
  *
  * HubRace.draw(canvas, race, t)  — one frame (t in seconds; t = null: the finished picture).
  * HubRace.play(canvas, race)     — the animation (11 s), then the picture stays.
- * HubRace.png(race)              — Promise<Blob> of the picture (1080 wide).
+ * HubRace.png(race)              — Promise<Blob> of the picture (1080 wide); image(race, { type, quality }) for JPEG.
  * HubRace.video(race)            — Promise<{ blob, ext }>: the 11 s video with music, recorded in the browser.
  * HubRace.auto(root, get)        — plays every canvas[data-hub-race] that appears under root (get(key) → race).
  *
@@ -238,11 +238,13 @@
     requestAnimationFrame(tick);
   }
 
-  async function png(race) {
+  async function image(race, { type = 'image/png', quality } = {}) {
     const c = document.createElement('canvas');
     await drawReady(c, race, null);
-    return new Promise(res => c.toBlob(res, 'image/png'));
+    return new Promise(res => c.toBlob(res, type, quality));
   }
+  const png = race => image(race);
+  const height = race => layout(race).H;
 
   /** Original music made in code: a bright arpeggio over a soft pad (C G Am F, 112 BPM). */
   function music(ac, dest, seconds) {
@@ -325,5 +327,5 @@
     scan();
   }
 
-  window.HubRace = { draw, drawReady, play, png, video, auto, SECONDS };
+  window.HubRace = { draw, drawReady, play, png, image, height, video, auto, SECONDS };
 })();

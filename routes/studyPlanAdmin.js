@@ -551,7 +551,7 @@ router.post('/holiday/:id/race/animal', async (req, res, next) => {
     if (!ANIMALS.includes(animal)) throw new APIError('Pick one of the animals', 400);
     if (!isId(req.body?.student)) throw new APIError('Invalid student', 400);
     await setAnimal(req.params.id, String(req.body.student), animal);
-    res.json({ success: true, data: { race: await raceForAdmin(req.params.id, { fresh: true }), animals: ANIMALS } });
+    res.json({ success: true, data: { race: await raceForAdmin(req.params.id), animals: ANIMALS } });
   } catch (error) { next(error); }
 });
 

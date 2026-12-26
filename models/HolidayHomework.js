@@ -37,6 +37,8 @@ const holidayHomeworkSchema = new mongoose.Schema({
   racers: { type: [{ student: String, animal: String, _id: false }], default: [] },
   raceDays: { type: [{ day: String, counts: mongoose.Schema.Types.Mixed, final: Boolean, _id: false }], default: [] },
   raceLive: { type: Boolean, default: false },
+  // The last race worked out ({ at, today, rows, baseline }), served at once while a new one is worked out.
+  raceSnap: { type: mongoose.Schema.Types.Mixed, default: null },
   createdBy: { type: String, default: '' },
   removedAt: { type: Date, default: null }
 }, { timestamps: true });

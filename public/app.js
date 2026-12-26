@@ -12808,51 +12808,51 @@
     remind: 'Bajarilmagan vazifalar haqida telefoningizga eslatma keladi. O‘chirish: Profil → Bildirishnomalar.'
   };
   const hd = { data: null, races: [], at: 0, loading: false };
-  // The homework race (2026-12-26): each racer an animal, running as far as their holiday homework is done. On the
-  // site it is a live list (Jamshid, 2026-12-26: "in the website it shouldnt be image … like a big list"); the
-  // picture and the video for the class group are made in the admin panel (public/race.js).
+  // The homework race (2026-12-26): each racer an animal, running as far as their holiday homework is done. Shown as
+  // a still picture (Jamshid, 2026-12-26: "the animation is too large … lets just go back to image form"): drawn
+  // once in the browser by public/race.js, which loads only when a race is there, after the homework list is shown.
   const HR_UZ = {
-    title: '🏁 Tatil poygasi', left: 'kun qoldi', lastDay: 'oxirgi kun', over: 'tugadi', day: (d, n) => `${d} · ${n}-kun`,
-    tasks: n => `${n} ta vazifa`, me: 'Siz', mine: (p, d, t) => `Siz ${p}-oʻrindasiz · ${d}/${t} bajarildi`,
-    today: n => `+${n} bugun`, champs: 'Boʻlim chempionlari', nobody: 'Hali hech kim', more: n => ` +${n}`,
-    note: 'Har bir bajarilgan vazifa hayvoningizni marraga yaqinlashtiradi. Kim birinchi yetib keladi?',
-    allDone: 'Barakalla! Hamma marraga yetib keldi 🎉'
+    title: '🏁 Tatil poygasi', place: p => `Siz ${p}-oʻrindasiz`, alt: 'Tatil poygasi: har bir oʻquvchining hayvoni va bajargan vazifalari',
+    sub: 'Har bir bajarilgan vazifa hayvoningizni marraga yaqinlashtiradi. Rasm kuniga bir necha marta yangilanadi.'
   };
-  const hrSeen = new Set();   // a race runs in once; a redraw with the same counts shows it standing
+  const hrImg = new Map();   // race stamp → { src, h }
+  const hrBusy = new Set();
+  let hrScript = null;
+  const hrStamp = r => `${r.id}-${r.today}-${r.racers.map(x => `${x.animal}${x.done}.${x.today ?? ''}`).join('-')}`;
+  function hrLib() {
+    if (window.HubRace) return Promise.resolve(window.HubRace);
+    if (!hrScript) {
+      hrScript = new Promise((res, rej) => {
+        const el = document.createElement('script');
+        el.src = '/race.js'; el.async = true;
+        el.onload = () => res(window.HubRace); el.onerror = () => { hrScript = null; rej(new Error('race.js')); };
+        document.head.appendChild(el);
+      });
+    }
+    return hrScript;
+  }
+  async function hrMake(race, key) {
+    if (hrBusy.has(key)) return;
+    hrBusy.add(key);
+    try {
+      const lib = await hrLib();
+      const blob = await lib.image(race, { type: 'image/jpeg', quality: 0.86 });
+      for (const [k, v] of hrImg) if (k.startsWith(`${race.id}-`)) { URL.revokeObjectURL(v.src); hrImg.delete(k); }
+      hrImg.set(key, { src: URL.createObjectURL(blob), h: lib.height(race) });
+      if (state.screen === 'holiday') render();
+    } catch { /* no picture: the homework list stays as it is */ }
+    hrBusy.delete(key);
+  }
   function hrCard(race) {
     if (!race || !race.racers?.length) return '';
-    const stamp = `${race.id}-${race.today}-${race.racers.map(x => x.done).join('.')}`;
-    const run = !hrSeen.has(stamp);
-    hrSeen.add(stamp);
-    const left = race.over ? ['✓', HR_UZ.over] : race.daysLeft === 0 ? ['!', HR_UZ.lastDay] : [race.daysLeft, HR_UZ.left];
+    const key = hrStamp(race);
+    const pic = hrImg.get(key);
+    if (!pic) setTimeout(() => hrMake(race, key), 0);
     const me = race.racers.find(x => x.me);
-    const legend = race.parts.map(p => `<span style="--c:${esc(p.color)}"><i></i>${esc(p.icon)} ${esc(p.name)}</span>`).join('');
-    const rows = race.racers.map((r, i) => {
-      const x = 3 + (r.pct / 100) * 87;
-      const parts = race.parts.map((p, j) => `<span class="hr-part" style="--c:${esc(p.color)}" title="${esc(p.name)}"><i aria-hidden="true">${esc(p.icon)}</i><span class="hr-bar"><span style="width:${p.total ? Math.round((r.parts[j] / p.total) * 100) : 0}%"></span></span><b>${r.parts[j]}/${p.total}</b></span>`).join('');
-      return `<li class="hr-row ${r.me ? 'is-me' : ''} ${r.place <= 3 ? `is-p${r.place}` : ''}" style="--x:${x.toFixed(1)}%;--d:${(Math.min(i, 15) * 0.08).toFixed(2)}s">
-        <div class="hr-top">
-          <span class="hr-place">${r.place}</span>
-          <span class="hr-name">${esc(r.name)}${r.me ? ` <em>${HR_UZ.me}</em>` : ''}</span>
-          ${r.today ? `<span class="hr-plus">${HR_UZ.today(r.today)}</span>` : ''}
-          <span class="hr-done">${r.done}/${r.total}</span><b class="hr-pct">${r.pct}%</b>
-        </div>
-        <div class="hr-road" role="img" aria-label="${esc(r.name)}: ${r.done}/${r.total}"><span class="hr-fill"></span><span class="hr-animal" aria-hidden="true">${esc(r.animal)}</span><span class="hr-flag" aria-hidden="true"></span></div>
-        <div class="hr-parts">${parts}</div>
-      </li>`;
-    }).join('');
-    const champs = race.champs.map(c => `<div class="hr-champ"><span class="hr-champ-a" aria-hidden="true">${esc(c.best ? c.animals.join('') : c.icon)}</span><span><b>${esc(c.name)}</b><small>${c.best ? `${esc(c.names.join(', '))}${c.more ? HR_UZ.more(c.more) : ''} · ${c.best}/${c.total}` : HR_UZ.nobody}</small></span></div>`).join('');
-    return `<section class="hr ${run ? 'is-run' : ''}">
-      <div class="hr-head">
-        <div><h2 class="hr-title">${HR_UZ.title}</h2><p class="hr-sub">${esc(HR_UZ.day(race.date, race.dayNo))} · ${esc(HR_UZ.tasks(race.total))}</p></div>
-        <div class="hr-left"><b>${esc(String(left[0]))}</b><small>${esc(left[1])}</small></div>
-      </div>
-      ${me ? `<p class="hr-mine">${esc(HR_UZ.mine(me.place, me.done, me.total))}${me.today ? ` · <b>${HR_UZ.today(me.today)}</b>` : ''}</p>` : ''}
-      <div class="hr-legend">${legend}</div>
-      <ol class="hr-list">${rows}</ol>
-      <h3 class="hr-h3">${HR_UZ.champs}</h3>
-      <div class="hr-champs">${champs}</div>
-      <p class="hr-note">${race.finished && race.finished === race.racers.length ? HR_UZ.allDone : HR_UZ.note}</p>
+    return `<section class="kc-card hr-card">
+      <div class="kc-card-h"><b>${HR_UZ.title}</b>${me ? `<span>${esc(HR_UZ.place(me.place))}</span>` : ''}</div>
+      ${pic ? `<a href="${pic.src}" target="_blank" rel="noopener"><img class="hr-img" src="${pic.src}" width="1080" height="${pic.h}" alt="${esc(HR_UZ.alt)}" decoding="async"></a>` : '<div class="hr-ph"><span class="spinner"></span></div>'}
+      <p class="kc-muted hr-sub">${HR_UZ.sub}</p>
     </section>`;
   }
 
@@ -12863,11 +12863,20 @@
   async function hdLoad() {
     if (hd.loading) return;
     hd.loading = true;
-    const races = api('/plan/holiday/race').then(d => d.races || []).catch(() => hd.races || []);
     try { hd.data = (await api('/plan/holiday')).sets || []; hd.at = Date.now(); } catch { hd.data = hd.data || []; }
-    hd.races = await races;
+    hrLoad();
     hd.loading = false;
     if (state.screen === 'holiday') render();
+  }
+  /** The race comes after the homework list and never holds it up; one not worked out yet is asked for again soon. */
+  async function hrLoad(tries = 0) {
+    if (hd.racesLoading) return;
+    hd.racesLoading = true;
+    let pending = 0;
+    try { const d = await api('/plan/holiday/race'); hd.races = d.races || []; pending = d.pending || 0; } catch { /* keep what was there */ }
+    hd.racesLoading = false;
+    if (state.screen === 'holiday') render();
+    if (pending && tries < 3 && state.screen === 'holiday') setTimeout(() => hrLoad(tries + 1), 20000);
   }
   function openHoliday() {
     go('holiday');

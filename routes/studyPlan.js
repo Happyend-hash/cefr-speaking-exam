@@ -73,9 +73,9 @@ router.get('/holiday', async (req, res, next) => {
 router.get('/holiday/race', async (req, res, next) => {
   try {
     const student = await linkedCourseStudent(req.user.id);
-    if (!student) return res.json({ success: true, data: { races: [] } });
+    if (!student) return res.json({ success: true, data: { races: [], pending: 0 } });
     const sets = await setsFor(student, { isTest: isTestProfile });
-    res.json({ success: true, data: { races: await racesForStudent(student, sets) } });
+    res.json({ success: true, data: await racesForStudent(student, sets) });
   } catch (error) { next(error); }
 });
 
