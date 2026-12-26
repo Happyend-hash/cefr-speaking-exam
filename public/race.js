@@ -5,7 +5,7 @@
  *
  * HubRace.draw(canvas, race, t)  — one frame (t in seconds; t = null: the finished picture).
  * HubRace.play(canvas, race)     — the animation (11 s), then the picture stays.
- * HubRace.png(race)              — Promise<Blob> of the picture (1080 wide); image(race, { type, quality }) for JPEG.
+ * HubRace.png(race)              — Promise<Blob> of the picture, HD (2160 wide); image(race, { type, quality, scale }).
  * HubRace.video(race)            — Promise<{ blob, ext }>: the 11 s video with music, recorded in the browser.
  * HubRace.auto(root, get)        — plays every canvas[data-hub-race] that appears under root (get(key) → race).
  *
@@ -20,7 +20,7 @@
   const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif';
   const img = {};
   const load = src => img[src] || (img[src] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }));
-  const ready = () => Promise.all([load('/race/logo.png'), load('/race/owl.webp'), document.fonts?.ready]).then(([logo, owl]) => ({ logo, owl }));
+  const ready = () => Promise.all([load('/race/logo.webp'), load('/race/owl.webp'), document.fonts?.ready]).then(([logo, owl]) => ({ logo, owl }));
 
   const cl = u => Math.max(0, Math.min(1, u));
   const ease = u => 1 - Math.pow(1 - u, 3);
@@ -53,10 +53,13 @@
   const emoji = (ctx, e, x, y, size, align = 'center') => text(ctx, e, x, y, { size, weight: 400, font: EMOJI, align, base: 'middle' });
 
   /** Everything for time t (null = the finished picture). */
-  function draw(canvas, race, t, assets = {}) {
+  function draw(canvas, race, t, assets = {}, scale = 1) {
     const L = layout(race);
-    if (canvas.width !== W || canvas.height !== L.H) { canvas.width = W; canvas.height = L.H; }
+    const cw = Math.round(W * scale), chh = Math.round(L.H * scale);
+    if (canvas.width !== cw || canvas.height !== chh) { canvas.width = cw; canvas.height = chh; }
     const ctx = canvas.getContext('2d');
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     const T = t === null || t === undefined ? 99 : t;
     // Background.
     const g = ctx.createRadialGradient(W / 2, -140, 40, W / 2, -140, 1300);
@@ -222,25 +225,27 @@
     }
   }
 
-  async function drawReady(canvas, race, t) { const a = await ready(); draw(canvas, race, t, a); return a; }
+  /** Sharp on every screen (2160 wide by default: HD on phones and big screens alike). */
+  const SHARP = () => Math.max(2, Math.min(3, Math.ceil(window.devicePixelRatio || 1)));
+  async function drawReady(canvas, race, t, scale = SHARP()) { const a = await ready(); draw(canvas, race, t, a, scale); return a; }
 
   /** The animation, then the picture. Stops when the canvas leaves the page. */
-  async function play(canvas, race) {
+  async function play(canvas, race, scale = SHARP()) {
     const a = await ready();
     canvas.dataset.playing = '1';
     const start = performance.now();
     const tick = now => {
       if (!canvas.isConnected && canvas.dataset.offscreen !== '1') return;
       const t = (now - start) / 1000;
-      draw(canvas, race, Math.min(t, SECONDS), a);
+      draw(canvas, race, Math.min(t, SECONDS), a, scale);
       if (t < SECONDS) requestAnimationFrame(tick); else canvas.dataset.playing = '';
     };
     requestAnimationFrame(tick);
   }
 
-  async function image(race, { type = 'image/png', quality } = {}) {
+  async function image(race, { type = 'image/png', quality, scale = 2 } = {}) {
     const c = document.createElement('canvas');
-    await drawReady(c, race, null);
+    await drawReady(c, race, null, scale);
     return new Promise(res => c.toBlob(res, type, quality));
   }
   const png = race => image(race);

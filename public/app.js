@@ -12836,7 +12836,8 @@
     hrBusy.add(key);
     try {
       const lib = await hrLib();
-      const blob = await lib.image(race, { type: 'image/jpeg', quality: 0.86 });
+      // HD (2026-12-26, "the quality of the image is low. how can we make it hd"): PNG, 2× or 3× the size it shows at.
+      const blob = await lib.image(race, { type: 'image/png', scale: Math.max(2, Math.min(3, Math.ceil(window.devicePixelRatio || 1))) });
       for (const [k, v] of hrImg) if (k.startsWith(`${race.id}-`)) { URL.revokeObjectURL(v.src); hrImg.delete(k); }
       hrImg.set(key, { src: URL.createObjectURL(blob), h: lib.height(race) });
       if (state.screen === 'holiday') render();
