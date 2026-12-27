@@ -13953,12 +13953,50 @@
     if (ty.el !== el) {
       ty.el = el;
       el.addEventListener('click', tyClick);
+      // A tap on a button must not take the cursor out of the word: the phone's keyboard would close and open again.
+      el.addEventListener('mousedown', e => { if (ty.view === 'play' && ty.phase === 'type' && !e.target.closest('.ty-ghost')) e.preventDefault(); });
       tyDraw();
     }
     if (ty.view === 'play' && ty.phase === 'type') tyFocus();
   }
 
   const tyFocus = () => ty.el?.querySelector('.ty-ghost')?.focus({ preventScroll: true });
+
+  /*
+   * On a phone a lesson fills exactly the part of the screen above the keyboard (Jamshid, 2026-12-27: "when the
+   * keyboard comes up some parts of the screen can't be seen"): the page can't slide, the buttons sit right on
+   * the keyboard, and a long sentence scrolls by itself to the word being written.
+   */
+  const tyPhone = window.matchMedia?.('(max-width: 760px), (max-height: 520px) and (pointer: coarse)');
+  function tyFit() {
+    const el = ty.el;
+    if (!el?.isConnected) return;
+    const full = ty.view === 'play' && Boolean(tyPhone?.matches);
+    el.classList.toggle('is-full', full);
+    if (!full) return;
+    const vv = window.visualViewport;
+    const h = Math.round(vv && vv.scale < 1.05 ? vv.height : window.innerHeight);
+    if (ty.fitW !== window.innerWidth) Object.assign(ty, { fitW: window.innerWidth, fitMax: 0 });
+    ty.fitMax = Math.max(ty.fitMax, h);
+    ty.kbOpen = h < ty.fitMax - 120;
+    el.style.setProperty('--ty-h', `${h}px`);
+    el.style.setProperty('--ty-top', `${Math.round(vv && vv.scale < 1.05 ? vv.offsetTop : 0)}px`);
+    el.classList.toggle('is-tall', h >= 480);
+    tyReveal();
+  }
+  /** The word being written, in sight. */
+  function tyReveal() {
+    const board = ty.el?.querySelector('.ty-board'), cur = board?.querySelector('.ty-blank.is-cur');
+    if (!cur || !ty.el.classList.contains('is-full')) return;
+    const b = board.getBoundingClientRect(), c = cur.getBoundingClientRect();
+    if (c.top < b.top + 6) board.scrollTop -= b.top + 6 - c.top;
+    else if (c.bottom > b.bottom - 8) board.scrollTop += c.bottom - b.bottom + 8;
+  }
+  /** Tapped to write again after the keyboard was put away: the cursor is still there, so it has to leave first. */
+  const tyWake = () => { if (ty.el?.classList.contains('is-full') && !ty.kbOpen) ty.el.querySelector('.ty-ghost')?.blur(); tyFocus(); };
+  window.visualViewport?.addEventListener('resize', tyFit);
+  window.visualViewport?.addEventListener('scroll', tyFit);
+  window.addEventListener('resize', tyFit);
 
   /** The student's one level, when the game shows only that one and it has lessons. */
   const tyOnlyLevel = () => (ty.me?.allowed && ty.me.levels?.length === 1 && ty.me.levels[0].ready ? ty.me.levels[0].level : null);
@@ -13970,6 +14008,7 @@
     else if (ty.view === 'lessons') ty.el.innerHTML = tyLessonsView();
     else if (ty.view === 'summary') ty.el.innerHTML = tySummaryView();
     else tyPlayDraw();
+    tyFit();
   }
 
   // ---- levels and lessons
@@ -14056,47 +14095,57 @@
     const L = ty.lesson, s = tySentence();
     const total = L.sentences.length;
     const top = `<div class="ty-top">
-        <button class="ty-back" data-ty="lessons">${icon('left')} Darslar</button>
-        <span class="ty-title">${esc(L.title)} <small>${ty.idx + 1} / ${total}${ty.resumed ? ' · davom' : ''}</small>${ty.resumed ? ' <button class="ty-restart" data-ty="restart" title="Darsni birinchi gapdan boshlash">↺ Boshidan</button>' : ''}</span>
+        <button class="ty-back" data-ty="lessons">${icon('left')} <span class="ty-l">Darslar</span></button>
+        <span class="ty-title"><span class="ty-name">${esc(L.title)}</span> <small>${ty.idx + 1} / ${total}${ty.resumed ? ' · davom' : ''}</small>${ty.resumed ? ' <button class="ty-restart" data-ty="restart" title="Darsni birinchi gapdan boshlash">↺ Boshidan</button>' : ''}</span>
         <span class="ty-stats"><span title="Mashq vaqti">⏱ <b class="ty-time">00:00</b></span><span title="Javobi ochilmagan gaplar — natija shundan">✓ <b>${tyRight()}</b> / ${total}</span><span title="Qolgan so‘z yordami (darsga 10 ta)">💡 <b>${tyRevealsLeft()}</b></span></span>
       </div>
       <div class="ty-progress"><i style="width:${Math.round(((ty.idx + (ty.phase === 'result' ? 1 : 0)) / total) * 100)}%"></i></div>`;
+    // Long words for a computer, short ones for the row above a phone's keyboard.
+    const tx = (long, short) => `<span class="ty-l">${long}</span><span class="ty-s" aria-hidden="true">${short}</span>`;
     const speed = `<button class="ty-chip" data-ty="rate" title="Tezlik">${TY_RATES[ty.rate]}×</button>`;
     if (ty.phase === 'result') {
       ty.el.innerHTML = `<div class="ty-stage">${top}<div class="ty-board">${tyResultView(s)}</div>
         <div class="ty-keys">
-          <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}${tySoundChip()}
+          <button data-ty="replay" aria-label="Qayta tinglash">${tx('<kbd>Tab</kbd> Qayta tinglash', '🔊')}</button>${speed}${tySoundChip()}
           <button class="is-main" data-ty="next"><kbd>Enter</kbd> ${ty.idx + 1 < total ? 'Keyingi gap' : 'Darsni yakunlash'}</button>
-          <button data-ty="again">⟲ Shu gapni qayta yozish</button>
+          <button data-ty="again" aria-label="Shu gapni qayta yozish">${tx('⟲ Shu gapni qayta yozish', '⟲ Qayta')}</button>
         </div></div>`;
       if (document.activeElement && ty.el.contains(document.activeElement)) document.activeElement.blur();
+      tyFit();
       return;
     }
     const initials = s.words.map((w, i) => `<span class="ty-ini ${i === ty.cur ? 'is-cur' : ''}">${esc(w.w[0])}${esc(w.after || '').replace(/,/g, '')}</span>`).join('');
     const blanks = s.words.map((w, i) => {
       const m = ty.marks ? (ty.marks[i] ? 'is-ok' : 'is-no') : '';
       const width = Math.max(3, Math.min(14, w.w.length + 1));
-      return `<span class="ty-blank ${i === ty.cur ? 'is-cur' : ''} ${m}" data-ty-word="${i}" style="min-width:${width}ch">${esc(ty.typed[i])}${i === ty.cur ? '<i class="ty-caret"></i>' : ''}</span>${/[?!.]/.test(w.after || '') && i === s.words.length - 1 ? `<span class="ty-punct">${esc((w.after || '').replace(/[,;:]/g, ''))}</span>` : ''}`;
+      return `<span class="ty-blank ${i === ty.cur ? 'is-cur' : ''} ${m}" data-ty-word="${i}" data-ini="${esc(w.w[0])}" style="min-width:${width}ch">${esc(ty.typed[i])}${i === ty.cur ? '<i class="ty-caret"></i>' : ''}</span>${/[?!.]/.test(w.after || '') && i === s.words.length - 1 ? `<span class="ty-punct">${esc((w.after || '').replace(/[,;:]/g, ''))}</span>` : ''}`;
     }).join('');
-    ty.el.innerHTML = `<div class="ty-stage">${top}
+    const stage = `<div class="ty-stage">${top}
       <div class="ty-board">
         <div class="ty-initials" aria-label="Bosh harflar">${initials}</div>
         <p class="ty-help">Bosh harflar yordamida eshitganingizni yozing.</p>
         <div class="ty-blanks">${blanks}</div>
         <p class="ty-note ${ty.marks ? 'is-warn' : ''}">${ty.marks ? 'Qizil so‘zlarni tuzating — qolganlari saqlanadi.' : 'Probel — keyingi so‘z. Oxirgi so‘zdan keyin Probel yoki Enter — tekshirish. Tekshirish va so‘zni ko‘rish foizni kamaytirmaydi; javobni ochsangiz, gap hisoblanmaydi.'}</p>
-        <input class="ty-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Eshitgan so‘zingizni yozing">
       </div>
       <div class="ty-keys">
-        <button data-ty="replay"><kbd>Tab</kbd> Qayta tinglash</button>${speed}${tySoundChip()}
-        <button data-ty="hint" title="So‘zni ko‘rsatadi. Darsga 10 ta, foizga ta’sir qilmaydi." ${tyRevealsLeft() ? '' : 'disabled'}>💡 So‘zni ko‘rish · ${tyRevealsLeft()}</button>
+        <button data-ty="replay" aria-label="Qayta tinglash">${tx('<kbd>Tab</kbd> Qayta tinglash', '🔊')}</button>${speed}${tySoundChip()}
+        <button data-ty="hint" title="So‘zni ko‘rsatadi. Darsga 10 ta, foizga ta’sir qilmaydi." aria-label="So‘zni ko‘rish, ${tyRevealsLeft()} ta qoldi" ${tyRevealsLeft() ? '' : 'disabled'}>${tx(`💡 So‘zni ko‘rish · ${tyRevealsLeft()}`, `💡 ${tyRevealsLeft()}`)}</button>
         <button class="is-main" data-ty="check"><kbd>Enter</kbd> Tekshirish</button>
-        <button data-ty="show" title="Butun gapni ochadi — bu gap natijada hisoblanmaydi."><kbd>Ctrl</kbd>+<kbd>Enter</kbd> Javobni ko‘rish</button>
+        <button data-ty="show" title="Butun gapni ochadi — bu gap natijada hisoblanmaydi." aria-label="Javobni ko‘rish">${tx('<kbd>Ctrl</kbd>+<kbd>Enter</kbd> Javobni ko‘rish', 'Javob')}</button>
       </div></div>`;
-    tyTick();
-    const ghost = ty.el.querySelector('.ty-ghost');
+    // The box that takes the typing stays in place while its sentence is redrawn, so the keyboard stays up.
+    let ghost = ty.el.querySelector(':scope > .ty-ghost');
+    const old = ty.el.querySelector(':scope > .ty-stage');
+    if (ghost && old) old.outerHTML = stage;
+    else {
+      ty.el.innerHTML = `${stage}<input class="ty-ghost" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Eshitgan so‘zingizni yozing">`;
+      ghost = ty.el.querySelector('.ty-ghost');
+      ghost.addEventListener('input', tyInput);
+      ghost.addEventListener('keydown', tyKey);
+    }
     ghost.value = ty.typed[ty.cur];
-    ghost.addEventListener('input', tyInput);
-    ghost.addEventListener('keydown', tyKey);
+    tyTick();
+    tyFit();
     tyFocus();
   }
 
@@ -14145,6 +14194,7 @@
     });
     ty.el.querySelectorAll('.ty-ini').forEach((x, i) => x.classList.toggle('is-cur', i === ty.cur));
     if (ty.marks && ty.marks.every(m => m === null || m)) { const n = ty.el.querySelector('.ty-note'); if (n) n.classList.remove('is-warn'); }
+    tyReveal();
   }
 
   function tyCheck() {
@@ -14331,7 +14381,7 @@
     if (word && ty.phase === 'type') {
       ty.cur = Number(word.dataset.tyWord);
       const g = ty.el.querySelector('.ty-ghost'); g.value = ty.typed[ty.cur];
-      tyDrawBlanks(); tyFocus(); g.select();
+      tyDrawBlanks(); tyWake(); g.select();
       return;
     }
     const lv = e.target.closest('[data-ty-level]');
@@ -14339,7 +14389,7 @@
     const ls = e.target.closest('[data-ty-lesson]');
     if (ls) return tyOpenLesson(Number(ls.dataset.tyLesson));
     const b = e.target.closest('[data-ty]');
-    if (!b) { if (ty.view === 'play' && ty.phase === 'type') tyFocus(); return undefined; }
+    if (!b) { if (ty.view === 'play' && ty.phase === 'type') tyWake(); return undefined; }
     const a = b.dataset.ty;
     if (a === 'hub') { tyStopAudio(); return inKurs() ? openPlan('listening') : examHubOn() ? openFun() : openVoice(); }
     if (a === 'levels') { Object.assign(ty, { view: 'levels', level: null }); tyLoadMe(true); return tyDraw(); }
