@@ -58,7 +58,7 @@ test('the daily email: by group, who paid and who not, amounts and dates; change
   assert.equal(changesSince([ali, bek, zara], new Date('2026-10-23')).length, 0);
 
   const r = buildReport([ali, bek, zara], { month: '2026-10', now: NOW, changes });
-  assert.deepEqual(r.counts, { paid: 2, notPaid: 1, total: 1100000, changes: 2 });
+  assert.deepEqual(r.counts, { paid: 2, notPaid: 1, free: 0, total: 1100000, changes: 2 });
   assert.match(r.subject, /Oktabr 2026: 2 to‘lagan, 1 to‘lamagan/);
   assert.ok(r.html.indexOf('A2') < r.html.indexOf('B1'));
   assert.match(r.text, /Ali: To‘langan — 500 000 so‘m \/ 500 000 so‘m \(05\.10\.2026, 20\.10\.2026\) · oldindan: Noyabr, Dekabr \(qisman\)/);

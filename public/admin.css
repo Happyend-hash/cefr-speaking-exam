@@ -321,6 +321,11 @@
 /* ---- payments by month (school year) */
 .cs-pay-year { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
 .cs-pay.is-upcoming { background: transparent; color: var(--ink-faint, #94a3b8); }
+/* free students (2026-12-28) */
+.cs-pay.is-free { background: #eef2ff; color: #4338ca; }
+.cs-free-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #eef2ff; color: #4338ca; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.cs-free-box { display: flex; gap: 8px 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 13px; padding: 8px 10px; border: 1px dashed var(--indigo-200, #c7d2fe); border-radius: 10px; margin: 6px 0; }
+.cs-free-box.is-free { background: #f5f7ff; border-style: solid; }
 .cs-ahead { color: #15803d; font-weight: 600; }
 .cs-pm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
 .cs-pm {
@@ -338,6 +343,7 @@
 .cs-pm.is-partial { background: #fffbeb; border-color: #fde68a; } .cs-pm.is-partial .cs-pm-st { color: #b45309; }
 .cs-pm.is-due .cs-pm-st { color: #64748b; }
 .cs-pm.is-overdue { background: #fef2f2; border-color: #fecaca; } .cs-pm.is-overdue .cs-pm-st { color: #b91c1c; }
+.cs-pm.is-free { background: #f5f7ff; border-color: #c7d2fe; } .cs-pm.is-free .cs-pm-st { color: #4338ca; }
 .cs-pm.is-upcoming { background: #fff; } .cs-pm.is-upcoming .cs-pm-st, .cs-pm.is-upcoming strong { color: var(--ink-faint, #94a3b8); }
 .cs-pm.is-now { box-shadow: inset 0 0 0 2px var(--indigo-200); }
 .cs-pm.is-sel { border-color: var(--indigo-600); box-shadow: 0 0 0 2px var(--indigo-200); }

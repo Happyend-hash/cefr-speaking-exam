@@ -1,5 +1,5 @@
 import {
-  monthOf, periodAt, feeFor, joinedMonth, paymentStatus, attendanceSummary, monthAverage
+  monthOf, periodAt, feeFor, joinedMonth, paymentStatus, attendanceSummary, monthAverage, isFreeMonth
 } from './ParentPortal.js';
 
 /**
@@ -166,6 +166,44 @@ export function syncLevel(student, now = Date.now()) {
 }
 
 /**
+ * Free students (Jamshid, 2026-12-28): "Mark as free" from a month on, and "Make paying" from a month on.
+ * The free months are kept as spans (student.freePeriods): marking free adds [from, …), making paying
+ * takes [from, …) away, so the months before keep what they were. Only months are kept; payments,
+ * fees and periods are never touched, and a payment saved in a free month still counts as paid.
+ */
+export const isFreeNow = (student, now = Date.now()) => isFreeMonth(student, monthOf(now));
+
+/** "2026-12". A free span never starts before the student joined. */
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+export function setFree(student, { free, from } = {}, now = Date.now()) {
+  const thisMonth = monthOf(now);
+  const month = from || thisMonth;
+  if (!MONTH.test(month)) throw Object.assign(new Error('Choose a month'), { statusCode: 400 });
+  if (month > addMonths(thisMonth, 1)) throw Object.assign(new Error('Choose this month, next month or an earlier one'), { statusCode: 400 });
+  const spans = (student.freePeriods || []).map(f => ({ from: f.from, to: f.to || null }));
+  let next;
+  if (free) {
+    const start = month < joinedMonth(student) ? joinedMonth(student) : month;
+    // months before `start` keep their spans (cut at start - 1); one open span from `start` replaces the rest
+    next = spans.filter(f => f.from < start).map(f => ({ from: f.from, to: f.to && f.to < start ? f.to : addMonths(start, -1) }));
+    next.push({ from: start, to: null });
+  } else {
+    next = spans.filter(f => f.from < month).map(f => ({ from: f.from, to: f.to && f.to < month ? f.to : addMonths(month, -1) }));
+  }
+  // join spans that touch: Sep–Oct + Nov–… is Sep–…
+  const merged = [];
+  for (const f of next.sort((a, b) => a.from.localeCompare(b.from))) {
+    const last = merged[merged.length - 1];
+    if (last && last.to !== null && addMonths(last.to, 1) >= f.from) last.to = f.to === null || f.to > last.to ? f.to : last.to;
+    else if (last && last.to === null) continue;
+    else merged.push({ ...f });
+  }
+  student.freePeriods = merged;
+  return student;
+}
+
+/**
  * One student in one month, as the register shows them. Null when they were
  * not in the course that month.
  */
@@ -206,7 +244,8 @@ export function monthRow(student, month, now = Date.now()) {
     leftNow: p.to === month && !after && Boolean(student.removedAt),
     leftReason: p.to === month && !after ? student.leftReason || '' : '',
     removed: Boolean(student.removedAt),
-    paused: !student.removedAt && student.active === false
+    paused: !student.removedAt && student.active === false,
+    free: isFreeMonth(student, month)
   };
 }
 
@@ -225,6 +264,7 @@ function totals(rows, month, now) {
     paid: sum(rows, 'paid'),
     owed: future ? 0 : rows.reduce((a, r) => a + (r.left || 0), 0),
     unpaid: future ? 0 : rows.filter(r => r.status === 'overdue' || r.status === 'partial' || r.status === 'due').length,
+    free: rows.filter(r => r.free).length,
     attendance: lessons ? Math.round((came / lessons) * 100) : null
   };
 }
@@ -267,4 +307,4 @@ export function monthsOf(student, now = Date.now()) {
   return out.sort((a, b) => b.month.localeCompare(a.month));
 }
 
-export default { ensurePeriods, openPeriod, changeTerms, leave, restore, monthRow, monthRegister, registerMonths, monthsOf, addMonths, moveStudent, plannedMove, cancelPlannedMove, syncLevel };
+export default { setFree, isFreeNow, ensurePeriods, openPeriod, changeTerms, leave, restore, monthRow, monthRegister, registerMonths, monthsOf, addMonths, moveStudent, plannedMove, cancelPlannedMove, syncLevel };

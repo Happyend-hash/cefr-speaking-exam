@@ -67,3 +67,31 @@ test('the list opens from memory; an attendance save reads only the marked stude
   assert.equal(saved.data?.students.find(s => s.name === 'Zara').marks[day], 'late', JSON.stringify(saved).slice(0, 600));
   assert.deepEqual(reads, [[1], [1]], 'the route reads the marked student, then the list reads them again');
 });
+
+test('free students (2026-12-28): mark as free, then make paying again; the free months before stay free', async () => {
+  const post = body => fetch(url(`/${oid(2)}/free`), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const ali = r => r.data.students.find(s => s.name === 'Ali');
+  const month = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7);
+  const [y, m] = month.split('-').map(Number);
+  const next = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7);
+
+  let r = await (await post({ free: true })).json();
+  assert.equal(ali(r).free, true, JSON.stringify(r).slice(0, 400));
+  assert.equal(ali(r).payment.status, 'free');
+  assert.deepEqual(ali(r).freePeriods, [{ from: month, to: null }]);
+  assert.equal(r.data.students.find(s => s.name === 'Bek').free, false, 'only the marked student');
+
+  r = await (await post({ free: false, from: next })).json();
+  assert.equal(ali(r).free, true, 'pays from next month: still free this month');
+  assert.deepEqual(ali(r).freePeriods, [{ from: month, to: month }]);
+
+  r = await (await post({ free: false })).json();
+  assert.equal(ali(r).free, false);
+  assert.notEqual(ali(r).payment.status, 'free');
+  assert.deepEqual(ali(r).freePeriods, []);
+
+  const bad = await post({ free: 'yes' });
+  assert.equal(bad.status, 400);
+  const far = await post({ free: true, from: '2099-01' });
+  assert.equal(far.status, 400);
+});

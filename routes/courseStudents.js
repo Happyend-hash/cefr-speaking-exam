@@ -5,7 +5,7 @@ import { addGroup, removeGroup, renameGroup, customGroups } from '../services/Co
 import {
   newParentCode, readPhoto, dashboard, mergeDays, vocabSummary, unitsPerLevel, saveUnitsPerLevel, booksPerLevel, bookChoices, schoolYearOf, paidAhead, leaderboard, monthOf, dayOf, familyOf, attendanceSummary, paymentStatus, paymentHistory, joinedMonth
 } from '../services/ParentPortal.js';
-import { ensurePeriods, changeTerms, leave, restore, monthRegister, monthsOf, moveStudent, plannedMove, cancelPlannedMove, syncLevel } from '../services/CourseMonths.js';
+import { ensurePeriods, changeTerms, leave, restore, monthRegister, monthsOf, moveStudent, plannedMove, cancelPlannedMove, syncLevel, setFree, isFreeNow } from '../services/CourseMonths.js';
 import { courseSnapshot } from '../services/CourseCache.js';
 import { authorize } from '../middleware/auth.js';
 import { ensureLoginCodes, newLoginCode, siblingAlias, siblingsFor, baseEmail } from '../services/StudentLogin.js';
@@ -70,6 +70,9 @@ const row = (s, units = {}, books = {}, accounts = new Set(), mistakes = new Map
     joinedMonth: joinedMonth(s),
     // the student's time in the course: group and fee from month to month
     periods: (s.periods || []).map(p => ({ from: p.from, to: p.to || null, level: p.level, fee: p.fee ?? null })),
+    // free months (2026-12-28): the student doesn't pay then; `free` = this month is one of them
+    free: isFreeNow(s),
+    freePeriods: (s.freePeriods || []).map(f => ({ from: f.from, to: f.to || null })),
     removedAt: s.removedAt || null,
     leftReason: s.leftReason || '',
     // a move to another group planned for next month: { level, from } or null
@@ -172,7 +175,7 @@ router.get('/', async (req, res, next) => {
  */
 router.get('/export.xlsx', async (req, res, next) => {
   try {
-    const list = await withPeriods(await CourseStudent.find({ removedAt: null }).select('name level monthlyFee payments periods createdAt removedAt').sort({ name: 1 }));
+    const list = await withPeriods(await CourseStudent.find({ removedAt: null }).select('name level monthlyFee payments freePeriods periods createdAt removedAt').sort({ name: 1 }));
     const now = Date.now();
     const wb = buildWorkbook(list.map(s => studentRow(s, { now })), { now });
     res.set('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -192,7 +195,7 @@ router.get('/months/:ym', async (req, res, next) => {
   try {
     const month = String(req.params.ym || '');
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new APIError('Choose a month', 400);
-    const all = await withPeriods(await CourseStudent.find({}).select('name level active monthlyFee payments attendance results periods removedAt leftReason createdAt teacherNote'));
+    const all = await withPeriods(await CourseStudent.find({}).select('name level active monthlyFee payments freePeriods attendance results periods removedAt leftReason createdAt teacherNote'));
     res.json({ success: true, data: monthRegister(all, month, { levels: LEVELS }) });
   } catch (error) { next(error); }
 });
@@ -712,6 +715,23 @@ router.post('/:id/payments/:pid/void', async (req, res, next) => {
 
 router.delete('/:id/payments/:pid', (req, res) => {
   res.status(405).json({ success: false, message: 'Payments are never deleted. Mark it as a mistake instead.' });
+});
+
+/**
+ * Free students (Jamshid, 2026-12-28). `{ free: true, from }` marks the student as not paying from that month
+ * (this month when left out): they leave "to pay", "still owed" and the payment email. `{ free: false, from }`
+ * makes them pay again from that month; the free months before stay free. Payments are never touched.
+ */
+router.post('/:id/free', async (req, res, next) => {
+  try {
+    const s = await load(req.params.id);
+    if (typeof req.body?.free !== 'boolean') throw new APIError('Say free: true or free: false', 400);
+    const from = req.body?.from ? String(req.body.from) : undefined;
+    try { setFree(s, { free: req.body.free, from }); } catch (e) { throw new APIError(e.message, e.statusCode || 400); }
+    s.markModified('freePeriods');
+    await s.save();
+    res.json({ success: true, data: await overview() });
+  } catch (error) { next(error); }
 });
 
 /** Email the payment report now (the same one that goes out each evening). */

@@ -491,12 +491,18 @@ export function periodAt(student, month) {
   return (student.periods || []).find(p => p.from <= month && (!p.to || month <= p.to)) || null;
 }
 
+/** A month the student studies for free (see CourseStudent freePeriods): they owe nothing for it. */
+export function isFreeMonth(student, month) {
+  return (student.freePeriods || []).some(f => f.from <= month && (!f.to || month <= f.to));
+}
+
 /**
  * The fee for one month: the fee of the period that month falls in, so a fee
  * changed later never rewrites earlier months. A month outside every period
  * (or a student from before periods existed) uses the current fee.
  */
 export function feeFor(student, month) {
+  if (isFreeMonth(student, month)) return null;
   const p = periodAt(student, month);
   const fee = p ? p.fee : student.monthlyFee;
   return typeof fee === 'number' && fee > 0 ? fee : null;
@@ -524,14 +530,17 @@ export function paymentStatus(student, month = monthOf(), now = Date.now()) {
   const future = month > thisMonth;
   const day = Number(dayOf(now).slice(8, 10));
   const pastDue = !future && (!current || day > PAYMENT_DUE_DAY);   // an earlier month is always past due
+  const free = isFreeMonth(student, month);
   let status;
   if (paid > 0 && (fee === null || paid >= fee)) status = future ? 'advance' : 'paid';
   else if (paid > 0) status = 'partial';
+  else if (free) status = 'free';                          // owes nothing: never "not paid"
   else status = future ? 'upcoming' : 'due';
-  const overdue = !future && status !== 'paid' && pastDue;
+  const overdue = !free && !future && status !== 'paid' && pastDue;
   const last = list.reduce((a, p) => (!a || new Date(p.paidAt) > new Date(a.paidAt) ? p : a), null);
   return {
     month,
+    free,
     fee,
     paid,
     left: fee !== null ? Math.max(0, fee - paid) : null,
@@ -606,5 +615,5 @@ export function readPhoto(dataUrl) {
 export default {
   newParentCode, isWeakCode, signInBlocked, noteWrongCode, noteRightCode, parentToken, parentAuth,
   familyChildren, familyOf, dashboard, mergeDays, paymentYear, paidAhead, schoolYearOf, vocabSummary, unitsPerLevel, saveUnitsPerLevel, booksPerLevel, bookView, bookChoices, childCard, leaderboard, monthAverage, monthOf, dayOf, readPhoto, bookOfResult,
-  attendanceSummary, attendanceHistory, paymentStatus, paymentHistory, PAYMENT_DUE_DAY, periodAt, feeFor, joinedMonth
+  attendanceSummary, attendanceHistory, paymentStatus, paymentHistory, PAYMENT_DUE_DAY, periodAt, feeFor, isFreeMonth, joinedMonth
 };

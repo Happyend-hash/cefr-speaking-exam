@@ -4513,7 +4513,7 @@
   const CS_MARKS = [['present', 'Came'], ['late', 'Late'], ['absent', 'Missed']];
   const CS_PAY = {
     paid: ['is-paid', '✓ Paid'], partial: ['is-partial', 'Part paid'], due: ['is-due', 'Not yet'], overdue: ['is-overdue', '✗ Not paid'],
-    advance: ['is-paid', '✓ Paid ahead'], upcoming: ['is-upcoming', '—']
+    advance: ['is-paid', '✓ Paid ahead'], upcoming: ['is-upcoming', '—'], free: ['is-free', 'Free']
   };
   const CS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const csAddMonths = (ym, n) => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7); };
@@ -4522,7 +4522,10 @@
    * same rules as the server): voided payments never count; due by the 10th.
    */
   /** The fee of the membership period a month falls in (the server's rule): later fee changes never rewrite it. */
+  /** A month the student studies for free (2026-12-28, the server's rule): they owe nothing for it. */
+  const csIsFree = (s, ym) => (s.freePeriods || []).some(f => f.from <= ym && (!f.to || ym <= f.to));
   const csFeeFor = (s, ym) => {
+    if (csIsFree(s, ym)) return null;
     const p = (s.periods || []).find(x => x.from <= ym && (!x.to || ym <= x.to));
     const fee = p ? p.fee : s.monthlyFee;
     return fee > 0 ? fee : null;
@@ -4538,7 +4541,7 @@
     const fee = csFeeFor(s, ym);
     const future = ym > thisMonth;
     const pastDue = !future && (ym < thisMonth || Number(today.slice(8, 10)) > 10);
-    let status = paid > 0 && (fee === null || paid >= fee) ? (future ? 'advance' : 'paid') : paid > 0 ? 'partial' : future ? 'upcoming' : pastDue ? 'overdue' : 'due';
+    let status = paid > 0 && (fee === null || paid >= fee) ? (future ? 'advance' : 'paid') : paid > 0 ? 'partial' : csIsFree(s, ym) ? 'free' : future ? 'upcoming' : pastDue ? 'overdue' : 'due';
     if (status === 'overdue' && ym < (s.joinedMonth || '')) status = 'before';
     if (!paid && csLastMonth(s) && ym > csLastMonth(s)) status = 'gone';
     return { month: ym, paid, fee, left: fee !== null ? Math.max(0, fee - paid) : null, status, entries };
@@ -4639,7 +4642,7 @@
             const open = state.csSel === s.id;
             return `<tr class="cs-tr ${open ? 'is-open' : ''} ${s.active ? '' : 'is-paused'}" data-cs-sel="${esc(s.id)}" tabindex="0">
                 <td>${csFace(s, 36)}</td>
-                <td><strong>${esc(s.name)}</strong> ${giftToggle(`cs-${s.id}`)}${s.active ? '' : ' <span class="tag">paused</span>'}${familySize(s.family) > 1 ? ' <span class="cs-fam" title="Shares the parent code with brothers/sisters">family</span>' : ''}${csNoteLine(s.teacherNote)}</td>
+                <td><strong>${esc(s.name)}</strong> ${giftToggle(`cs-${s.id}`)}${s.active ? '' : ' <span class="tag">paused</span>'}${s.free ? ' <span class="cs-free-tag" title="Doesn\'t pay: left out of the payment counts">free</span>' : ''}${familySize(s.family) > 1 ? ' <span class="cs-fam" title="Shares the parent code with brothers/sisters">family</span>' : ''}${csNoteLine(s.teacherNote)}</td>
                 ${s.plan ? `<td class="cs-num ${csBand(s.plan.latest)}" title="${s.plan.lesson ? `Lesson ${s.plan.lesson} homework` : 'Latest homework'} (study plan)">${csPct(s.plan.latest)}<span class="cs-plantag">plan</span></td>
                 <td class="cs-num"><span class="muted">plan</span></td>` : `<td class="cs-num ${csBand(s.month.percent)}">${csPct(s.month.percent)}</td>
                 <td class="cs-num">${s.month.homeworks}</td>`}
@@ -4751,6 +4754,7 @@
     if (r.leftNow) out.push(`<span class="cs-ev is-left">left${r.leftReason ? `: ${esc(r.leftReason)}` : ''}</span>`);
     else if (r.removed) out.push('<span class="cs-ev is-gone">in archive</span>');
     if (r.paused) out.push('<span class="tag">paused</span>');
+    if (r.free) out.push('<span class="cs-free-tag" title="Doesn\'t pay: not counted in fees or owed">free</span>');
     return out.join(' ');
   }
 
@@ -4800,7 +4804,7 @@
       <div class="cs-mtiles">
         ${tile('Students', showArch ? t.students : t.students - archivedCount, [t.joined ? `+${t.joined} new` : '', t.left ? `${t.left} left` : '', !showArch && archivedCount ? `+${archivedCount} in archive` : ''].filter(Boolean).join(' · '))}
         ${tile('Collected', esc(csMoney(t.paid)), t.fees ? `of ${esc(csMoney(t.fees))} in fees` : 'no fees set')}
-        ${tile('Still owed', esc(csMoney(t.owed)), t.unpaid ? `${t.unpaid} student${t.unpaid === 1 ? '' : 's'} not fully paid` : 'everyone has paid', t.owed ? 'is-warn' : 'is-ok')}
+        ${tile('Still owed', esc(csMoney(t.owed)), [t.unpaid ? `${t.unpaid} student${t.unpaid === 1 ? '' : 's'} not fully paid` : 'everyone has paid', t.free ? `${t.free} free, not counted` : ''].filter(Boolean).join(' · '), t.owed ? 'is-warn' : 'is-ok')}
         ${tile('Attendance', t.attendance === null ? '—' : `${t.attendance}%`, t.attendance === null ? 'no attendance taken' : 'of all lessons')}
       </div>
       ${groups || `<p class="muted" style="margin-top:12px">Nobody was in the course in ${esc(csMonthName(month))}.</p>`}
@@ -5025,6 +5029,41 @@
   }
 
   /**
+   * Free students (Jamshid, 2026-12-28): "Mark as free" from a month on — the student then owes nothing and is
+   * left out of "to pay", "still owed" and the payment email — and "Make paying" from this or next month.
+   * Free months before stay free; payments are never touched.
+   */
+  function csFreeSwitch(s, thisMonth) {
+    const next = csAddMonths(thisMonth, 1);
+    const name = ym => esc(csMonthName(ym));
+    if (s.free) {
+      const span = (s.freePeriods || []).find(f => f.from <= thisMonth && (!f.to || thisMonth <= f.to));
+      const ends = span?.to ? ` until ${name(span.to)}` : '';
+      return `<div class="cs-free-box is-free">
+        <span><span class="cs-free-tag">free</span> <strong>Doesn't pay</strong> <span class="muted">since ${name(span?.from || thisMonth)}${ends} — not counted on the payment page.</span></span>
+        <span class="row" style="gap:6px">
+          <select id="cs-paying-from" aria-label="Pays from">
+            <option value="${thisMonth}">from ${name(thisMonth)}</option>
+            <option value="${next}">from ${name(next)}</option>
+          </select>
+          <button type="button" class="btn btn-sm" data-cs-paying="${esc(s.id)}">Make paying</button>
+        </span>
+      </div>`;
+    }
+    const plannedFree = (s.freePeriods || []).find(f => f.from > thisMonth);
+    const first = s.joinedMonth && s.joinedMonth < thisMonth ? s.joinedMonth : thisMonth;
+    const months = [];
+    for (let m = next; m >= first && months.length < 36; m = csAddMonths(m, -1)) months.push(m);
+    return `<div class="cs-free-box">
+      <span class="muted">${plannedFree ? `<span class="cs-free-tag">free</span> from ${name(plannedFree.from)}. ` : ''}A student who doesn't pay can be marked free: they leave "to pay", "still owed" and the payment email.</span>
+      <span class="row" style="gap:6px">
+        <select id="cs-free-from" aria-label="Free from">${months.map(m => `<option value="${m}" ${m === thisMonth ? 'selected' : ''}>from ${name(m)}${m === first && first < thisMonth ? ' (joined)' : ''}</option>`).join('')}</select>
+        <button type="button" class="btn btn-ghost btn-sm" data-cs-free="${esc(s.id)}">Mark as free</button>
+      </span>
+    </div>`;
+  }
+
+  /**
    * Payments by month for one school year (Sentabr → Avgust): tap a month to
    * enter a payment for it — this month, an earlier one, or one still to come.
    * Payments are never deleted; one typed by mistake is marked as a mistake
@@ -5053,7 +5092,7 @@
       form = `<form class="cs-pm-form" data-cs-pay="${esc(s.id)}" data-month="${sel}">
         <div class="cs-pm-form-top">
           <strong>${esc(csMonthName(sel))}</strong>
-          ${m.fee ? `<span class="muted">${m.paid ? `${csMoney(m.paid)} of ${csMoney(m.fee)}${m.left ? ` · <span class="cs-miss">${csMoney(m.left)} left</span>` : ''}` : `fee ${csMoney(m.fee)}`}</span>` : '<span class="muted">Set the monthly fee below to see what is left.</span>'}
+          ${m.fee ? `<span class="muted">${m.paid ? `${csMoney(m.paid)} of ${csMoney(m.fee)}${m.left ? ` · <span class="cs-miss">${csMoney(m.left)} left</span>` : ''}` : `fee ${csMoney(m.fee)}`}</span>` : csIsFree(s, sel) ? '<span class="muted"><span class="cs-free-tag">free</span> Nothing owed this month. A payment saved here still counts as paid.</span>' : '<span class="muted">Set the monthly fee below to see what is left.</span>'}
           ${sel > thisMonth ? '<span class="cs-pay is-paid">paying ahead</span>' : ''}
         </div>
         <div class="cs-pm-fields">
@@ -5082,6 +5121,7 @@
         </span>
       </div>
       ${s.removedAt ? '' : `<p class="cs-att-line">This month: ${csPayBadge(s.payment)}${ahead.length ? ` · <span class="cs-ahead">Paid ahead: ${ahead.map(a => esc(csMonthName(a.month).split(' ')[0]) + (a.status === 'partial' ? ' (part)' : '')).join(', ')}</span>` : ''}</p>`}
+      ${csFreeSwitch(s, thisMonth)}
       <div class="cs-pm-grid">${cells}</div>
       ${form || '<p class="muted" style="font-size:13px">Tap a month to enter a payment for it — including months still to come.</p>'}
       ${s.removedAt ? '' : `<form class="cs-fee-form" data-cs-fee="${esc(s.id)}">
@@ -5853,6 +5893,17 @@
       const reason = prompt('Why is this payment a mistake? (It stays in the record, crossed out, and is no longer counted.)');
       if (!reason || !reason.trim()) return;
       csCall(`/admin/course-students/${sid}/payments/${pid}/void`, { method: 'POST', body: { reason: reason.trim() } }, 'Marked as a mistake — kept in the record, not counted.');
+    }));
+    // free students (2026-12-28): mark as free from a month, or make paying again
+    root.querySelectorAll('[data-cs-free]').forEach(el => el.addEventListener('click', () => {
+      const from = $('cs-free-from')?.value || state.cs.month;
+      csCall(`/admin/course-students/${el.dataset.csFree}/free`, { method: 'POST', body: { free: true, from } },
+        `Marked as free from ${csMonthName(from)} — left out of the payment counts.`);
+    }));
+    root.querySelectorAll('[data-cs-paying]').forEach(el => el.addEventListener('click', () => {
+      const from = $('cs-paying-from')?.value || state.cs.month;
+      csCall(`/admin/course-students/${el.dataset.csPaying}/free`, { method: 'POST', body: { free: false, from } },
+        `Pays again from ${csMonthName(from)}. The free months before stay free.`);
     }));
     $('cs-fee')?.addEventListener('input', e => { state.csFee = e.target.value; });
     root.querySelectorAll('[data-cs-pay]').forEach(form => form.addEventListener('submit', e => {

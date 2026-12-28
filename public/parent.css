@@ -212,6 +212,7 @@ td.is-low { color: var(--low); background: color-mix(in srgb, var(--low-bg) 60%,
 .pp-paybadge.is-paid { background: #dcfce7; color: #15803d; }
 .pp-paybadge.is-partial, .pp-paybadge.is-due { background: #fef3c7; color: #b45309; }
 .pp-paybadge.is-overdue { background: #fee2e2; color: #b91c1c; }
+.pp-paybadge.is-free { background: #eef2ff; color: #4338ca; }
 .pp-payhist { display: flex; flex-direction: column; gap: 8px; }
 .pp-payhist > div { display: flex; align-items: center; gap: 10px; }
 .pp-payhist > div > span:first-child { min-width: 120px; font-weight: 600; }

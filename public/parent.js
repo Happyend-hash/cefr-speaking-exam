@@ -67,7 +67,7 @@
     payOverduePart: m => `Siz ${m} oyi uchun to‘lovni to‘liq qilishingiz kerak`,
     left: 'qolgan',
     deadlineWas: (d, m) => `to‘lov muddati ${d}\u2011${m.toLowerCase()} edi`,
-    badgePaid: 'To‘langan', badgePartial: 'Qisman to‘langan', badgeDue: 'To‘lov 10-gacha', badgeOverdue: 'To‘lov kerak',
+    badgePaid: 'To‘langan', badgePartial: 'Qisman to‘langan', badgeDue: 'To‘lov 10-gacha', badgeOverdue: 'To‘lov kerak', badgeFree: 'Bepul',
     payHistTitle: 'To‘lovlar tarixi',
     paidAhead: 'Oldindan to‘langan',
     partialShort: 'qisman',
@@ -295,12 +295,14 @@
 
   function payBadge(p) {
     if (!p) return '';
-    const [cls, text] = { paid: ['is-paid', T.badgePaid], partial: ['is-partial', T.badgePartial], due: ['is-due', T.badgeDue], overdue: ['is-overdue', T.badgeOverdue] }[p.status] || [];
+    const [cls, text] = { paid: ['is-paid', T.badgePaid], partial: ['is-partial', T.badgePartial], due: ['is-due', T.badgeDue], overdue: ['is-overdue', T.badgeOverdue], free: ['is-free', T.badgeFree] }[p.status] || [];
     return cls ? `<span class="pp-paybadge ${cls}">${text}</span>` : '';
   }
 
   /** The payment banner at the top of a child's page. */
   function paymentBanner(p, ahead = []) {
+    // A child who studies for free (2026-12-28): no payment banner at all.
+    if (!p || p.status === 'free') return '';
     const m = cap(monthOnly(p.month));
     const last = p.lastPaidAt ? fmtDate(p.lastPaidAt) : '';
     let cls, icon, title, sub;

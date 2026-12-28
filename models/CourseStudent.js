@@ -269,6 +269,16 @@ const courseStudentSchema = new mongoose.Schema({
   /** What this child pays a month, in so'm (siblings may have a discount). Empty = not set. */
   monthlyFee: { type: Number, min: 0, default: null },
   payments: [paymentSchema],
+  /**
+   * Free months (Jamshid, 2026-12-28): some students study without paying. Each span runs from a month to a
+   * month (to = null while it goes on). In those months the student owes nothing: they are left out of
+   * "to pay", "still owed" and the payment email. "Make paying" ends the span, so earlier free months stay free.
+   * Students saved before this have none: they pay as before.
+   */
+  freePeriods: [new mongoose.Schema({
+    from: { type: String, required: true, match: /^\d{4}-\d{2}$/ },
+    to: { type: String, default: null, match: /^\d{4}-\d{2}$/ }
+  }, { _id: false })],
   vocab: [vocabResultSchema],
   vocabTests: [vocabTestSchema],
   vocabRetakes: [vocabRetakeSchema],

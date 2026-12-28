@@ -11877,7 +11877,7 @@
   }
 
   function ksPayLine(pay) {
-    if (!pay) return '';
+    if (!pay || pay.status === 'free') return '';   // studies for free (2026-12-28): no payment line
     const m = ksCap(ksMonthName(pay.month));
     const [cls, text] = pay.status === 'paid' || pay.status === 'advance' ? ['is-ok', KS_UZ.paid(m)]
       : pay.status === 'partial' ? ['is-mid', KS_UZ.partial(m)]
@@ -12052,7 +12052,7 @@
       ? p.sections.map(s => ({ key: s.key, name: s.name, pct: s.pct }))
       : (c.skills || []).map(k => ({ key: null, name: KS_UZ.skills[k] || k, pct: c.latest?.[k] ?? null }));
     const pay = c.payment;
-    const payTone = !pay ? 'is-none' : pay.status === 'paid' || pay.status === 'advance' ? 'is-ok' : pay.status === 'partial' ? 'is-mid' : 'is-bad';
+    const payTone = !pay ? 'is-none' : pay.status === 'paid' || pay.status === 'advance' || pay.status === 'free' ? 'is-ok' : pay.status === 'partial' ? 'is-mid' : 'is-bad';
     return `<div class="kc">
       <div class="kc-head"><h1 class="kc-h1">${KC_UZ.results}</h1><p class="kc-muted">${esc(ksCap(month))}</p></div>
       <div class="kc-stats">
@@ -12126,13 +12126,13 @@
     if (!c?.enabled) return `<div class="center-note"><span class="spinner"></span></div>`;
     const pay = c.payment;
     const money = n => `${Number(n || 0).toLocaleString('ru-RU')} so‘m`;
-    const toneOf = x => (x.status === 'paid' || x.status === 'advance' ? 'is-ok' : x.status === 'partial' ? 'is-mid' : x.status === 'upcoming' ? 'is-none' : 'is-bad');
-    const word = x => ({ paid: '✓ to‘langan', advance: '✓ oldindan', partial: 'qisman', due: 'to‘lanmagan', overdue: 'to‘lanmagan', upcoming: '—' }[x.status] || x.status);
+    const toneOf = x => (x.status === 'paid' || x.status === 'advance' || x.status === 'free' ? 'is-ok' : x.status === 'partial' ? 'is-mid' : x.status === 'upcoming' ? 'is-none' : 'is-bad');
+    const word = x => ({ paid: '✓ to‘langan', advance: '✓ oldindan', partial: 'qisman', due: 'to‘lanmagan', overdue: 'to‘lanmagan', upcoming: '—', free: 'bepul' }[x.status] || x.status);
     const dueDay = pay?.dueDay || 10;
     const head = pay ? (() => {
       const m = ksCap(ksMonthName(pay.month));
       const tone = toneOf(pay);
-      const text = tone === 'is-ok' ? KC_UZ.paid(m) : pay.status === 'partial' ? KC_UZ.partial(m) : pay.overdue ? KC_UZ.overdue(m) : KC_UZ.due(m);
+      const text = pay.status === 'free' ? `${m}: bepul o‘qiysiz` : tone === 'is-ok' ? KC_UZ.paid(m) : pay.status === 'partial' ? KC_UZ.partial(m) : pay.overdue ? KC_UZ.overdue(m) : KC_UZ.due(m);
       const sub = [pay.fee ? money(pay.fee) : '', pay.paid && tone !== 'is-ok' ? `to‘langan ${money(pay.paid)}` : '', pay.lastPaidAt && tone === 'is-ok' ? kcDate(String(pay.lastPaidAt).slice(0, 10)) : ''].filter(Boolean).join(' · ');
       return `<section class="kc-card kc-pay"><span class="kc-pay-ic ${tone}">${tone === 'is-ok' ? icon('tick') : icon('clock')}</span><span><b>${esc(text)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></section>`;
     })() : '';
@@ -12142,7 +12142,7 @@
       ${kcCrumb()}
       <div class="kc-head"><h1 class="kc-h1">${KC_UZ.pay}</h1><p class="kc-muted">${esc(KC_UZ.payEvery(dueDay))}</p></div>
       ${head}
-      ${pay && (pay.status === 'paid' || pay.status === 'advance') && nextMonth ? `<p class="kc-note is-mid">${esc(KC_UZ.nextPay(nextMonth, dueDay))}</p>` : ''}
+      ${pay && (pay.status === 'paid' || pay.status === 'advance') && !pay.free && nextMonth ? `<p class="kc-note is-mid">${esc(KC_UZ.nextPay(nextMonth, dueDay))}</p>` : ''}
       ${list.length ? `<p class="kc-label">${KC_UZ.history}</p><section class="kc-card">${list.map(x => `<div class="kc-line"><span>${esc(ksCap(ksMonthName(x.month)))}</span><b class="${toneOf(x)}">${x.paid && x.status !== 'paid' ? `${esc(money(x.paid))} · ` : ''}${esc(word(x))}</b></div>`).join('')}</section>` : `<section class="kc-card kc-pad"><p class="kc-muted">—</p></section>`}
     </div>`;
   }
@@ -12228,10 +12228,10 @@
     }
 
     const money = n => `${Number(n || 0).toLocaleString('ru-RU')} so‘m`;
-    const payWord = st => ({ paid: '✓', advance: '✓', partial: 'qisman', due: 'to‘lanmagan', overdue: 'to‘lanmagan', upcoming: '—' }[st] || st);
+    const payWord = st => ({ paid: '✓', advance: '✓', partial: 'qisman', due: 'to‘lanmagan', overdue: 'to‘lanmagan', upcoming: '—', free: 'bepul' }[st] || st);
     const pays = [c.payment, ...(c.paymentHistory || [])].filter(Boolean);
     const payCard = pays.length ? `<section class="card ks-card"><div class="ks-h"><h2>${KS_UZ.payments}</h2></div>
-      <div class="ks-rows">${pays.map(x => `<div class="${x.status === 'paid' || x.status === 'advance' ? 'is-ok' : x.status === 'partial' ? 'is-mid' : 'is-bad'}"><span>${esc(ksCap(ksMonthName(x.month)))}</span><b>${x.paid ? money(x.paid) : ''} ${payWord(x.status)}</b></div>`).join('')}</div></section>` : '';
+      <div class="ks-rows">${pays.map(x => `<div class="${x.status === 'paid' || x.status === 'advance' || x.status === 'free' ? 'is-ok' : x.status === 'partial' ? 'is-mid' : 'is-bad'}"><span>${esc(ksCap(ksMonthName(x.month)))}</span><b>${x.paid ? money(x.paid) : ''} ${payWord(x.status)}</b></div>`).join('')}</div></section>` : '';
 
     const board = (c.leaderboard?.rows || []).filter(r => r.rank);
     const rankCard = board.length ? `<details class="card ks-card ks-board"><summary><span>${KS_UZ.ranking} · ${esc(c.level)}</span><b>${me?.rank ? `${me.rank}-o‘rin` : ''}</b></summary>

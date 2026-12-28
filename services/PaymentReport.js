@@ -24,7 +24,8 @@ const date = d => { const s = dayOf(d); return `${s.slice(8, 10)}.${s.slice(5, 7
 const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const STATUS = {
   paid: ['To‘langan', '#15803d'], partial: ['Qisman', '#b45309'], due: ['To‘lanmagan (10-gacha)', '#b45309'],
-  overdue: ['To‘lanmagan', '#b91c1c'], advance: ['Oldindan to‘langan', '#15803d'], upcoming: ['—', '#64748b']
+  overdue: ['To‘lanmagan', '#b91c1c'], advance: ['Oldindan to‘langan', '#15803d'], upcoming: ['—', '#64748b'],
+  free: ['Bepul (to‘lamaydi)', '#64748b']
 };
 
 /** Payments added or marked as a mistake since a moment. */
@@ -44,7 +45,8 @@ export function changesSince(students, since) {
 export function buildReport(students, { month = monthOf(), now = Date.now(), changes = [] } = {}) {
   const groups = LEVELS.map(level => ({ level, list: students.filter(s => s.level === level).sort((a, b) => a.name.localeCompare(b.name)) }))
     .filter(g => g.list.length);
-  let paidCount = 0; let notPaid = 0; let total = 0;
+  // Free students (2026-12-28) are listed as "Bepul" and counted neither as paid nor as not paid.
+  let paidCount = 0; let notPaid = 0; let freeCount = 0; let total = 0;
   const textLines = [];
   const htmlGroups = groups.map(g => {
     textLines.push('', `== ${g.level} (${g.list.length}) ==`);
@@ -52,7 +54,7 @@ export function buildReport(students, { month = monthOf(), now = Date.now(), cha
       const p = paymentStatus(s, month, now);
       const ahead = paidAhead(s, now);
       total += p.paid;
-      if (p.status === 'paid') paidCount += 1; else notPaid += 1;
+      if (p.status === 'paid') paidCount += 1; else if (p.status === 'free') freeCount += 1; else notPaid += 1;
       const [label, color] = STATUS[p.status] || STATUS.due;
       const dates = p.payments.map(x => `${money(x.amount)} · ${date(x.paidAt)}`).join('<br>');
       const aheadText = ahead.map(a => `${UZ_MONTHS[Number(a.month.slice(5)) - 1]}${a.status === 'partial' ? ' (qisman)' : ''}`).join(', ');
@@ -76,17 +78,18 @@ export function buildReport(students, { month = monthOf(), now = Date.now(), cha
     ? `+ ${c.student.name} (${c.student.level}): ${money(c.p.amount)} — ${monthName(c.p.month)}, ${date(c.p.paidAt)}`
     : `✗ ${c.student.name} (${c.student.level}): ${money(c.p.amount)} — ${monthName(c.p.month)} xato deb belgilandi${c.p.voidReason ? ` (${c.p.voidReason})` : ''}`);
 
-  const subject = `To‘lovlar — ${monthName(month)}: ${paidCount} to‘lagan, ${notPaid} to‘lamagan`;
+  const freeText = freeCount ? `, ${freeCount} bepul` : '';
+  const subject = `To‘lovlar — ${monthName(month)}: ${paidCount} to‘lagan, ${notPaid} to‘lamagan${freeText}`;
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:760px">
     <h2 style="margin:0 0 4px">To‘lovlar hisoboti — ${monthName(month)}</h2>
-    <p style="margin:0;color:#475569">${date(now)} holatiga · ${paidCount} to‘lagan · ${notPaid} to‘lamagan · jami ${money(total)}</p>
+    <p style="margin:0;color:#475569">${date(now)} holatiga · ${paidCount} to‘lagan · ${notPaid} to‘lamagan${freeCount ? ` · ${freeCount} bepul` : ''} · jami ${money(total)}</p>
     ${changeLines.length ? `<h3 style="margin:18px 0 6px;font-size:15px">Bugungi o‘zgarishlar</h3><ul style="margin:0;padding-left:18px">${changeLines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
     ${htmlGroups || '<p>O‘quvchilar yo‘q.</p>'}
     <p style="margin-top:20px;color:#64748b;font-size:12px">English Hub · bu xat sayt ishlamay qolsa ham to‘lovlarni ko‘rishingiz uchun yuboriladi.</p>
   </div>`;
-  const text = [`To‘lovlar hisoboti — ${monthName(month)} (${date(now)})`, `${paidCount} to‘lagan, ${notPaid} to‘lamagan, jami ${money(total)}`,
+  const text = [`To‘lovlar hisoboti — ${monthName(month)} (${date(now)})`, `${paidCount} to‘lagan, ${notPaid} to‘lamagan${freeText}, jami ${money(total)}`,
     ...(changeLines.length ? ['', 'Bugungi o‘zgarishlar:', ...changeLines] : []), ...textLines].join('\n');
-  return { subject, html, text, counts: { paid: paidCount, notPaid, total, changes: changes.length } };
+  return { subject, html, text, counts: { paid: paidCount, notPaid, free: freeCount, total, changes: changes.length } };
 }
 
 /** Who gets the email: PAYMENT_REPORT_TO (comma-separated), or every admin account. */
@@ -104,7 +107,7 @@ export async function reportRecipients() {
 export async function sendPaymentReport({ force = false, now = Date.now() } = {}) {
   const setting = await CourseSetting.findOne({ key: 'course' }).lean();
   const since = setting?.paymentReportAt || null;
-  const students = await CourseStudent.find({ removedAt: null }).select('name level monthlyFee payments createdAt periods').lean();
+  const students = await CourseStudent.find({ removedAt: null }).select('name level monthlyFee payments freePeriods createdAt periods').lean();
   const changes = changesSince(students, since);
   if (!force && !changes.length) return { sent: false, reason: 'no payment changes since the last report' };
   const to = await reportRecipients();

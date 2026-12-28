@@ -24,6 +24,7 @@ const LOOK = {
   overdue: { fill: 'FFFEE2E2', font: 'FF991B1B' },
   upcoming: { fill: 'FFFEE2E2', font: 'FF991B1B' },
   before: { fill: 'FFF1F2F6', font: 'FFB4B8CC' },       // not in the course yet
+  free: { fill: 'FFF1F2F6', font: 'FF64748B' },         // studies for free that month (2026-12-28)
   future: { fill: 'FFFFFFFF', font: 'FFB4B8CC' }        // a month still to come, nothing paid ahead
 };
 
@@ -46,7 +47,8 @@ export function studentRow(s, { now = Date.now() } = {}) {
       status: m.beforeJoined ? 'before'
         : m.paid > 0 && m.fee !== null && m.paid < m.fee ? 'partial'
           : m.paid > 0 ? 'paid'
-            : m.month > monthOf(now) ? 'future' : 'overdue'
+            : m.status === 'free' ? 'free'
+              : m.month > monthOf(now) ? 'future' : 'overdue'
     }))
   };
 }
@@ -96,6 +98,7 @@ function sheet(wb, title, rows, months, withGroup, now) {
       const look = LOOK[m.status];
       if (m.status === 'before') cell.value = '—';
       else if (m.status === 'future') cell.value = null;
+      else if (m.status === 'free') cell.value = 'Free';
       else if (m.paid > 0) cell.value = m.paid;
       else cell.value = 'Not paid';
       cell.numFmt = '#,##0';
