@@ -1844,3 +1844,51 @@ button.kc-sec { cursor: pointer; }
 .hr-img { display: block; width: calc(100% - 20px); height: auto; margin: 0 10px; border-radius: 14px; background: #0b1f5c; }
 .hr-ph { margin: 0 10px; aspect-ratio: 4 / 5; border-radius: 14px; background: #0b1f5c; display: grid; place-items: center; }
 .hr-sub { padding: 8px 14px 14px; margin: 0; font-size: 12.5px; }
+
+/* ------------------------------ Eshit va yoz on a phone (2026-12-27)
+   A lesson takes exactly the screen above the keyboard; tyFit() in app.js sets --ty-h and --ty-top. */
+.ty { position: relative; }
+.ty-s { display: none; }
+body:has(.ty.is-full) { overflow: hidden; overscroll-behavior: none; }
+.ty.is-full { position: fixed; z-index: 150; left: 0; right: 0; top: var(--ty-top, 0px); height: var(--ty-h, 100dvh); background: var(--ty-bg, #15143a); box-shadow: 0 0 0 100vmax var(--ty-bg, #15143a); }
+.ty.is-full .ty-stage { height: 100%; min-height: 0; border-radius: 0; box-sizing: border-box; padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left)); }
+.ty.is-full .ty-l, .ty.is-full kbd { display: none; }
+.ty.is-full .ty-s { display: inline; }
+.ty.is-full .ty-top { flex-wrap: nowrap; gap: 8px; font-size: 13px; }
+.ty.is-full .ty-back { flex: none; min-width: 40px; min-height: 36px; justify-content: center; }
+.ty.is-full .ty-title { order: 0; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ty.is-full .ty-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ty.is-full .ty-title small { margin-left: 0; flex: none; }
+.ty.is-full .ty-restart { display: none; }
+.ty.is-full.is-tall .ty-restart { display: inline; }
+.ty.is-full .ty-stats { flex: none; gap: 9px; }
+.ty.is-full .ty-progress { flex: none; height: 4px; margin: 6px 0 0; }
+.ty.is-full .ty-board { min-height: 0; overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; gap: 10px; padding: 8px 2px; }
+.ty.is-full .ty-board::before, .ty.is-full .ty-board::after { content: ""; flex: none; margin: auto; }
+/* The first letter stands over its own blank instead of in a row of its own: half the height. */
+.ty.is-full .ty-initials, .ty.is-full .ty-help, .ty.is-full .ty-note:not(.is-warn) { display: none; }
+.ty.is-full.is-tall .ty-note { display: block; }
+.ty.is-full .ty-blanks { margin-top: 0; gap: 4px 8px; }
+.ty.is-full .ty-blank { position: relative; padding: 15px 3px 2px; font-size: 19px; line-height: 1.3; min-height: 44px; box-sizing: border-box; }
+.ty.is-full .ty-blank::before { content: attr(data-ini); position: absolute; top: 0; left: 0; right: 0; font-size: 12.5px; line-height: 15px; font-weight: 700; color: var(--ty-soft); }
+.ty.is-full .ty-blank.is-cur::before { color: var(--ty-gold); }
+.ty.is-full .ty-blank.is-cur { background: rgba(139, 132, 255, .16); border-radius: 6px 6px 0 0; }
+.ty.is-full .ty-punct { font-size: 21px; }
+.ty.is-full .ty-ghost { position: fixed; top: calc(var(--ty-top, 0px) + 70px); bottom: auto; }
+.ty.is-full .ty-note { margin: 0; }
+.ty.is-full .ty-keys { flex: none; flex-wrap: nowrap; gap: 6px; padding-top: 8px; }
+.ty.is-full .ty-keys button { flex: none; min-height: 42px; min-width: 42px; padding: 6px 9px; font-size: 14px; justify-content: center; white-space: nowrap; }
+.ty.is-full .ty-keys .is-main { flex: 1 1 auto; order: 9; }
+/* Key clicks can be changed on the sentence's result card; while writing, the row is for writing. */
+.ty.is-full .ty-keys [data-ty="sound"] { max-width: 48px; overflow: hidden; font-size: 0; gap: 0; }
+.ty.is-full .ty-keys [data-ty="sound"]::before { content: "🎹"; font-size: 15px; }
+.ty.is-full:has(> .ty-ghost) .ty-keys [data-ty="sound"] { display: none; }
+.ty.is-full .ty-sounds { left: 10px; right: 10px; bottom: 62px; max-height: 70%; overflow-y: auto; }
+.ty-sum .btn-ghost { color: var(--ty-ink); border-color: rgba(255, 255, 255, .35); background: transparent; }
+
+/* A long page title beside the back arrow must never make the page wider than the phone. */
+@media (max-width: 899px) {
+  .nav-student .nav-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-student.has-back.has-title .brand { display: none; }
+  .nav-student .nav-right { flex: none; }
+}
