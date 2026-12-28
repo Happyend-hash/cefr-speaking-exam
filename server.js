@@ -148,12 +148,16 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-        'img-src': ["'self'", 'data:', 'blob:', 'https://lh3.googleusercontent.com'],
+        // Google Analytics (2026-12-28, public/analytics.js): Google's tag and the
+        // addresses it sends page views to, as Google lists them for GA4.
+        'img-src': ["'self'", 'data:', 'blob:', 'https://lh3.googleusercontent.com',
+          'https://*.google-analytics.com', 'https://*.googletagmanager.com'],
         'media-src': ["'self'", 'blob:'],
         // AI Ustoz: the browser talks to Google's Gemini Live directly.
         // Sign in with Google: Google's button script, its frame and its styles.
-        'connect-src': ["'self'", 'wss://generativelanguage.googleapis.com', 'https://accounts.google.com/gsi/'],
-        'script-src': ["'self'", 'https://accounts.google.com/gsi/client'],
+        'connect-src': ["'self'", 'wss://generativelanguage.googleapis.com', 'https://accounts.google.com/gsi/',
+          'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com'],
+        'script-src': ["'self'", 'https://accounts.google.com/gsi/client', 'https://*.googletagmanager.com'],
         // Study plan short videos (2026-12-03): YouTube's privacy-enhanced player.
         'frame-src': ["'self'", 'https://accounts.google.com/gsi/', 'https://www.youtube-nocookie.com'],
         'style-src': ["'self'", 'https:', "'unsafe-inline'"]
