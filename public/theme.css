@@ -1892,3 +1892,42 @@ body:has(.ty.is-full) { overflow: hidden; overscroll-behavior: none; }
   .nav-student.has-back.has-title .brand { display: none; }
   .nav-student .nav-right { flex: none; }
 }
+
+/* CEFR books, Parts 1–3 (2027-01-01): numbered gaps in the passage, lists of statements / headings, letter buttons. */
+.cb-hole { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 3px; border-radius: 8px; background: var(--ground-2); line-height: 1.5; vertical-align: baseline; }
+.cb-hole b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; font-size: 12px; background: #7c3aed; color: #fff; }
+.cb-hole i { display: inline-block; width: 64px; height: 1.1em; border-bottom: 2px solid var(--ink-soft); }
+.cb-hole.is-done { color: #15803d; font-weight: 700; }
+.cb-hole.is-done b { background: #15803d; }
+:root[data-theme="night"] .cb-hole.is-done { color: #4ade80; }
+.cb-phead { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; padding-left: 34px; font-family: var(--font-display); font-size: 17px; }
+.cb-phead b { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 8px; font-size: 13px; background: #7c3aed; color: #fff; }
+@media (max-width: 560px) { .cb-phead { padding-left: 0; } }
+.cb .rd-test { position: relative; }
+.cb-list { list-style: none; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--ground-2); display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; }
+.cb-list li { display: flex; gap: 10px; align-items: flex-start; }
+.cb-list li > b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; border: 1.5px solid #7c3aed; color: #7c3aed; }
+:root[data-theme="night"] .cb-list li > b { color: #c4b5fd; border-color: #c4b5fd; }
+.cb-letters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding-left: 36px; }
+.cb-letters.is-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 560px) { .cb-letters:not(.is-ten) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cb-letters label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 750; font-size: 15px; cursor: pointer; }
+.cb-letters input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cb-letters label.is-taken { opacity: .45; }
+.cb-letters label:has(input:checked) { opacity: 1; background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.cb-letters label.is-right, .cb-letters label.is-right:has(input:checked) { background: #15803d; border-color: #15803d; color: #fff; }
+.cb-letters label:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, #7c3aed 45%, transparent); outline-offset: 2px; }
+.cb-letters label:has(input:disabled) { cursor: default; }
+.cb-q.rd-gapq { flex-wrap: wrap; }   /* the highlighter button goes under the sentence, not beside it */
+.cb-q.rd-gapq .rd-gapline { flex: 1 1 0; min-width: 0; }
+.cb-q.rd-gapq .cb-spot, .cb-q.rd-gapq .cb-review { flex: 1 0 100%; }
+.cb-picked { margin: 6px 0 0; padding-left: 36px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.cb-picked:empty { display: none; }
+.cb-peek { display: none; margin: 0 0 8px; padding-left: 36px; font-size: 14.5px; }
+.cb-peek summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; font-weight: 650; color: #7c3aed; }
+:root[data-theme="night"] .cb-peek summary { color: #c4b5fd; }
+.cb-peek p { margin: 4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ground-2); line-height: 1.6; }
+@media (max-width: 999px) { .cb-peek { display: block; } }   /* a phone shows the text and the questions on two tabs */
+@media (max-width: 420px) { .cb-letters, .cb-picked, .cb-peek { padding-left: 0; } }
+.wr-book .pl-unit { padding-block: 8px; }
+.wr-book .pl-units { padding: 0; }

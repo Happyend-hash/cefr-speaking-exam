@@ -5,7 +5,8 @@ CEFR books analysis (Jamshid, 2026-12-19) -> content/cefrBooks/<key>.js and cont
     python3 tools/cefr-books/build.py            # every book in tools/cefr-books/src/
     python3 tools/cefr-books/build.py sample     # one book
 
-The Part 4 and Part 5 readings of the CEFR (Multilevel) exam books, for Reading › CEFR books analysis.
+The readings of the CEFR (Multilevel) exam books, for Reading › CEFR books analysis: Part 4 and Part 5, or
+all five parts of a book (Parts 1-3 since 2027-01-01).
 Each passage is split into sentences, so a student can mark the sentence where they found each answer;
 after checking, the site shows the right sentence (SPOT) and an explanation (WHY) for every answer.
 Every word of a passage gets an Uzbek meaning for tap-to-translate, from the passage's GLOSS, then the
@@ -16,7 +17,8 @@ Source format (tools/cefr-books/src/<key>.txt):
 
     BOOK: key | Title | Subtitle | test-only        ("test-only": only the test profile and admins see it)
     ## TEST 1 | PART 4 | Passage title | 21          (the last field: the book's number of the first question)
-    Paragraphs, a blank line between them.
+    (GLOSS lines before the first ## TEST hold for the whole book)
+    Paragraphs, a blank line between them.           ("[Name] text": a paragraph with its own name, as in Part 2)
     Q:
     HEAD: English instruction | O‘zbekcha izoh      (starts a group of questions; optional)
     MC | Question | option | *right option | option | option
@@ -25,6 +27,8 @@ Source format (tools/cefr-books/src/<key>.txt):
     TFNG | Statement | T|F|NG                        (NG needs no SPOT; TFNI: the same, shown as TRUE / FALSE / NO INFORMATION)
     HEAD: instruction | izoh | summary               ("summary": the group's GAP lines are one paragraph with gaps in it)
     GAP | Sentence with ___ | answer[/other answer]
+    LIST: A | statement or heading                  (the group's list, for MATCH; one line each, after HEAD)
+    MATCH | What to match | LETTER                  (the letter of a LIST line)
     GLOSS:
     word, other form = o‘zbekcha ma’no
 """
@@ -69,16 +73,19 @@ def parse(path):
             continue
         if line.startswith('BOOK:'):
             f = [x.strip() for x in line[5:].split('|')]
-            book = {'key': f[0], 'title': f[1], 'sub': f[2] if len(f) > 2 else '', 'testOnly': 'test-only' in f[3:], 'items': []}
+            book = {'key': f[0], 'title': f[1], 'sub': f[2] if len(f) > 2 else '', 'testOnly': 'test-only' in f[3:], 'items': [], 'gloss': {}}
             continue
-        m = re.match(r'^## TEST (\d+) \| PART ([45]) \| ([^|]+?) \| (\d+)\s*$', line)
+        m = re.match(r'^## TEST (\d+) \| PART ([1-5]) \| ([^|]+?) \| (\d+)\s*$', line)
         if m:
             assert book, f'{path}: BOOK: line first'
             cur = {'test': int(m.group(1)), 'part': int(m.group(2)), 'title': m.group(3).strip(), 'from': int(m.group(4)),
                    'paras': [], 'q': [], 'groups': [], 'gloss': {}, '_gap': False}
             book['items'].append(cur); sect = 'text'; q = None
             continue
-        if cur is None:
+        if cur is None:                        # before the first test: GLOSS: words for the whole book
+            if book and '=' in line:
+                en, uz = [x.strip() for x in line.split('=', 1)]
+                book['gloss'].update({e.strip().lower().replace('’', "'"): rb.clean_uz(uz) for e in en.split(',')})
             continue
         if line.strip() in ('Q:', 'GLOSS:'):
             sect = line.strip()[:-1].lower(); continue
@@ -103,6 +110,9 @@ def parse(path):
             parts = [x.strip() for x in line[5:].split('|')]
             summary = 'summary' in parts[2:]
             cur['groups'].append({'at': len(cur['q']), 'head': [x for x in parts if x != 'summary'], 'summary': summary}); continue
+        if line.startswith('LIST:'):
+            k, text = [x.strip() for x in line[5:].split('|', 1)]
+            cur['groups'][-1].setdefault('list', []).append({'k': k, 'text': text}); continue
         if line.startswith('SPOT:'):
             assert q, line; q['spotQuotes'].append(line[5:].strip()); continue
         if line.startswith('WHY:'):
@@ -119,6 +129,9 @@ def parse(path):
             right = [i for i, o in enumerate(opts) if o.startswith('*')]
             assert len(right) == 1, line
             q = {'type': 'mc', 'q': parts[1], 'options': [o.lstrip('*').strip() for o in opts], 'answer': right[0]}
+        elif kind == 'MATCH':
+            keys = [x['k'] for x in cur['groups'][-1]['list']]
+            q = {'type': 'match', 'q': parts[1], 'answer': keys.index(parts[2])}
         elif kind == 'GAP':
             assert '___' in parts[1], line
             q = {'type': 'gap', 'q': parts[1], 'answer': parts[2].replace('/', '|')}
@@ -130,8 +143,11 @@ def parse(path):
     return book
 
 
-def build_item(it, base, packs, problems):
+def build_item(it, base, packs, problems, glossary={}):
     name = f"Test {it['test']} Part {it['part']}"
+    named = [re.match(r'^\[([^\]]+)\]\s*(.+)$', p, re.S) for p in it['paras']]
+    heads = [m.group(1) if m else '' for m in named]
+    it['paras'] = [m.group(2) if m else p for m, p in zip(named, it['paras'])]
     paras = [sentences(p) for p in it['paras']]
     flat = [s for p in paras for s in p]
     # character spans of each sentence in the normalised text
@@ -171,13 +187,20 @@ def build_item(it, base, packs, problems):
         if g.get('summary'):
             assert all(q['type'] == 'gap' for q in qs), f'{name}: a summary holds gaps only'
             og['summary'] = True
+        if g.get('list'):
+            assert all(q['type'] == 'match' for q in qs), f'{name}: a list is for MATCH only'
+            used = [q['answer'] for q in qs]
+            assert len(set(used)) == len(used), f'{name}: a letter is used twice'
+            og['list'] = g['list']
         out_groups.append(og)
     words = rb.WORD.findall(' '.join(it['paras']))
+    # Names of paragraphs and the statements / headings of a MATCH group tap to Uzbek too.
+    more = rb.WORD.findall(' '.join(heads + [x['text'] for g in out_groups for x in g.get('list', [])]))
     gloss, missing = {}, []
-    for w in dict.fromkeys(x.lower().replace('’', "'") for x in words):
+    for w in dict.fromkeys(x.lower().replace('’', "'") for x in words + more):
         hit = None
         for cand in rb.lemmas(w):
-            for src in (it['gloss'], base, packs):
+            for src in (it['gloss'], glossary, base, packs):
                 if cand in src:
                     hit = src[cand]; break
             if hit:
@@ -189,7 +212,7 @@ def build_item(it, base, packs, problems):
     if missing:
         problems.append(f"{name} no meaning: {', '.join(missing)}")
     return {'id': f"{it['test']}-{it['part']}", 'test': it['test'], 'part': it['part'], 'title': it['title'], 'from': it['from'],
-            'text': paras, 'length': len(words), 'groups': out_groups, 'gloss': gloss, 'questions': it['q']}
+            'text': paras, **({'heads': heads} if any(heads) else {}), 'length': len(words), 'groups': out_groups, 'gloss': gloss, 'questions': it['q']}
 
 
 def write_index():
@@ -210,7 +233,8 @@ export default CEFR_BOOKS;
 def build(path, base, packs):
     book = parse(path)
     problems = []
-    items = [build_item(it, base, packs, problems) for it in book['items']]
+    glossary = book.pop('gloss')
+    items = [build_item(it, base, packs, problems, glossary) for it in book['items']]
     ids = [i['id'] for i in items]
     if len(set(ids)) != len(ids):
         problems.append(f"{book['key']}: a test has the same part twice")
@@ -219,7 +243,7 @@ def build(path, base, packs):
     book['items'] = sorted(items, key=lambda i: (i['test'], i['part']))
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, f"{book['key']}.js"), 'w', encoding='utf8').write(f"""/**
- * CEFR books analysis: {book['title']} (Part 4 and Part 5 readings).
+ * CEFR books analysis: {book['title']} (its readings).
  * Written by tools/cefr-books/build.py from tools/cefr-books/src/{os.path.basename(path)} — edit that, then build again.
  * Each question: answer, spot (the sentence numbers that hold the answer, counted through the whole text)
  * and why (the explanation). None of these leave the server before the student checks their answers.

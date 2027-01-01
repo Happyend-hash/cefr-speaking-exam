@@ -13,14 +13,15 @@ test('every book reading: sentences, Uzbek meanings for every word, and a spot a
   for (const b of CEFR_BOOKS) {
     for (const it of b.items) {
       const n = it.text.flat().length;
-      assert.ok([4, 5].includes(it.part), `${b.key} ${it.id}`);
+      assert.ok([1, 2, 3, 4, 5].includes(it.part), `${b.key} ${it.id}`);
       assert.ok(it.questions.length > 0);
       for (const q of it.questions) {
         assert.ok(q.why && q.why.length > 10, `${b.key} ${it.id}: explanation`);
         assert.ok(q.spot.every(s => Number.isInteger(s) && s >= 0 && s < n), `${b.key} ${it.id}: spot inside the text`);
         if (!(q.type === 'tfng' && q.answer === 'NG')) assert.ok(q.spot.length > 0, `${b.key} ${it.id}: ${q.q} has a spot`);
       }
-      const words = it.text.flat().join(' ').match(/[\p{L}]+(?:['’][\p{L}]+)?/gu).map(w => w.toLowerCase().replace(/’/g, "'"));
+      const lists = it.groups.flatMap(g => g.list || []).map(x => x.text);
+      const words = [...it.text.flat(), ...(it.heads || []), ...lists].join(' ').match(/[\p{L}]+(?:['’][\p{L}]+)?/gu).map(w => w.toLowerCase().replace(/’/g, "'"));
       for (const w of words) assert.ok(it.gloss[w], `${b.key} ${it.id}: no meaning for "${w}"`);
     }
   }
@@ -38,6 +39,44 @@ test('the Achiever C1 book: 10 tests, each with Part 4 (21-29) and Part 5 (30-35
     assert.ok(p4.questions.slice(4).every(q => q.type === 'tfng' && q.ni), `Test ${t}: 25-29 True / False / No Information`);
     assert.ok(p5.groups[0].summary && p5.questions.slice(0, 4).every(q => q.type === 'gap'), `Test ${t}: 30-33 summary`);
   }
+});
+
+test('Multilevel Master 3: 10 tests of five parts (1-35), only for the test profile', () => {
+  const b = CEFR_BOOKS.find(x => x.key === 'multilevel-master-3');
+  assert.equal(b.title, 'Multilevel Master 3');
+  assert.equal(b.testOnly, true);
+  assert.equal(b.items.length, 50);
+  const want = { 1: [1, 6], 2: [7, 8], 3: [15, 6], 4: [21, 9], 5: [30, 6] };
+  for (let t = 1; t <= 10; t += 1) {
+    for (const [p, [from, n]] of Object.entries(want)) {
+      const it = b.items.find(i => i.id === `${t}-${p}`);
+      assert.equal(it.from, from, it.id); assert.equal(it.questions.length, n, it.id);
+    }
+    // Part 1: every gap is in the passage once, and its answer is a word of the passage
+    const p1 = b.items.find(i => i.id === `${t}-1`);
+    const text = p1.text.flat().join(' ');
+    for (let k = 1; k <= 6; k += 1) assert.equal(text.split(`(${k}) ______`).length, 2, `Test ${t} gap ${k}`);
+    // Parts 2 and 3: two letters are left over, none is used twice; one paragraph for each question
+    for (const [p, letters] of [[2, 10], [3, 8]]) {
+      const it = b.items.find(i => i.id === `${t}-${p}`);
+      assert.equal(it.groups[0].list.length, letters);
+      assert.equal(it.text.length, it.questions.length, it.id);
+      assert.equal(new Set(it.questions.map(q => q.answer)).size, it.questions.length, it.id);
+      assert.ok(it.questions.every(q => q.type === 'match' && q.answer >= 0 && q.answer < letters));
+    }
+    assert.equal(b.items.find(i => i.id === `${t}-2`).heads.length, 8);
+  }
+  assert.equal(cbFind('multilevel-master-3', '1-1', false), null);
+});
+
+test('matching questions: no answer goes out, an empty answer is wrong, the key names the statement', () => {
+  const { book, item } = cbFind('multilevel-master-3', '1-2', true);
+  const out = cbPublic(book, item);
+  assert.ok(!JSON.stringify(out.questions).includes('answer'));
+  assert.equal(out.groups[0].list[0].k, 'A');
+  assert.equal(cbMark(item, right(item), []).percent, 100);
+  assert.equal(cbMark(item, item.questions.map(() => null), []).percent, 0);
+  assert.match(cbMark(item, right(item), []).review[0].key, /^J\) You want to put different bright flowers/);
 });
 
 test('a test-only book shows only to the test profile', () => {

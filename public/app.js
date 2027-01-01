@@ -1948,6 +1948,23 @@
 
   // ------------------------------------------------------------------- home
 
+  /** Writing mocks that come from a book (Multilevel Master 3, 2027-01-01): each can be opened by itself. */
+  function wrBookCards() {
+    const books = new Map();
+    for (const t of state.writingTests || []) if (t.book) books.set(t.book, [...(books.get(t.book) || []), t]);
+    return [...books].map(([name, list]) => `<section class="card cb-test wr-book"><h2>${esc(name)} · ${list.length} ta writing mock</h2>
+      <div class="pl-units">${list.map((t, k) => `<button type="button" class="pl-unit is-${t.best ? 'passed' : 'open'}" data-wr-book="${esc(t.id)}" ${state.loading ? 'disabled' : ''}>
+        <span class="pl-unit-n">${k + 1}</span>
+        <span class="pl-unit-t"><b data-no-i18n>${esc((t.topics || []).join(' · ') || t.title)}</b><small>Part 1.1 · 1.2 · 2 · 60 daqiqa${t.inProgress ? ' · davom ettirish' : ''}</small></span>
+        <span class="pl-unit-r">${t.best ? `${t.best.score}/75` : ''}</span></button>`).join('')}</div></section>`).join('');
+  }
+  root.addEventListener('click', event => {
+    const el = event.target.closest('[data-wr-book]');
+    if (!el || !root.contains(el) || state.loading) return;
+    event.preventDefault();
+    startWritingMock(el.dataset.wrBook);
+  });
+
   function writingHomeScreen() {
     if (state.loading && !state.writingTests) {
       return `<div class="center-note"><span class="spinner"></span><p style="margin-top:12px">Loading…</p></div>`;
@@ -2012,6 +2029,7 @@
           : ''}
       </div>
       ${tests}
+      ${wrBookCards()}
       ${check}
       <div><div class="section-head"><h2>${GOYA_UZ.title}</h2></div>${goyaFolderCard()}</div>
       ${history}
@@ -11308,6 +11326,7 @@
           { attrs: 'data-xh-wr-check="1"', text: XH_UZ.wrCheck },
           ...((state.writingTests || []).length > 1 ? [{ attrs: 'data-go="writing"', text: XH_UZ.wrAll }] : [])
         ])}
+        ${wrBookCards()}
         ${label(GOYA_UZ.title)}
         ${goyaFolderCard()}
         ${hist(rows)}`);
@@ -12693,9 +12712,9 @@
    * whole page, because phones send no "click" for a tap on empty space; Escape closes it too.
    */
   const rdClosePop = () => {
-    const pop = document.getElementById('rd-pop');
-    if (!pop || pop.hidden) return;
-    pop.hidden = true;
+    const open = ['rd-pop', 'cb-pop'].map(id => document.getElementById(id)).filter(p => p && !p.hidden);
+    if (!open.length) return;
+    open.forEach(p => { p.hidden = true; });
     document.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
   };
   document.addEventListener('pointerdown', event => {
@@ -13102,7 +13121,8 @@
 
   // ------------------------------------------------ CEFR books analysis (2026-12-19)
   //
-  // Jamshid: the Part 4 and Part 5 readings of the CEFR (Multilevel) books, "every word can be translated into
+  // Jamshid: the readings of the CEFR (Multilevel) books (Part 4 and Part 5; all five parts in Multilevel
+  // Master 3, 2027-01-01), "every word can be translated into
   // Uzbek… during the testing phase students should highlight the sentence that they find the answer and when
   // they finish the site gives another colored highlight of the answers so that student can check whether they
   // get the answer from the correct spot". So: each question has a highlighter button; the student marks the
@@ -13111,11 +13131,13 @@
 
   const CB_UZ = {
     title: 'CEFR books analysis',
-    sub: 'CEFR (Multilevel) kitoblaridagi Part 4 va Part 5 reading matnlari. Har bir javob uchun uni topgan gapingizni belgilang — tekshirgach, to‘g‘ri joy va izoh ko‘rinadi.',
+    sub: 'CEFR (Multilevel) kitoblaridagi reading matnlari. Har bir javob uchun uni topgan gapingizni belgilang — tekshirgach, to‘g‘ri joy va izoh ko‘rinadi.',
     books: n => `${n} ta kitob`,
     readings: n => `${n} ta matn`,
     done: n => `${n} tasi ishlangan`,
-    sample: 'Namuna',
+    sample: 'Sinov',
+    chooseOne: 'Javobni tanlang',
+    peek: 'Matnini ko‘rish',
     empty: 'Hali kitob yo‘q.',
     rule: 'Matnni o‘qing — notanish so‘zga bossangiz, o‘zbekcha ma’nosi chiqadi. Har bir savolga javob bering. Xohlasangiz, “Javob joyini belgilash” tugmasi bilan javobni qaysi gapdan topganingizni ham belgilang. Tekshirgandan keyin to‘g‘ri joy yashil rangda ko‘rinadi va har bir javobga izoh beriladi.',
     hint: 'Istalgan so‘zga bosing — o‘zbekcha ma’nosi chiqadi.',
@@ -13168,7 +13190,7 @@
     const n = books.reduce((s, b) => s + b.count, 0);
     return `<button class="mt-folder is-reading" data-cb-go="">
         <span class="mt-folder-ic">🔎</span>
-        <span class="mt-folder-t"><b>${CB_UZ.title}</b><small>Part 4 · Part 5 · ${CB_UZ.readings(n)}</small></span>
+        <span class="mt-folder-t"><b>${CB_UZ.title}</b><small>${esc(books.map(b => b.title).join(' · '))} · ${CB_UZ.readings(n)}</small></span>
         <span class="mt-folder-go">${icon('chevron')}</span></button>`;
   }
 
@@ -13233,8 +13255,17 @@
     const tags = res
       ? [...new Set([...you, ...key])].sort((a, b) => a - b).map(i => `<sup class="cb-tag ${key.includes(i) && you.includes(i) ? 'is-both' : key.includes(i) ? 'is-key' : 'is-you'}">${n(i)}</sup>`).join('')
       : you.map(i => `<sup class="cb-tag is-you">${n(i)}</sup>`).join('');
-    return `<span class="cb-s ${cls}" data-s="${k}">${tags}${rdParagraph(s, [], seen)}</span>`;
+    return `<span class="cb-s ${cls}" data-s="${k}">${tags}${cbHoles(rdParagraph(s, [], seen))}</span>`;
   }
+
+  /** Part 1 (2027-01-01): the numbered gaps in the passage; after checking, each shows its right word. */
+  const cbHoles = html => html.replace(/\((\d+)\) _{3,}/g, (_, k) => {
+    const r = cb.res?.review[Number(k) - cb.item.from];
+    return `<span class="cb-hole${r ? ' is-done' : ''}"><b>${k}</b>${r ? esc(r.key) : '<i aria-label="bo‘sh joy"></i>'}</span>`;
+  });
+  const CB_ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+  /** The name of a paragraph: its own name in Part 2, a Roman number in Part 3, a letter elsewhere (none in Part 1). */
+  const cbParLabel = (it, pi) => (it.heads?.[pi] ? '' : it.part === 1 ? '' : it.part === 3 ? CB_ROMAN[pi] || '' : 'ABCDEFGHIJKLMNOP'[pi] || '');
 
   function cbReadScreen() {
     const it = cb.item;
@@ -13273,6 +13304,16 @@
         return `<fieldset class="rd-q cb-q ${st_(i)}" id="cbq${i}"><legend><b class="rd-qn">${n(i)}</b><span data-no-i18n>${esc(q.q)}</span>${tick(i)}</legend>
           <div class="rd-mc">${q.options.map((o, k) => `<label><input type="radio" name="cb${i}" value="${o.id}" ${String(ans[i]) === String(o.id) ? 'checked' : ''} ${dis}><b>${'ABCDEFG'[k]}</b><span data-no-i18n>${esc(o.text)}</span></label>`).join('')}</div>${spotLine(q)}</fieldset>`;
       }
+      if (q.type === 'match') {
+        // Part 2 and Part 3 (2027-01-01): a letter of the group's list. A letter already given elsewhere is pale.
+        const g = it.groups.find(x => i >= x.from && i <= x.to);
+        const taken = k => it.questions.some(o => o.i !== i && o.i >= g.from && o.i <= g.to && ans[o.i] !== undefined && ans[o.i] !== null && ans[o.i] !== '' && Number(ans[o.i]) === k);
+        const on = ans[i] !== undefined && ans[i] !== null && ans[i] !== '' ? Number(ans[i]) : null;
+        return `<fieldset class="rd-q cb-q ${st_(i)}" id="cbq${i}"><legend><b class="rd-qn">${n(i)}</b><span data-no-i18n>${esc(q.q)}</span>${tick(i)}</legend>
+          <details class="cb-peek"><summary>${CB_UZ.peek}</summary><p data-no-i18n>${it.text[i].map(s => rdParagraph(s, [])).join(' ')}</p></details>
+          <div class="cb-letters${g.list.length > 8 ? ' is-ten' : ''}" role="radiogroup" aria-label="${CB_UZ.chooseOne}">${g.list.map((x, k) => `<label class="${res ? (res.review[i].key.startsWith(`${x.k})`) ? 'is-right' : '') : taken(k) ? 'is-taken' : ''}" title="${esc(x.text)}"><input type="radio" name="cb${i}" value="${k}" ${on === k ? 'checked' : ''} ${dis}><span>${x.k}</span></label>`).join('')}</div>
+          <p class="cb-picked" data-no-i18n>${on === null ? '' : esc(g.list[on].text)}</p>${spotLine(q)}</fieldset>`;
+      }
       const [a, b = ''] = q.q.split('___');
       return `<div class="rd-q rd-gapq cb-q ${st_(i)}" id="cbq${i}"><b class="rd-qn">${n(i)}</b><label for="cbg${i}" class="rd-gapline" data-no-i18n>${esc(a)}<input id="cbg${i}" name="cb${i}" class="rd-gap" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[i] ?? '')}" ${dis} aria-label="${n(i)}-savol javobi">${esc(b)}</label>${tick(i)}${spotLine(q)}</div>`;
     };
@@ -13285,7 +13326,7 @@
     const qhtml = it.groups.map(g => {
       const qs = it.questions.slice(g.from, g.to + 1);
       return `<section class="rd-group"><h3>Questions ${n(g.from)}${g.to > g.from ? `–${n(g.to)}` : ''}</h3>
-        <p class="rd-instr">${esc(g.head)}${g.help ? `<small>${esc(g.help)}</small>` : ''}</p>${g.summary ? summary(qs) : qs.map(body).join('')}</section>`;
+        <p class="rd-instr">${esc(g.head)}${g.help ? `<small>${esc(g.help)}</small>` : ''}</p>${g.list ? `<ol class="cb-list" data-no-i18n>${g.list.map(x => `<li><b>${x.k}</b><span>${rdParagraph(x.text, [])}</span></li>`).join('')}</ol>` : ''}${g.summary ? summary(qs) : qs.map(body).join('')}</section>`;
     }).join('');
     const result = res ? `<section class="card st-result rd-result cb-result ${res.percent >= 80 ? 'is-pass' : 'is-fail'}" role="status">
         <div class="cb-scores"><div><small>${CB_UZ.score}</small><b>${res.right} / ${res.total} · ${res.percent}%</b></div>
@@ -13302,7 +13343,7 @@
         ? `<div class="cb-bar is-focus" role="status"><span><b>${CB_UZ.focus(n(cb.focus))}</b> · <mark class="cb-s is-you">${CB_UZ.legendYou}</mark> <mark class="cb-s is-key">${CB_UZ.legendKey}</mark></span><button type="button" class="btn btn-ghost btn-sm" data-cb-focus="">${CB_UZ.showAll}</button></div>` : '';
     let k = 0;
     const seen = new Set();
-    const textHtml = it.text.map((p, pi) => `<p><b class="rd-par" aria-hidden="true">${'ABCDEFGHIJKLMNOP'[pi] || ''}</b>${p.map(s => cbSentence(s, k++, seen)).join(' ')}</p>`).join('');
+    const textHtml = it.text.map((p, pi) => `${it.heads?.[pi] ? `<h3 class="cb-phead"><b>${n(pi)}</b><span>${rdParagraph(it.heads[pi], [])}</span></h3>` : ''}<p>${cbParLabel(it, pi) ? `<b class="rd-par" aria-hidden="true">${cbParLabel(it, pi)}</b>` : ''}${p.map(s => cbSentence(s, k++, seen)).join(' ')}</p>`).join('');
     const q = cb.pane === 'q';
     return `${back}
       ${result}
@@ -13326,6 +13367,7 @@
         <form id="cb-form" class="rd-test" data-keep-scroll>
           <h2>Questions ${n(0)}–${n(it.questions.length - 1)}</h2>
           ${qhtml}
+          <div class="rd-pop" id="cb-pop" role="status" aria-live="polite" data-no-i18n hidden></div>
           ${cb.error ? `<div class="alert alert-error" role="alert">${esc(cb.error)}</div>` : ''}
           ${res ? '' : `<button class="btn btn-block" type="submit" ${cb.busy ? 'disabled' : ''}>${cb.busy ? CB_UZ.checking : CB_UZ.check}</button>`}
         </form>
@@ -13353,6 +13395,19 @@
     if (state.screen !== 'cb-read' || !event.target.closest?.('#cb-form')) return;
     const m = /^cb(\d+)$/.exec(event.target.name || '');
     if (m) cb.ans[Number(m[1])] = event.target.value;
+    // Part 2 / Part 3: show the chosen statement, and make letters used in another question pale.
+    const box = event.target.closest('.cb-letters');
+    if (!box || !cb.item) return;
+    const i = Number(m[1]);
+    const g = cb.item.groups.find(x => i >= x.from && i <= x.to);
+    const line = box.parentElement.querySelector('.cb-picked');
+    if (line) line.textContent = g.list[Number(event.target.value)]?.text || '';
+    for (let j = g.from; j <= g.to; j += 1) {
+      root.querySelectorAll(`#cbq${j} .cb-letters input`).forEach(el => {
+        const used = cb.item.questions.some(o => o.i !== j && o.i >= g.from && o.i <= g.to && String(cb.ans[o.i] ?? '') === el.value);
+        el.parentElement.classList.toggle('is-taken', used);
+      });
+    }
   });
 
   root.addEventListener('click', event => {
@@ -13391,9 +13446,12 @@
   /** In the passage: while marking, a tap on a sentence marks it for that question; otherwise a word shows its meaning. */
   root.addEventListener('click', event => {
     if (state.screen !== 'cb-read' || !cb.item) return;
+    // Words tap in the passage, and in the questions' lists (statements, headings) and peeked texts (2027-01-01).
+    const host = event.target.closest('#rd-passage, #cb-form');
     const passage = root.querySelector('#rd-passage');
-    if (!passage || !passage.contains(event.target)) return;
-    if (cb.marking !== null && !cb.res) {
+    if (!passage || !host || !root.contains(host)) return;
+    if (host !== passage && !event.target.closest('.rd-w')) return;
+    if (host === passage && cb.marking !== null && !cb.res) {
       const s = event.target.closest('.cb-s');
       if (!s) return;
       const i = cb.marking;
@@ -13402,19 +13460,19 @@
       cb.error = '';
       return cbShow('q', `#cbq${i}`, { phoneOnly: true });
     }
-    const pop = root.querySelector('#rd-pop');
+    const pop = host.querySelector('.rd-pop');
     const w = event.target.closest('.rd-w');
     if (!pop || !w) { rdClosePop(); return undefined; }
     const uz = cb.item.gloss[w.dataset.w];
     if (!uz) { rdClosePop(); return undefined; }
     if (!pop.hidden && w.classList.contains('is-on')) { rdClosePop(); return undefined; }
-    root.querySelectorAll('.rd-w.is-on').forEach(x => x.classList.remove('is-on'));
+    rdClosePop();
     w.classList.add('is-on');
     pop.innerHTML = `<b>${esc(w.textContent)}</b><span>${esc(uz)}</span>`;
     pop.hidden = false;
-    const box = passage.getBoundingClientRect(), r = w.getBoundingClientRect();
+    const box = host.getBoundingClientRect(), r = w.getBoundingClientRect();
     pop.style.left = `${Math.max(8, Math.min(r.left - box.left + r.width / 2 - pop.offsetWidth / 2, box.width - pop.offsetWidth - 8))}px`;
-    pop.style.top = `${r.bottom - box.top + 8}px`;
+    pop.style.top = `${r.bottom - box.top + (host === passage ? 0 : host.scrollTop) + 8}px`;
     return undefined;
   });
 
@@ -13432,7 +13490,7 @@
     cb.busy = true; cb.error = ''; cb.marking = null; render();
     try {
       const res = await api(`/reading/cefr-books/${encodeURIComponent(it.book)}/${encodeURIComponent(it.id)}`, {
-        method: 'POST', body: { answers: answers.map((a, i) => (it.questions[i].type === 'mc' ? Number(a) : a)), spots: it.questions.map(q => cb.spots[q.i] ?? null) }
+        method: 'POST', body: { answers: answers.map((a, i) => (['mc', 'match'].includes(it.questions[i].type) ? Number(a) : a)), spots: it.questions.map(q => cb.spots[q.i] ?? null) }
       });
       Object.assign(cb, { busy: false, res, focus: null, pane: 'text' });
       cb.item = { ...it, best: res.best };

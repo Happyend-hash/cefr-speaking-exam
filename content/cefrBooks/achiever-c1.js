@@ -1,5 +1,5 @@
 /**
- * CEFR books analysis: Multilevel MOCK Achiever C1 first edition (Part 4 and Part 5 readings).
+ * CEFR books analysis: Multilevel MOCK Achiever C1 first edition (its readings).
  * Written by tools/cefr-books/build.py from tools/cefr-books/src/achiever-c1.txt — edit that, then build again.
  * Each question: answer, spot (the sentence numbers that hold the answer, counted through the whole text)
  * and why (the explanation). None of these leave the server before the student checks their answers.

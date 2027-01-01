@@ -498,8 +498,8 @@ export const normAnswer = v => String(v ?? '').toLowerCase().replace(/[‘’`ʻ
 /** Mark a story test. `answers[i]`: the option's original index (multiple choice) or the typed text (gap). */
 export function markStory(story, answers = []) {
   // tfng: 'T' | 'F' | 'NG'; gap: any of the answers split by | (e.g. "ten|10").
-  const correct = story.questions.map((q, i) => (q.type === 'mc'
-    ? Number(answers[i]) === q.answer
+  const correct = story.questions.map((q, i) => (q.type === 'mc' || q.type === 'match'
+    ? answers[i] !== null && answers[i] !== undefined && answers[i] !== '' && Number(answers[i]) === q.answer
     : q.type === 'tfng'
       ? String(answers[i] ?? '').toUpperCase() === q.answer
       : normAnswer(answers[i]) !== '' && String(q.answer).split('|').some(a => normAnswer(answers[i]) === normAnswer(a))));

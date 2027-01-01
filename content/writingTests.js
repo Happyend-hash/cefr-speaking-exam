@@ -1,4 +1,5 @@
 import { WRITING_BANK } from './writingBank.js';
+import { WRITING_BANK_MASTER3 } from './writingBankMaster3.js';
 
 /**
  * Writing tests.
@@ -90,6 +91,13 @@ export const WRITING_TESTS = [
   ...WRITING_BANK
 ];
 
+/** Every mock there is, the test-only ones too (2027-01-01). WRITING_TESTS stays what every student has. */
+const TEST_ONLY = WRITING_BANK_MASTER3.filter(t => t.testOnly);
+WRITING_TESTS.push(...WRITING_BANK_MASTER3.filter(t => !t.testOnly));
+
+/** The mocks one student can take: the test-only ones only for the test profile and admins. */
+export const writingTestsFor = (canTest = false) => (canTest ? [...WRITING_TESTS, ...TEST_ONLY] : WRITING_TESTS);
+
 /**
  * The next mock for a student who asks for a random one (2026-12-20).
  *
@@ -99,15 +107,16 @@ export const WRITING_TESTS = [
  * times, so nobody gets the same mock twice until they have written every
  * mock in the bank; then a new round starts.
  */
-export function pickWritingTest(used = {}, random = Math.random) {
-  if (!WRITING_TESTS.length) return null;
+export function pickWritingTest(used = {}, random = Math.random, tests = WRITING_TESTS) {
+  if (!tests.length) return null;
   const count = t => used[t.id] || 0;
-  const fewest = Math.min(...WRITING_TESTS.map(count));
-  const pool = WRITING_TESTS.filter(t => count(t) === fewest);
+  const fewest = Math.min(...tests.map(count));
+  const pool = tests.filter(t => count(t) === fewest);
   return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
 }
 
-export const writingTest = id => WRITING_TESTS.find(t => t.id === id) || null;
+/** One mock by its id. Marking and old attempts need every mock, so test-only ones are found unless told otherwise. */
+export const writingTest = (id, canTest = true) => writingTestsFor(canTest).find(t => t.id === id) || null;
 
 /**
  * The public shape of a test, for the student's screen. Everything in a
@@ -125,6 +134,7 @@ export default {
   DEFAULT_MIN_WORDS,
   WRITING_TIME_LIMIT_SECONDS,
   writingTest,
+  writingTestsFor,
   pickWritingTest,
   publicWritingTest
 };

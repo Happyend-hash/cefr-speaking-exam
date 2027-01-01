@@ -4,7 +4,7 @@ import WritingAttempt from '../models/WritingAttempt.js';
 import User, { UNITS_PER_MOCK, PART_COST } from '../models/User.js';
 import { APIError } from '../middleware/errorHandler.js';
 import {
-  WRITING_TESTS,
+  writingTestsFor,
   WRITING_TIME_LIMIT_SECONDS,
   writingTest,
   pickWritingTest,
@@ -13,6 +13,7 @@ import {
 import { WRITING_PART_KEYS } from '../content/writingCriteria.js';
 import { countWords } from '../services/WritingScoring.js';
 import { markWritingAttempt, presentWritingAttempt } from '../services/WritingMarking.js';
+import { isTestEmail } from '../services/StudyPlan.js';
 
 /**
  * The writing module.
@@ -35,6 +36,8 @@ import { markWritingAttempt, presentWritingAttempt } from '../services/WritingMa
 const router = express.Router();
 
 const isValidId = id => mongoose.Types.ObjectId.isValid(id);
+/** Test-only mocks (Multilevel Master 3, 2027-01-01) are for the test profile and admins. */
+const canTest = async user => Boolean(user) && (user.role === 'admin' || await isTestEmail(user.email));
 const isStaff = user => user?.role === 'admin' || user?.role === 'teacher';
 
 // A save that arrives a moment after the clock hits zero is the student's last
@@ -182,7 +185,8 @@ router.get('/tests', async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
-    const tests = WRITING_TESTS.map(test => {
+    const me = await User.findById(req.user.id).select('email role').lean();
+    const tests = writingTestsFor(await canTest(me)).map(test => {
       const mine = attempts.filter(a => a.testId === test.id);
       const done = mine.filter(a => a.status === 'completed');
       const best = done
@@ -195,6 +199,7 @@ router.get('/tests', async (req, res, next) => {
         id: test.id,
         title: test.title,
         topics: test.topics || [],
+        book: test.book || null,
         // Times written (handed in or still open) — drives the random pick's rounds.
         used: mine.filter(a => a.status !== 'cancelled').length,
         timeLimit: WRITING_TIME_LIMIT_SECONDS,
@@ -223,6 +228,7 @@ router.post('/mock', async (req, res, next) => {
     if (!first) throw new APIError('User not found', 404);
 
     const asked = String(req.body?.testId || '');
+    const mayTest = await canTest(first);
     let test;
     if (asked === 'random') {
       // A random mock (2026-12-20): an open mock is resumed first — a reload must
@@ -238,10 +244,10 @@ router.post('/mock', async (req, res, next) => {
       if (!test) {
         const used = {};
         for (const a of mine) if (a.status !== 'cancelled') used[a.testId] = (used[a.testId] || 0) + 1;
-        test = pickWritingTest(used);
+        test = pickWritingTest(used, Math.random, writingTestsFor(mayTest));
       }
     } else {
-      test = writingTest(asked);
+      test = writingTest(asked, mayTest);
     }
     if (!test) throw new APIError('Writing test not found', 404);
 
