@@ -27,10 +27,12 @@ test('every book reading: sentences, Uzbek meanings for every word, and a spot a
   }
 });
 
-test('the Achiever C1 book: 10 tests, each with Part 4 (21-29) and Part 5 (30-35), open to every student', () => {
+test('the Achiever C1 book: 10 tests, each with Part 4 (21-29) and Part 5 (30-35), only for the test profile', () => {
   const b = CEFR_BOOKS.find(x => x.key === 'achiever-c1');
   assert.equal(b.title, 'Multilevel MOCK Achiever C1 first edition');
-  assert.ok(!b.testOnly);
+  assert.equal(b.testOnly, true);
+  assert.equal(cbFind('achiever-c1', '1-4', false), null);
+  assert.deepEqual(cbFolder([], false).map(x => x.key), ['multilevel-master-3']);
   assert.equal(b.items.length, 20);
   for (let t = 1; t <= 10; t += 1) {
     const p4 = b.items.find(i => i.id === `${t}-4`), p5 = b.items.find(i => i.id === `${t}-5`);
@@ -41,10 +43,10 @@ test('the Achiever C1 book: 10 tests, each with Part 4 (21-29) and Part 5 (30-35
   }
 });
 
-test('Multilevel Master 3: 10 tests of five parts (1-35), only for the test profile', () => {
+test('Multilevel Master 3: 10 tests of five parts (1-35), open to every student', () => {
   const b = CEFR_BOOKS.find(x => x.key === 'multilevel-master-3');
   assert.equal(b.title, 'Multilevel Master 3');
-  assert.equal(b.testOnly, true);
+  assert.ok(!b.testOnly);
   assert.equal(b.items.length, 50);
   const want = { 1: [1, 6], 2: [7, 8], 3: [15, 6], 4: [21, 9], 5: [30, 6] };
   for (let t = 1; t <= 10; t += 1) {
@@ -66,7 +68,9 @@ test('Multilevel Master 3: 10 tests of five parts (1-35), only for the test prof
     }
     assert.equal(b.items.find(i => i.id === `${t}-2`).heads.length, 8);
   }
-  assert.equal(cbFind('multilevel-master-3', '1-1', false), null);
+  assert.ok(cbFind('multilevel-master-3', '1-1', false));
+  const route = readFileSync(new URL('../routes/cefrBooks.js', import.meta.url), 'utf8');
+  assert.ok(route.includes("process.env.CEFR_BOOKS_ALL !== '0'"));
 });
 
 test('matching questions: no answer goes out, an empty answer is wrong, the key names the statement', () => {
@@ -88,7 +92,7 @@ test('a test-only book shows only to the test profile', () => {
 });
 
 test('a reading goes out without answers, spots or explanations, with options in the book order', () => {
-  const { book, item } = cbFind('achiever-c1', '1-4', false);
+  const { book, item } = cbFind('achiever-c1', '1-4', true);
   const out = cbPublic(book, item);
   const json = JSON.stringify(out.questions);
   for (const k of ['"answer"', '"spot"', '"why"']) assert.ok(!json.includes(k), k);
@@ -101,7 +105,7 @@ test('a reading goes out without answers, spots or explanations, with options in
 });
 
 test('marking: answers and spots are scored apart; NOT GIVEN has no spot', () => {
-  const { item } = cbFind('achiever-c1', '1-4', false);
+  const { item } = cbFind('achiever-c1', '1-4', true);
   const all = cbMark(item, right(item), rightSpots(item));
   assert.equal(all.percent, 100);
   assert.equal(all.spotPercent, 100);
@@ -138,9 +142,9 @@ test('marking: answers and spots are scored apart; NOT GIVEN has no spot', () =>
 });
 
 test('the folder lists books › tests › Part 4 and Part 5 with the best results', () => {
-  const f = cbFolder([{ book: 'achiever-c1', item: '1-4', percent: 60, spotPercent: 50 }, { book: 'achiever-c1', item: '1-4', percent: 90, spotPercent: 70 }], false);
+  const f = cbFolder([{ book: 'achiever-c1', item: '1-4', percent: 60, spotPercent: 50 }, { book: 'achiever-c1', item: '1-4', percent: 90, spotPercent: 70 }], true);
   const s = f.find(b => b.key === 'achiever-c1');
-  assert.equal(s.sample, false);
+  assert.equal(s.sample, true);
   assert.equal(s.tests.length, 10);
   assert.deepEqual(s.tests[0].parts.map(p => p.part), [4, 5]);
   assert.equal(s.tests[0].parts[0].best, 90);

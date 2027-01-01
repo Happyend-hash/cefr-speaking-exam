@@ -11,8 +11,8 @@ import { WRITING_BANK_MASTER3 } from '../content/writingBankMaster3.js';
 
 test('the bank holds the teacher’s eleven mocks, after Writing Mock 1', () => {
   assert.equal(WRITING_BANK.length, 11);
-  assert.equal(WRITING_TESTS.length, 12);
-  assert.equal(new Set(WRITING_TESTS.map(t => t.id)).size, 12, 'ids are unique');
+  assert.equal(WRITING_TESTS.length, 22);
+  assert.equal(new Set(WRITING_TESTS.map(t => t.id)).size, 22, 'ids are unique');
   assert.equal(writingTest('writing-12').title, 'Writing Mock 12');
   assert.match(writingTest('writing-02').stimulus.text, /children's play area/);
 });
@@ -48,22 +48,20 @@ test('the pick only draws from the least-written mocks', () => {
   const used = Object.fromEntries(WRITING_TESTS.map(t => [t.id, 1]));
   used['writing-05'] = 0;
   for (let i = 0; i < 20; i++) assert.equal(pickWritingTest(used).id, 'writing-05');
-  assert.equal(pickWritingTest({}, () => 0.9999999).id, WRITING_TESTS[11].id);
+  assert.equal(pickWritingTest({}, () => 0.9999999).id, WRITING_TESTS.at(-1).id);
 });
 
-test('the ten Multilevel Master 3 mocks are only for the test profile', () => {
+test('the ten Multilevel Master 3 mocks are in every student’s random round', () => {
   assert.equal(WRITING_BANK_MASTER3.length, 10);
-  assert.equal(writingTestsFor(false).length, 12);
-  assert.equal(writingTestsFor(true).length, 22);
-  assert.equal(new Set(writingTestsFor(true).map(t => t.id)).size, 22);
-  assert.equal(writingTest('mm3-01', false), null, 'a student cannot open one by its id');
-  assert.equal(writingTest('mm3-01').book, 'Multilevel Master 3');
+  assert.ok(WRITING_BANK_MASTER3.every(t => !t.testOnly && t.book === 'Multilevel Master 3'));
+  assert.equal(writingTestsFor(false).length, 22);
+  assert.equal(writingTestsFor(true).length, 22, 'none is listed twice');
+  assert.ok(writingTest('mm3-01', false));
   for (const t of WRITING_BANK_MASTER3) {
     assert.ok(t.stimulus.intro && t.stimulus.text, t.id);
     assert.deepEqual([t.parts.part11.minWords, t.parts.part12.minWords, t.parts.part2.minWords], [50, 120, 180], t.id);
   }
-  // the random pick of a student never gives one; the test profile's can
-  const used = Object.fromEntries(WRITING_TESTS.map(t => [t.id, 1]));
-  for (let i = 0; i < 40; i++) assert.ok(!pickWritingTest(used).id.startsWith('mm3-'));
-  assert.ok(pickWritingTest(used, Math.random, writingTestsFor(true)).id.startsWith('mm3-'));
+  // a student who has written the twelve older mocks gets the new ones next
+  const used = Object.fromEntries(WRITING_TESTS.filter(t => !t.book).map(t => [t.id, 1]));
+  for (let i = 0; i < 40; i++) assert.ok(pickWritingTest(used).id.startsWith('mm3-'));
 });

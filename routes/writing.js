@@ -36,7 +36,7 @@ import { isTestEmail } from '../services/StudyPlan.js';
 const router = express.Router();
 
 const isValidId = id => mongoose.Types.ObjectId.isValid(id);
-/** Test-only mocks (Multilevel Master 3, 2027-01-01) are for the test profile and admins. */
+/** The test profile and admins: test-only mocks, and a book's list to open any of its mocks (2027-01-01). */
 const canTest = async user => Boolean(user) && (user.role === 'admin' || await isTestEmail(user.email));
 const isStaff = user => user?.role === 'admin' || user?.role === 'teacher';
 
@@ -186,7 +186,8 @@ router.get('/tests', async (req, res, next) => {
       .lean();
 
     const me = await User.findById(req.user.id).select('email role').lean();
-    const tests = writingTestsFor(await canTest(me)).map(test => {
+    const mayTest = await canTest(me);
+    const tests = writingTestsFor(mayTest).map(test => {
       const mine = attempts.filter(a => a.testId === test.id);
       const done = mine.filter(a => a.status === 'completed');
       const best = done
@@ -199,7 +200,8 @@ router.get('/tests', async (req, res, next) => {
         id: test.id,
         title: test.title,
         topics: test.topics || [],
-        book: test.book || null,
+        // A book's own list lets one mock be opened by itself. Students keep the random mock (no repeats).
+        book: mayTest ? test.book || null : null,
         // Times written (handed in or still open) — drives the random pick's rounds.
         used: mine.filter(a => a.status !== 'cancelled').length,
         timeLimit: WRITING_TIME_LIMIT_SECONDS,

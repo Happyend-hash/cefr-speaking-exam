@@ -1,8 +1,9 @@
 /**
  * Ten writing mocks from Multilevel Master Mock Tests 3 (Jamshid's scan, 2027-01-01).
  *
- * testOnly: they show only on his test profile (and to admins) until he opens them. To open them to every
- * student, take the testOnly lines out; writingTests.js does the rest.
+ * Open to every student since 2027-01-01 (Jamshid confirmed he has the right to publish the book). Students get
+ * them through the random mock; the list to open one by itself is for the test profile and admins (routes/writing.js).
+ * A mock with testOnly: true would show only to the test profile and admins.
  *
  * The wording is the book's. Put right: small print slips (Mocks 8, 9, 10), and the opening line of Mock 3,
  * where the book prints the swimming club line of Mock 1 above an email from a cafe.
@@ -16,7 +17,6 @@ export const WRITING_BANK_MASTER3 = [
       "Plastics in Daily Life"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 1",
     "stimulus": {
       "intro": "You are a member of a local swimming club. You received this email from the club manager.",
@@ -51,7 +51,6 @@ export const WRITING_BANK_MASTER3 = [
       "Lack of Free Time"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 2",
     "stimulus": {
       "intro": "You have received this message from the manager of your travel company.",
@@ -86,7 +85,6 @@ export const WRITING_BANK_MASTER3 = [
       "Homework"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 3",
     "stimulus": {
       "intro": "You recently visited a fast-food cafe. You have received this email from the cafe manager.",
@@ -121,7 +119,6 @@ export const WRITING_BANK_MASTER3 = [
       "Family Time"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 4",
     "stimulus": {
       "intro": "You have received this email from the organizer of your Travel Club.",
@@ -156,7 +153,6 @@ export const WRITING_BANK_MASTER3 = [
       "Children and Reading"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 5",
     "stimulus": {
       "intro": "You have received this email from the coordinator of your Music Club.",
@@ -191,7 +187,6 @@ export const WRITING_BANK_MASTER3 = [
       "Phones in Lessons"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 6",
     "stimulus": {
       "intro": "You have been absent from school for a week and then received this email from your class teacher.",
@@ -226,7 +221,6 @@ export const WRITING_BANK_MASTER3 = [
       "Social Media"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 7",
     "stimulus": {
       "intro": "You are learning English at Edumax Learning Centre. You have received this email from the manager of the center.",
@@ -261,7 +255,6 @@ export const WRITING_BANK_MASTER3 = [
       "Plastic Pollution"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 8",
     "stimulus": {
       "intro": "You have received this email from the local council of your city.",
@@ -296,7 +289,6 @@ export const WRITING_BANK_MASTER3 = [
       "Private Schools"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 9",
     "stimulus": {
       "intro": "You have recently used a taxi company and complained about its service. You received this message from the taxi company.",
@@ -331,7 +323,6 @@ export const WRITING_BANK_MASTER3 = [
       "Phones Under 16"
     ],
     "book": "Multilevel Master 3",
-    "testOnly": true,
     "source": "Multilevel Master Mock Tests 3 · Test 10",
     "stimulus": {
       "intro": "You have received this message from your school office.",

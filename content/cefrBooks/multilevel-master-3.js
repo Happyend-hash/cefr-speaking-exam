@@ -8,7 +8,7 @@ export default {
  "key": "multilevel-master-3",
  "title": "Multilevel Master 3",
  "sub": "Reading Part 1–5 · 10 ta test",
- "testOnly": true,
+ "testOnly": false,
  "items": [
   {
    "id": "1-1",

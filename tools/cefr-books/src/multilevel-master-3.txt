@@ -2,7 +2,7 @@
 # The scan has no answer key: the answers, spots and explanations were worked out from the texts (2027-01-01).
 # Obvious print slips are put right ("The author believe", "Iphone"). Two Part 1 texts (Tests 8 and 10) have no title in the book.
 # Part 2 and Part 3 have no titles in the book either; the ones here are ours.
-BOOK: multilevel-master-3 | Multilevel Master 3 | Reading Part 1–5 · 10 ta test | test-only
+BOOK: multilevel-master-3 | Multilevel Master 3 | Reading Part 1–5 · 10 ta test
 GLOSS:
 colors, color, colorful = rang; rang-barang
 grandmother, grandmother's = buvi

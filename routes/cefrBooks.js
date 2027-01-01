@@ -7,8 +7,9 @@ import { cbFolder, cbFind, cbPublic, cbMark } from '../services/CefrBooks.js';
 
 /**
  * CEFR books analysis (2026-12-19): Reading › CEFR books analysis › a book › Test n › Part 4 / Part 5.
- * Open to the same students as Levelled reading (LEVELLED_READING_ALL=1, else the test profile and admins).
- * A book marked test-only (the sample) shows only to the test profile and admins.
+ * Open to every signed-in student since 2027-01-01 (Jamshid: Multilevel Master 3 "live for the main website";
+ * he confirmed he has the right to publish it). CEFR_BOOKS_ALL=0 closes the folder to students again.
+ * A book marked test-only (Achiever C1: no permission confirmed yet) shows only to the test profile and admins.
  *
  * GET  /api/reading/cefr-books               → { enabled, books: [{ key, title, tests: [{ test, parts }] }] }
  * GET  /api/reading/cefr-books/:book/:id     → one reading, its sentences and questions (no answers)
@@ -19,7 +20,7 @@ const router = express.Router();
 async function who(req) {
   const u = await User.findById(req.user.id).select('email role').lean();
   const canTest = Boolean(u) && (u.role === 'admin' || await isTestEmail(u.email));
-  return { canTest, allowed: process.env.LEVELLED_READING_ALL === '1' || canTest };
+  return { canTest, allowed: process.env.CEFR_BOOKS_ALL !== '0' || canTest };
 }
 
 const mine = (req, book) => CefrBookAttempt.find(book ? { user: String(req.user.id), book } : { user: String(req.user.id) }).select('book item percent spotPercent').lean();

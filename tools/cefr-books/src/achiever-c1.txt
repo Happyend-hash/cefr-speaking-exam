@@ -1,7 +1,7 @@
 # Multilevel MOCK Achiever C1, first edition: the Part 4 and Part 5 readings of its 10 tests
 # (Jamshid's PDF, 2026-12-19). The book prints no answer key: the answers, spots and explanations
 # here were worked out from the texts (2026-12-19). Typing slips of the book's own text are kept.
-BOOK: achiever-c1 | Multilevel MOCK Achiever C1 first edition | Part 4 · Part 5 · 10 ta test
+BOOK: achiever-c1 | Multilevel MOCK Achiever C1 first edition | Part 4 · Part 5 · 10 ta test | test-only
 
 ## TEST 1 | PART 4 | Icon's life | 21
 Hillary Clinton is certainly the incarnation of the dreams of many American women of her generation. She has got "everything": a family, a fine career, and a husband who not only supports her and approves of what she does, but also allows her to use her talents to the full. Hillary Rodham was born in Chicago in 1947, the daughter of a textile manufacturer. Her family was comfortably off, but not rich; she had two brothers, and her mother did not work.
